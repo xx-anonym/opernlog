@@ -19,7 +19,7 @@
 
 import { escapeHTML, getCachedPosition, requestPosition, standortHinweis } from '../utils.js';
 import { icon } from '../components/Icon.js';
-import { renderAvatarHTML } from '../data/profileIcons.js';
+import { erhalteneAnfragen } from '../components/Anfragen.js';
 import { showError, showToast, runWithFeedback } from '../components/Toast.js';
 import { ReviewCard } from '../components/ReviewCard.js';
 import { BlindSpots } from '../components/BlindSpots.js';
@@ -604,118 +604,5 @@ function inDeinerNaehe(page) {
 
 /** Freundschaftsanfragen – ganz oben, weil sie auf eine Antwort warten. */
 function freundschaftsanfragen(page) {
-  if (!store.isCloud || !isSupabaseConfigured()) return;
-
-  const el = document.createElement('section');
-  el.className = 'section friend-requests-section';
-  el.style.display = 'none';
-  page.appendChild(el);
-
-  (async () => {
-    try {
-      const requests = await sb.getPendingRequestsReceived();
-      if (requests.length === 0) return;
-
-      el.style.display = 'block';
-      el.innerHTML = `
-        <h2 class="friend-requests-section__title">
-          ${icon('inbox')}Freundschaftsanfragen
-          <span class="friend-requests-section__badge">${requests.length}</span>
-        </h2>`;
-
-      const list = document.createElement('div');
-      el.appendChild(list);
-
-      requests.forEach(req => {
-        const profile = req.profiles;
-        const card = document.createElement('div');
-        card.className = 'friend-request-card fade-in';
-        card.innerHTML = `
-          <div class="friend-request-card__avatar" style="background: linear-gradient(135deg, #8b1a2b, #c9a84c)" data-user-id="${profile?.id}">
-            ${renderAvatarHTML(profile?.avatar_initials || '??', profile?.avatar_icon)}
-          </div>
-          <div class="friend-request-card__info">
-            <div class="friend-request-card__name" data-user-id="${profile?.id}">${escapeHTML(profile?.username || 'Unbekannt')}</div>
-            <div class="friend-request-card__time">${formatTimeAgo(req.created_at)}</div>
-          </div>
-          <div class="friend-request-card__actions">
-            <button class="btn--accept" data-accept="${req.id}">✓ Annehmen</button>
-            <button class="btn--decline" data-decline="${req.id}">✕</button>
-          </div>`;
-
-        card.querySelectorAll('[data-user-id]').forEach(e => {
-          e.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            if (!e.dataset.userId) return;
-            window.location.hash = `#/profile/${e.dataset.userId}`;
-          });
-        });
-
-        /** Karte ausblenden und den Zähler nachziehen; bei null ist Schluss. */
-        const wegblenden = () => {
-          card.classList.add('friend-request-card--removing');
-          setTimeout(() => {
-            card.remove();
-            const rest = list.querySelectorAll('.friend-request-card').length;
-            if (rest === 0) {
-              el.style.display = 'none';
-              document.querySelectorAll('.notification-dot').forEach(d => d.remove());
-            } else {
-              el.querySelector('.friend-requests-section__badge').textContent = rest;
-            }
-          }, 400);
-        };
-
-        card.querySelector('[data-accept]').addEventListener('click', async (ev) => {
-          ev.stopPropagation();
-          const btn = ev.target;
-          btn.disabled = true;
-          btn.textContent = '...';
-          try {
-            await sb.acceptFriendRequest(req.id);
-            card.classList.add('friend-request-card--accepted');
-            import('../effekte.js').then(m => m.pausensekt('Ihr seid jetzt befreundet')).catch(() => {});
-            card.querySelector('.friend-request-card__actions').innerHTML =
-              `<span class="friend-request-success">${icon('checkCircle')} Freunde!</span>`;
-            setTimeout(wegblenden, 1500);
-          } catch (err) {
-            btn.textContent = '✓ Annehmen';
-            btn.disabled = false;
-          }
-        });
-
-        card.querySelector('[data-decline]').addEventListener('click', async (ev) => {
-          ev.stopPropagation();
-          ev.target.disabled = true;
-          try {
-            await sb.declineFriendRequest(req.id);
-            wegblenden();
-          } catch (err) {
-            ev.target.disabled = false;
-          }
-        });
-
-        list.appendChild(card);
-      });
-    } catch (e) {
-      // Nur der Hinweispunkt an der Navigation – nicht blockierend
-      console.error('[Freundschaftsanfragen laden]', e);
-    }
-  })();
-}
-
-function formatTimeAgo(dateStr) {
-  if (!dateStr) return '';
-  const date = new Date(dateStr);
-  const diffMs = new Date() - date;
-  const diffMin = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMs / 3600000);
-  const diffDays = Math.floor(diffMs / 86400000);
-
-  if (diffMin < 1) return 'Gerade eben';
-  if (diffMin < 60) return `vor ${diffMin} Min.`;
-  if (diffHours < 24) return `vor ${diffHours} Std.`;
-  if (diffDays === 1) return 'Gestern';
-  if (diffDays < 7) return `vor ${diffDays} Tagen`;
-  return date.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  page.appendChild(erhalteneAnfragen());
 }

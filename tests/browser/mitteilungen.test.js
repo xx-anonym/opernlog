@@ -1,4 +1,4 @@
-// Push-Mitteilungen im Fenster "Profil bearbeiten".
+// Push-Mitteilungen auf der Seite Einstellungen.
 //
 // Einen echten Push-Dienst gibt es im Test nicht, und Chromium ohne Kopf kann
 // sich bei keinem anmelden. Deshalb bekommt die Seite einen nachgebauten
@@ -91,10 +91,8 @@ async function starte({ nachbau = {}, userAgent, neuesKonto = false, willkommen 
 }
 
 async function bearbeiten(p) {
-    await p.evaluate(() => { window.location.hash = '#/profile'; });
-    await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
-    await p.click('#editProfileBtn');
-    await p.waitForSelector('#editProfileModal', { state: 'visible' });
+    await p.evaluate(() => { window.location.hash = '#/einstellungen'; });
+    await p.waitForSelector('#einstellungen #logoutBtn', { timeout: 15000 });
     await p.waitForTimeout(400);
 }
 
@@ -104,7 +102,7 @@ test('einschalten fragt, abonniert und legt das Abo ab', { skip: fehltPlaywright
     const { ctx, p, fehler } = await starte();
     try {
         await bearbeiten(p);
-        assert.equal(await p.isVisible('#editProfileModal .mitteilungen'), true);
+        assert.equal(await p.isVisible('#einstellungen .mitteilungen'), true);
         assert.match(await stand(p), /ausgeschaltet/);
 
         await p.click('#mitteilungenAnBtn');
@@ -177,7 +175,7 @@ test('ohne Push und ohne iPhone gibt es den Bereich nicht', { skip: fehltPlaywri
     try {
         await bearbeiten(p);
         assert.equal(await p.locator('.mitteilungen').count(), 0);
-        assert.equal(await p.locator('.passkeys').count(), 1, 'der Rest des Fensters fehlt');
+        assert.equal(await p.locator('.passkeys').count(), 1, 'der Rest der Seite fehlt');
     } finally { await ctx.close(); }
 });
 

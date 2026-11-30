@@ -752,3 +752,60 @@ test('eine Datumsleiste ohne Uhrzeit zählt, wenn die Seite ihre Tage als Events
     // Ohne Events bleibt es bei den Tagen mit Uhrzeit.
     assert.deepEqual(seitenTermine({ ...seite, ereignisse: [] }, fenster).termine, ['2026-11-22']);
 });
+
+// ── Zeiträume und Orte für "In der Nähe" (seit 1.12.2026) ──────────────
+
+import { zeitraumGrenzen, gemerkterZeitraum, orteImKatalog, ortFinden } from '../../src/data/spielplanAbfrage.js';
+
+test('Heute, Morgen und feste Tageszahlen', () => {
+    assert.deepEqual(zeitraumGrenzen('heute', '2026-12-01'), { von: '2026-12-01', bis: '2026-12-01' });
+    assert.deepEqual(zeitraumGrenzen('morgen', '2026-12-31'), { von: '2027-01-01', bis: '2027-01-01' });
+    assert.deepEqual(zeitraumGrenzen('7', '2026-12-01'), { von: '2026-12-01', bis: '2026-12-07' });
+    assert.deepEqual(zeitraumGrenzen('alle', '2026-12-01'), { von: '2026-12-01', bis: null });
+});
+
+test('das Wochenende ist Freitag bis Sonntag, ab Freitag nur noch der Rest', () => {
+    // 1.12.2026 ist ein Dienstag.
+    assert.deepEqual(zeitraumGrenzen('wochenende', '2026-12-01'), { von: '2026-12-04', bis: '2026-12-06' });
+    assert.deepEqual(zeitraumGrenzen('wochenende', '2026-12-04'), { von: '2026-12-04', bis: '2026-12-06' });
+    assert.deepEqual(zeitraumGrenzen('wochenende', '2026-12-05'), { von: '2026-12-05', bis: '2026-12-06' });
+    assert.deepEqual(zeitraumGrenzen('wochenende', '2026-12-06'), { von: '2026-12-06', bis: '2026-12-06' });
+    assert.deepEqual(zeitraumGrenzen('wochenende', '2026-12-07'), { von: '2026-12-11', bis: '2026-12-13' });
+});
+
+test('ein früher gemerkter Zeitraum in Tagen gilt weiter', () => {
+    assert.equal(gemerkterZeitraum({ tage: 7 }), '7');
+    assert.equal(gemerkterZeitraum({ tage: null }), 'alle');
+    assert.equal(gemerkterZeitraum({ tage: 90 }), '90');
+    assert.equal(gemerkterZeitraum({}), '30');
+    assert.equal(gemerkterZeitraum({ zeitraum: 'wochenende', tage: 7 }), 'wochenende');
+    assert.equal(gemerkterZeitraum({ zeitraum: 'quatsch' }), '30');
+});
+
+test('Orte: je Stadt einmal, in der Mitte ihrer Häuser', () => {
+    const orte = orteImKatalog([
+        { city: 'Berlin', lat: 52.5, lon: 13.3 },
+        { city: 'Berlin', lat: 52.52, lon: 13.4 },
+        { city: 'Augsburg', lat: 48.37, lon: 10.9 },
+        { city: 'Nirgendwo' },
+    ]);
+    assert.deepEqual(orte.map(o => o.name), ['Augsburg', 'Berlin']);
+    assert.ok(Math.abs(orte[1].lat - 52.51) < 1e-9 && Math.abs(orte[1].lon - 13.35) < 1e-9);
+});
+
+test('eine Stadt finden: ohne Rücksicht auf Umlaute, ein eindeutiger Anfang reicht', () => {
+    const orte = [{ name: 'München' }, { name: 'Mainz' }, { name: 'Leipzig' }, { name: 'Zürich' }];
+    assert.equal(ortFinden('münchen', orte)?.name, 'München');
+    assert.equal(ortFinden('Muenchen', orte)?.name, 'München');
+    assert.equal(ortFinden('zurich', orte)?.name, 'Zürich');
+    assert.equal(ortFinden(' leip ', orte)?.name, 'Leipzig');
+    assert.equal(ortFinden('M', orte), null, 'mehrdeutig');
+    assert.equal(ortFinden('Paris', orte), null);
+    assert.equal(ortFinden('', orte), null);
+});
+
+test('jede Stadt im Katalog findet sich unter ihrem Namen wieder', () => {
+    const orte = orteImKatalog();
+    assert.ok(orte.length > 50);
+    for (const o of orte) assert.equal(ortFinden(o.name, orte), o, o.name);
+});

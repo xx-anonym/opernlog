@@ -1,4 +1,4 @@
-// E-Mails im Fenster "Profil bearbeiten": ob bei einer neuen
+// E-Mails auf der Seite Einstellungen: ob bei einer neuen
 // Freundschaftsanfrage eine Mail kommt.
 //
 // Anders als die Push-Mitteilungen gilt das fürs Konto, nicht fürs Gerät.

@@ -41,23 +41,22 @@ const mailTeile = (href) => {
     return { an: href.split('?')[0], betreff: p.get('subject'), text: p.get('body') };
 };
 
-test('"Profil bearbeiten": "Feedback · Datenschutz · Bildnachweise" in einer Zeile', { skip: fehltPlaywright, timeout: 60000 }, async () => {
-    const { ctx, p, fehler } = await seite('#/profile/user-me');
+test('Einstellungen: "Feedback · Datenschutz · Bildnachweise" in einer Zeile', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await seite('#/einstellungen');
     try {
-        await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
+        await p.waitForSelector('#einstellungen .rechtstext-link', { timeout: 15000 });
         await vorhangAuf(p);
-        await p.click('#editProfileBtn');
-        const link = p.locator('#editProfileModal .rechtstext-link', { hasText: 'Feedback' });
+        const link = p.locator('#einstellungen .rechtstext-link', { hasText: 'Feedback' });
         assert.equal(await link.count(), 1);
         // Nebeneinander, nicht untereinander: alle drei auf einer Höhe.
-        const oben = await p.$$eval('#editProfileModal .rechtstext-zeile .rechtstext-link',
+        const oben = await p.$$eval('#einstellungen .rechtstext-zeile .rechtstext-link',
             as => as.map(a => Math.round(a.getBoundingClientRect().top)));
         assert.equal(oben.length, 3);
         assert.equal(new Set(oben).size, 1, `untereinander: ${oben}`);
         const m = mailTeile(await link.getAttribute('href'));
         assert.equal(m.an, 'mailto:support@opernlog.de');
         assert.equal(m.betreff, 'OpernLog: Feedback');
-        assert.match(m.text, /^Seite: #\/profile\/user-me$/m);
+        assert.match(m.text, /^Seite: #\/einstellungen$/m);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

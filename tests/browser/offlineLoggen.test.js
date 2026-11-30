@@ -190,7 +190,7 @@ test('Abmelden mit wartenden Besuchen fragt nach', { skip: fehltPlaywright }, as
         await p.evaluate(() => { window.__besuchFehler = Array(5).fill({ message: 'Failed to fetch' }); });
         await ctx.setOffline(false);
         await p.waitForFunction(() => window.__besuchVersuche.length === 1);
-        await p.evaluate(() => { location.hash = '#/profile/user-me'; });
+        await p.evaluate(() => { location.hash = '#/einstellungen'; });
         await p.waitForSelector('#logoutBtn');
         // Mitzählen, ob abgemeldet wird. Der Zähler für signOut() im Stub
         // allein reicht nicht: vor signOut() fragt die Push-Abmeldung den

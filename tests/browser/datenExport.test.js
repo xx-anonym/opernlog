@@ -43,11 +43,9 @@ async function oeffneKontoBereich({ userAgent, vorher } = {}) {
             { id: 'v2', user_id: 'fremd', opera_id: 'aida', house_id: 'semperoper', date: '2026-05-02', rating: 2 },
         ];
         window.__passkeys = [{ id: 'pk-1', friendly_name: 'iCloud', created_at: '2026-09-01T10:00:00Z', last_used_at: null }];
-        window.location.hash = '#/profile';
+        window.location.hash = '#/einstellungen';
     }, UID);
-    await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
-    await p.click('#editProfileBtn');
-    await p.waitForSelector('#datenExportBtn');
+    await p.waitForSelector('#datenExportBtn', { timeout: 15000 });
     return { ctx, p, fehler };
 }
 

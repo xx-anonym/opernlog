@@ -43,7 +43,7 @@ test('Abmelden führt ohne Neuladen zur Anmeldung, und man kann sich gleich wied
     p.on('load', () => { geladen++; });
     try {
         await ersetzeSupabase(p);
-        await p.goto(`${server.url}/index.html#/profile/user-me`);
+        await p.goto(`${server.url}/index.html#/einstellungen`);
         await p.waitForSelector('#logoutBtn', { timeout: 15000 });
         await vorhangAuf(p);
         await p.waitForFunction(() => import('/src/store/store.js').then(m => m.store.isCloud));

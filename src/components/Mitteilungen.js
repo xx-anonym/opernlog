@@ -1,4 +1,4 @@
-// Push-Mitteilungen im Fenster "Profil bearbeiten": ein- und ausschalten,
+// Push-Mitteilungen auf der Seite Einstellungen: ein- und ausschalten,
 // Probe schicken.
 //
 // Gilt für dieses Gerät, nicht fürs Konto – wer iPhone und Mac hat, schaltet

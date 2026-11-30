@@ -26,21 +26,21 @@ after(async () => {
     await server?.schliessen();
 });
 
-test('"Profil bearbeiten" ganz unten: Datenschutz und Bildnachweise liegen über der Leiste', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+test('Einstellungen ganz unten: Datenschutz und Bildnachweise liegen über der Leiste', { skip: fehltPlaywright, timeout: 60000 }, async () => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 700 } });
     const p = await ctx.newPage();
     const fehler = [];
     p.on('pageerror', e => fehler.push(e.message));
     try {
         await ersetzeSupabase(p);
-        await p.goto(`${server.url}/index.html#/profile/user-me`);
-        await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
+        await p.goto(`${server.url}/index.html#/einstellungen`);
+        await p.waitForSelector('#einstellungen .rechtstext-link', { timeout: 15000 });
         await vorhangAuf(p);
-        await p.click('#editProfileBtn');
-        await p.waitForSelector('#editProfileModal .rechtstext-link');
+        // Seit 1.12.2026 eine eigene Seite statt des Fensters: ganz nach unten gescrollt.
+        await p.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+        await p.waitForTimeout(200);
         const lage = await p.evaluate(() => {
-            const fenster = document.querySelector('#editProfileModal .modal__content');
-            fenster.scrollTop = fenster.scrollHeight;
+            const fenster = document.querySelector('#einstellungen');
             const leiste = document.querySelector('.tab-leiste').getBoundingClientRect();
             return {
                 leisteOben: leiste.top,

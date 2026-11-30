@@ -3,7 +3,7 @@
 // Ein eigenes Fenster statt der Erlaubnisfrage des Systems: das iPhone fragt
 // nur ein einziges Mal, und wer dort "Nicht erlauben" tippt, muss es später
 // in den Einstellungen suchen. Hier steht vorher, wofür, und "Später" lässt
-// alles offen – eingeschaltet wird dann unter "Profil bearbeiten".
+// alles offen – eingeschaltet wird dann unter "Einstellungen".
 //
 // Ob die Frage fällig ist, entscheidet mitteilungenFrageFaellig() in push.js.
 
@@ -40,7 +40,7 @@ export function mitteilungenFrage(dienste = {}) {
           <li>ein vorgemerkter Abend vorbei ist und noch nicht im Tagebuch steht,</li>
           <li>am 31. Juli dein Saisonrückblick fertig ist.</li>
         </ul>
-        <p class="form-hint">Ändern lässt sich das jederzeit unter „Profil bearbeiten“.</p>
+        <p class="form-hint">Ändern lässt sich das jederzeit unter „Einstellungen“.</p>
         <div class="form-actions">
           <button type="button" class="btn btn--primary" id="mitteilungenFrageJa">Mitteilungen einschalten</button>
           <button type="button" class="btn btn--outline" id="mitteilungenFrageSpaeter">Später</button>
@@ -63,7 +63,7 @@ export function mitteilungenFrage(dienste = {}) {
             if (ergebnis === 'an') showToast('Mitteilungen sind eingeschaltet');
         } catch (err) {
             console.error('Mitteilungen einschalten', err);
-            showToast('Mitteilungen ließen sich nicht einschalten – versuch es unter „Profil bearbeiten“.', 'error');
+            showToast('Mitteilungen ließen sich nicht einschalten – versuch es unter „Einstellungen“.', 'error');
         }
         // Egal wie es ausging: gefragt ist gefragt. Wer abgelehnt hat, soll
         // nicht bei jedem Start wieder gefragt werden.

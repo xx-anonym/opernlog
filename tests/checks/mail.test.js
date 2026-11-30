@@ -37,8 +37,8 @@ test('die Anfrage-Mail: Name überall eingesetzt, Knopf in die App, keine Supaba
     assert.ok(!/opernlog\.vercel\.app\/#/.test(v.html), 'ein Link zeigt noch auf vercel.app');
     assert.ok(!v.html.includes('{{'), 'Go-Template-Klammern – die füllt hier niemand');
     // Wo man sie abschaltet, steht in jeder Mail.
-    assert.match(v.html, /Profil bearbeiten → E-Mails/);
-    assert.match(v.text, /Profil bearbeiten → E-Mails/);
+    assert.match(v.html, /Einstellungen → E-Mails/);
+    assert.match(v.text, /Einstellungen → E-Mails/);
 });
 
 test('in keiner Funktions-Mail lautet ein Link anders, als er führt', () => {
@@ -129,7 +129,7 @@ test('die Erinnerung: Name des Empfängers, Links auf opernlog.de, "nur einmal" 
     assert.ok(!v.html.includes('{{'));
     for (const teil of [v.text, v.html]) {
         assert.match(teil, /nur einmal/);
-        assert.match(teil, /Profil bearbeiten → E-Mails/);
+        assert.match(teil, /Einstellungen → E-Mails/);
     }
 });
 
@@ -204,7 +204,7 @@ test('Saisonrückblick: die Vorlage führt in den Rückblick, die Titelliste ist
     const v = VORLAGEN.saison;
     assert.match(v.html, /<a class="knopf" href="%%LINK%%"/);
     assert.match(v.text, /^Zum Saisonrückblick: %%LINK%%$/m);
-    assert.match(v.html, /Profil → Profil bearbeiten → E-Mails/);
+    assert.match(v.html, /Profil → Einstellungen → E-Mails/);
     // Jeder Platzhalter der Vorlage bekommt einen Wert (felder.js).
     const { felderFuer } = await import('../../supabase/functions/mail-senden/felder.js');
     const felder = felderFuer('saison', { name: 'X', saison: '2025/26', abende: 1, haeuser: 1, werke: 1, erstmals: 0, abend: {}, haus: {} });

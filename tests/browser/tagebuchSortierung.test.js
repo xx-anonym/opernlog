@@ -144,3 +144,13 @@ test('die Suche schränkt auch die Notenblöcke ein', { skip: fehltPlaywright },
         assert.deepEqual(await p.locator('.diary-bewertung__title').allTextContents(), ['2 Sterne']);
     } finally { await ctx.close(); }
 });
+
+test('ein Eintrag führt immer zur Seite des Abends, auch ohne Review', { skip: fehltPlaywright }, async () => {
+    // Bis 30.11.2026 ging es ohne Review zur Werkseite.
+    const { ctx, p, fehler } = await oeffneTagebuch([besuch('ohne-review', 'tosca', '2026-07-20', 4)]);
+    try {
+        await p.click('.diary-entry__info');
+        await p.waitForFunction(() => location.hash === '#/visit/ohne-review');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});

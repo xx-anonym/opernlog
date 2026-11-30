@@ -7824,6 +7824,32 @@ html.story-offen body {
     border-top: 1px solid var(--border);
 }
 
+/* Die Seite Einstellungen (seit 1.12.2026): dieselben schlichten Zeilen wie
+ * vorher im Fenster "Profil bearbeiten", nicht breiter als ein Formular. */
+.einstellungen {
+    max-width: 560px;
+}
+
+.einstellungen__abmelden {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.einstellungen > .rechtstext-zeile {
+    margin-top: 24px;
+}
+
+.anfragen-einstellung .konto-abschnitt__titel {
+    cursor: pointer;
+}
+
+.anfragen-einstellung .privacy-select {
+    width: auto;
+    max-width: 100%;
+    padding-right: 2.25rem;
+    font-size: 16px;   /* kleiner zoomt Safari auf dem iPhone beim Antippen hinein */
+}
+
 /* Mitteilungen und Passkeys: schlichte Zeilen, keine Kästen – Titel
  * links, Knöpfe rechts, darunter klein der Stand oder die Liste. Getrennt
  * durch dieselbe feine Linie wie der ganze Bereich von den Feldern darüber. */
@@ -8183,6 +8209,12 @@ html.story-offen body {
     color: var(--text-secondary);
 }
 
+/* Sonst gewinnt display: flex über das hidden-Attribut, und die Wahl stand
+   auch ohne Wunschliste da. */
+.naehe-filter__wunsch[hidden] {
+    display: none;
+}
+
 .naehe-standort {
     display: flex;
     flex-wrap: wrap;
@@ -8332,6 +8364,116 @@ html.story-offen body {
     gap: 10px;
     margin: 0 0 8px;
     font-weight: 600;
+}
+
+/* Wo bist du? Eine Stadt aus dem Katalog oder der Standort (seit 1.12.2026). */
+.naehe-ort__frage {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    color: var(--text-primary);
+}
+
+.naehe-ort__zeile {
+    display: flex;
+    gap: 8px;
+}
+
+/* 16px: kleiner zoomt Safari auf dem iPhone beim Antippen hinein. */
+.naehe-ort__eingabe {
+    flex: 1;
+    min-width: 0;
+    font-size: max(16px, 1em);
+}
+
+.naehe-ort__eingabe[aria-invalid] {
+    border-color: var(--accent-light);
+}
+
+.naehe-ort__gps {
+    flex-shrink: 0;
+    width: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.naehe-ort .naehe-standort {
+    margin-top: 6px;
+}
+
+.naehe-standort--fehler {
+    color: #e8707f;
+}
+
+/* Zeitraum: Knöpfe in einer Reihe, auf dem Handy seitlich wischbar.
+   Darunter echte Optionsfelder, damit Tastatur und Vorleser sie kennen. */
+.naehe-zeitraum {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.naehe-zeitraum__titel {
+    padding: 0;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.naehe-zeitraum__knoepfe {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 2px 16px;
+}
+
+.naehe-zeitraum__knoepfe::-webkit-scrollbar {
+    display: none;
+}
+
+.naehe-zeitraum__knopf {
+    flex-shrink: 0;
+    position: relative;
+}
+
+.naehe-zeitraum__knopf input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+}
+
+.naehe-zeitraum__knopf span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.naehe-zeitraum__knopf input:checked + span {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #14181c;
+    font-weight: 600;
+}
+
+.naehe-zeitraum__knopf input:focus-visible + span {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
 }
 
 /* Umkreis: ein Schieber statt fester Stufen im Auswahlfeld. */

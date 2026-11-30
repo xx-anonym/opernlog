@@ -29,13 +29,12 @@ test('der kleine Link unter "Konto löschen" führt zur Datenschutzseite', { ski
     p.on('pageerror', e => fehler.push(e.message));
     try {
         await ersetzeSupabase(p);
-        await p.goto(`${server.url}/index.html#/profile`);
-        await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
+        await p.goto(`${server.url}/index.html#/einstellungen`);
+        await p.waitForSelector('#einstellungen .rechtstext-link', { timeout: 15000 });
         await vorhangAuf(p);
-        await p.click('#editProfileBtn');
         // Darunter steht seit dem 1.10.2026 auch "Bildnachweise".
-        assert.equal(await p.locator('#profilKonto a.rechtstext-link[href="#/bildnachweise"]').count(), 1);
-        const link = p.locator('#profilKonto a.rechtstext-link[href="#/datenschutz"]');
+        assert.equal(await p.locator('#einstellungen a.rechtstext-link[href="#/bildnachweise"]').count(), 1);
+        const link = p.locator('#einstellungen a.rechtstext-link[href="#/datenschutz"]');
         await link.scrollIntoViewIfNeeded();
         await link.click();
         await p.waitForFunction(() => location.hash === '#/datenschutz');

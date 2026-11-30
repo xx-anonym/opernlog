@@ -69,12 +69,10 @@ async function anmeldeseite(p) {
     });
 }
 
-/** Öffnet das eigene Profil und darin das Fenster "Profil bearbeiten". */
+/** Öffnet die Seite Einstellungen (bis 30.11.2026: das Fenster "Profil bearbeiten"). */
 async function profil(p) {
-    await p.evaluate(() => { window.location.hash = '#/profile'; });
-    await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
-    await p.click('#editProfileBtn');
-    await p.waitForSelector('#editProfileModal', { state: 'visible' });
+    await p.evaluate(() => { window.location.hash = '#/einstellungen'; });
+    await p.waitForSelector('#einstellungen #logoutBtn', { timeout: 15000 });
     await p.waitForTimeout(400);
 }
 
@@ -163,25 +161,20 @@ const ZWEI = [
     { id: 'b', friendly_name: 'Google Password Manager', created_at: '2026-09-11T12:00:00Z', last_used_at: null },
 ];
 
-test('die Passkeys stehen im Fenster "Profil bearbeiten", nicht auf der Seite', { skip: fehltPlaywright }, async () => {
+test('die Passkeys stehen in den Einstellungen, nicht im Profil', { skip: fehltPlaywright }, async () => {
     const { ctx, p, fehler } = await starte({ passkeys: ZWEI });
     try {
         await p.evaluate(() => { window.location.hash = '#/profile'; });
         await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
-        await p.waitForTimeout(400);
-        // Vor dem Öffnen gibt es den Bereich noch gar nicht – die Liste ist
-        // eine Anfrage an Supabase, die nur braucht, wer das Fenster öffnet.
-        assert.equal(await p.locator('.passkeys').count(), 0, 'Passkeys stehen schon vor dem Öffnen da');
-
-        await p.click('#editProfileBtn');
-        await p.waitForSelector('#editProfileModal .passkeys__zeile');
-        await p.locator('#editProfileModal .passkeys').scrollIntoViewIfNeeded();
-        assert.equal(await p.isVisible('#editProfileModal .passkeys'), true);
-
-        // Zweimal öffnen ergibt keinen doppelten Bereich.
-        await p.click('#closeModalBtn');
         await p.click('#editProfileBtn');
         await p.waitForTimeout(300);
+        assert.equal(await p.locator('.passkeys').count(), 0, 'Passkeys stehen noch im Profil');
+
+        await p.click('#closeModalBtn');
+        await p.click('#einstellungenBtn');
+        await p.waitForSelector('#einstellungen .passkeys__zeile');
+        await p.locator('#einstellungen .passkeys').scrollIntoViewIfNeeded();
+        assert.equal(await p.isVisible('#einstellungen .passkeys'), true);
         assert.equal(await p.locator('.passkeys').count(), 1);
         assert.equal(await p.locator('#deleteAccountBtn').count(), 1);
         assert.deepEqual(fehler, []);

@@ -1,5 +1,5 @@
 // Profile Page – Hybrid (local + cloud)
-import { escapeHTML, nachDemAbmelden, supportMailLink, kommazahl } from '../utils.js';
+import { escapeHTML, kommazahl } from '../utils.js';
 import { icon } from '../components/Icon.js';
 import { runWithFeedback, showToast } from '../components/Toast.js';
 import { store } from '../store/store.js';
@@ -23,12 +23,6 @@ import { visitedHouseList } from '../data/visitedHouses.js';
 import { topComposer, topHouse } from '../data/favorites.js';
 import { composerByName } from '../data/composers.js';
 import { lastCompletedSeasonStartYear, seasonsWithVisits } from '../data/season.js';
-import { kontoLoeschModal } from '../components/KontoLoeschen.js';
-import { passkeyBereich } from '../components/Passkeys.js';
-import { datenExportBereich } from '../components/DatenExport.js';
-import { mitteilungenBereich } from '../components/Mitteilungen.js';
-import { mailBereich } from '../components/MailEinstellungen.js';
-import { passkeysMoeglich } from '../passkey.js';
 import { eigeneSammlungen, begonnen, sammlungKopf, teilChip } from '../components/SammlungBalken.js';
 import { fortschritt } from '../data/sammlungen.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
@@ -608,7 +602,7 @@ function renderLocalProfile(page, userId, isMe) {
         ` : `
           <div class="profile-actions">
             <button class="btn btn--outline btn--sm" id="editProfileBtn">${icon('pencil')} Profil bearbeiten</button>
-            ${store.isConfigured ? `<button class="btn btn--ghost btn--sm" id="logoutBtn">Abmelden</button>` : ''}
+            <a class="btn btn--ghost btn--sm" id="einstellungenBtn" href="#/einstellungen">${icon('settings')} Einstellungen</a>
           </div>
         `}
       </div>
@@ -695,27 +689,10 @@ function renderLocalProfile(page, userId, isMe) {
             `).join('')}
           </div>
         </div>
-        ${store.isCloud ? `
-        <div class="form-group">
-          <label class="form-label">Freundschaftsanfragen</label>
-          <select class="privacy-select" id="editPrivacy">
-            <option value="everyone">Jeder kann anfragen</option>
-            <option value="link_only">Nur über Einladungslink</option>
-            <option value="nobody">Niemand</option>
-          </select>
-          <p class="privacy-hint">Bestimme, wer dir Freundschaftsanfragen senden darf.</p>
-        </div>
-        ` : ''}
         <div class="form-actions">
           <button class="btn btn--primary" id="saveProfileBtn">Speichern</button>
           <button class="btn btn--outline" id="closeModalBtn">Abbrechen</button>
         </div>
-        ${store.isConfigured && store.isCloud ? `
-        <!-- Passkeys und Konto löschen: gefüllt beim ersten Öffnen, siehe unten.
-             Unter Speichern/Abbrechen, weil beides sofort wirkt und mit dem
-             Speichern der Felder darüber nichts zu tun hat. -->
-        <div class="profil-konto" id="profilKonto"></div>
-        ` : ''}
       </div>
     </div>
     ` : ''}
@@ -826,7 +803,6 @@ function renderLocalProfile(page, userId, isMe) {
   if (editBtn) {
     const modal = page.querySelector('#editProfileModal');
     editBtn.addEventListener('click', () => {
-      kontoBereichFuellen();
       modal.style.display = 'flex';
     });
     page.querySelector('#closeModalBtn').addEventListener('click', () => { modal.style.display = 'none'; });
@@ -843,14 +819,6 @@ function renderLocalProfile(page, userId, isMe) {
       });
     }
 
-    // Load current privacy setting into dropdown
-    if (store.isCloud) {
-      sb.getFriendRequestPrivacy(store._profile?.id).then(priv => {
-        const privSelect = page.querySelector('#editPrivacy');
-        if (privSelect) privSelect.value = priv;
-      });
-    }
-
     page.querySelector('#saveProfileBtn').addEventListener('click', async () => {
       const name = page.querySelector('#editName').value.trim();
       const bio = page.querySelector('#editBio').value.trim();
@@ -861,15 +829,9 @@ function renderLocalProfile(page, userId, isMe) {
 
       const saveBtn = page.querySelector('#saveProfileBtn');
       saveBtn.disabled = true;
-      const ok = await runWithFeedback(async () => {
-        await store.updateProfile({ name, bio, avatar: avatar || name.substring(0, 2).toUpperCase(), avatarIcon });
-
-        // Save privacy setting if in cloud mode
-        const privSelect = page.querySelector('#editPrivacy');
-        if (privSelect && store.isCloud) {
-          await sb.updateFriendRequestPrivacy(privSelect.value);
-        }
-      }, { failure: 'Profil konnte nicht gespeichert werden', success: 'Profil gespeichert' });
+      const ok = await runWithFeedback(
+        () => store.updateProfile({ name, bio, avatar: avatar || name.substring(0, 2).toUpperCase(), avatarIcon }),
+        { failure: 'Profil konnte nicht gespeichert werden', success: 'Profil gespeichert' });
       saveBtn.disabled = false;
 
       // Anzeige nur aktualisieren, wenn wirklich gespeichert wurde
@@ -883,21 +845,6 @@ function renderLocalProfile(page, userId, isMe) {
     });
   }
 
-  // Logout button
-  const logoutBtn = page.querySelector('#logoutBtn');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', async () => {
-      // Ohne Netz geloggte Besuche liegen nur auf diesem Gerät. Erst ein
-      // Versuch, sie hochzuschicken; bleibt etwas übrig, wird gefragt.
-      await store.ausstehendeUebertragen().catch(() => {});
-      const wartend = store.getAusstehendeBesuche().length;
-      if (wartend && !confirm(`${wartend === 1 ? 'Ein Besuch ist' : `${wartend} Besuche sind`} noch nicht übertragen `
-          + `und ${wartend === 1 ? 'ginge' : 'gingen'} beim Abmelden verloren. Trotzdem abmelden?`)) return;
-      await store.logout();
-      nachDemAbmelden();
-    });
-  }
-
   // Ratings histogram
   const histogramEl = page.querySelector('#profileHistogram');
   if (histogramEl && visits.length > 0) {
@@ -905,63 +852,6 @@ function renderLocalProfile(page, userId, isMe) {
     if (ratings.length > 0) {
       histogramEl.appendChild(RatingsHistogram(ratings));
     }
-  }
-
-  // Passkeys und Konto löschen stehen im Fenster "Profil bearbeiten", nicht
-  // am Ende der Profilseite. Dort musste man erst an allen Reviews vorbei
-  // scrollen, um sie zu finden.
-  //
-  // Gefüllt wird erst beim ersten Öffnen: die Passkey-Liste ist eine Anfrage
-  // an Supabase, und die braucht nur, wer das Fenster wirklich aufmacht.
-  function kontoBereichFuellen() {
-    const ziel = page.querySelector('#profilKonto');
-    if (!ziel || ziel.dataset.gefuellt) return;
-    ziel.dataset.gefuellt = '1';
-
-    // Mitteilungen zuerst: sie betreffen den Alltag, Passkeys und Löschen
-    // braucht man selten. Kann der Browser keine, bleibt der Bereich weg.
-    const mitteilungen = mitteilungenBereich();
-    if (mitteilungen) ziel.appendChild(mitteilungen);
-
-    // Mails gelten fürs Konto, nicht fürs Gerät – deshalb gleich darunter,
-    // aber auch dann, wenn der Browser keine Push-Mitteilungen kann.
-    ziel.appendChild(mailBereich());
-
-    // Passkeys nur in Browsern, die WebAuthn können. Sonst stünde da ein
-    // Knopf, der beim Drücken bloß "geht nicht" sagt.
-    if (passkeysMoeglich()) {
-      ziel.appendChild(passkeyBereich(user.id));
-    }
-
-    // Die eigenen Daten als Datei, direkt über dem Löschen: wer geht, will
-    // sie oft vorher mitnehmen.
-    ziel.appendChild(datenExportBereich());
-
-    // Konto löschen: zuunterst, abgesetzt von allem anderen. Das eigentliche
-    // Löschen verlangt im nächsten Fenster noch den abgetippten Namen.
-    const bereich = document.createElement('div');
-    bereich.className = 'konto-loeschen';
-    bereich.innerHTML = `
-      <button class="btn btn--ghost btn--sm konto-loeschen__knopf" id="deleteAccountBtn">
-        Konto löschen
-      </button>
-      <p class="form-hint">Endgültig, mit allem, was du geloggt hast.</p>
-      <p class="rechtstext-zeile">
-        <a class="rechtstext-link" href="${escapeHTML(supportMailLink())}">Feedback</a>
-        <a class="rechtstext-link" href="#/datenschutz">Datenschutz</a>
-        <a class="rechtstext-link" href="#/bildnachweise">Bildnachweise</a>
-      </p>`;
-
-    bereich.querySelector('#deleteAccountBtn').addEventListener('click', () => {
-      document.body.appendChild(kontoLoeschModal(user.name || '', {
-        abende: visits.length,
-        markierungen: seenOperaList(visits, store.getSeenOperas())
-          .filter(e => e.abende === 0).length,
-        listen: lists.length,
-      }));
-    });
-
-    ziel.appendChild(bereich);
   }
 
   setTimeout(renderTab, 0);

@@ -1,17 +1,19 @@
 // Freunde & Social Page
 import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
-import { runWithFeedback, showError} from '../components/Toast.js';
-import { ReviewCard } from '../components/ReviewCard.js';
+import { runWithFeedback, showError } from '../components/Toast.js';
 import * as sb from '../store/supabase.js';
-import { operaHouses } from '../data/operaHouses.js';
-import { operas } from '../data/operas.js';
 import { renderAvatarHTML } from '../data/profileIcons.js';
-import { escapeHTML, copyToClipboard, sterneText, kommazahl } from '../utils.js';
+import { escapeHTML } from '../utils.js';
 import { leerHTML } from '../components/Leer.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 import { ziehenZumAktualisieren } from '../ziehenZumAktualisieren.js';
-import { einladungsLink } from '../einladung.js';
+import { erhalteneAnfragen, gesendeteAnfragen } from '../components/Anfragen.js';
+
+// Seit 1.12.2026 ohne Reiter. Der Reiter "Feed" war eine magere Kopie des
+// Feeds auf der Startseite, "Einladen" ein zweiter Weg neben dem Knopf
+// "Freunde einladen". Dafür stehen die offenen Anfragen jetzt oben – auch die
+// gesendeten, die vorher nirgends zu sehen waren.
 
 export function CommunityPage() {
   const page = document.createElement('div');
@@ -21,15 +23,9 @@ export function CommunityPage() {
     ${zurueckLink('#/')}
     <div class="page-header">
       <h1 class="page-header__title">${icon('users')}Freunde</h1>
-      <p class="page-header__subtitle">${store.isCloud ? 'Verwalte deine Opernfreunde und Freundschaftsanfragen' : 'Verwalte deine Opernfreunde'}</p>
+      <p class="page-header__subtitle">${store.isCloud ? 'Deine Opernfreunde und offene Anfragen' : 'Deine Opernfreunde'}</p>
     </div>
-    
-    <div class="community-tabs">
-      <button class="tab tab--active" data-tab="friends">Freunde</button>
-      <button class="tab" data-tab="feed">Feed</button>
-      ${store.isCloud ? '<button class="tab" data-tab="invite">Einladen</button>' : ''}
-    </div>
-    
+
     <div id="communityContent"></div>
     
     <!-- Add friend modal (local mode) -->
@@ -53,22 +49,16 @@ export function CommunityPage() {
     </div>
   `;
 
-  let activeTab = 'friends';
-  const tabs = page.querySelectorAll('.community-tabs .tab');
-
   async function renderContent() {
     const content = page.querySelector('#communityContent');
     content.innerHTML = '';
-
-    tabs.forEach(t => t.classList.toggle('tab--active', t.dataset.tab === activeTab));
-
-    if (activeTab === 'friends') {
-      await renderFriends(content, page);
-    } else if (activeTab === 'feed') {
-      await renderFeed(content);
-    } else if (activeTab === 'invite') {
-      renderInvite(content);
+    if (store.isCloud) {
+      content.appendChild(erhalteneAnfragen({ nachAnnahme: () => renderContent() }));
+      content.appendChild(gesendeteAnfragen());
     }
+    const freunde = document.createElement('div');
+    content.appendChild(freunde);
+    await renderFriends(freunde, page);
   }
 
   async function renderFriends(content, page) {
@@ -124,7 +114,7 @@ export function CommunityPage() {
                   await sb.unfriend(friend.id);
                   renderContent();
                 } catch (err) {
-                  alert('Fehler beim Entfernen der Freundschaft: ' + err.message);
+                  showError('Die Freundschaft ließ sich nicht beenden.');
                 }
               }
             });
@@ -146,7 +136,6 @@ export function CommunityPage() {
     } else {
       // Local mode: same as before
       const friends = store.getFriends();
-      tabs[0].textContent = `Freunde (${friends.length})`;
 
       const addBtn = document.createElement('button');
       addBtn.className = 'btn btn--primary btn--lg create-list-btn';
@@ -207,149 +196,7 @@ export function CommunityPage() {
     }
   }
 
-  async function renderFeed(content) {
-    if (store.isCloud) {
-      content.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> Lade Feed...</div>';
-
-      try {
-        const feedItems = await sb.getFeedCloud();
-        content.innerHTML = '';
-
-        if (feedItems.length === 0) {
-          content.innerHTML = leerHTML({
-            zeichen: 'feed',
-            titel: 'Noch nichts von Freunden',
-            text: 'Sobald jemand, dem du folgst, einen Abend loggt, steht er hier.',
-            knopf: { text: 'Freunde einladen', href: '#/invite' },
-          });
-        } else {
-          const feedList = document.createElement('div');
-          feedList.className = 'feed-list';
-
-          // Was hier aus der Datenbank kommt, hat ein anderer geschrieben:
-          // Werk und Haus sind dort freier Text, wenn sie nicht im Katalog
-          // stehen, und die Note war bis zur Prüfung in der Datenbank jede
-          // Zahl von -9,9 bis 9,9. Deshalb wird alles maskiert und die Note
-          // begrenzt – eine einzige Note über 5 warf sonst in repeat() und
-          // leerte den ganzen Feed.
-          feedItems.forEach(item => {
-            const house = operaHouses.find(h => h.id === item.house_id);
-            const opera = operas.find(o => o.id === item.opera_id);
-            const profile = item.profiles;
-
-            const card = document.createElement('div');
-            card.className = 'feed-card fade-in';
-            card.innerHTML = `
-                            <div class="feed-card__header">
-                                <div class="feed-card__avatar" style="background: linear-gradient(135deg, #8b1a2b, #c9a84c)">${renderAvatarHTML(profile?.avatar_initials || '??', profile?.avatar_icon)}</div>
-                                <div class="feed-card__meta">
-                                    <strong>${escapeHTML(profile?.username || 'Unbekannt')}</strong>
-                                    <span class="text-muted">hat am ${new Date(item.date).toLocaleDateString('de-DE')} besucht</span>
-                                </div>
-                            </div>
-                            <div class="feed-card__body">
-                                <h3>${escapeHTML(opera?.title || item.opera_id)}</h3>
-                                <p class="text-muted">${escapeHTML(house?.name || item.house_id)}, ${escapeHTML(house?.city || '')}</p>
-                                <div class="feed-card__rating">${sterneText(item.rating)} ${item.rating ? kommazahl(item.rating) : '–'}</div>
-                                ${item.review ? `<p class="feed-card__review">${escapeHTML(item.review)}</p>` : ''}
-                            </div>
-                        `;
-
-            card.querySelector('.feed-card__header').style.cursor = 'pointer';
-            card.querySelector('.feed-card__header').addEventListener('click', () => {
-              if (!profile?.id) return;
-              window.location.hash = `#/profile/${profile.id}`;
-            });
-
-            feedList.appendChild(card);
-          });
-
-          content.appendChild(feedList);
-        }
-      } catch (err) {
-        content.innerHTML = `<div class="empty-state"><p>Fehler beim Laden: ${escapeHTML(err.message)}</p></div>`;
-      }
-    } else {
-      // Local mode: show own visits
-      const allVisits = store.getAllVisits().slice(0, 20);
-      if (allVisits.length === 0) {
-        content.innerHTML = leerHTML({
-          zeichen: 'calendar',
-          titel: 'Noch keine Abende',
-          knopf: { text: 'Ersten Abend loggen', href: '#/log' },
-        });
-      } else {
-        const feedList = document.createElement('div');
-        feedList.className = 'feed-list';
-        allVisits.forEach(visit => {
-          feedList.appendChild(ReviewCard(visit));
-        });
-        content.appendChild(feedList);
-      }
-    }
-  }
-
-  function renderInvite(content) {
-    content.innerHTML = `
-            <div class="invite-inline">
-                <div class="invite-card">
-                    <div class="invite-card__icon">${icon('mail')}</div>
-                    <h2>Freunde einladen</h2>
-                    <p class="text-muted">Erstelle einen Einladungslink und teile ihn per WhatsApp, E-Mail oder SMS.</p>
-                    <button id="generateInlineBtn" class="btn btn--primary btn--lg">${icon('link')} Link erstellen</button>
-                    <div id="inlineInviteResult" style="display:none">
-                        <div class="invite-link-box">
-                            <input type="text" id="inlineInviteLink" readonly class="invite-link-input" />
-                            <button id="inlineCopyBtn" class="btn btn--accent">${icon('clipboard')} Kopieren</button>
-                        </div>
-                        <p class="invite-hint">${icon('calendar', { className: 'icon--meta' })}Der Link ist 30 Tage gültig</p>
-                    </div>
-                </div>
-            </div>
-        `;
-
-    content.querySelector('#generateInlineBtn').addEventListener('click', async () => {
-      const btn = content.querySelector('#generateInlineBtn');
-      btn.disabled = true;
-      btn.textContent = 'Wird erstellt...';
-
-      try {
-        const code = await sb.createInvite();
-        const link = einladungsLink(code);
-
-        content.querySelector('#inlineInviteLink').value = link;
-        content.querySelector('#inlineInviteResult').style.display = 'block';
-        btn.innerHTML = icon('check') + ' Link erstellt!';
-
-        content.querySelector('#inlineCopyBtn').addEventListener('click', async () => {
-          const copyBtn = content.querySelector('#inlineCopyBtn');
-          const ok = await copyToClipboard(link, content.querySelector('#inlineInviteLink'));
-          if (!ok) {
-            showError('Kopieren nicht möglich – der Link ist markiert, kopiere ihn von Hand.', { melden: false });
-            return;
-          }
-          copyBtn.innerHTML = icon('check') + ' Kopiert!';
-          setTimeout(() => {
-            copyBtn.innerHTML = icon('clipboard') + ' Kopieren';
-          }, 2000);
-        });
-      } catch (err) {
-        btn.textContent = 'Fehler – nochmal versuchen';
-        btn.disabled = false;
-      }
-    });
-  }
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      activeTab = tab.dataset.tab;
-      renderContent();
-    });
-  });
-
   // Von Hand aktualisieren wie im Feed (Jonas, 15.11.2026): oben ziehen.
-  // Die Tabs holen ihre Daten selbst; neu geladen wird nur der offene, und
-  // er bleibt offen – ein Neuzeichnen der ganzen Seite spränge auf "Freunde".
   ziehenZumAktualisieren(page, () => renderContent());
 
   // Modal handlers

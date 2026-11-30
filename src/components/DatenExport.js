@@ -1,4 +1,4 @@
-// "Meine Daten herunterladen" im Fenster "Profil bearbeiten": ein schlichter
+// "Meine Daten herunterladen" auf der Seite Einstellungen: ein schlichter
 // Knopf direkt über "Konto löschen", ohne eigenen Kasten. Was in der Datei
 // steht, legt src/datenExport.js fest; hier nur der Knopf und der Weg der
 // Datei auf das Gerät.

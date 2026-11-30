@@ -120,11 +120,14 @@ test('auch ein Klick neben das Fenster hinterlässt keinen', { skip: fehltPlaywr
 });
 
 test('bei zwei Fenstern übereinander schließt Zurück nur das obere', { skip: fehltPlaywright }, async () => {
-    // "Konto löschen" öffnet sich über "Profil bearbeiten".
+    // Bis 30.11.2026 öffnete sich "Konto löschen" über "Profil bearbeiten".
+    // Seit es auf der Seite Einstellungen steht, gibt es diesen Stapel in der
+    // App nicht mehr; nachgestellt wird er, weil die Geste ihn können muss.
     const { ctx, p } = await starte();
     try {
         await bearbeitenOeffnen(p);
-        await p.click('#deleteAccountBtn');
+        await p.evaluate(() => import('/src/components/KontoLoeschen.js').then(m =>
+            document.body.appendChild(m.kontoLoeschModal('Testnutzer', { abende: 0, markierungen: 0, listen: 0 }))));
         await p.waitForSelector('#klkName');
         await p.waitForTimeout(200);
 

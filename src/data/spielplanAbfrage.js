@@ -5,7 +5,7 @@
 
 import { spielplan } from './spielplan.js';
 import { operaHouses, distanceKm } from './operaHouses.js';
-import { heuteIso } from '../utils.js';
+import { heuteIso, suchFormen } from '../utils.js';
 
 // Liegt in utils.js, weil auch das Log-Formular es braucht; hier weiter
 // erreichbar für alle, die es von hier holen.
@@ -66,6 +66,93 @@ export function kommendeAuffuehrungen(werkId, { heute = heuteIso(), position = n
 export function tagePlus(iso, n) {
     const [j, m, t] = iso.split('-').map(Number);
     return heuteIso(new Date(j, m - 1, t + n));
+}
+
+// ── Zeiträume für "In der Nähe" ──────────────────────────────────────
+//
+// Seit 1.12.2026 als Knöpfe statt Auswahlliste: "Was läuft heute Abend?" ist
+// die häufigste Frage und soll einen Tipp kosten, nicht drei.
+
+export const ZEITRAEUME = [
+    { id: 'heute', text: 'Heute' },
+    { id: 'morgen', text: 'Morgen' },
+    { id: 'wochenende', text: 'Wochenende' },
+    { id: '7', text: '7 Tage' },
+    { id: '30', text: '30 Tage' },
+    { id: '90', text: '3 Monate' },
+    { id: 'alle', text: 'Spielzeit' },
+];
+
+/**
+ * Erster und letzter Tag eines Zeitraums, beide einschließlich; bis ist null
+ * für "alles Kommende".
+ *
+ * Das Wochenende ist Freitag bis Sonntag: Montag bis Donnerstag das
+ * kommende, ab Freitag das laufende, und zwar nur noch der Rest davon.
+ */
+export function zeitraumGrenzen(id, heute = heuteIso()) {
+    const tage = Number(id);
+    if (id === 'heute') return { von: heute, bis: heute };
+    if (id === 'morgen') return { von: tagePlus(heute, 1), bis: tagePlus(heute, 1) };
+    if (id === 'wochenende') {
+        const [j, m, t] = heute.split('-').map(Number);
+        const tag = new Date(Date.UTC(j, m - 1, t)).getUTCDay();   // 0 = Sonntag
+        if (tag === 0) return { von: heute, bis: heute };
+        if (tag === 6) return { von: heute, bis: tagePlus(heute, 1) };
+        const freitag = tagePlus(heute, 5 - tag);
+        return { von: freitag, bis: tagePlus(freitag, 2) };
+    }
+    if (Number.isInteger(tage) && tage > 0) return { von: heute, bis: tagePlus(heute, tage - 1) };
+    return { von: heute, bis: null };
+}
+
+/**
+ * Der gemerkte Zeitraum. Bis 30.11.2026 stand dort die Zahl der Tage
+ * (7, 30, 90 oder null für die ganze Spielzeit); die gilt weiter.
+ */
+export function gemerkterZeitraum({ zeitraum, tage } = {}) {
+    if (ZEITRAEUME.some(z => z.id === zeitraum)) return zeitraum;
+    if (tage === null) return 'alle';
+    if (ZEITRAEUME.some(z => z.id === String(tage))) return String(tage);
+    return '30';
+}
+
+// ── Orte für "In der Nähe" ───────────────────────────────────────────
+//
+// Statt der Standortfreigabe lässt sich eine Stadt wählen (seit 1.12.2026).
+// Angeboten werden die Städte der Häuser im Katalog, mit der Mitte ihrer
+// Häuser als Punkt – so braucht es keinen Dienst, der Ortsnamen in
+// Koordinaten übersetzt, und niemand erfährt, wonach gesucht wurde.
+
+/** Die Städte im Katalog, alphabetisch, je mit der Mitte ihrer Häuser. */
+export function orteImKatalog(haeuser = operaHouses) {
+    const jeStadt = new Map();
+    for (const h of haeuser) {
+        if (!h.city || !Number.isFinite(h.lat) || !Number.isFinite(h.lon)) continue;
+        const ort = jeStadt.get(h.city) || { name: h.city, lat: 0, lon: 0, n: 0 };
+        ort.lat += h.lat; ort.lon += h.lon; ort.n += 1;
+        jeStadt.set(h.city, ort);
+    }
+    return [...jeStadt.values()]
+        .map(({ name, lat, lon, n }) => ({ name, lat: lat / n, lon: lon / n }))
+        .sort((a, b) => a.name.localeCompare(b.name, 'de'));
+}
+
+/**
+ * Die Stadt zu einer Eingabe, oder null. Groß und klein, Akzente und
+ * Umlaute zählen nicht ("munchen", "Muenchen"). Ein Anfang reicht, wenn er
+ * nur auf eine Stadt passt ("leip").
+ */
+export function ortFinden(eingabe, orte = orteImKatalog()) {
+    // Beide Schreibweisen, wie bei der Suche: "zurich" wie "zuerich".
+    const formen = text => suchFormen(String(text ?? '').trim());
+    const q = formen(eingabe);
+    if (!q[0]) return null;
+    const passt = (name, wie) => formen(name).some(n => q.some(f => wie(n, f)));
+    const genau = orte.find(o => passt(o.name, (n, f) => n === f));
+    if (genau) return genau;
+    const anfang = orte.filter(o => passt(o.name, (n, f) => n.startsWith(f)));
+    return anfang.length === 1 ? anfang[0] : null;
 }
 
 /**

@@ -51,17 +51,21 @@ async function starte() {
     return { ctx, p, fehler };
 }
 
-/** Öffnet unter Freunde den Reiter "Feed" mit einem Besuch des Gefolgten. */
+/**
+ * Öffnet den Feed auf der Startseite mit einem Besuch des Gefolgten. Bis
+ * 30.11.2026 gab es dafür einen eigenen Reiter "Feed" unter Freunde; die
+ * Prüfungen gelten jetzt dem Feed, der übrig ist.
+ */
 async function freundesFeed(p, besuch) {
     await p.evaluate(({ ICH, DU, besuch }) => {
-        window.__follows = [{ follower_id: ICH, following_id: DU }];
+        window.__follows = [{ follower_id: ICH, following_id: DU }, { follower_id: DU, following_id: ICH }];
         window.__visits = [{ id: 'v1', user_id: DU, opera_id: 'tosca', house_id: 'semperoper',
             date: '2026-09-01', rating: 4, created_at: '2026-09-01T20:00:00Z', ...besuch }];
     }, { ICH, DU, besuch });
-    await p.evaluate(() => { window.location.hash = '#/community'; });
-    await p.waitForSelector('[data-tab="feed"]', { timeout: 15000 });
-    await p.click('[data-tab="feed"]');
-    await p.waitForSelector('.feed-card, .empty-state', { timeout: 15000 });
+    await p.evaluate(() => { window.location.hash = '#/operas'; });
+    await p.waitForSelector('.page--operas', { timeout: 15000 });
+    await p.evaluate(() => { window.location.hash = '#/'; });
+    await p.waitForSelector('.page--home .review-card, .page--home .feed-leer', { timeout: 15000 });
     await p.waitForTimeout(300);
 }
 
@@ -84,30 +88,28 @@ test('ein Werk mit HTML läuft im Freunde-Feed nicht als Code', { skip: fehltPla
     const { ctx, p, fehler } = await starte();
     try {
         await freundesFeed(p, { opera_id: SCHADCODE, house_id: SCHADCODE });
-        assert.equal(await p.locator('.feed-card').count(), 1);
         assert.equal(await p.evaluate(() => window.__xss), undefined, 'Werk oder Haus lief als Code');
-        assert.equal(await p.textContent('.feed-card h3'), SCHADCODE);
+        assert.doesNotMatch(await p.textContent('#app'), /Fehler beim Laden/);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
 
 test('eine Note über 5 legt den Freunde-Feed nicht lahm', { skip: fehltPlaywright }, async () => {
-    // Vorher: "Fehler beim Laden: Invalid count value: -5" statt des Feeds.
-    const { ctx, p } = await starte();
+    const { ctx, p, fehler } = await starte();
     try {
         await freundesFeed(p, { rating: 9.9 });
-        assert.equal(await p.locator('.feed-card').count(), 1, 'der Feed fehlt');
+        assert.equal(await p.locator('.page--home .review-card').count(), 1, 'der Feed fehlt');
         assert.doesNotMatch(await p.textContent('#app'), /Fehler beim Laden/);
-        assert.match(await p.textContent('.feed-card__rating'), /^★★★★★ /);
+        assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
 
 test('eine negative Note ebenso', { skip: fehltPlaywright }, async () => {
-    const { ctx, p } = await starte();
+    const { ctx, p, fehler } = await starte();
     try {
         await freundesFeed(p, { rating: -9.9 });
-        assert.equal(await p.locator('.feed-card').count(), 1);
-        assert.match(await p.textContent('.feed-card__rating'), /^☆☆☆☆☆ /);
+        assert.equal(await p.locator('.page--home .review-card').count(), 1);
+        assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
 

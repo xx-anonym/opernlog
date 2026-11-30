@@ -108,7 +108,7 @@ export function heuteIso(jetzt = new Date()) {
  * als ss. Umlaute zweimal, weil beides getippt wird – "Zauberflote" mit
  * weggelassenen Punkten und "Zauberfloete" umschrieben.
  */
-function suchFormen(text) {
+export function suchFormen(text) {
     const klein = String(text ?? '').toLowerCase().replace(/ß/g, 'ss');
     const ohneAkzent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
     return [ohneAkzent(klein), ohneAkzent(klein.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'))];

@@ -48,12 +48,12 @@ const SEITEN_MODULE = {
     bildnachweise: ['Bildnachweise'], log: ['LogVisit'], diary: ['Diary'], visit: ['VisitDetail'],
     profile: ['Profile'], lists: ['Lists'], list: ['ListDetail'], wishlist: ['ListDetail', 'Wishlist'],
     community: ['Community'], naehe: ['Naehe'], sammlungen: ['Sammlungen'], season: ['SeasonReview'],
-    invite: ['Invite'],
+    invite: ['Invite'], einstellungen: ['Einstellungen'],
 };
 const SEITEN_GELADEN = {};
 // Seiten nur mit Konto. Die Einladung (#/invite) ist bewusst nicht dabei:
 // sie zeigt Abgemeldeten selbst, worum es geht.
-const GESCHUETZT = ['log', 'diary', 'profile', 'lists', 'wishlist', 'community', 'visit', 'season', 'sammlungen'];
+const GESCHUETZT = ['log', 'diary', 'profile', 'lists', 'wishlist', 'community', 'visit', 'season', 'sammlungen', 'einstellungen'];
 
 // Deutsche Wege, wie sie die öffentlichen Seiten tragen (/oper/tosca/): wer
 // sie als #/oper/tosca in die App tippt, landet auf der richtigen Seite statt
@@ -780,6 +780,9 @@ class App {
                 break;
             case 'bildnachweise':
                 page = SEITEN_GELADEN.BildnachweisePage();
+                break;
+            case 'einstellungen':
+                page = SEITEN_GELADEN.EinstellungenPage();
                 break;
             case 'log':
                 page = SEITEN_GELADEN.LogVisitPage(params);

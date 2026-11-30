@@ -11,8 +11,9 @@ import { escapeHTML, getCachedPosition, requestPosition, standortHinweis } from 
 import { operas } from '../data/operas.js';
 import { store } from '../store/store.js';
 import {
-    abendeInDerNaehe, heuteIso, tagePlus, terminMitWochentag, zeitText,
+    abendeInDerNaehe, heuteIso, terminMitWochentag, zeitText,
     UMKREIS_STUFEN, naechsteStufe, rundeKm, umkreisNachZoom,
+    ZEITRAEUME, zeitraumGrenzen, gemerkterZeitraum, orteImKatalog, ortFinden,
 } from '../data/spielplanAbfrage.js';
 import { spielplanQuelle } from '../components/SpielplanBlock.js';
 import { HouseMap } from '../components/HouseMap.js';
@@ -23,12 +24,6 @@ import { vormerkZeichen, vormerkZeichenUmschalten } from '../components/Kalender
 import { zurueckLink } from '../components/ZurueckLink.js';
 
 export { UMKREIS_STUFEN };
-const ZEITRAEUME = [
-    { tage: 7, text: 'Nächste 7 Tage' },
-    { tage: 30, text: 'Nächste 30 Tage' },
-    { tage: 90, text: 'Nächste 3 Monate' },
-    { tage: null, text: 'Ganze Spielzeit' },
-];
 // So viele Abende stehen sofort da; der Rest auf Wunsch.
 const SICHTBAR = 60;
 
@@ -47,9 +42,9 @@ function gemerkt() {
     try { return JSON.parse(localStorage.getItem(MERKER)) || {}; } catch { return {}; }
 }
 
-function merken({ umkreis, tage, nurWunschliste, karte }) {
+function merken({ umkreis, zeitraum, ort, nurWunschliste, nurUngesehen, karte }) {
     try {
-        localStorage.setItem(MERKER, JSON.stringify({ umkreis, tage, nurWunschliste, karte }));
+        localStorage.setItem(MERKER, JSON.stringify({ umkreis, zeitraum, ort, nurWunschliste, nurUngesehen, karte }));
     } catch { /* nur Bequemlichkeit */ }
 }
 
@@ -57,16 +52,24 @@ export function NaehePage() {
     const page = document.createElement('div');
     page.className = 'page page--naehe';
 
-    let position = getCachedPosition();
+    const orte = orteImKatalog();
     const vorher = gemerkt();
+    // Zwei Quellen für den Punkt, von dem aus gemessen wird: eine gewählte
+    // Stadt (seit 1.12.2026) oder der Standort des Geräts. Die Stadt geht
+    // vor – wer sie wählt, will gerade nicht von dort aus suchen, wo er ist.
+    let gps = getCachedPosition();
+    let position = null;
     const wahl = {
         // Ohne Standort gibt es keinen Umkreis; dann alle Häuser.
         umkreis: vorher.umkreis === null ? null
             : Number.isFinite(vorher.umkreis) ? rundeKm(vorher.umkreis) : 100,
         // Wohin der Schieber zurückkehrt, wenn "Alle Häuser" wieder aus ist.
         letzterUmkreis: Number.isFinite(vorher.umkreis) ? rundeKm(vorher.umkreis) : 100,
-        tage: ZEITRAEUME.some(z => z.tage === vorher.tage) ? vorher.tage : 30,
+        zeitraum: gemerkterZeitraum(vorher),
+        // Nur Städte aus dem Katalog; eine gemerkte, die es nicht mehr gibt, fällt weg.
+        ort: orte.find(o => o.name === vorher.ort?.name) || null,
         nurWunschliste: !!vorher.nurWunschliste,
+        nurUngesehen: !!vorher.nurUngesehen,
         karte: vorher.karte !== false,
         // Ein Haus, auf der Karte angetippt. Nicht gemerkt: beim nächsten
         // Besuch soll wieder alles dastehen.
@@ -76,6 +79,13 @@ export function NaehePage() {
     let karte = null;   // die zuletzt gezeichnete Karte, für die Vorschau beim Zoomen
 
     const wunschliste = () => new Set(store.getWishlist()?.items || []);
+    // Geloggte Werke und die als gesehen markierten.
+    const gesehen = () => new Set([
+        ...store.getVisitsByUser('user-me').map(v => v.operaId),
+        ...store.getSeenOperas(),
+    ]);
+    const standortWaehlen = () => { position = wahl.ort ? { lat: wahl.ort.lat, lon: wahl.ort.lon } : gps; };
+    standortWaehlen();
 
     page.innerHTML = `
       ${zurueckLink('#/')}
@@ -84,6 +94,18 @@ export function NaehePage() {
         <p class="page-header__subtitle">Was an den Häusern im Katalog demnächst läuft</p>
       </div>
       <div class="filters naehe-filter">
+        <div class="naehe-ort">
+          <label for="naeheOrt" class="naehe-ort__frage">Wo bist du?</label>
+          <div class="naehe-ort__zeile">
+            <input type="text" class="input naehe-ort__eingabe" id="naeheOrt" list="naeheOrte"
+              placeholder="Stadt, z. B. Leipzig" autocomplete="off" autocorrect="off" autocapitalize="words"
+              spellcheck="false" enterkeyhint="search" aria-describedby="naeheStandort" />
+            <button type="button" class="btn btn--outline naehe-ort__gps" id="naeheStandortFragen"
+              title="Meinen Standort verwenden" aria-label="Meinen Standort verwenden">${icon('pin')}</button>
+          </div>
+          <datalist id="naeheOrte">${orte.map(o => `<option value="${escapeHTML(o.name)}"></option>`).join('')}</datalist>
+          <p class="naehe-standort" id="naeheStandort" aria-live="polite"></p>
+        </div>
         <div class="naehe-umkreis">
           <div class="naehe-umkreis__kopf">
             <label for="naeheUmkreis">Umkreis</label>
@@ -94,15 +116,21 @@ export function NaehePage() {
             <button type="button" class="btn btn--sm btn--outline naehe-umkreis__alle" id="naeheAlle" aria-pressed="false">Alle Häuser</button>
           </div>
         </div>
-        <div class="filter-row">
-          <select class="select" id="naeheZeitraum" aria-label="Zeitraum">
-            ${ZEITRAEUME.map(z => `<option value="${z.tage ?? 'alle'}">${z.text}</option>`).join('')}
-          </select>
-        </div>
+        <fieldset class="naehe-zeitraum" id="naeheZeitraum">
+          <legend class="naehe-zeitraum__titel">Zeitraum</legend>
+          <div class="naehe-zeitraum__knoepfe">
+            ${ZEITRAEUME.map(z => `
+              <label class="naehe-zeitraum__knopf">
+                <input type="radio" name="naeheZeitraum" value="${z.id}" /><span>${z.text}</span>
+              </label>`).join('')}
+          </div>
+        </fieldset>
         <label class="naehe-filter__wunsch" id="naeheWunschZeile" hidden>
           <input type="checkbox" id="naeheNurWunschliste" /> Nur Werke von meiner Wunschliste
         </label>
-        <p class="naehe-standort" id="naeheStandort"></p>
+        <label class="naehe-filter__wunsch" id="naeheUngesehenZeile" hidden>
+          <input type="checkbox" id="naeheNurUngesehen" /> Nur Werke, die ich noch nicht gesehen habe
+        </label>
       </div>
       <details class="naehe-karte" id="naeheKarte"${wahl.karte ? ' open' : ''}>
         <summary class="naehe-karte__schalter">${icon('pin', { className: 'icon--meta' })}Karte</summary>
@@ -113,6 +141,8 @@ export function NaehePage() {
 
     const umkreisWahl = page.querySelector('#naeheUmkreis');
     const zeitraumWahl = page.querySelector('#naeheZeitraum');
+    const ortEingabe = page.querySelector('#naeheOrt');
+    const ungesehenWahl = page.querySelector('#naeheNurUngesehen');
     const wunschWahl = page.querySelector('#naeheNurWunschliste');
     const alleKnopf = page.querySelector('#naeheAlle');
     const umkreisWert = page.querySelector('#naeheUmkreisWert');
@@ -123,41 +153,79 @@ export function NaehePage() {
         // Der Schieber kennt nur Stufen; mit den Fingern gewählte Werte
         // dazwischen zeigt er an der nächsten, oben steht der genaue.
         umkreisWahl.value = String(UMKREIS_STUFEN.indexOf(naechsteStufe(alle ? wahl.letzterUmkreis : km)));
-        const text = !position ? 'ohne Standort alle Häuser' : alle ? 'alle Häuser' : `bis ${km} km`;
+        const text = !position ? 'ohne Ort alle Häuser' : alle ? 'alle Häuser' : `bis ${km} km`;
         umkreisWert.textContent = text;
         umkreisWahl.setAttribute('aria-valuetext', text);
         alleKnopf.setAttribute('aria-pressed', String(alle));
         alleKnopf.classList.toggle('naehe-umkreis__alle--an', alle);
         page.querySelector('.naehe-umkreis').classList.toggle('naehe-umkreis--alle', alle || !position);
     }
-    zeitraumWahl.value = wahl.tage === null ? 'alle' : String(wahl.tage);
+    zeitraumWahl.querySelector(`input[value="${wahl.zeitraum}"]`).checked = true;
     wunschWahl.checked = wahl.nurWunschliste;
-    // Die Wahl gibt es nur, wenn es eine Wunschliste mit Werken gibt.
+    ungesehenWahl.checked = wahl.nurUngesehen;
+    ortEingabe.value = wahl.ort?.name || '';
+    // Die Wahl gibt es nur, wenn es eine Wunschliste mit Werken gibt – und
+    // "noch nicht gesehen" erst, wenn es etwas Gesehenes gibt.
     page.querySelector('#naeheWunschZeile').hidden = wunschliste().size === 0;
+    page.querySelector('#naeheUngesehenZeile').hidden = gesehen().size === 0;
 
-    function standortZeile() {
+    // Unter dem Feld: von wo aus gemessen wird – oder warum eine Eingabe
+    // nicht passt. Ein unbekannter Ort bleibt im Feld stehen, damit man ihn
+    // verbessern kann; gezeichnet wird weiter ab dem bisherigen Punkt.
+    function standortZeile(fehler = null) {
         const zeile = page.querySelector('#naeheStandort');
-        if (position) {
-            zeile.innerHTML = `${icon('pin', { className: 'icon--meta' })}Entfernungen ab deinem Standort.`;
+        ortEingabe.toggleAttribute('aria-invalid', !!fehler);
+        zeile.classList.toggle('naehe-standort--fehler', !!fehler);
+        if (fehler) zeile.textContent = fehler;
+        else if (wahl.ort) zeile.textContent = `Entfernungen ab ${wahl.ort.name}.`;
+        else if (gps) zeile.textContent = 'Entfernungen ab deinem Standort.';
+        else zeile.textContent = 'Ohne Ort stehen alle Häuser da.';
+    }
+
+    function ortUebernehmen() {
+        const text = ortEingabe.value.trim();
+        if (!text) {
+            if (!wahl.ort) return standortZeile();
+            wahl.ort = null;
+        } else {
+            const ort = ortFinden(text, orte);
+            if (!ort) return standortZeile(`„${text}“ kenne ich nicht – wähle eine Stadt mit Opernhaus aus der Liste.`);
+            ortEingabe.value = ort.name;
+            if (wahl.ort?.name === ort.name) return standortZeile();
+            wahl.ort = ort;
+        }
+        standortWaehlen();
+        merken(wahl);
+        alleZeigen = false;
+        zeichnen();
+    }
+    // Aus der Vorschlagsliste gewählt: sofort. Getippt: beim Verlassen des
+    // Feldes oder mit der Eingabetaste (beides löst "change" aus).
+    ortEingabe.addEventListener('input', () => {
+        if (orte.some(o => o.name === ortEingabe.value)) ortUebernehmen();
+        else if (ortEingabe.hasAttribute('aria-invalid')) standortZeile();
+    });
+    ortEingabe.addEventListener('change', ortUebernehmen);
+
+    page.querySelector('#naeheStandortFragen').addEventListener('click', async (e) => {
+        // Ausdrücklich gewünscht: auch nach einer früheren Ablehnung
+        // fragen, und etwas länger warten – ein Mac ortet über WLAN.
+        const knopf = e.currentTarget;
+        knopf.disabled = true;
+        const neu = await requestPosition({ nachfragen: true, timeout: 15000 });
+        knopf.disabled = false;
+        if (!neu) {
+            showError(standortHinweis(), { melden: false });
             return;
         }
-        zeile.innerHTML = `${icon('pin', { className: 'icon--meta' })}Ohne Standort stehen alle Häuser da.
-          <button type="button" class="btn btn--sm btn--outline" id="naeheStandortFragen">Standort verwenden</button>`;
-        zeile.querySelector('#naeheStandortFragen').addEventListener('click', async () => {
-            // Ausdrücklich gewünscht: auch nach einer früheren Ablehnung
-            // fragen, und etwas länger warten – ein Mac ortet über WLAN.
-            const knopf = zeile.querySelector('#naeheStandortFragen');
-            knopf.disabled = true;
-            const neu = await requestPosition({ nachfragen: true, timeout: 15000 });
-            knopf.disabled = false;
-            if (!neu) {
-                showError(standortHinweis(), { melden: false });
-                return;
-            }
-            position = neu;
-            zeichnen();
-        });
-    }
+        gps = neu;
+        wahl.ort = null;
+        ortEingabe.value = '';
+        standortWaehlen();
+        merken(wahl);
+        alleZeigen = false;
+        zeichnen();
+    });
 
     function zeichnen() {
         standortZeile();
@@ -165,13 +233,15 @@ export function NaehePage() {
         alleKnopf.disabled = !position;
         umkreisAnzeigen();
         const heute = heuteIso();
+        const { von, bis } = zeitraumGrenzen(wahl.zeitraum, heute);
+        const schonGesehen = wahl.nurUngesehen ? gesehen() : null;
         let abende = abendeInDerNaehe({
-            heute,
-            bis: wahl.tage === null ? null : tagePlus(heute, wahl.tage - 1),
+            heute: von,
+            bis,
             position,
             radiusKm: position ? wahl.umkreis : null,
             werke: wahl.nurWunschliste ? wunschliste() : null,
-        }).filter(a => operas.some(o => o.id === a.werk));
+        }).filter(a => operas.some(o => o.id === a.werk) && !schonGesehen?.has(a.werk));
 
         // Die Karte zeigt alle Häuser mit Abenden in der Auswahl; ein
         // angetipptes Haus schränkt die Liste darunter ein.
@@ -406,8 +476,8 @@ export function NaehePage() {
         clearTimeout(safariUhr);
         if (safariGeste) safariEnde();
     });
-    zeitraumWahl.addEventListener('change', () => {
-        wahl.tage = zeitraumWahl.value === 'alle' ? null : Number(zeitraumWahl.value);
+    zeitraumWahl.addEventListener('change', (e) => {
+        wahl.zeitraum = e.target.value;
         merken(wahl);
         alleZeigen = false;
         zeichnen();
@@ -422,15 +492,24 @@ export function NaehePage() {
         alleZeigen = false;
         zeichnen();
     });
+    ungesehenWahl.addEventListener('change', () => {
+        wahl.nurUngesehen = ungesehenWahl.checked;
+        merken(wahl);
+        alleZeigen = false;
+        zeichnen();
+    });
 
     zeichnen();
 
     // Frischer Standort: fragt nicht, wenn er verweigert wurde. Kaum bewegt:
     // nicht neu zeichnen – sonst wäre ein "weitere zeigen" wieder zu.
+    // Mit gewählter Stadt zählt der Standort nicht; gemerkt wird er trotzdem.
     requestPosition().then(neu => {
         if (!neu || !page.isConnected) return;
-        const war = position;
-        position = neu;
+        const war = gps;
+        gps = neu;
+        standortWaehlen();
+        if (wahl.ort) return standortZeile();
         if (!war || Math.abs(war.lat - neu.lat) + Math.abs(war.lon - neu.lon) > 0.01) zeichnen();
     });
 

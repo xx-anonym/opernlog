@@ -47,10 +47,8 @@ async function oeffneProfil({ eigene = [], kontoFehler = null } = {}) {
     if (eigene.length) {
         await p.evaluate(v => import('/src/store/store.js').then(m => { m.store.data.myVisits = v; }), eigene);
     }
-    await p.evaluate(() => { window.location.hash = '#/profile'; });
-    // "Konto löschen" steht im Fenster "Profil bearbeiten".
-    await p.waitForSelector('#editProfileBtn', { timeout: 15000 });
-    await p.click('#editProfileBtn');
+    // "Konto löschen" steht seit 1.12.2026 auf der Seite Einstellungen.
+    await p.evaluate(() => { window.location.hash = '#/einstellungen'; });
     await p.waitForSelector('#deleteAccountBtn', { state: 'visible', timeout: 15000 });
     await p.waitForTimeout(400);
     return { ctx, p, fehler };
@@ -60,30 +58,29 @@ const besuch = (id) => ({
     id, userId: ICH, operaId: 'tosca', houseId: 'semperoper', date: '2026-05-01', rating: 4,
 });
 
-test('der Schalter steht im Fenster "Profil bearbeiten"', { skip: fehltPlaywright }, async () => {
+test('der Schalter steht zuunterst in den Einstellungen, getrennt von Abmelden', { skip: fehltPlaywright }, async () => {
     const { ctx, p, fehler } = await oeffneProfil();
     try {
-        assert.equal(await p.locator('#deleteAccountBtn').count(), 1);
-        // Nicht mehr am Ende der Profilseite, hinter allen Reviews.
-        assert.equal(await p.locator('#editProfileModal #deleteAccountBtn').count(), 1,
-            'Konto löschen steht nicht im Bearbeiten-Fenster');
-        // Und zuunterst darin, unter Speichern/Abbrechen.
-        const unterSpeichern = await p.evaluate(() => !!(document.querySelector('#saveProfileBtn')
-            .compareDocumentPosition(document.querySelector('#deleteAccountBtn')) & Node.DOCUMENT_POSITION_FOLLOWING));
-        assert.equal(unterSpeichern, true);
-        // Nicht in derselben Knopfleiste wie "Abmelden": wer sich abmeldet,
-        // will wiederkommen; wer löscht, nicht. Strukturell geprüft, nicht
-        // über den Abstand in Pixeln – der kommt beim langen Profil ohnehin
-        // zustande und belegt deshalb nichts.
+        assert.equal(await p.locator('#einstellungen #deleteAccountBtn').count(), 1);
+        // Unter Abmelden und dem Datenexport.
+        const darunter = await p.evaluate(() => ['#logoutBtn', '#datenExportBtn'].every(sel => !!(document.querySelector(sel)
+            .compareDocumentPosition(document.querySelector('#deleteAccountBtn')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+        assert.equal(darunter, true);
+        // Nicht im selben Bereich wie "Abmelden": wer sich abmeldet, will
+        // wiederkommen; wer löscht, nicht.
         const lage = await p.evaluate(() => {
             const l = document.querySelector('#deleteAccountBtn');
             return {
-                inAktionsleiste: !!l.closest('.profile-actions'),
+                beiAbmelden: !!l.closest('.einstellungen__abmelden'),
                 inEigenemBereich: !!l.closest('.konto-loeschen'),
             };
         });
-        assert.equal(lage.inAktionsleiste, false, 'steht in derselben Leiste wie Abmelden');
+        assert.equal(lage.beiAbmelden, false, 'steht im selben Bereich wie Abmelden');
         assert.equal(lage.inEigenemBereich, true);
+        // Und nicht mehr im Fenster "Profil bearbeiten".
+        await p.evaluate(() => { window.location.hash = '#/profile'; });
+        await p.waitForSelector('#editProfileBtn');
+        assert.equal(await p.locator('#deleteAccountBtn').count(), 0);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

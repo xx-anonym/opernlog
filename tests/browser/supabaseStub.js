@@ -19,6 +19,9 @@ window.__lists = [];    // Listen (Wunschliste u. a.), die die App anlegt oder �
 // addInitScript setzen, wenn beim Start schon welche da sein sollen.
 window.__visits = window.__besucheVorgabe || [];
 window.__follows = window.__followsVorgabe || [];  // { follower_id, following_id } – wer wem folgt
+// Freundschaftsanfragen: { id, sender_id, receiver_id, status, created_at, profiles }.
+// __anfrageFehler gesetzt: Zurückziehen scheitert damit.
+window.__anfragen = window.__anfragenVorgabe || [];
 // Neue Besuche: jeder Versuch landet in __besuchVersuche. __besuchFehler ist
 // eine Schlange – je Versuch wird der vorderste Fehler geliefert, solange
 // einer da ist. Eine schon vorhandene Kennung scheitert wie in der echten
@@ -341,6 +344,9 @@ function builder(table) {
       if (table === 'follows') {
         rows = window.__follows.filter(f => !filter.follower_id || f.follower_id === filter.follower_id);
       }
+      if (table === 'friend_requests') {
+        rows = window.__anfragen.filter(r => Object.entries(filter).every(([spalte, wert]) => r[spalte] === wert));
+      }
       return Promise.resolve({ data: single ? (rows[0] || null) : rows, error: null }).then(res, rej);
     },
     single() { single = true; return api; },
@@ -446,6 +452,15 @@ window.supabase = { createClient: () => ({
     },
   },
   rpc: async (name, args) => {
+    if (name === 'withdraw_friend_request') {
+      if (window.__anfrageFehler) return { data: null, error: { message: window.__anfrageFehler } };
+      window.__anfragen = window.__anfragen.filter(r => !(r.id === args.request_id && r.sender_id === UID && r.status === 'pending'));
+      return { data: null, error: null };
+    }
+    if (name === 'decline_friend_request') {
+      window.__anfragen = window.__anfragen.filter(r => !(r.id === args.request_id && r.receiver_id === UID));
+      return { data: null, error: null };
+    }
     if (name === 'accept_invite') {
       window.__einladungAngenommen.push(args?.invite_code);
       if (window.__einladungFehler) return { data: null, error: { message: window.__einladungFehler } };

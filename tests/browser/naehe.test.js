@@ -41,10 +41,12 @@ export const spielplan = [
   { werk: 'aida', haus: 'wiener-staatsoper', url: 'https://www.wiener-staatsoper.at/aida', termine: ['${iso(5)}'] },
 ];`;
 
-async function naehe({ standort = true, merker = null, touch = false, spielplan = SPIELPLAN } = {}) {
-    const ctx = await browser.newContext({ viewport: HANDY, acceptDownloads: true, hasTouch: touch,
+async function naehe({ standort = true, merker = null, touch = false, spielplan = SPIELPLAN, besuche = null } = {}) {
+    // Ohne Service Worker: sonst holt er nach einem Neuladen den echten Spielplan an p.route vorbei.
+    const ctx = await browser.newContext({ viewport: HANDY, acceptDownloads: true, hasTouch: touch, serviceWorkers: 'block',
         ...(standort ? { geolocation: DRESDEN, permissions: ['geolocation'] } : {}) });
     if (merker) await ctx.addInitScript(m => localStorage.setItem('opernlog_naehe', JSON.stringify(m)), merker);
+    if (besuche) await ctx.addInitScript(b => { window.__besucheVorgabe = b; }, besuche);
     const p = await ctx.newPage();
     const fehler = [];
     p.on('pageerror', e => fehler.push(e.message));
@@ -54,7 +56,8 @@ async function naehe({ standort = true, merker = null, touch = false, spielplan 
     await p.waitForSelector('#naeheListe');
     // Bis der Vorhang weg ist: vorher gehen Klicks an ihn.
     await p.waitForSelector('#splash', { state: 'detached', timeout: 15000 });
-    if (standort) await p.waitForFunction(() => document.querySelector('#naeheStandort')?.textContent.includes('Standort.'));
+    // Bis der Standort (oder eine gemerkte Stadt) angekommen ist.
+    if (standort) await p.waitForFunction(() => /Standort\.|ab \S/.test(document.querySelector('#naeheStandort')?.textContent));
     return { ctx, p, fehler };
 }
 
@@ -68,6 +71,9 @@ async function umkreis(p, km) {
     }), km);
     await p.waitForTimeout(150);   // gezeichnet wird im nächsten Bild
 }
+
+/** Einen Zeitraum-Knopf antippen, etwa "Heute" oder "Spielzeit". */
+const zeitraum = (p, text) => p.locator('.naehe-zeitraum__knopf', { hasText: text }).click();
 
 const zeilen = (p) => p.$$eval('.naehe-abend', els => els.map(e => e.querySelector('.naehe-abend__werk').textContent.trim()));
 
@@ -85,10 +91,10 @@ test('Umkreis und Zeitraum lassen sich weiten, und die Wahl bleibt', { skip: feh
     const { ctx, p } = await naehe();
     try {
         await p.click('#naeheAlle');
-        await p.selectOption('#naeheZeitraum', 'alle');
+        await zeitraum(p, 'Spielzeit');
         assert.deepEqual(await zeilen(p), ['Carmen', 'Tosca', 'Aida', 'Tosca']);
         const gemerkt = await p.evaluate(() => JSON.parse(localStorage.getItem('opernlog_naehe')));
-        assert.deepEqual({ umkreis: gemerkt.umkreis, tage: gemerkt.tage }, { umkreis: null, tage: null });
+        assert.deepEqual({ umkreis: gemerkt.umkreis, zeitraum: gemerkt.zeitraum }, { umkreis: null, zeitraum: 'alle' });
     } finally { await ctx.close(); }
 });
 
@@ -98,6 +104,89 @@ test('ohne Standort alle Häuser, mit Knopf für den Standort', { skip: fehltPla
         await p.waitForSelector('#naeheStandortFragen');
         assert.deepEqual(await zeilen(p), ['Carmen', 'Tosca', 'Aida']);
         assert.equal(await p.isDisabled('#naeheUmkreis'), true);
+    } finally { await ctx.close(); }
+});
+
+test('ohne Standort eine Stadt wählen: Entfernungen ab dort, und die Wahl bleibt', { skip: fehltPlaywright }, async () => {
+    const { ctx, p, fehler } = await naehe({ standort: false });
+    try {
+        await p.fill('#naeheOrt', 'wien');
+        await p.press('#naeheOrt', 'Enter');
+        await p.waitForFunction(() => document.querySelector('#naeheStandort').textContent === 'Entfernungen ab Wien.');
+        assert.equal(await p.inputValue('#naeheOrt'), 'Wien', 'die Schreibweise aus dem Katalog');
+        assert.equal(await p.isDisabled('#naeheUmkreis'), false);
+        // 100 km um Wien: nur die Aida.
+        assert.deepEqual(await zeilen(p), ['Aida']);
+        assert.match(await p.locator('.naehe-abend').first().innerText(), /Wien · \d+ km/);
+        const gemerkt = await p.evaluate(() => JSON.parse(localStorage.getItem('opernlog_naehe')));
+        assert.equal(gemerkt.ort.name, 'Wien');
+
+        // Neu geöffnet steht die Stadt wieder da.
+        await p.reload();
+        await p.waitForSelector('#naeheListe .naehe-abend');
+        assert.equal(await p.inputValue('#naeheOrt'), 'Wien');
+        assert.deepEqual(await zeilen(p), ['Aida']);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('eine unbekannte Stadt sagt es, und die Liste bleibt, wie sie war', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await naehe({ standort: false });
+    try {
+        await p.fill('#naeheOrt', 'Atlantis');
+        await p.press('#naeheOrt', 'Enter');
+        await p.waitForSelector('.naehe-standort--fehler');
+        assert.match(await p.locator('#naeheStandort').innerText(), /„Atlantis“ kenne ich nicht/);
+        assert.equal(await p.getAttribute('#naeheOrt', 'aria-invalid'), '');
+        assert.deepEqual(await zeilen(p), ['Carmen', 'Tosca', 'Aida']);
+        // Weitertippen nimmt die Meldung zurück.
+        await p.fill('#naeheOrt', 'Atlant');
+        assert.equal(await p.locator('.naehe-standort--fehler').count(), 0);
+    } finally { await ctx.close(); }
+});
+
+test('die gewählte Stadt geht dem Standort vor; der Standort-Knopf nimmt sie zurück', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await naehe({ merker: { ort: { name: 'Wien' } } });
+    try {
+        await p.waitForFunction(() => document.querySelector('#naeheStandort').textContent === 'Entfernungen ab Wien.');
+        assert.deepEqual(await zeilen(p), ['Aida']);
+        await p.click('#naeheStandortFragen');
+        await p.waitForFunction(() => document.querySelector('#naeheStandort').textContent.includes('deinem Standort'));
+        assert.equal(await p.inputValue('#naeheOrt'), '');
+        assert.deepEqual(await zeilen(p), ['Carmen', 'Tosca']);
+    } finally { await ctx.close(); }
+});
+
+test('Zeitraum per Knopf: heute steht nichts an, die nächsten 7 Tage schon', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await naehe();
+    try {
+        assert.equal(await p.isChecked('#naeheZeitraum input[value="30"]'), true, 'Voreinstellung 30 Tage');
+        await zeitraum(p, 'Heute');
+        assert.deepEqual(await zeilen(p), []);
+        assert.match(await p.locator('#naeheListe').innerText(), /steht nichts im Spielplan/);
+        await zeitraum(p, '7 Tage');
+        assert.deepEqual(await zeilen(p), ['Carmen', 'Tosca']);
+        await p.waitForFunction(() => JSON.parse(localStorage.getItem('opernlog_naehe')).zeitraum === '7');
+    } finally { await ctx.close(); }
+});
+
+test('nur Werke, die ich noch nicht gesehen habe', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await naehe({
+        besuche: [{ id: 'aaaaaaaa-1111-4000-8000-000000000001', user_id: '11111111-1111-1111-1111-111111111111',
+            opera_id: 'tosca', house_id: 'semperoper', date: '2025-03-01', rating: 4 }],
+    });
+    try {
+        await p.waitForSelector('#naeheUngesehenZeile:not([hidden])');
+        await p.check('#naeheNurUngesehen');
+        assert.deepEqual(await zeilen(p), ['Carmen']);
+        await p.waitForFunction(() => JSON.parse(localStorage.getItem('opernlog_naehe')).nurUngesehen === true);
+    } finally { await ctx.close(); }
+});
+
+test('ohne gesehene Werke gibt es den Filter nicht', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await naehe();
+    try {
+        assert.equal(await p.isHidden('#naeheUngesehenZeile'), true);
     } finally { await ctx.close(); }
 });
 

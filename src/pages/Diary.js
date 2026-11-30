@@ -206,22 +206,14 @@ export function DiaryPage() {
         const ratingEl = entry.querySelector(`#rating-${visit.id}`);
         ratingEl.appendChild(StarRating(visit.rating, false, null, 'sm'));
 
-        // Click to navigate based on review existence
-        entry.querySelector('.diary-entry__info').addEventListener('click', () => {
-          if (visit.review) {
-              window.location.hash = `#/visit/${visit.id}`;
-          } else if (opera) {
-              window.location.hash = `#/opera/${opera.id}`;
-          }
-        });
+        // Antippen führt immer zur Seite des Abends (seit 1.12.2026). Vorher
+        // nur mit Review; ohne ging es zur Werkseite, und man wusste nie,
+        // wo man landet. Die Abendseite hat inzwischen alles: Besetzung,
+        // Fotos, Bearbeiten und Löschen – und führt selbst zum Werk.
+        const zumAbend = () => { window.location.hash = `#/visit/${visit.id}`; };
+        entry.querySelector('.diary-entry__info').addEventListener('click', zumAbend);
         entry.querySelector('.diary-entry__info').style.cursor = 'pointer';
-
-        const reviewIcon = entry.querySelector('.diary-entry__review-icon');
-        if (reviewIcon) {
-            reviewIcon.addEventListener('click', () => {
-                window.location.hash = `#/visit/${visit.id}`;
-            });
-        }
+        entry.querySelector('.diary-entry__review-icon')?.addEventListener('click', zumAbend);
 
         // Edit
         entry.querySelector('.diary-entry__edit').addEventListener('click', (e) => {

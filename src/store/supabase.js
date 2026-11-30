@@ -635,6 +635,17 @@ export async function declineFriendRequest(requestId) {
     }
 }
 
+// Withdraw an own, still pending friend request via RPC (seit 1.12.2026,
+// supabase/migrations/anfrage_zurueckziehen_migration.sql)
+export async function withdrawFriendRequest(requestId) {
+    const sb = getSupabase();
+    const { error } = await sb.rpc('withdraw_friend_request', { request_id: requestId });
+    if (error) {
+        console.error('[Supabase] withdrawFriendRequest error:', error);
+        throw error;
+    }
+}
+
 // Unfriend: remove mutual follows + clean up requests via RPC
 export async function unfriend(userId) {
     const sb = getSupabase();
