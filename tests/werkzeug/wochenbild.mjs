@@ -144,8 +144,8 @@ export function wochenseite(montag, liste, text) {
     <article>
       <h1>Neu auf den Opernbühnen</h1>
       <p class="unterzeile">${maske(zeitraum(montag))} · ${liste.length} Premieren und Wiederaufnahmen</p>
-      <figure class="bild"><img src="bild.png?${montag}" alt="Wochenbild ${maske(zeitraum(montag))}" width="1080" height="1350" style="width:100%;height:auto"></figure>
-      <p><a class="knopf" href="bild.png?${montag}" download="opernlog-woche-${montag}.png">Bild speichern</a></p>
+      <figure class="bild"><img src="/${ORDNER}/bild.png?${montag}" alt="Wochenbild ${maske(zeitraum(montag))}" width="1080" height="1350" style="width:100%;height:auto"></figure>
+      <p><a class="knopf" href="/${ORDNER}/bild.png?${montag}" download="opernlog-woche-${montag}.png">Bild speichern</a></p>
       <h2>Text zum Bild</h2>
       <textarea id="text" rows="14" readonly style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;background:#1c2127;color:#e8e8e8;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px">${maske(text)}</textarea>
       <p><button class="knopf" type="button" onclick="navigator.clipboard.writeText(document.getElementById('text').value).then(function(){this.textContent='Kopiert'}.bind(this))">Text kopieren</button></p>

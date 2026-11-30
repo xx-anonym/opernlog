@@ -244,3 +244,44 @@ test('Staatstheater Mainz: je Abend die passende Zweitbesetzung, offene Rollen w
     assert.equal(am('2026-11-21').besetzung[0].name, 'Heiko Börner');
     assert.equal(am('2026-12-20').besetzung[0].name, 'Corby Welch');
 });
+
+test('Schreibweisen: einmal mit Akzenten gelesen, bleibt der Name so – auch wenn das Haus sie weglässt', async () => {
+    // Deutsche Oper Berlin, 30.11.2026: "Aušrinė Stundytė" kam als "Ausrine Stundyte".
+    const { schreibweisenAngleichen, namenSchluessel, richtigerName } = await import('../werkzeug/besetzung-lesen.mjs');
+    assert.equal(namenSchluessel('Aušrinė  Stundytė'), 'ausrine stundyte');
+    assert.equal(namenSchluessel('Łukasz Gołiński'), 'lukasz golinski');
+
+    const gedaechtnis = { 'ausrine stundyte': 'Aušrinė Stundytė' };
+    const dateien = {
+        dob: { abende: { 'fliegender-hollaender|2027-02-13': { dirigent: 'Anna Handler', regie: 'Milo Rau', besetzung: [{ rolle: 'Senta', name: 'Ausrine Stundyte' }] } } },
+        hh: { abende: { 'carmen|2027-01-01': { dirigent: 'Eve-Maud Hubeaux / Andre Schuen', besetzung: [{ rolle: 'Carmen', name: 'Ève-Maud Hubeaux' }] } } },
+    };
+    const geaendert = schreibweisenAngleichen(dateien, gedaechtnis);
+    assert.equal(dateien.dob.abende['fliegender-hollaender|2027-02-13'].besetzung[0].name, 'Aušrinė Stundytė');
+    // Aus einem anderen Haus gelernt, auch im Text des Dirigats angeglichen; der Trenner bleibt.
+    assert.equal(dateien.hh.abende['carmen|2027-01-01'].dirigent, 'Ève-Maud Hubeaux / Andre Schuen');
+    assert.deepEqual(geaendert.sort(), ['Ausrine Stundyte → Aušrinė Stundytė', 'Eve-Maud Hubeaux → Ève-Maud Hubeaux']);
+    // Neues gemerkt, Unverändertes nicht angefasst.
+    assert.equal(gedaechtnis['eve-maud hubeaux'], 'Ève-Maud Hubeaux');
+    assert.equal(dateien.dob.abende['fliegender-hollaender|2027-02-13'].regie, 'Milo Rau');
+
+    // Ein Akzent wird nie gegen einen anderen getauscht, und ein Strich macht nichts genauer.
+    assert.equal(richtigerName('Andrè Schuen', { 'andre schuen': 'André Schuen' }), 'Andrè Schuen');
+    assert.equal(richtigerName('Chor – Extra', { 'chor - extra': 'Chor – Extra' }), 'Chor – Extra');
+});
+
+test('das Gedächtnis der Schreibweisen passt zu den Dateien: kein Name steht ohne seine Akzente da', async () => {
+    const { namenSchluessel, abendNamen } = await import('../werkzeug/besetzung-lesen.mjs');
+    const g = JSON.parse(fs.readFileSync(new URL('../../daten/namen-schreibweisen.json', import.meta.url), 'utf8'));
+    for (const [k, v] of Object.entries(g)) assert.equal(namenSchluessel(v), k, v);
+    const ordner = new URL('../../daten/besetzung/', import.meta.url);
+    for (const f of fs.readdirSync(ordner).filter(f => f.endsWith('.json'))) {
+        const d = JSON.parse(fs.readFileSync(new URL(f, ordner), 'utf8'));
+        for (const abend of Object.values(d.abende)) {
+            for (const n of abendNamen(abend)) {
+                const bekannt = g[namenSchluessel(n)];
+                if (bekannt && !/[^\x00-\x7f]/.test(n)) assert.fail(`${f}: "${n}" statt "${bekannt}"`);
+            }
+        }
+    }
+});

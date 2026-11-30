@@ -147,6 +147,89 @@ export function zusammenfuehren(alt = {}, neu = {}, heute) {
 
 const pause = (ms) => new Promise(fertig => setTimeout(fertig, ms));
 
+// ── Schreibweisen von Namen ─────────────────────────────────────────────
+//
+// Häuser schreiben denselben Namen nicht immer gleich. Die Deutsche Oper
+// Berlin führte "Aušrinė Stundytė" in der Besetzungsliste plötzlich als
+// "Ausrine Stundyte" (30.11.2026, im Fließtext derselben Seite weiter mit
+// Akzenten) – die Datei verlor die richtige Schreibweise, und die
+// Personenseiten hätten zwei Personen daraus gemacht.
+//
+// Deshalb ein Gedächtnis (daten/namen-schreibweisen.json): jede Schreibweise
+// mit Akzenten oder Sonderbuchstaben, die je gelesen wurde, je Name ohne
+// solche Zeichen. Nach jedem Lauf gewinnt in allen Häusern die reichere.
+// Ein Haus, das Akzente weglässt, kann sie so nicht mehr löschen.
+
+export const SCHREIBWEISEN = 'daten/namen-schreibweisen.json';
+
+const FALTEN = { ł: 'l', Ł: 'L', ø: 'o', Ø: 'O', đ: 'd', Đ: 'D', ß: 'ss', æ: 'ae', Æ: 'Ae', œ: 'oe', Œ: 'Oe', ı: 'i' };
+
+/** "Aušrinė Stundytė" und "Ausrine Stundyte" haben denselben Schlüssel. */
+export const namenSchluessel = (n) => String(n ?? '').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[łŁøØđĐßæÆœŒı]/g, z => FALTEN[z])
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * Wie viele Buchstaben jenseits von ASCII – mehr heißt: die genauere
+ * Schreibweise. Nur Buchstaben: ein Gedankenstrich macht keinen Namen genauer.
+ * Ein Akzent gegen einen anderen ("Andrè"/"André") wird nie getauscht – da
+ * entscheidet das Haus.
+ */
+const reichtum = (n) => [...String(n).normalize('NFC')].filter(z => z.codePointAt(0) > 127 && /\p{L}/u.test(z)).length;
+
+/** Merkt sich Schreibweisen mit Akzenten; die reichste je Schlüssel gewinnt. */
+export function schreibweisenLernen(gedaechtnis, namen) {
+    for (const roh of namen) {
+        const n = String(roh ?? '').normalize('NFC').trim();
+        if (!n || !reichtum(n)) continue;
+        const k = namenSchluessel(n);
+        if (!gedaechtnis[k] || reichtum(n) > reichtum(gedaechtnis[k])) gedaechtnis[k] = n;
+    }
+    return gedaechtnis;
+}
+
+/** Der Name in der genauesten bekannten Schreibweise. */
+export function richtigerName(name, gedaechtnis) {
+    const bekannt = gedaechtnis[namenSchluessel(name)];
+    return bekannt && reichtum(bekannt) > reichtum(name) ? bekannt : name;
+}
+
+// Dirigat und Regie sind Text, manchmal mit mehreren Namen.
+const TRENNER = /(\s*,\s*|\s*\/\s*|\s+und\s+|\s*&\s*)/;
+const textNamen = (t) => String(t ?? '').split(TRENNER).filter((_, i) => i % 2 === 0).filter(Boolean);
+const textAnpassen = (t, g) => String(t).split(TRENNER).map((teil, i) => (i % 2 ? teil : richtigerName(teil, g))).join('');
+
+/** Alle Namen eines Abends: Dirigat, Regie, Besetzung. */
+export function abendNamen(abend) {
+    return [...textNamen(abend?.dirigent), ...textNamen(abend?.regie), ...(abend?.besetzung || []).map(b => b.name)];
+}
+
+/** Ein Abend mit den genauesten bekannten Schreibweisen. */
+export function abendAnpassen(abend, g) {
+    const neu = { ...abend };
+    if (typeof neu.dirigent === 'string') neu.dirigent = textAnpassen(neu.dirigent, g);
+    if (typeof neu.regie === 'string') neu.regie = textAnpassen(neu.regie, g);
+    if (Array.isArray(neu.besetzung)) neu.besetzung = neu.besetzung.map(b => ({ ...b, name: richtigerName(b.name, g) }));
+    return neu;
+}
+
+/** Lernt aus allen Dateien und passt sie an; gibt die geänderten Namen zurück. */
+export function schreibweisenAngleichen(dateien, gedaechtnis) {
+    for (const d of Object.values(dateien)) {
+        for (const abend of Object.values(d.abende || {})) schreibweisenLernen(gedaechtnis, abendNamen(abend));
+    }
+    const geaendert = new Set();
+    for (const d of Object.values(dateien)) {
+        d.abende = Object.fromEntries(Object.entries(d.abende || {}).map(([s, abend]) => {
+            const neu = abendAnpassen(abend, gedaechtnis);
+            abendNamen(abend).forEach((n, i) => { const m = abendNamen(neu)[i]; if (m !== n) geaendert.add(`${n} → ${m}`); });
+            return [s, neu];
+        }));
+    }
+    return [...geaendert];
+}
+
 async function leipzigLesen() {
     const verzeichnis = werkVerzeichnis();
     const abende = {};
@@ -683,26 +766,43 @@ export const LESER = {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const trocken = process.argv.includes('--trocken');
+    // Nur angleichen, ohne zu lesen: nach einer Änderung am Gedächtnis.
+    const nurAngleichen = process.argv.includes('--nur-schreibweisen');
     const gewaehlt = process.argv.slice(2).filter(a => !a.startsWith('--'));
     const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
     let fehler = 0;
+    const ordner = path.join(WURZEL, ORDNER);
+    // Alle Häuser, auch die nicht neu gelesenen: das Angleichen gilt für alle.
+    const dateien = Object.fromEntries(fs.existsSync(ordner)
+        ? fs.readdirSync(ordner).filter(f => f.endsWith('.json')).map(f => [f.replace(/\.json$/, ''), JSON.parse(fs.readFileSync(path.join(ordner, f), 'utf8'))])
+        : []);
     for (const [haus, { lesen, quelle }] of Object.entries(LESER)) {
-        if (gewaehlt.length && !gewaehlt.includes(haus)) continue;
-        const ziel = path.join(WURZEL, ORDNER, `${haus}.json`);
-        const alt = fs.existsSync(ziel) ? JSON.parse(fs.readFileSync(ziel, 'utf8')).abende : {};
+        if (nurAngleichen || (gewaehlt.length && !gewaehlt.includes(haus))) continue;
+        const alt = dateien[haus]?.abende || {};
         try {
             const { abende, seiten } = await lesen();
             const datei = { haus, stand: heute, quelle, abende: zusammenfuehren(alt, abende, heute) };
             console.log(`${haus}: ${seiten} Seiten, ${Object.keys(abende).length} Opernabende mit Mitwirkenden gelesen, ${Object.keys(datei.abende).length} in der Datei.`);
-            if (!trocken && Object.keys(datei.abende).length) {
-                fs.mkdirSync(path.dirname(ziel), { recursive: true });
-                fs.writeFileSync(ziel, JSON.stringify(datei, null, 1) + '\n');
-            }
+            if (Object.keys(datei.abende).length) dateien[haus] = datei;
         } catch (e) {
             // Ein Haus, das gerade nicht antwortet, behält seine alte Datei.
             console.error(`${haus}: ${e.message}`);
             fehler++;
         }
+    }
+
+    const gedaechtnisDatei = path.join(WURZEL, SCHREIBWEISEN);
+    const gedaechtnis = fs.existsSync(gedaechtnisDatei) ? JSON.parse(fs.readFileSync(gedaechtnisDatei, 'utf8')) : {};
+    const geaendert = schreibweisenAngleichen(dateien, gedaechtnis);
+    if (geaendert.length) console.log(`Schreibweisen angeglichen: ${geaendert.join('; ')}`);
+
+    if (!trocken) {
+        fs.mkdirSync(ordner, { recursive: true });
+        for (const [haus, datei] of Object.entries(dateien)) {
+            fs.writeFileSync(path.join(ordner, `${haus}.json`), JSON.stringify(datei, null, 1) + '\n');
+        }
+        const sortiert = Object.fromEntries(Object.entries(gedaechtnis).sort(([a], [b]) => a.localeCompare(b)));
+        fs.writeFileSync(gedaechtnisDatei, JSON.stringify(sortiert, null, 1) + '\n');
     }
     if (fehler) process.exitCode = 1;
 }

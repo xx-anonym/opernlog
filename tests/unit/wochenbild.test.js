@@ -47,3 +47,13 @@ test('aufs Bild die größten Häuser, dann nach Datum; der Text nennt alle', ()
     assert.match(html, /<meta name="robots" content="noindex">/);
     assert.equal((html.match(/class="karten"/g) || []).length, 3);
 });
+
+test('die Wochenseite verweist absolut aufs Bild – auch unter /woche ohne Schrägstrich', () => {
+    // Jonas, 30.11.2026: das Bild fehlte. opernlog.de/woche (ohne "/")
+    // liefert dieselbe Seite, ein relatives "bild.png" zeigte dann auf
+    // /bild.png und lief ins Leere.
+    const html = wochenseite('2026-11-30', [], 'Text');
+    assert.match(html, /<img src="\/woche\/bild\.png\?2026-11-30"/);
+    assert.match(html, /href="\/woche\/bild\.png\?2026-11-30" download=/);
+    assert.doesNotMatch(html, /(src|href)="bild\.png/);
+});
