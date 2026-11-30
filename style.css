@@ -9625,7 +9625,6 @@ body.mit-landing.mit-installhinweis { padding-top: 0; }
 .effekt-ticket__haupt { width: 70px; height: 40px; background: #efe3c4; border-radius: 6px 0 0 6px; }
 .effekt-ticket__abriss { width: 40px; height: 40px; display: grid; place-items: center; background: #efe3c4; color: #3a2a08; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; border-left: 2px dashed #b9a370; border-radius: 0 6px 6px 0; transform-origin: left center; }
 
-.effekt-reflex { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(circle at var(--reflex-x, 35%) var(--reflex-y, 25%), rgba(255, 230, 160, .5), transparent 45%); mix-blend-mode: screen; }
 
 .effekt-kegel { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle 160px at var(--kegel-x, 50%) var(--kegel-y, 40%), rgba(255, 236, 190, .16), rgba(255, 236, 190, .05) 55%, transparent 75%); }
 .effekt-kegel--wandert { animation: kegel-wandert 7s ease-in-out infinite alternate; }

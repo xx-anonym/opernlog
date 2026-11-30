@@ -124,7 +124,7 @@ test('leeres Tagebuch: der Souffleur, und der Knopf zum Loggen bleibt', { skip: 
     } finally { await ctx.close(); }
 });
 
-test('Abend, Werkseite, 404: Besetzung gedruckt, Lichtreflex, Scheinwerfer', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+test('Abend und 404: Besetzung gedruckt, Scheinwerfer', { skip: fehltPlaywright, timeout: 60000 }, async () => {
     const { ctx, p, fehler } = await oeffne(`#/visit/${besuch(1).id}`, {
         besuche: [besuch(1, 'tosca', 'semperoper', '2026-03-01', { conductor: 'Christian Thielemann', cast_list: 'Anna Netrebko (Tosca)\nJonas Kaufmann (Cavaradossi)' })],
     });
@@ -132,10 +132,6 @@ test('Abend, Werkseite, 404: Besetzung gedruckt, Lichtreflex, Scheinwerfer', { s
         await p.waitForSelector('.review-card__credits .besetzung-liste__name');
         // Die Effekte kommen per import() nach; auf die Druck-Animation der Namen warten.
         await p.waitForFunction(() => window.__animiert.includes('besetzung-liste__name'), null, { timeout: 3000 });
-
-        await p.evaluate(() => { location.hash = '#/opera/tosca'; });
-        await p.waitForSelector('.detail-hero .effekt-reflex', { timeout: 10000 });
-        assert.equal(await p.locator('.effekt-reflex').evaluate(e => getComputedStyle(e).pointerEvents), 'none');
 
         await p.evaluate(() => { location.hash = '#/gibtsnicht'; });
         await p.waitForSelector('.nicht-gefunden .effekt-kegel', { timeout: 10000 });

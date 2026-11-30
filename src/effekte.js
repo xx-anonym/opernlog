@@ -2,7 +2,8 @@
 // Standing Ovation bei fünf Sternen, Vorhang nach dem Speichern, Plakette für
 // eine vollständige Sammlung, Pausensekt bei einer neuen Freundschaft,
 // Fallblatt-Zahlen, abgerissene Eintrittskarte beim Vormerken, Besetzung wie
-// gedruckt, Lichtreflex auf dem Werkplakat, Scheinwerfer auf der 404-Seite.
+// gedruckt, Scheinwerfer auf der 404-Seite. (Den Lichtreflex auf dem
+// Werkplakat hat Jonas am 30.11.2026 wieder entfernt: er wirkte nicht.)
 // Der Gong (Laden) und der Souffleur (leeres Tagebuch) sind reines CSS.
 //
 // Grundsätze:
@@ -290,41 +291,6 @@ export function besetzungDrucken(bereich) {
         { opacity: 1, transform: 'scale(.98)', filter: 'blur(0)', offset: 0.6 },
         { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' },
     ], { duration: 320, delay: 120 + i * 90, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }));
-}
-
-// ── 16 · Lichtreflex auf dem Werkplakat ─────────────────────────────────
-
-/**
- * Ein goldener Reflex wandert über den Kopf der Werkseite: mit der Maus,
- * mit dem Finger, sonst beim Scrollen. Bewegungssensoren bräuchten auf dem
- * iPhone eine eigene Erlaubnis – das ist der Effekt nicht wert.
- */
-export function plakatLicht(kopf) {
-    if (!effekteAn() || !kopf) return;
-    const reflex = document.createElement('span');
-    reflex.className = 'effekt-reflex';
-    reflex.setAttribute('aria-hidden', 'true');
-    kopf.appendChild(reflex);
-    const setzen = (x, y) => { reflex.style.setProperty('--reflex-x', `${x}%`); reflex.style.setProperty('--reflex-y', `${y}%`); };
-    const zeiger = (e) => {
-        const r = kopf.getBoundingClientRect();
-        setzen(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
-    };
-    kopf.addEventListener('pointermove', zeiger, { passive: true });
-    let geplant = false;
-    const rollen = () => {
-        if (geplant) return;
-        geplant = true;
-        requestAnimationFrame(() => {
-            geplant = false;
-            if (!kopf.isConnected) { window.removeEventListener('scroll', rollen); return; }
-            const r = kopf.getBoundingClientRect();
-            const anteil = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
-            setzen(30 + anteil * 50, 20 + anteil * 40);
-        });
-    };
-    window.addEventListener('scroll', rollen, { passive: true });
-    setzen(35, 25);
 }
 
 // ── 17 · 404: der suchende Scheinwerfer ─────────────────────────────────
