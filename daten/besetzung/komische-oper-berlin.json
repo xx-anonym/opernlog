@@ -1,6 +1,6 @@
 {
  "haus": "komische-oper-berlin",
- "stand": "2026-11-23",
+ "stand": "2026-11-30",
  "quelle": "https://www.komische-oper-berlin.de/spielplan/",
  "abende": {
   "madama-butterfly|2026-11-28": {
@@ -140,8 +140,20 @@
      "name": "Simon Wallfisch"
     },
     {
+     "rolle": "Standesbeamter",
+     "name": "Matthias Spenke"
+    },
+    {
      "rolle": "Cio-Cio-Sans Mutter",
      "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Tante",
+     "name": "Paula Rummel"
+    },
+    {
+     "rolle": "Cousine",
+     "name": "Lea Maria Koch"
     },
     {
      "rolle": "Darsteller",
@@ -326,8 +338,20 @@
      "name": "Simon Wallfisch"
     },
     {
+     "rolle": "Standesbeamter",
+     "name": "Philipp Schreyer"
+    },
+    {
      "rolle": "Cio-Cio-Sans Mutter",
      "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Tante",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Cousine",
+     "name": "Kyriaki Sirlantzi"
     },
     {
      "rolle": "Darsteller",
@@ -434,7 +458,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Luana Schneiderat-Engelmann"
+     "name": "Wilma Hermine Rummel"
     }
    ]
   },
@@ -484,8 +508,20 @@
      "name": "Simon Wallfisch"
     },
     {
+     "rolle": "Standesbeamter",
+     "name": "Matthias Spenke"
+    },
+    {
      "rolle": "Cio-Cio-Sans Mutter",
      "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Tante",
+     "name": "Paula Rummel"
+    },
+    {
+     "rolle": "Cousine",
+     "name": "Lea Maria Koch"
     },
     {
      "rolle": "Darsteller",
@@ -621,6 +657,10 @@
     {
      "rolle": "Tänzer",
      "name": "Brittany Young"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Lea Birkhoff"
     }
    ]
   },
@@ -750,7 +790,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Luana Schneiderat-Engelmann"
+     "name": "Wilma Hermine Rummel"
     }
    ]
   },
@@ -851,8 +891,20 @@
      "name": "Simon Wallfisch"
     },
     {
+     "rolle": "Standesbeamter",
+     "name": "Philipp Schreyer"
+    },
+    {
      "rolle": "Cio-Cio-Sans Mutter",
      "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Tante",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Cousine",
+     "name": "Kyriaki Sirlantzi"
     },
     {
      "rolle": "Darsteller",
@@ -959,7 +1011,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Tom Theodor Rajevic"
+     "name": "Wilma Hermine Rummel"
     }
    ]
   },
@@ -1038,7 +1090,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Luana Schneiderat-Engelmann"
+     "name": "Wilma Hermine Rummel"
     }
    ]
   },
@@ -1197,6 +1249,10 @@
     {
      "rolle": "Tänzer",
      "name": "Brittany Young"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Lea Birkhoff"
     }
    ]
   },
@@ -1297,8 +1353,20 @@
      "name": "Simon Wallfisch"
     },
     {
+     "rolle": "Standesbeamter",
+     "name": "Matthias Spenke"
+    },
+    {
      "rolle": "Cio-Cio-Sans Mutter",
      "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Tante",
+     "name": "Paula Rummel"
+    },
+    {
+     "rolle": "Cousine",
+     "name": "Lea Maria Koch"
     },
     {
      "rolle": "Darsteller",
@@ -1434,6 +1502,10 @@
     {
      "rolle": "Tänzer",
      "name": "Brittany Young"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Lea Birkhoff"
     }
    ]
   },
@@ -1512,7 +1584,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Luana Schneiderat-Engelmann"
+     "name": "Wilma Hermine Rummel"
     }
    ]
   },
@@ -1620,6 +1692,10 @@
     {
      "rolle": "Tänzer",
      "name": "Brittany Young"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Lea Birkhoff"
     }
    ]
   },
@@ -1669,8 +1745,20 @@
      "name": "Simon Wallfisch"
     },
     {
+     "rolle": "Standesbeamter",
+     "name": "Philipp Schreyer"
+    },
+    {
      "rolle": "Cio-Cio-Sans Mutter",
      "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Tante",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Cousine",
+     "name": "Kyriaki Sirlantzi"
     },
     {
      "rolle": "Darsteller",
@@ -1777,7 +1865,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Tom Theodor Rajevic"
+     "name": "Wilma Hermine Rummel"
     }
    ]
   },
@@ -1961,8 +2049,20 @@
      "name": "Simon Wallfisch"
     },
     {
+     "rolle": "Standesbeamter",
+     "name": "Matthias Spenke"
+    },
+    {
      "rolle": "Cio-Cio-Sans Mutter",
      "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Tante",
+     "name": "Paula Rummel"
+    },
+    {
+     "rolle": "Cousine",
+     "name": "Lea Maria Koch"
     },
     {
      "rolle": "Darsteller",
@@ -2203,7 +2303,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Tom Theodor Rajevic"
+     "name": "Wilma Hermine Rummel"
     }
    ]
   },

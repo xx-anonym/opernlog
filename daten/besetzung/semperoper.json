@@ -1,6 +1,6 @@
 {
  "haus": "semperoper",
- "stand": "2026-11-23",
+ "stand": "2026-11-30",
  "quelle": "https://www.semperoper.de/spielplan.html",
  "abende": {
   "carmen|2026-08-29": {
@@ -1891,7 +1891,7 @@
     },
     {
      "rolle": "Voce dal cielo",
-     "name": "Dalia Medovnikov"
+     "name": "Lilit Davtyan"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -1962,7 +1962,7 @@
     },
     {
      "rolle": "Il Grande Inquisitore",
-     "name": "Taras Shtonda"
+     "name": "Jongmin Park"
     },
     {
      "rolle": "Un Frate",
@@ -1970,7 +1970,7 @@
     },
     {
      "rolle": "Voce dal cielo",
-     "name": "Dalia Medovnikov"
+     "name": "Louise McClelland Jacobsen"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -2013,7 +2013,7 @@
     },
     {
      "rolle": "Graf Danilo Danilowitsch",
-     "name": "Johannes Martin Kränzle"
+     "name": "Christoph Pohl"
     },
     {
      "rolle": "Hanna Glawari",
@@ -2104,7 +2104,7 @@
     },
     {
      "rolle": "Il Grande Inquisitore",
-     "name": "Taras Shtonda"
+     "name": "Jongmin Park"
     },
     {
      "rolle": "Un Frate",
@@ -2112,7 +2112,7 @@
     },
     {
      "rolle": "Voce dal cielo",
-     "name": "Dalia Medovnikov"
+     "name": "Louise McClelland Jacobsen"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -2155,7 +2155,7 @@
     },
     {
      "rolle": "Graf Danilo Danilowitsch",
-     "name": "Johannes Martin Kränzle"
+     "name": "Christoph Pohl"
     },
     {
      "rolle": "Hanna Glawari",
@@ -2187,7 +2187,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Alice Hoffmann"
+     "name": "Linda Heins"
     },
     {
      "rolle": "Pritschitsch",
@@ -2262,11 +2262,15 @@
     },
     {
      "rolle": "Smeraldina",
-     "name": "Dalia Medovnikov"
+     "name": "Elena Galitskaya"
     },
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2277,6 +2281,10 @@
     {
      "rolle": "Mimì",
      "name": "Amina Edris"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Marina Monzó"
     },
     {
      "rolle": "Rodolfo",
@@ -2327,6 +2335,10 @@
     {
      "rolle": "Mimì",
      "name": "Amina Edris"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Marina Monzó"
     },
     {
      "rolle": "Rodolfo",
@@ -2429,11 +2441,15 @@
     },
     {
      "rolle": "Smeraldina",
-     "name": "Dalia Medovnikov"
+     "name": "Elena Galitskaya"
     },
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2483,6 +2499,10 @@
     {
      "rolle": "Mimì",
      "name": "Amina Edris"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Marina Monzó"
     },
     {
      "rolle": "Rodolfo",
@@ -2573,7 +2593,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Linda Heins"
+     "name": "Alice Hoffmann"
     },
     {
      "rolle": "Pritschitsch",
@@ -2653,6 +2673,10 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2852,6 +2876,10 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2956,7 +2984,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Alice Hoffmann"
+     "name": "Linda Heins"
     },
     {
      "rolle": "Pritschitsch",
@@ -3019,7 +3047,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Linda Heins"
+     "name": "Alice Hoffmann"
     },
     {
      "rolle": "Pritschitsch",
@@ -3183,7 +3211,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Alice Hoffmann"
+     "name": "Linda Heins"
     },
     {
      "rolle": "Pritschitsch",
@@ -3308,7 +3336,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Linda Heins"
+     "name": "Alice Hoffmann"
     },
     {
      "rolle": "Pritschitsch",
@@ -3371,7 +3399,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Alice Hoffmann"
+     "name": "Linda Heins"
     },
     {
      "rolle": "Pritschitsch",
@@ -3397,7 +3425,7 @@
     },
     {
      "rolle": "Musetta",
-     "name": "Rosalia Cid"
+     "name": "Marina Monzó"
     },
     {
      "rolle": "Rodolfo",
@@ -3500,7 +3528,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Linda Heins"
+     "name": "Alice Hoffmann"
     },
     {
      "rolle": "Pritschitsch",
@@ -3520,6 +3548,10 @@
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
    "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Irene Roberts"
+    },
     {
      "rolle": "Turiddu",
      "name": "Angelo Villari"
@@ -3542,6 +3574,10 @@
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
    "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Irene Roberts"
+    },
     {
      "rolle": "Turiddu",
      "name": "Angelo Villari"
@@ -3607,7 +3643,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Alice Hoffmann"
+     "name": "Linda Heins"
     },
     {
      "rolle": "Pritschitsch",
@@ -3627,6 +3663,10 @@
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
    "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Irene Roberts"
+    },
     {
      "rolle": "Turiddu",
      "name": "Angelo Villari"
@@ -3649,6 +3689,10 @@
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
    "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Irene Roberts"
+    },
     {
      "rolle": "Turiddu",
      "name": "Angelo Villari"
@@ -3780,10 +3824,6 @@
      "name": "Metehan Köklü"
     },
     {
-     "rolle": "Zweiter Priester",
-     "name": "N.N."
-    },
-    {
      "rolle": "Erster Geharnischter",
      "name": "Gerald Hupach"
     },
@@ -3849,10 +3889,6 @@
     {
      "rolle": "Erster Priester",
      "name": "Metehan Köklü"
-    },
-    {
-     "rolle": "Zweiter Priester",
-     "name": "N.N."
     },
     {
      "rolle": "Erster Geharnischter",
@@ -3988,10 +4024,6 @@
      "name": "Metehan Köklü"
     },
     {
-     "rolle": "Zweiter Priester",
-     "name": "N.N."
-    },
-    {
      "rolle": "Erster Geharnischter",
      "name": "Gerald Hupach"
     },
@@ -4045,10 +4077,6 @@
     {
      "rolle": "Ein Sänger",
      "name": "James Ley"
-    },
-    {
-     "rolle": "Der Haushofmeister der Marschallin",
-     "name": "David Roy"
     },
     {
      "rolle": "Ein Notar",
@@ -4114,10 +4142,6 @@
      "name": "James Ley"
     },
     {
-     "rolle": "Der Haushofmeister der Marschallin",
-     "name": "David Roy"
-    },
-    {
      "rolle": "Ein Notar",
      "name": "Martin-Jan Nijhof"
     },
@@ -4179,10 +4203,6 @@
     {
      "rolle": "Ein Sänger",
      "name": "James Ley"
-    },
-    {
-     "rolle": "Der Haushofmeister der Marschallin",
-     "name": "David Roy"
     },
     {
      "rolle": "Ein Notar",
@@ -4321,10 +4341,6 @@
     {
      "rolle": "Ein Sänger",
      "name": "James Ley"
-    },
-    {
-     "rolle": "Der Haushofmeister der Marschallin",
-     "name": "David Roy"
     },
     {
      "rolle": "Ein Notar",
@@ -5682,10 +5698,6 @@
      "name": "Ekaterina Chayka-Rubinstein"
     },
     {
-     "rolle": "Sprecher",
-     "name": "Alexander Grassauer"
-    },
-    {
      "rolle": "Papagena",
      "name": "Dalia Medovnikov"
     },
@@ -6029,10 +6041,6 @@
      "name": "Metehan Köklü"
     },
     {
-     "rolle": "Zweiter Priester",
-     "name": "Jin Yu"
-    },
-    {
      "rolle": "Erster Geharnischter",
      "name": "Gerald Hupach"
     },
@@ -6322,10 +6330,6 @@
      "name": "Nicole Chirka"
     },
     {
-     "rolle": "Un Araldo reale",
-     "name": "Jin Yu"
-    },
-    {
      "rolle": "Il Grande Inquisitore",
      "name": "Morris Robinson"
     },
@@ -6395,10 +6399,6 @@
     {
      "rolle": "Tebaldo",
      "name": "Nicole Chirka"
-    },
-    {
-     "rolle": "Un Araldo reale",
-     "name": "Jin Yu"
     },
     {
      "rolle": "Il Grande Inquisitore",
@@ -6529,10 +6529,6 @@
     {
      "rolle": "Tebaldo",
      "name": "Nicole Chirka"
-    },
-    {
-     "rolle": "Un Araldo reale",
-     "name": "Jin Yu"
     },
     {
      "rolle": "Il Grande Inquisitore",
