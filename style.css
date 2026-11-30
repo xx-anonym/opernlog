@@ -9593,3 +9593,98 @@ body.mit-landing.mit-installhinweis { padding-top: 0; }
 .nicht-gefunden__titel { font-family: var(--font-display); margin: 8px 0 6px; }
 .nicht-gefunden__witz { font-family: var(--font-display); font-style: italic; color: var(--text-secondary); max-width: 30rem; margin: 0 auto 24px; }
 .nicht-gefunden__wege { margin-top: 18px; color: var(--text-muted); }
+
+/* ── Auftritte (src/effekte.js, seit 30.11.2026) ───────────────────────
+   Die Ebenen liegen über allem und lassen Klicks durch, außer die Bühne für
+   Plakette und Sekt (antippen schließt). Bewegung nur, wenn effekte.js sie
+   anstößt – mit "Bewegung reduzieren" gar nicht. */
+.effekt-ebene { position: fixed; inset: 0; z-index: 3000; pointer-events: none; overflow: hidden; }
+.effekt-blatt { position: absolute; top: -24px; width: 16px; height: 12px; border-radius: 60% 0 60% 0; background: linear-gradient(135deg, #d2304b, #7d1022); }
+.effekt-bravo { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-style: italic; font-size: clamp(44px, 12vw, 64px); color: var(--gold-light, #dfc06a); text-shadow: 0 4px 30px rgba(223, 192, 106, .5); white-space: nowrap; }
+
+.effekt-vorhang__halb { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #5c111c 0, #7a1626 14px, #8b1a2b 22px, #6a1422 32px, #5c111c 44px); box-shadow: inset 0 -60px 80px rgba(0, 0, 0, .45); }
+.effekt-vorhang__halb--l { left: 0; transform: translateX(-100%); border-right: 2px solid var(--gold); }
+.effekt-vorhang__halb--r { right: 0; transform: translateX(100%); border-left: 2px solid var(--gold); }
+
+.effekt-buehne { pointer-events: auto; display: grid; place-items: center; align-content: center; gap: 28px; background: rgba(10, 12, 15, .82); text-align: center; padding: 24px; }
+.effekt-buehne__text { display: grid; gap: 6px; opacity: 0; }
+.effekt-buehne__text strong { font-family: var(--font-display); font-size: 24px; color: var(--gold-light, #dfc06a); }
+.effekt-buehne__text span { color: var(--text-secondary); }
+.effekt-plakette { position: relative; overflow: hidden; width: 170px; height: 170px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #f6e2a0, #c9a84c 45%, #8a6c22 100%); box-shadow: 0 0 0 6px #14181c, 0 0 0 8px var(--gold), 0 20px 60px rgba(0, 0, 0, .6); }
+.effekt-plakette__innen { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; color: #3a2a08; }
+.effekt-plakette__innen small { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
+.effekt-plakette__glanz { position: absolute; inset: -40%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .85) 50%, transparent 60%); transform: translateX(-100%); }
+.effekt-sekt { position: relative; display: flex; justify-content: center; gap: 4px; height: 150px; }
+.effekt-glas { width: 64px; transform-origin: 50% 90%; }
+.effekt-funke { position: absolute; left: 50%; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 30px 12px rgba(255, 236, 170, .8); opacity: 0; }
+.effekt-blase { position: absolute; top: 40px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(255, 240, 190, .8); opacity: 0; }
+
+.fallblatt { display: inline-block; transform-origin: 50% 50%; font-variant-numeric: tabular-nums; }
+
+.effekt-ticket { position: absolute; display: flex; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .5)); }
+.effekt-ticket__haupt { width: 70px; height: 40px; background: #efe3c4; border-radius: 6px 0 0 6px; }
+.effekt-ticket__abriss { width: 40px; height: 40px; display: grid; place-items: center; background: #efe3c4; color: #3a2a08; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; border-left: 2px dashed #b9a370; border-radius: 0 6px 6px 0; transform-origin: left center; }
+
+.effekt-reflex { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(circle at var(--reflex-x, 35%) var(--reflex-y, 25%), rgba(255, 230, 160, .5), transparent 45%); mix-blend-mode: screen; }
+
+.effekt-kegel { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle 160px at var(--kegel-x, 50%) var(--kegel-y, 40%), rgba(255, 236, 190, .16), rgba(255, 236, 190, .05) 55%, transparent 75%); }
+.effekt-kegel--wandert { animation: kegel-wandert 7s ease-in-out infinite alternate; }
+@keyframes kegel-wandert {
+    0% { --kegel-x: 20%; --kegel-y: 30%; } 35% { --kegel-x: 75%; --kegel-y: 45%; } 70% { --kegel-x: 40%; --kegel-y: 70%; } 100% { --kegel-x: 55%; --kegel-y: 35%; }
+}
+/* Registriert, damit die Wanderung zwischen den Punkten gleitet statt springt. */
+@property --kegel-x { syntax: '<length-percentage>'; inherits: false; initial-value: 50%; }
+@property --kegel-y { syntax: '<length-percentage>'; inherits: false; initial-value: 40%; }
+
+/* Gong statt Kreisel: drei Ringe schwingen nacheinander aus. Mit
+   "Bewegung reduzieren" ein langsames, ruhiges Pulsieren. */
+.spinner, .spinner--sm {
+    position: relative;
+    border: none !important;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gold) 0 22%, transparent 26%);
+    animation: none;
+}
+.spinner::before, .spinner::after, .spinner--sm::before, .spinner--sm::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    opacity: 0;
+    animation: gong 1.8s ease-out infinite;
+}
+.spinner::after, .spinner--sm::after { animation-delay: .45s; }
+.spinner--sm { background: radial-gradient(circle, #fff 0 22%, transparent 26%); }
+.spinner--sm::before, .spinner--sm::after { border-color: #fff; }
+@keyframes gong {
+    0% { transform: scale(.35); opacity: .95; }
+    70% { opacity: 0; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spinner::before, .spinner::after, .spinner--sm::before, .spinner--sm::after { animation-duration: 4s; }
+}
+
+/* Leeres Tagebuch: der Souffleur lugt aus seinem Kasten. */
+.souffleur { position: relative; width: 170px; height: 112px; margin: 8px auto 4px; }
+.souffleur__blase { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); white-space: nowrap; background: var(--bg-secondary); border: 1px solid var(--gold); border-radius: 14px; padding: 8px 14px; font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--text-primary); }
+.souffleur__kasten { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; overflow: hidden; }
+.souffleur__haube { position: absolute; inset: 0; border-radius: 85px 85px 0 0; background: linear-gradient(180deg, #5c111c, #3d0a15); border: 2px solid var(--gold); border-bottom: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 100%, 80% 42%, 20% 42%, 20% 100%, 0 100%); z-index: 2; }
+.souffleur__kopf { position: absolute; left: 50%; bottom: -14px; width: 54px; transform: translateX(-50%); z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .souffleur__kopf { animation: souffleur-kopf 5s ease-in-out .3s infinite; }
+    .souffleur__blase { animation: souffleur-blase .5s ease-out 1s both; }
+}
+@keyframes souffleur-kopf {
+    0% { transform: translate(-50%, 60px); }
+    12%, 70% { transform: translate(-50%, 0) rotate(0deg); }
+    30% { transform: translate(-50%, 0) rotate(-6deg); }
+    45% { transform: translate(-50%, 0) rotate(4deg); }
+    85%, 100% { transform: translate(-50%, 0); }
+}
+@keyframes souffleur-blase { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* 404 in der App: der Scheinwerfer braucht eine Bühne. */
+.nicht-gefunden { position: relative; overflow: hidden; border-radius: 20px; }
+.nicht-gefunden > :not(.effekt-kegel) { position: relative; z-index: 1; }

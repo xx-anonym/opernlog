@@ -28,6 +28,14 @@
     .nicht-da .wege a:hover { border-color: var(--gold); }
     .nicht-da .vorschlag { margin: 18px 0 0; }
     .nicht-da .vorschlag:empty { display: none; }
+    /* Der suchende Scheinwerfer (src/effekte.js, scheinwerfer). */
+    .nicht-da { position: relative; overflow: hidden; border-radius: 20px; padding-bottom: 24px; }
+    .nicht-da > :not(.effekt-kegel) { position: relative; z-index: 1; }
+    .effekt-kegel { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle 160px at var(--kegel-x, 50%) var(--kegel-y, 40%), rgba(255, 236, 190, .16), rgba(255, 236, 190, .05) 55%, transparent 75%); }
+    @media (prefers-reduced-motion: no-preference) { .effekt-kegel--wandert { animation: kegel-wandert 7s ease-in-out infinite alternate; } }
+    @keyframes kegel-wandert { 0% { --kegel-x: 20%; --kegel-y: 30%; } 35% { --kegel-x: 75%; --kegel-y: 45%; } 70% { --kegel-x: 40%; --kegel-y: 70%; } 100% { --kegel-x: 55%; --kegel-y: 35%; } }
+    @property --kegel-x { syntax: '<length-percentage>'; inherits: false; initial-value: 50%; }
+    @property --kegel-y { syntax: '<length-percentage>'; inherits: false; initial-value: 40%; }
   </style>
 </head>
 <body>
@@ -54,6 +62,9 @@
   <footer class="fuss">
     <a href="/">opernlog.de</a> · <a href="/#/datenschutz">Datenschutz</a>
   </footer>
+  <script type="module">
+    import('/src/effekte.js').then(m => m.scheinwerfer(document.querySelector('.nicht-da'))).catch(() => {});
+  </script>
   <script>
     // Kam man aus einem Bereich (/oper/…, /haus/…), führt ein Link zu
     // dessen Übersicht – dort steht, was es wirklich gibt.

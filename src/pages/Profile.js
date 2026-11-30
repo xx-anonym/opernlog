@@ -3,6 +3,13 @@ import { escapeHTML, nachDemAbmelden, supportMailLink, kommazahl } from '../util
 import { icon } from '../components/Icon.js';
 import { runWithFeedback, showToast } from '../components/Toast.js';
 import { store } from '../store/store.js';
+
+/** Die Kennzahlen im Kopf rattern einmal je Sitzung hoch (src/effekte.js). */
+function zahlenKlappen(page, schluessel) {
+  const zahlen = [...page.querySelectorAll('.profile-stats .stat-card__number')];
+  if (!zahlen.length) return;
+  import('../effekte.js').then(m => zahlen.forEach((el, i) => m.fallblatt(el, `${schluessel}-${i}`))).catch(() => {});
+}
 import { ReviewCard } from '../components/ReviewCard.js';
 import { fotosAnKarten } from '../components/Andenken.js';
 import { RatingsHistogram } from '../components/RatingsHistogram.js';
@@ -390,6 +397,7 @@ async function renderCloudProfile(page, userId) {
               const newRel = await sb.getRelationship(userId);
               if (newRel === 'friends') {
                 area.innerHTML = `<div class="friend-request-success">${icon('checkCircle')} Ihr seid jetzt Freunde!</div>`;
+              import('../effekte.js').then(m => m.pausensekt('Ihr seid jetzt befreundet')).catch(() => {});
                 setTimeout(() => {
                   area.innerHTML = getRelationshipButtonHTML('friends', privacy);
                   relationship = 'friends';
@@ -428,6 +436,7 @@ async function renderCloudProfile(page, userId) {
             if (req) {
               await sb.acceptFriendRequest(req.id);
               area.innerHTML = `<div class="friend-request-success">${icon('checkCircle')} Ihr seid jetzt Freunde!</div>`;
+              import('../effekte.js').then(m => m.pausensekt('Ihr seid jetzt befreundet')).catch(() => {});
               setTimeout(() => {
                 area.innerHTML = getRelationshipButtonHTML('friends', privacy);
                 relationship = 'friends';
@@ -459,6 +468,7 @@ async function renderCloudProfile(page, userId) {
     }
 
     attachRelationshipHandlers();
+    zahlenKlappen(page, `profil-${userId}`);
 
     // Render ratings histogram
     const histogramContainer = page.querySelector('#cloudHistogram');
@@ -710,6 +720,7 @@ function renderLocalProfile(page, userId, isMe) {
     </div>
     ` : ''}
   `;
+  zahlenKlappen(page, `profil-${userId}`);
 
   // Tab switching
   let activeTab = 'reviews';

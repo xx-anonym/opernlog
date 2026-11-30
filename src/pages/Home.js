@@ -674,6 +674,7 @@ function freundschaftsanfragen(page) {
           try {
             await sb.acceptFriendRequest(req.id);
             card.classList.add('friend-request-card--accepted');
+            import('../effekte.js').then(m => m.pausensekt('Ihr seid jetzt befreundet')).catch(() => {});
             card.querySelector('.friend-request-card__actions').innerHTML =
               `<span class="friend-request-success">${icon('checkCircle')} Freunde!</span>`;
             setTimeout(wegblenden, 1500);

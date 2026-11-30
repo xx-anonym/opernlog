@@ -287,6 +287,8 @@ export function OperaDetailPage(operaId) {
   }
   loadVisits();
   werkTextEinsetzen(page, opera);
+  // Ein Lichtreflex wie von einem Lüster wandert über den Kopf (src/effekte.js).
+  import('../effekte.js').then(m => m.plakatLicht(page.querySelector('.detail-hero'))).catch(() => {});
   bildnachweisImKopf(page.querySelector('.detail-hero'), opera.image);
 
   // Wishlist toggle

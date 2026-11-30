@@ -77,6 +77,7 @@ export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteI
         const an = await vormerkungUmschalten({ operaId: werkId, houseId: hausId, datum, zeit: eintrag.zeiten?.[datum] });
         knopf.disabled = false;
         if (an !== null) zeigeVormerkung(knopf, an);
+        if (an) eintrittskarte(knopf);
     });
 
     document.body.appendChild(modal);
@@ -116,6 +117,11 @@ async function vormerkungUmschalten({ operaId, houseId, datum, zeit }) {
 // Die Zeilen sind schmal; neben dem Kalender-Knopf steht deshalb nur ein
 // Zeichen, gefüllt, wenn der Abend vorgemerkt ist.
 
+/** Vorgemerkt: die Karte reißt ab und fliegt zur Startseite (src/effekte.js). */
+function eintrittskarte(knopf) {
+    import('../effekte.js').then(m => m.ticketAbriss(knopf)).catch(() => {});
+}
+
 /** Das Lesezeichen für eine Abend-Zeile – ohne Konto nichts. */
 export function vormerkZeichen(werk, haus, datum) {
     if (!store.hatKonto) return '';
@@ -133,6 +139,7 @@ export async function vormerkZeichenUmschalten(knopf, zeit) {
     const an = await vormerkungUmschalten({ operaId: werk, houseId: haus, datum, zeit });
     knopf.disabled = false;
     if (an === null) return;
+    if (an) eintrittskarte(knopf);
     knopf.classList.toggle('naehe-abend__vormerken--an', an);
     knopf.setAttribute('aria-pressed', String(an));
     knopf.title = an ? 'Vorgemerkt' : 'Vormerken';

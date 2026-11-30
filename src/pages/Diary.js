@@ -84,7 +84,14 @@ export function DiaryPage() {
       page.querySelector('#diaryFilters').style.display = 'none';
       page.querySelector('#diaryContent').innerHTML = `
                 <div class="empty-state">
-                    <div class="empty-state__icon">${icon('book')}</div>
+                    <!-- Der Souffleur (seit 30.11.2026): flüstert das Stichwort. Bewegt nur ohne "Bewegung reduzieren". -->
+                    <div class="souffleur" aria-hidden="true">
+                      <span class="souffleur__blase">Psst … dein erster Abend?</span>
+                      <div class="souffleur__kasten">
+                        <span class="souffleur__haube"></span>
+                        <svg class="souffleur__kopf" viewBox="0 0 70 80"><circle cx="35" cy="30" r="22" fill="#e8c9a8"/><path d="M13 26 Q35 0 57 26 Q50 14 35 14 Q20 14 13 26" fill="#3a2a1a"/><circle cx="27" cy="31" r="2.5" fill="#222"/><circle cx="43" cy="31" r="2.5" fill="#222"/><path d="M30 41 Q35 44 40 41" stroke="#8a4a3a" stroke-width="2" fill="none"/><path d="M20 45 L35 52 L50 45 L50 80 L20 80 Z" fill="#1a1a1a"/></svg>
+                      </div>
+                    </div>
                     <h3>Dein Tagebuch ist noch leer</h3>
                     <p>Logge deinen ersten Opernbesuch, um dein Tagebuch zu starten!</p>
                     <a href="#/log" class="btn btn--primary btn--lg">+ Ersten Besuch loggen</a>

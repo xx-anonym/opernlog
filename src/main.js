@@ -604,6 +604,8 @@ class App {
             <a class="btn btn--primary" href="#/">Zur Startseite</a>
             <p class="nicht-gefunden__wege"><a href="#/operas">Opern</a> · <a href="#/houses">Häuser</a> · <a href="#/diary">Tagebuch</a></p>
         `;
+        // Ein Scheinwerfer sucht die leere Bühne ab (src/effekte.js).
+        import('./effekte.js').then(m => m.scheinwerfer(box)).catch(() => {});
         return box;
     }
 

@@ -41,6 +41,8 @@ export function StarRating(rating, interactive = false, onChange = null, size = 
                     tippen();
                     if (onChange) onChange(currentRating);
                     render();
+                    // Volle fünf Sterne: Standing Ovation (src/effekte.js, nur bei Bedarf geladen).
+                    if (currentRating === 5) import('../effekte.js').then(m => m.standingOvation(container)).catch(() => {});
                 });
                 star.addEventListener('mouseenter', (e) => {
                     star.style.transform = 'scale(1.2)';

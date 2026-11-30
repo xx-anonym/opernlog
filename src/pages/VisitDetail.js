@@ -45,6 +45,9 @@ export function VisitDetailPage(visitId) {
         // und Kommentare – nicht als Anhang unter alles andere.
         karte.insertBefore(andenkenBereich(visit), karte.querySelector('.review-card__actions'));
         teilenKnopf(karte, visit, opera);
+        // Die Mitwirkenden erscheinen wie gedruckt (src/effekte.js).
+        const credits = karte.querySelector('.review-card__credits');
+        if (credits) import('../effekte.js').then(m => m.besetzungDrucken(credits)).catch(() => {});
         bearbeitenKnoepfe(karte, visit);
         
         // Fix scroll position (prevent auto scroll down from previous page or DOM change)

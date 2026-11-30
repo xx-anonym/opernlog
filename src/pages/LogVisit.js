@@ -12,6 +12,7 @@ import { werkeAmAbend, gespielteTage, terminMitWochentag } from '../data/spielpl
 import { tippen } from '../haptik.js';
 import { geradeGeloggtMerken } from '../einladenHinweis.js';
 import { hausMitwirkende } from '../data/hausBesetzung.js';
+import { fortschritt } from '../data/sammlungen.js';
 
 export function LogVisitPage(params = {}) {
   const page = document.createElement('div');
@@ -643,6 +644,11 @@ export function LogVisitPage(params = {}) {
     const submitBtn = form.querySelector('button[type="submit"]');
     submitBtn.disabled = true;
 
+    // Welche Sammlungen schon vollständig waren – was danach dazukommt, bekommt
+    // seine Plakette (src/effekte.js).
+    const komplett = () => new Set(fortschritt(store.getAllVisits(), store.data.seenOperas || []).filter(s => s.vollstaendig).map(s => s.sammlung.id));
+    const vorher = editVisit ? null : komplett();
+
     let ergebnis;
     const ok = await runWithFeedback(
       async () => {
@@ -687,7 +693,27 @@ export function LogVisitPage(params = {}) {
       }
     }
 
-    setTimeout(() => { window.location.hash = '#/diary'; }, 800);
+    // Ins Tagebuch – mit Vorhang, wo Bewegung erlaubt ist (src/effekte.js):
+    // er schließt sich über dem Formular und öffnet sich auf den neuen Abend.
+    const neuKomplett = vorher ? fortschritt(store.getAllVisits(), store.data.seenOperas || []).filter(s => s.vollstaendig && !vorher.has(s.sammlung.id)) : [];
+    const effekte = await import('../effekte.js').catch(() => null);
+    if (!effekte?.effekteAn()) {
+      setTimeout(() => { window.location.hash = '#/diary'; }, 800);
+      return;
+    }
+    await new Promise(r => setTimeout(r, 300));
+    await effekte.vorhangWechsel(async () => {
+      window.location.hash = '#/diary';
+      // Das Tagebuch wird beim ersten Mal nachgeladen; höchstens 2 s warten.
+      for (let i = 0; i < 40 && !document.querySelector('.page--diary .diary-entry, .page--diary .empty-state'); i++) {
+        await new Promise(r => setTimeout(r, 50));
+      }
+    });
+    effekte.eintragHervorheben(ergebnis?.id);
+    if (neuKomplett.length) {
+      const s = neuKomplett[0].sammlung;
+      setTimeout(() => effekte.plakette(s.titel, `Komplett gesehen · ${new Date().toLocaleDateString('de-DE')}`), 900);
+    }
   });
 
   // Cancel
