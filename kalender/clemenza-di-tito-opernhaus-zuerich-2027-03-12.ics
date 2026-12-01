@@ -31,8 +31,10 @@ GEO:47.365;8.546
 X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=70;X-APPLE-REFERENCEFR
  AME=1;X-TITLE="Opernhaus Zürich, Schweiz":geo:47.365,8.546
 URL:https://www.opernhaus.ch/spielplan/kalendarium/la-clemenza-di-tito-1/
-DESCRIPTION:Wolfgang Amadeus Mozart: La clemenza di Tito\nTermine und Karte
- n: https://www.opernhaus.ch/spielplan/kalendarium/la-clemenza-di-tito-1/\n
- Aus OpernLog – maßgeblich ist die Seite des Hauses.
+DESCRIPTION:Wolfgang Amadeus Mozart: La clemenza di Tito\nMusikalische Leit
+ ung: Gianluca Capuano\nRegie: Damiano Michieletto\nBesetzung laut Haus\, 
+ Änderungen vorbehalten.\nTermine und Karten: https://www.opernhaus.ch/spi
+ elplan/kalendarium/la-clemenza-di-tito-1/\nAus OpernLog – maßgeblich is
+ t die Seite des Hauses.
 END:VEVENT
 END:VCALENDAR

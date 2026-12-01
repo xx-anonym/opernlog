@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -295,4 +295,73 @@ test('das Gedächtnis der Schreibweisen passt zu den Dateien: kein Name steht oh
             }
         }
     }
+});
+
+
+// Wiener Staatsoper: Monatskalender (gekürzt) und die Seite eines Termins.
+const WIEN_KALENDER = `<a href="/kalender/oper/2027/januar/">Jänner</a><a href="/kalender/oper/2026/dezember/">Dezember</a><a href="/kalender/oper/2027/maerz/">März</a>
+<div class="event-list-item event-long-title opera " id="eventItem1"> <span class="event-lead text-primary text-uppercase"> Hector Berlioz </span>
+<a href="https://www.wiener-staatsoper.at/kalender/detail/la-damnation-de-faust/2026-12-23/"><h2 class="event-title">La Damnation de Faust</h2></a></div>
+<div class="event-list-item ballet " id="eventItem2"><a href="/kalender/detail/giselle/2026-12-24/"><h2 class="event-title">Giselle</h2></a></div>
+<div class="event-list-item opera " id="eventItem3"> <span class="event-lead text-primary"> W. A. Mozart </span><a href="/kalender/detail/die-zauberfloete/2026-12-12/"><h2 class="event-title">Die Zauber&shy;flöte</h2></a></div>`;
+const WIEN_TERMIN = `<div class="text-center text-primary event-date-infos "> <span class="production-date">23. Dezember 2026</span> <span class="production-time"> 19:00 &mdash;22:00 </span></div>
+<div id="cast" class="container scroll-section"> <h2><span>Besetzung</span> am 23. Dezember 2026</h2>
+<div class="swiper-slide swiper-group-1 swiper-role-type-K"> <div class="d-flex justify-content-between"> <p> Marguerite </p> <div class="d-flex flex-column text-end"> <a href="/ensemble/detail/eve-maud-hubeaux/" class="btn btn-link" data-offcanvas-title="Eve-Maud Hubeaux"> Eve-Maud Hubeaux </a> </div> </div>
+<div class="d-flex justify-content-between"> <p> Faust </p> <div class="d-flex flex-column text-end"> <span class="text-primary">John Osborn</span> </div> </div>
+<div class="d-flex justify-content-between"> <p> Chor </p> <div class="d-flex flex-column text-end"> <span class="text-primary">Wiener Staatsopernchor</span> </div> </div> </div>
+<div class="swiper-slide swiper-group-1 swiper-role-type-L"> <div class="d-flex justify-content-between"> <p> Musikalische Leitung </p> <div class="d-flex flex-column text-end"> <a href="/ensemble/detail/bertrand-de-billy/"> Bertrand de Billy </a> </div> </div>
+<div class="d-flex justify-content-between"> <p> Inszenierung </p> <div class="d-flex flex-column text-end"> <span class="text-primary">Lydia Steier</span> </div> </div>
+<div class="d-flex justify-content-between"> <p> Bühne </p> <div class="d-flex flex-column text-end"> <span class="text-primary">Barbara Ehnes</span> </div> </div> </div> </div>
+<div id="dates" class="mb-5 scroll-section"> <div class="d-flex justify-content-between"> <p> Faust </p> <div class="d-flex flex-column text-end"> <span>Anderer Abend</span> </div> </div></div>`;
+
+test('Wiener Staatsoper: Monate sortiert, nur Opern aus dem Kalender, Termin mit Rollen und Leitung', () => {
+    assert.deepEqual(wienMonate(WIEN_KALENDER).map(m => m.monat), ['2026-12', '2027-01', '2027-03']);
+    assert.deepEqual(wienKalender(WIEN_KALENDER).map(k => [k.datum, k.titel, k.komponist]), [
+        ['2026-12-23', 'La Damnation de Faust', 'Hector Berlioz'],
+        ['2026-12-12', 'Die Zauberflöte', 'W. A. Mozart'],
+    ]);
+    assert.deepEqual(wienAbend(WIEN_TERMIN), {
+        zeit: '19:00', dirigent: 'Bertrand de Billy', regie: 'Lydia Steier',
+        besetzung: [{ rolle: 'Marguerite', name: 'Eve-Maud Hubeaux' }, { rolle: 'Faust', name: 'John Osborn' }],
+    });
+    assert.equal(wienAbend('<html>ohne Besetzung</html>'), null);
+});
+
+// Opernhaus Zürich: schema.org-Einträge je Vorstellung, die Rollen aus der Besetzungsliste.
+const zhEvent = (start, dirigent, violetta) => `<script type="application/ld+json">${JSON.stringify({
+    '@type': 'Event', name: 'La traviata', startDate: start,
+    performer: [
+        { '@type': 'Person', name: 'Christof Loy', description: 'Inszenierung' },
+        { '@type': 'Person', name: 'Manuel La Casta', description: 'Bühnenbild' },
+        { '@type': 'Person', name: violetta, description: 'Violetta Valéry' },
+        { '@type': 'Person', name: 'Philharmonia Zürich', description: 'Orchester' },
+        { '@type': 'Person', name: dirigent, description: 'Musikalische Leitung' },
+    ],
+})}</script>`;
+const ZUERICH = `<p class="bio-legend"> <span class="function">Violetta Valéry</span> <span class="name">Martina Russomanno</span> <span class="dates"></span> </p>
+${zhEvent('2026-12-20T18:00', 'Alexander Soddy', 'Martina Russomanno')}${zhEvent('2026-12-20T18:00', 'Alexander Soddy', 'Martina Russomanno')}
+${zhEvent('2027-01-12T20:00', 'Dmitry Matvienko', 'Martina Russomanno')}<script type="application/ld+json">{kaputt</script>`;
+
+test('Opernhaus Zürich: je Vorstellung ein Abend, Dirigat wechselt, Leitungsteam und Orchester weg', () => {
+    assert.deepEqual(zuerichAbende(ZUERICH), [
+        { datum: '2026-12-20', abend: { zeit: '18:00', dirigent: 'Alexander Soddy', regie: 'Christof Loy', besetzung: [{ rolle: 'Violetta Valéry', name: 'Martina Russomanno' }] } },
+        { datum: '2027-01-12', abend: { zeit: '20:00', dirigent: 'Dmitry Matvienko', regie: 'Christof Loy', besetzung: [{ rolle: 'Violetta Valéry', name: 'Martina Russomanno' }] } },
+    ]);
+});
+
+// Oper Köln: Inszenierung unter "Mitwirkende", je Termin ein verborgener Block.
+const koelnRolle = (rolle, ...namen) => `<li class="bko-role-grouped-roles__item"> <h4 class="bko-role-grouped-roles__title">${rolle}</h4> <ul class="bko-role-grouped-roles__persons s-copy-s" role="list"> ${namen.map(n => `<li><a href="/x">${n}</a> </li>`).join(' <span aria-hidden="true">/</span>')} </ul> </li>`;
+const koelnTermin = (zeit, malcolm) => `<div class="s-js-production-label">Macbeth</div> <span class="s-js-time-string"> <time datetime="${zeit}"> So. </time></span>
+<div class="s-js-cast s-cast"> <ul class="bko-role-grouped-roles">${koelnRolle('Musikalische Leitung', 'Giuliano Carella')}${koelnRolle('Macbeth', 'Daniel Luis de Vicente')}${koelnRolle('Malcolm', ...malcolm)}${koelnRolle('Chor', 'Chor der Oper Köln')}</ul></div>`;
+const KOELN = `<div class="s-production__team"> <h2 class="s-h3">mitwirkende</h2> <div class="bko-role-grouped-roles"> <div class="bko-role-grouped-roles__item"> <h3 class="bko-role-grouped-roles__title">Inszenierung</h3> <ul class="bko-role-grouped-roles__persons s-copy-m" role="list"> <li><a href="/michieletto-damiano">Damiano Michieletto</a> </li> </ul> </div></div></div>
+${koelnTermin('2027-05-02CEST18:00', ['Wesley Harrison', 'Geonmuk Lim'])}${koelnTermin('2027-06-03CEST19:30', ['Wesley Harrison'])}`;
+
+test('Oper Köln: Abende je Termin, offene Rollen mit Schrägstrich weg, Chor weg', () => {
+    const abende = koelnAbende(KOELN);
+    assert.deepEqual(abende.map(a => [a.datum, a.abend.zeit, a.abend.dirigent, a.abend.regie]), [
+        ['2027-05-02', '18:00', 'Giuliano Carella', 'Damiano Michieletto'],
+        ['2027-06-03', '19:30', 'Giuliano Carella', 'Damiano Michieletto'],
+    ]);
+    assert.deepEqual(abende[0].abend.besetzung, [{ rolle: 'Macbeth', name: 'Daniel Luis de Vicente' }]);
+    assert.deepEqual(abende[1].abend.besetzung.map(b => b.rolle), ['Macbeth', 'Malcolm']);
 });

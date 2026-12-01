@@ -1,0 +1,5370 @@
+{
+ "haus": "opernhaus-zuerich",
+ "stand": "2026-12-01",
+ "quelle": "https://www.opernhaus.ch/spielplan/kalendarium/",
+ "abende": {
+  "elektra|2026-12-02": {
+   "zeit": "19:00",
+   "dirigent": "Lorenzo Viotti",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Klytämnestra",
+     "name": "Tanja Ariane Baumgartner"
+    },
+    {
+     "rolle": "Elektra",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Sara Jakubiak"
+    },
+    {
+     "rolle": "Aegisth",
+     "name": "John Daszak"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Gábor Bretz"
+    },
+    {
+     "rolle": "Der Pfleger des Orest",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Die Vertraute",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Die Schleppträgerin",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Ein alter Diener",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Melanie Diener"
+    },
+    {
+     "rolle": "Die erste Magd",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Die zweite Magd",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Die dritte Magd",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Die vierte Magd",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Die fünfte Magd",
+     "name": "Sonja Herranen"
+    }
+   ]
+  },
+  "ring-rheingold|2026-12-04": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Andreas Homoki",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Michael Volle"
+    },
+    {
+     "rolle": "Donner",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Loge",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Freia",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Christopher Purves"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Wolfgang Ablinger-Sperrhacke"
+    },
+    {
+     "rolle": "Fasolt",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Flosshilde",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Victoria Randem"
+    }
+   ]
+  },
+  "elektra|2026-12-05": {
+   "zeit": "19:00",
+   "dirigent": "Lorenzo Viotti",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Klytämnestra",
+     "name": "Tanja Ariane Baumgartner"
+    },
+    {
+     "rolle": "Elektra",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Sara Jakubiak"
+    },
+    {
+     "rolle": "Aegisth",
+     "name": "John Daszak"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Gábor Bretz"
+    },
+    {
+     "rolle": "Der Pfleger des Orest",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Die Vertraute",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Die Schleppträgerin",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Ein alter Diener",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Melanie Diener"
+    },
+    {
+     "rolle": "Die erste Magd",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Die zweite Magd",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Die dritte Magd",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Die vierte Magd",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Die fünfte Magd",
+     "name": "Sonja Herranen"
+    }
+   ]
+  },
+  "elektra|2026-12-10": {
+   "zeit": "20:00",
+   "dirigent": "Lorenzo Viotti",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Klytämnestra",
+     "name": "Tanja Ariane Baumgartner"
+    },
+    {
+     "rolle": "Elektra",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Sara Jakubiak"
+    },
+    {
+     "rolle": "Aegisth",
+     "name": "John Daszak"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Gábor Bretz"
+    },
+    {
+     "rolle": "Der Pfleger des Orest",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Die Vertraute",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Die Schleppträgerin",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Ein alter Diener",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Melanie Diener"
+    },
+    {
+     "rolle": "Die erste Magd",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Die zweite Magd",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Die dritte Magd",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Die vierte Magd",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Die fünfte Magd",
+     "name": "Sonja Herranen"
+    }
+   ]
+  },
+  "manon-lescaut|2026-12-11": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Lauri Vasar"
+    },
+    {
+     "rolle": "Il cavaliere Des Grieux",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Daniel Norman"
+    },
+    {
+     "rolle": "Un musico",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Il maestro di ballo",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Ninetta",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Un comandante",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "L'oste",
+     "name": "Valeriy Murga"
+    }
+   ]
+  },
+  "ring-rheingold|2026-12-12": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Andreas Homoki",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Michael Volle"
+    },
+    {
+     "rolle": "Donner",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Loge",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Freia",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Christopher Purves"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Wolfgang Ablinger-Sperrhacke"
+    },
+    {
+     "rolle": "Fasolt",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Flosshilde",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Victoria Randem"
+    }
+   ]
+  },
+  "elektra|2026-12-13": {
+   "zeit": "20:30",
+   "dirigent": "Lorenzo Viotti",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Klytämnestra",
+     "name": "Tanja Ariane Baumgartner"
+    },
+    {
+     "rolle": "Elektra",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Sara Jakubiak"
+    },
+    {
+     "rolle": "Aegisth",
+     "name": "John Daszak"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Gábor Bretz"
+    },
+    {
+     "rolle": "Der Pfleger des Orest",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Die Vertraute",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Die Schleppträgerin",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Ein alter Diener",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Melanie Diener"
+    },
+    {
+     "rolle": "Die erste Magd",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Die zweite Magd",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Die dritte Magd",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Die vierte Magd",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Die fünfte Magd",
+     "name": "Sonja Herranen"
+    }
+   ]
+  },
+  "manon-lescaut|2026-12-15": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Lauri Vasar"
+    },
+    {
+     "rolle": "Il cavaliere Des Grieux",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Daniel Norman"
+    },
+    {
+     "rolle": "Un musico",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Il maestro di ballo",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Ninetta",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Un comandante",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "L'oste",
+     "name": "Valeriy Murga"
+    }
+   ]
+  },
+  "elektra|2026-12-16": {
+   "zeit": "19:30",
+   "dirigent": "Lorenzo Viotti",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Klytämnestra",
+     "name": "Tanja Ariane Baumgartner"
+    },
+    {
+     "rolle": "Elektra",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Sara Jakubiak"
+    },
+    {
+     "rolle": "Aegisth",
+     "name": "John Daszak"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Gábor Bretz"
+    },
+    {
+     "rolle": "Der Pfleger des Orest",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Die Vertraute",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Die Schleppträgerin",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Ein alter Diener",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Melanie Diener"
+    },
+    {
+     "rolle": "Die erste Magd",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Die zweite Magd",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Die dritte Magd",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Die vierte Magd",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Die fünfte Magd",
+     "name": "Sonja Herranen"
+    }
+   ]
+  },
+  "ring-rheingold|2026-12-17": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Andreas Homoki",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Michael Volle"
+    },
+    {
+     "rolle": "Donner",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Loge",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Freia",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Christopher Purves"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Wolfgang Ablinger-Sperrhacke"
+    },
+    {
+     "rolle": "Fasolt",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Flosshilde",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Victoria Randem"
+    }
+   ]
+  },
+  "manon-lescaut|2026-12-18": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Lauri Vasar"
+    },
+    {
+     "rolle": "Il cavaliere Des Grieux",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Daniel Norman"
+    },
+    {
+     "rolle": "Un musico",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Il maestro di ballo",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Ninetta",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Un comandante",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "L'oste",
+     "name": "Valeriy Murga"
+    }
+   ]
+  },
+  "la-traviata|2026-12-20": {
+   "zeit": "18:00",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "manon-lescaut|2026-12-22": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Lauri Vasar"
+    },
+    {
+     "rolle": "Il cavaliere Des Grieux",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Daniel Norman"
+    },
+    {
+     "rolle": "Un musico",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Il maestro di ballo",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Ninetta",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Un comandante",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "L'oste",
+     "name": "Valeriy Murga"
+    }
+   ]
+  },
+  "la-traviata|2026-12-23": {
+   "zeit": "20:00",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "manon-lescaut|2026-12-26": {
+   "zeit": "13:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Lauri Vasar"
+    },
+    {
+     "rolle": "Il cavaliere Des Grieux",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Daniel Norman"
+    },
+    {
+     "rolle": "Un musico",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Il maestro di ballo",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Ninetta",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Un comandante",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "L'oste",
+     "name": "Valeriy Murga"
+    }
+   ]
+  },
+  "lustige-witwe|2026-12-27": {
+   "zeit": "13:00",
+   "dirigent": "Giedrė Šlekytė",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Ruben Drole"
+    },
+    {
+     "rolle": "Valencienne",
+     "name": "Serafina Starke"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Diana Damrau"
+    },
+    {
+     "rolle": "Camille de Rosillon",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Sylviane",
+     "name": "Thalia Cook-Hansen"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Barbara Grimm"
+    },
+    {
+     "rolle": "Praškowia",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Natalia López Toledano"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Evelyn Tritto"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Martina Balzamo"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Pietro Cono Genova"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Alessio Urzetta"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniele Romano"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Armando Rossi"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniel Kubr"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sina Friedli"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sara Peña"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Roberto Tallarigo"
+    }
+   ]
+  },
+  "la-traviata|2026-12-29": {
+   "zeit": "19:00",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "lustige-witwe|2026-12-31": {
+   "zeit": "18:00",
+   "dirigent": "Giedrė Šlekytė",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Ruben Drole"
+    },
+    {
+     "rolle": "Valencienne",
+     "name": "Serafina Starke"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Diana Damrau"
+    },
+    {
+     "rolle": "Camille de Rosillon",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Sylviane",
+     "name": "Thalia Cook-Hansen"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Barbara Grimm"
+    },
+    {
+     "rolle": "Praškowia",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Natalia López Toledano"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Evelyn Tritto"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Martina Balzamo"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Pietro Cono Genova"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Alessio Urzetta"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniele Romano"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Armando Rossi"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniel Kubr"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sina Friedli"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sara Peña"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Roberto Tallarigo"
+    }
+   ]
+  },
+  "la-traviata|2027-01-01": {
+   "zeit": "19:00",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "la-traviata|2027-01-03": {
+   "zeit": "13:00",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "lustige-witwe|2027-01-03": {
+   "zeit": "20:00",
+   "dirigent": "Giedrė Šlekytė",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Ruben Drole"
+    },
+    {
+     "rolle": "Valencienne",
+     "name": "Serafina Starke"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Diana Damrau"
+    },
+    {
+     "rolle": "Camille de Rosillon",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Sylviane",
+     "name": "Thalia Cook-Hansen"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Barbara Grimm"
+    },
+    {
+     "rolle": "Praškowia",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Natalia López Toledano"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Evelyn Tritto"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Martina Balzamo"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Pietro Cono Genova"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Alessio Urzetta"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniele Romano"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Armando Rossi"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniel Kubr"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sina Friedli"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sara Peña"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Roberto Tallarigo"
+    }
+   ]
+  },
+  "la-traviata|2027-01-06": {
+   "zeit": "19:00",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "lustige-witwe|2027-01-07": {
+   "zeit": "19:00",
+   "dirigent": "Giedrė Šlekytė",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Ruben Drole"
+    },
+    {
+     "rolle": "Valencienne",
+     "name": "Serafina Starke"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Diana Damrau"
+    },
+    {
+     "rolle": "Camille de Rosillon",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Sylviane",
+     "name": "Thalia Cook-Hansen"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Barbara Grimm"
+    },
+    {
+     "rolle": "Praškowia",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Natalia López Toledano"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Evelyn Tritto"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Martina Balzamo"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Pietro Cono Genova"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Alessio Urzetta"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniele Romano"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Armando Rossi"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniel Kubr"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sina Friedli"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sara Peña"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Roberto Tallarigo"
+    }
+   ]
+  },
+  "la-traviata|2027-01-09": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "lustige-witwe|2027-01-10": {
+   "zeit": "20:00",
+   "dirigent": "Giedrė Šlekytė",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Ruben Drole"
+    },
+    {
+     "rolle": "Valencienne",
+     "name": "Serafina Starke"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Diana Damrau"
+    },
+    {
+     "rolle": "Camille de Rosillon",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Sylviane",
+     "name": "Thalia Cook-Hansen"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Barbara Grimm"
+    },
+    {
+     "rolle": "Praškowia",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Natalia López Toledano"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Evelyn Tritto"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Martina Balzamo"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Pietro Cono Genova"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Alessio Urzetta"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniele Romano"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Armando Rossi"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniel Kubr"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sina Friedli"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sara Peña"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Roberto Tallarigo"
+    }
+   ]
+  },
+  "la-traviata|2027-01-12": {
+   "zeit": "20:00",
+   "dirigent": "Dmitry Matvienko",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "lustige-witwe|2027-01-13": {
+   "zeit": "19:00",
+   "dirigent": "Giedrė Šlekytė",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Ruben Drole"
+    },
+    {
+     "rolle": "Valencienne",
+     "name": "Serafina Starke"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Diana Damrau"
+    },
+    {
+     "rolle": "Camille de Rosillon",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Tautvydas Slizauskas"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Sylviane",
+     "name": "Thalia Cook-Hansen"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Barbara Grimm"
+    },
+    {
+     "rolle": "Praškowia",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Natalia López Toledano"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Evelyn Tritto"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Martina Balzamo"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Pietro Cono Genova"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Alessio Urzetta"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniele Romano"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Armando Rossi"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Daniel Kubr"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sina Friedli"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Sara Peña"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Roberto Tallarigo"
+    }
+   ]
+  },
+  "la-traviata|2027-01-15": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Soddy",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "la-traviata|2027-01-19": {
+   "zeit": "19:00",
+   "dirigent": "Dmitry Matvienko",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "la-traviata|2027-01-23": {
+   "zeit": "19:00",
+   "dirigent": "Dmitry Matvienko",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Martina Russomanno"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Bekhzod Davronov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Roman Burdenko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Liliana Nikiteanu"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Lazar Parezanin"
+    }
+   ]
+  },
+  "ring-walkuere|2027-01-24": {
+   "zeit": "16:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Andreas Homoki",
+   "besetzung": [
+    {
+     "rolle": "Siegmund",
+     "name": "Eric Cutler"
+    },
+    {
+     "rolle": "Hunding",
+     "name": "Christof Fischesser"
+    },
+    {
+     "rolle": "Wotan",
+     "name": "Michael Volle"
+    },
+    {
+     "rolle": "Sieglinde",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Camilla Nylund"
+    },
+    {
+     "rolle": "Helmwige",
+     "name": "Dorothea Herbert"
+    },
+    {
+     "rolle": "Gerhilde",
+     "name": "Iulia Maria Dan"
+    },
+    {
+     "rolle": "Ortlinde",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Siegrune",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Rossweisse",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Grimgerde",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Schwertleite",
+     "name": "Dora Jana Klarić"
+    }
+   ]
+  },
+  "ring-walkuere|2027-01-31": {
+   "zeit": "14:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Andreas Homoki",
+   "besetzung": [
+    {
+     "rolle": "Siegmund",
+     "name": "Eric Cutler"
+    },
+    {
+     "rolle": "Hunding",
+     "name": "Christof Fischesser"
+    },
+    {
+     "rolle": "Wotan",
+     "name": "Michael Volle"
+    },
+    {
+     "rolle": "Sieglinde",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Camilla Nylund"
+    },
+    {
+     "rolle": "Helmwige",
+     "name": "Dorothea Herbert"
+    },
+    {
+     "rolle": "Gerhilde",
+     "name": "Iulia Maria Dan"
+    },
+    {
+     "rolle": "Ortlinde",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Siegrune",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Rossweisse",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Grimgerde",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Schwertleite",
+     "name": "Dora Jana Klarić"
+    }
+   ]
+  },
+  "ring-walkuere|2027-02-03": {
+   "zeit": "17:30",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Andreas Homoki",
+   "besetzung": [
+    {
+     "rolle": "Siegmund",
+     "name": "Eric Cutler"
+    },
+    {
+     "rolle": "Hunding",
+     "name": "Christof Fischesser"
+    },
+    {
+     "rolle": "Wotan",
+     "name": "Michael Volle"
+    },
+    {
+     "rolle": "Sieglinde",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Camilla Nylund"
+    },
+    {
+     "rolle": "Helmwige",
+     "name": "Dorothea Herbert"
+    },
+    {
+     "rolle": "Gerhilde",
+     "name": "Iulia Maria Dan"
+    },
+    {
+     "rolle": "Ortlinde",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Siegrune",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Rossweisse",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Grimgerde",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Schwertleite",
+     "name": "Dora Jana Klarić"
+    }
+   ]
+  },
+  "ring-walkuere|2027-02-06": {
+   "zeit": "18:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Andreas Homoki",
+   "besetzung": [
+    {
+     "rolle": "Siegmund",
+     "name": "Eric Cutler"
+    },
+    {
+     "rolle": "Hunding",
+     "name": "Christof Fischesser"
+    },
+    {
+     "rolle": "Wotan",
+     "name": "Michael Volle"
+    },
+    {
+     "rolle": "Sieglinde",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Camilla Nylund"
+    },
+    {
+     "rolle": "Helmwige",
+     "name": "Dorothea Herbert"
+    },
+    {
+     "rolle": "Gerhilde",
+     "name": "Iulia Maria Dan"
+    },
+    {
+     "rolle": "Ortlinde",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Cashlin Oostindië"
+    },
+    {
+     "rolle": "Siegrune",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "Rossweisse",
+     "name": "Siena Licht Miller"
+    },
+    {
+     "rolle": "Grimgerde",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Schwertleite",
+     "name": "Dora Jana Klarić"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-02-25": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Aksel Daveyan"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-02-28": {
+   "zeit": "20:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Aksel Daveyan"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-03-03": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Aksel Daveyan"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-03-07": {
+   "zeit": "20:00",
+   "dirigent": "Gianluca Capuano",
+   "regie": "Damiano Michieletto"
+  },
+  "fanciulla-del-west|2027-03-07": {
+   "zeit": "13:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Aksel Daveyan"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-03-10": {
+   "zeit": "19:00",
+   "dirigent": "Gianluca Capuano",
+   "regie": "Damiano Michieletto"
+  },
+  "clemenza-di-tito|2027-03-12": {
+   "zeit": "19:30",
+   "dirigent": "Gianluca Capuano",
+   "regie": "Damiano Michieletto"
+  },
+  "rinaldo|2027-03-14": {
+   "zeit": "18:00",
+   "dirigent": "Philippe Jaroussky",
+   "regie": "Valentina Carrasco Darchez",
+   "besetzung": [
+    {
+     "rolle": "Rinaldo",
+     "name": "Christophe Dumaux"
+    },
+    {
+     "rolle": "Armida",
+     "name": "Jeanine De Bique"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Regula Mühlemann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Nahuel Di Pierro"
+    },
+    {
+     "rolle": "Goffredo",
+     "name": "Paul-Antoine Bénos-Djian"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Paul Figuier"
+    },
+    {
+     "rolle": "Mago",
+     "name": "Key'mon Murrah"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-03-16": {
+   "zeit": "19:00",
+   "dirigent": "Gianluca Capuano",
+   "regie": "Damiano Michieletto"
+  },
+  "clemenza-di-tito|2027-03-18": {
+   "zeit": "19:00",
+   "dirigent": "Gianluca Capuano",
+   "regie": "Damiano Michieletto"
+  },
+  "rinaldo|2027-03-19": {
+   "zeit": "19:00",
+   "dirigent": "Philippe Jaroussky",
+   "regie": "Valentina Carrasco Darchez",
+   "besetzung": [
+    {
+     "rolle": "Rinaldo",
+     "name": "Christophe Dumaux"
+    },
+    {
+     "rolle": "Armida",
+     "name": "Jeanine De Bique"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Regula Mühlemann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Nahuel Di Pierro"
+    },
+    {
+     "rolle": "Goffredo",
+     "name": "Paul-Antoine Bénos-Djian"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Paul Figuier"
+    },
+    {
+     "rolle": "Mago",
+     "name": "Key'mon Murrah"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-03-21": {
+   "zeit": "19:30",
+   "dirigent": "Gianluca Capuano",
+   "regie": "Damiano Michieletto"
+  },
+  "rinaldo|2027-03-23": {
+   "zeit": "19:00",
+   "dirigent": "Philippe Jaroussky",
+   "regie": "Valentina Carrasco Darchez",
+   "besetzung": [
+    {
+     "rolle": "Rinaldo",
+     "name": "Christophe Dumaux"
+    },
+    {
+     "rolle": "Armida",
+     "name": "Jeanine De Bique"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Regula Mühlemann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Nahuel Di Pierro"
+    },
+    {
+     "rolle": "Goffredo",
+     "name": "Paul-Antoine Bénos-Djian"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Paul Figuier"
+    },
+    {
+     "rolle": "Mago",
+     "name": "Key'mon Murrah"
+    }
+   ]
+  },
+  "rinaldo|2027-03-25": {
+   "zeit": "19:00",
+   "dirigent": "Philippe Jaroussky",
+   "regie": "Valentina Carrasco Darchez",
+   "besetzung": [
+    {
+     "rolle": "Rinaldo",
+     "name": "Christophe Dumaux"
+    },
+    {
+     "rolle": "Armida",
+     "name": "Jeanine De Bique"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Regula Mühlemann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Nahuel Di Pierro"
+    },
+    {
+     "rolle": "Goffredo",
+     "name": "Paul-Antoine Bénos-Djian"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Paul Figuier"
+    },
+    {
+     "rolle": "Mago",
+     "name": "Key'mon Murrah"
+    }
+   ]
+  },
+  "rinaldo|2027-03-27": {
+   "zeit": "19:00",
+   "dirigent": "Philippe Jaroussky",
+   "regie": "Valentina Carrasco Darchez",
+   "besetzung": [
+    {
+     "rolle": "Rinaldo",
+     "name": "Christophe Dumaux"
+    },
+    {
+     "rolle": "Armida",
+     "name": "Jeanine De Bique"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Regula Mühlemann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Nahuel Di Pierro"
+    },
+    {
+     "rolle": "Goffredo",
+     "name": "Paul-Antoine Bénos-Djian"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Paul Figuier"
+    },
+    {
+     "rolle": "Mago",
+     "name": "Key'mon Murrah"
+    }
+   ]
+  },
+  "rinaldo|2027-03-29": {
+   "zeit": "19:30",
+   "dirigent": "Philippe Jaroussky",
+   "regie": "Valentina Carrasco Darchez",
+   "besetzung": [
+    {
+     "rolle": "Rinaldo",
+     "name": "Christophe Dumaux"
+    },
+    {
+     "rolle": "Armida",
+     "name": "Jeanine De Bique"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Regula Mühlemann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Nahuel Di Pierro"
+    },
+    {
+     "rolle": "Goffredo",
+     "name": "Paul-Antoine Bénos-Djian"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Paul Figuier"
+    },
+    {
+     "rolle": "Mago",
+     "name": "Key'mon Murrah"
+    }
+   ]
+  },
+  "zauberflote|2027-04-02": {
+   "zeit": "19:00",
+   "dirigent": "Erina Yashima",
+   "regie": "Daniele Finzi Pasca",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alina Wunderlin"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Juana Gargiulo Larrosa"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Elisa Bitschnau"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Jess Gardolin"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Cloé Matter"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Josh Golaszewski"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Ricardo Miguel Serrao Mendes"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-04-04": {
+   "zeit": "19:30",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Martin Muehle"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Aksel Daveyan"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-04-07": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Martin Muehle"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Aksel Daveyan"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "zauberflote|2027-04-08": {
+   "zeit": "19:30",
+   "dirigent": "Erina Yashima",
+   "regie": "Daniele Finzi Pasca",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alina Wunderlin"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Juana Gargiulo Larrosa"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Elisa Bitschnau"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Jess Gardolin"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Cloé Matter"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Josh Golaszewski"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Ricardo Miguel Serrao Mendes"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-04-10": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Martin Muehle"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Aksel Daveyan"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "tosca|2027-04-11": {
+   "zeit": "20:00",
+   "dirigent": "Carlo Rizzi",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Maria Agresta"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Vladyslav Buialskyi"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Un carceriere",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Martin Zysset"
+    }
+   ]
+  },
+  "tosca|2027-04-14": {
+   "zeit": "19:00",
+   "dirigent": "Carlo Rizzi",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Maria Agresta"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Vladyslav Buialskyi"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Un carceriere",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Martin Zysset"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-04-16": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Lydia Steier",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Martin Muehle"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Stephan Rügamer"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Steffan Lloyd Owen"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Marcela Rahal"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Ein Postillion",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "tosca|2027-04-17": {
+   "zeit": "19:00",
+   "dirigent": "Carlo Rizzi",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Maria Agresta"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Vladyslav Buialskyi"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Un carceriere",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Martin Zysset"
+    }
+   ]
+  },
+  "zauberflote|2027-04-18": {
+   "zeit": "13:00",
+   "dirigent": "Erina Yashima",
+   "regie": "Daniele Finzi Pasca",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alina Wunderlin"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Juana Gargiulo Larrosa"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Elisa Bitschnau"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Jess Gardolin"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Cloé Matter"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Josh Golaszewski"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Ricardo Miguel Serrao Mendes"
+    }
+   ]
+  },
+  "zauberflote|2027-04-20": {
+   "zeit": "19:00",
+   "dirigent": "Erina Yashima",
+   "regie": "Daniele Finzi Pasca",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alina Wunderlin"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Juana Gargiulo Larrosa"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Elisa Bitschnau"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Jess Gardolin"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Cloé Matter"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Josh Golaszewski"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Ricardo Miguel Serrao Mendes"
+    }
+   ]
+  },
+  "tosca|2027-04-21": {
+   "zeit": "19:00",
+   "dirigent": "Carlo Rizzi",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Maria Agresta"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Vladyslav Buialskyi"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Un carceriere",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Martin Zysset"
+    }
+   ]
+  },
+  "zauberflote|2027-04-23": {
+   "zeit": "19:00",
+   "dirigent": "Erina Yashima",
+   "regie": "Daniele Finzi Pasca",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Johan Krogius"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Brent Michael Smith"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alina Wunderlin"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hannah McKay"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Juana Gargiulo Larrosa"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Elisa Bitschnau"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Jess Gardolin"
+    },
+    {
+     "rolle": "Akrobatin",
+     "name": "Cloé Matter"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Josh Golaszewski"
+    },
+    {
+     "rolle": "Akrobat",
+     "name": "Ricardo Miguel Serrao Mendes"
+    }
+   ]
+  },
+  "tosca|2027-04-24": {
+   "zeit": "19:00",
+   "dirigent": "Carlo Rizzi",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Maria Agresta"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Vladyslav Buialskyi"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Un carceriere",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Martin Zysset"
+    }
+   ]
+  },
+  "elisir|2027-04-25": {
+   "zeit": "18:00",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "elisir|2027-04-27": {
+   "zeit": "19:00",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "elisir|2027-04-29": {
+   "zeit": "19:30",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "elisir|2027-05-02": {
+   "zeit": "13:00",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-02": {
+   "zeit": "19:30",
+   "dirigent": "Katharina Müllner",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Il Conte di Almaviva",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "La Contessa di Almaviva",
+     "name": "Nadezhda Pavlova"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Erwin Schrott"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Peter Lobert"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Eugenia Parrilla"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Yanick Wyler"
+    },
+    {
+     "rolle": "Continuo Solocello",
+     "name": "Claudius Herrmann"
+    }
+   ]
+  },
+  "elisir|2027-05-06": {
+   "zeit": "20:00",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-06": {
+   "zeit": "13:00",
+   "dirigent": "Katharina Müllner",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Il Conte di Almaviva",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "La Contessa di Almaviva",
+     "name": "Nadezhda Pavlova"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Erwin Schrott"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Peter Lobert"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Eugenia Parrilla"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Yanick Wyler"
+    },
+    {
+     "rolle": "Continuo Solocello",
+     "name": "Claudius Herrmann"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-08": {
+   "zeit": "19:00",
+   "dirigent": "Katharina Müllner",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Il Conte di Almaviva",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "La Contessa di Almaviva",
+     "name": "Nadezhda Pavlova"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Erwin Schrott"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Peter Lobert"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Eugenia Parrilla"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Yanick Wyler"
+    },
+    {
+     "rolle": "Continuo Solocello",
+     "name": "Claudius Herrmann"
+    }
+   ]
+  },
+  "elisir|2027-05-09": {
+   "zeit": "19:30",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "elisir|2027-05-12": {
+   "zeit": "19:30",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "tosca|2027-05-13": {
+   "zeit": "19:00",
+   "dirigent": "Carlo Rizzi",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Yusif Eyvazov"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Gabriele Viviani"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Vladyslav Buialskyi"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Un carceriere",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Martin Zysset"
+    }
+   ]
+  },
+  "elisir|2027-05-14": {
+   "zeit": "19:00",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Katharina Müllner",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Il Conte di Almaviva",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "La Contessa di Almaviva",
+     "name": "Nadezhda Pavlova"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Erwin Schrott"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Peter Lobert"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Eugenia Parrilla"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Yanick Wyler"
+    },
+    {
+     "rolle": "Continuo Solocello",
+     "name": "Claudius Herrmann"
+    }
+   ]
+  },
+  "elisir|2027-05-17": {
+   "zeit": "14:00",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "tosca|2027-05-17": {
+   "zeit": "20:00",
+   "dirigent": "Carlo Rizzi",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Yusif Eyvazov"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Gabriele Viviani"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Vladyslav Buialskyi"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Un carceriere",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Martin Zysset"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-19": {
+   "zeit": "19:00",
+   "dirigent": "Katharina Müllner",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Il Conte di Almaviva",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "La Contessa di Almaviva",
+     "name": "Nadezhda Pavlova"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Erwin Schrott"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Kathrin Zukowski"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Karima El Demerdasch"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Irène Friedli"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Peter Lobert"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Andrew Owens"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Martin Zysset"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Eugenia Parrilla"
+    },
+    {
+     "rolle": "Tango Tanzpaar",
+     "name": "Yanick Wyler"
+    },
+    {
+     "rolle": "Continuo Solocello",
+     "name": "Claudius Herrmann"
+    }
+   ]
+  },
+  "elisir|2027-05-21": {
+   "zeit": "19:00",
+   "dirigent": "Michele Spotti",
+   "regie": "Julia Lwowski",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Slávka Zámečníková"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Andrew Moore"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Mariam Suleiman"
+    }
+   ]
+  },
+  "don-pasquale|2027-05-23": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Don Pasquale",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Dr. Malatesta",
+     "name": "Florian Sempey"
+    },
+    {
+     "rolle": "Ernesto",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Norina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Sergio",
+     "name": "Christoph Uhlemann"
+    },
+    {
+     "rolle": "Ugo",
+     "name": "David Földszin"
+    },
+    {
+     "rolle": "Clara",
+     "name": "Ursula Deuker"
+    },
+    {
+     "rolle": "Carlotto",
+     "name": "Theodore McAlindon"
+    }
+   ]
+  },
+  "don-pasquale|2027-05-27": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Don Pasquale",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Dr. Malatesta",
+     "name": "Florian Sempey"
+    },
+    {
+     "rolle": "Ernesto",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Norina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Sergio",
+     "name": "Christoph Uhlemann"
+    },
+    {
+     "rolle": "Ugo",
+     "name": "David Földszin"
+    },
+    {
+     "rolle": "Clara",
+     "name": "Ursula Deuker"
+    },
+    {
+     "rolle": "Carlotto",
+     "name": "Theodore McAlindon"
+    }
+   ]
+  },
+  "don-pasquale|2027-05-30": {
+   "zeit": "19:30",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Don Pasquale",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Dr. Malatesta",
+     "name": "Florian Sempey"
+    },
+    {
+     "rolle": "Ernesto",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Norina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Sergio",
+     "name": "Christoph Uhlemann"
+    },
+    {
+     "rolle": "Ugo",
+     "name": "David Földszin"
+    },
+    {
+     "rolle": "Clara",
+     "name": "Ursula Deuker"
+    },
+    {
+     "rolle": "Carlotto",
+     "name": "Theodore McAlindon"
+    }
+   ]
+  },
+  "don-pasquale|2027-06-04": {
+   "zeit": "18:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Don Pasquale",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Dr. Malatesta",
+     "name": "Florian Sempey"
+    },
+    {
+     "rolle": "Ernesto",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Norina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Sergio",
+     "name": "Christoph Uhlemann"
+    },
+    {
+     "rolle": "Ugo",
+     "name": "David Földszin"
+    },
+    {
+     "rolle": "Clara",
+     "name": "Ursula Deuker"
+    },
+    {
+     "rolle": "Carlotto",
+     "name": "Theodore McAlindon"
+    }
+   ]
+  },
+  "don-pasquale|2027-06-06": {
+   "zeit": "20:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Don Pasquale",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Dr. Malatesta",
+     "name": "Florian Sempey"
+    },
+    {
+     "rolle": "Ernesto",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Norina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Sergio",
+     "name": "Christoph Uhlemann"
+    },
+    {
+     "rolle": "Ugo",
+     "name": "David Földszin"
+    },
+    {
+     "rolle": "Clara",
+     "name": "Ursula Deuker"
+    },
+    {
+     "rolle": "Carlotto",
+     "name": "Theodore McAlindon"
+    }
+   ]
+  },
+  "don-pasquale|2027-06-11": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Christof Loy",
+   "besetzung": [
+    {
+     "rolle": "Don Pasquale",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Dr. Malatesta",
+     "name": "Florian Sempey"
+    },
+    {
+     "rolle": "Ernesto",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Norina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Sergio",
+     "name": "Christoph Uhlemann"
+    },
+    {
+     "rolle": "Ugo",
+     "name": "David Földszin"
+    },
+    {
+     "rolle": "Clara",
+     "name": "Ursula Deuker"
+    },
+    {
+     "rolle": "Carlotto",
+     "name": "Theodore McAlindon"
+    }
+   ]
+  },
+  "samson-dalila|2027-06-13": {
+   "zeit": "18:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "la-boheme|2027-06-16": {
+   "zeit": "19:00",
+   "dirigent": "Andrés Oroczo-Estrada",
+   "regie": "Ole Anders Tandberg",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Long Long"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Mihai Damian"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Carolina López Moreno"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Elena Villalón"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Ruben Drole"
+    }
+   ]
+  },
+  "samson-dalila|2027-06-17": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "la-boheme|2027-06-18": {
+   "zeit": "19:00",
+   "dirigent": "Andrés Oroczo-Estrada",
+   "regie": "Ole Anders Tandberg",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Long Long"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Mihai Damian"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Carolina López Moreno"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Elena Villalón"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Ruben Drole"
+    }
+   ]
+  },
+  "samson-dalila|2027-06-20": {
+   "zeit": "14:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "la-boheme|2027-06-23": {
+   "zeit": "19:00",
+   "dirigent": "Andrés Oroczo-Estrada",
+   "regie": "Ole Anders Tandberg",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Long Long"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Mihai Damian"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Carolina López Moreno"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Elena Villalón"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Ruben Drole"
+    }
+   ]
+  },
+  "samson-dalila|2027-06-24": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "samson-dalila|2027-06-27": {
+   "zeit": "20:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "samson-dalila|2027-06-30": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "don-carlos|2027-07-01": {
+   "zeit": "19:00",
+   "dirigent": "Petr Popelka",
+   "regie": "Sven-Eric Bechtolf",
+   "besetzung": [
+    {
+     "rolle": "Elisabetta di Valois",
+     "name": "Lise Davidsen"
+    },
+    {
+     "rolle": "Filippo II",
+     "name": "Alexander Köpeczi"
+    },
+    {
+     "rolle": "Don Carlo",
+     "name": "Stephen Costello"
+    },
+    {
+     "rolle": "Rodrigo, marchese di Posa",
+     "name": "Amartuvshin Enkhbat"
+    },
+    {
+     "rolle": "La principessa d'Eboli",
+     "name": "Marina Prudenskaya"
+    },
+    {
+     "rolle": "Il grande inquisitore",
+     "name": "Liang Li"
+    },
+    {
+     "rolle": "Tebaldo",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Voce dal cielo",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Il conte di Lerma",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Bowen Ding"
+    }
+   ]
+  },
+  "samson-dalila|2027-07-02": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "la-boheme|2027-07-04": {
+   "zeit": "14:00",
+   "dirigent": "Andrés Oroczo-Estrada",
+   "regie": "Ole Anders Tandberg",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Mihai Damian"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Anna Netrebko"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Elena Villalón"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Ruben Drole"
+    }
+   ]
+  },
+  "don-carlos|2027-07-06": {
+   "zeit": "19:00",
+   "dirigent": "Petr Popelka",
+   "regie": "Sven-Eric Bechtolf",
+   "besetzung": [
+    {
+     "rolle": "Filippo II",
+     "name": "Alexander Köpeczi"
+    },
+    {
+     "rolle": "Don Carlo",
+     "name": "Stephen Costello"
+    },
+    {
+     "rolle": "Rodrigo, marchese di Posa",
+     "name": "Amartuvshin Enkhbat"
+    },
+    {
+     "rolle": "La principessa d'Eboli",
+     "name": "Marina Prudenskaya"
+    },
+    {
+     "rolle": "Il grande inquisitore",
+     "name": "Liang Li"
+    },
+    {
+     "rolle": "Tebaldo",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Voce dal cielo",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Il conte di Lerma",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Elisabetta di Valois",
+     "name": "Lise Davidsen"
+    }
+   ]
+  },
+  "la-boheme|2027-07-07": {
+   "zeit": "19:00",
+   "dirigent": "Andrés Oroczo-Estrada",
+   "regie": "Ole Anders Tandberg",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Mihai Damian"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Anna Netrebko"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Elena Villalón"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Ruben Drole"
+    }
+   ]
+  },
+  "don-carlos|2027-07-08": {
+   "zeit": "19:00",
+   "dirigent": "Petr Popelka",
+   "regie": "Sven-Eric Bechtolf",
+   "besetzung": [
+    {
+     "rolle": "Filippo II",
+     "name": "Alexander Köpeczi"
+    },
+    {
+     "rolle": "Don Carlo",
+     "name": "Stephen Costello"
+    },
+    {
+     "rolle": "Rodrigo, marchese di Posa",
+     "name": "Amartuvshin Enkhbat"
+    },
+    {
+     "rolle": "La principessa d'Eboli",
+     "name": "Marina Prudenskaya"
+    },
+    {
+     "rolle": "Il grande inquisitore",
+     "name": "Liang Li"
+    },
+    {
+     "rolle": "Tebaldo",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Voce dal cielo",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Il conte di Lerma",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Elisabetta di Valois",
+     "name": "Lise Davidsen"
+    }
+   ]
+  },
+  "samson-dalila|2027-07-09": {
+   "zeit": "19:00",
+   "dirigent": "Gianandrea Noseda",
+   "regie": "Evgeny Titov",
+   "besetzung": [
+    {
+     "rolle": "Dalila",
+     "name": "Rihab Chaieb"
+    },
+    {
+     "rolle": "Samson",
+     "name": "Stanislas de Barbeyrac"
+    },
+    {
+     "rolle": "Oberpriester des Dagon",
+     "name": "Łukasz Goliński"
+    },
+    {
+     "rolle": "Abimelech",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Bote der Philister",
+     "name": "Rafael Rojas"
+    },
+    {
+     "rolle": "Ein alter Hebräer",
+     "name": "Vitalij Kowaljow"
+    }
+   ]
+  },
+  "la-boheme|2027-07-10": {
+   "zeit": "19:30",
+   "dirigent": "Andrés Oroczo-Estrada",
+   "regie": "Ole Anders Tandberg",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Mihai Damian"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Anna Netrebko"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Elena Villalón"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Valeriy Murga"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Ruben Drole"
+    }
+   ]
+  },
+  "don-carlos|2027-07-11": {
+   "zeit": "18:00",
+   "dirigent": "Petr Popelka",
+   "regie": "Sven-Eric Bechtolf",
+   "besetzung": [
+    {
+     "rolle": "Filippo II",
+     "name": "Alexander Köpeczi"
+    },
+    {
+     "rolle": "Don Carlo",
+     "name": "Stephen Costello"
+    },
+    {
+     "rolle": "Rodrigo, marchese di Posa",
+     "name": "Amartuvshin Enkhbat"
+    },
+    {
+     "rolle": "La principessa d'Eboli",
+     "name": "Marina Prudenskaya"
+    },
+    {
+     "rolle": "Il grande inquisitore",
+     "name": "Liang Li"
+    },
+    {
+     "rolle": "Tebaldo",
+     "name": "Natália Tuznik"
+    },
+    {
+     "rolle": "Voce dal cielo",
+     "name": "Mariam Suleiman"
+    },
+    {
+     "rolle": "Il conte di Lerma",
+     "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Guram Margvelashvili"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Evan Gray"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Lazar Parezanin"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Theodore McAlindon"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Mikayel Sargsyan"
+    },
+    {
+     "rolle": "Deputati fiamminghi",
+     "name": "Bowen Ding"
+    },
+    {
+     "rolle": "Elisabetta di Valois",
+     "name": "Lise Davidsen"
+    }
+   ]
+  }
+ }
+}

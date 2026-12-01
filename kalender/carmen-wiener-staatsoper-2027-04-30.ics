@@ -14,8 +14,12 @@ GEO:48.2029;16.369
 X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=70;X-APPLE-REFERENCEFR
  AME=1;X-TITLE="Wiener Staatsoper, Wien, Österreich":geo:48.2029,16.369
 URL:https://www.wiener-staatsoper.at/kalender/detail/carmen/#dates
-DESCRIPTION:Georges Bizet: Carmen\nTermine und Karten: https://www.wiener-s
- taatsoper.at/kalender/detail/carmen/#dates\nDie Uhrzeit steht auf der Seit
- e des Hauses.\nAus OpernLog – maßgeblich ist die Seite des Hauses.
+DESCRIPTION:Georges Bizet: Carmen\nMusikalische Leitung: Bertrand de Billy\
+ nRegie: Calixto Bieito\nCarmen: Clémentine Margaine\nDon José: Charles C
+ astronovo\nEscamillo\, Toreador: Christian Van Horn\nMicaëla: Florina Ili
+ e\nBesetzung laut Haus\, Änderungen vorbehalten.\nTermine und Karten: htt
+ ps://www.wiener-staatsoper.at/kalender/detail/carmen/#dates\nDie Uhrzeit s
+ teht auf der Seite des Hauses.\nAus OpernLog – maßgeblich ist die Seite
+  des Hauses.
 END:VEVENT
 END:VCALENDAR

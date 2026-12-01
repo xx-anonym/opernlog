@@ -3,7 +3,7 @@
 //
 //   node tests/werkzeug/besetzung-lesen.mjs [haus-id …] [--trocken]
 //
-// Zwei Häuser, zwei Wege:
+// Je Haus ein eigener Weg:
 //
 // Oper Leipzig: Ihre Website holt den Spielplan aus einer
 // eigenen Schnittstelle (/de/api/events/?page=N), und dort steht zu jeder
@@ -65,6 +65,26 @@
 // ("Corby Welch / Heiko Börner (6.11., 21.11.)"). Daraus ergibt sich die
 // Besetzung je Abend. Stehen Namen mit Schrägstrich ohne solche Angabe da,
 // ist offen, wer an welchem Abend singt – die Rolle bleibt dann weg.
+//
+// Wiener Staatsoper (seit 1.12.2026): Der Opernkalender hat je Monat eine
+// Seite (/kalender/oper/2027/maerz/); jede Vorstellung verlinkt ihre eigene
+// Seite (/kalender/detail/<stück>/<datum>/) mit "Besetzung am …": Rollen
+// (swiper-role-type-K) und Leitung (-L), genau für diesen Abend.
+//
+// Opernhaus Zürich (seit 1.12.2026): Die Stückseite trägt je Vorstellung
+// einen schema.org-Eintrag (Event mit startDate und performer) mit allen
+// Mitwirkenden dieses Abends, auch wechselndem Dirigat. Welche Einträge
+// Rollen sind, sagt die Besetzungsliste der Seite.
+//
+// Oper Köln (seit 1.12.2026): Die Stückseite hat je Termin einen verborgenen
+// Block mit Datum (<time datetime>) und Besetzung samt Dirigat; die
+// Inszenierung steht einmal unter "Mitwirkende". Namen mit Schrägstrich sind
+// für den Abend noch offen und bleiben weg, wie bei Frankfurt.
+//
+// Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
+// (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
+// wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
+// entsteht erst im Browser.
 //
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
@@ -764,6 +784,216 @@ async function mainzLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Wiener Staatsoper ───────────────────────────────────────────────────
+
+const WSO = 'https://www.wiener-staatsoper.at';
+const WSO_MONATE = { ...MONATE_LANG, maerz: '03' };
+
+/** Die Monatsseiten des Opernkalenders, die der Kalender selbst verlinkt, nach Monat sortiert. */
+export function wienMonate(html) {
+    const pfade = [...String(html ?? '').matchAll(/href="(\/kalender\/oper\/(\d{4})\/([a-z]+)\/)"/g)]
+        .filter(([, , , monat]) => WSO_MONATE[monat])
+        .map(([, pfad, jahr, monat]) => ({ pfad, monat: `${jahr}-${WSO_MONATE[monat]}` }));
+    return [...new Map(pfade.map(p => [p.pfad, p])).values()].sort((a, b) => a.monat.localeCompare(b.monat));
+}
+
+/** Die Opernabende einer Monatsseite: Datum, Seite des Termins, Titel, Komponist. */
+export function wienKalender(html) {
+    return String(html ?? '').split('class="event-list-item').slice(1)
+        .filter(teil => /^[^"]*\bopera\b/.test(teil))
+        .map(teil => {
+            const link = teil.match(/\/kalender\/detail\/([^/"]+)\/(\d{4}-\d{2}-\d{2})\//);
+            if (!link) return null;
+            return {
+                datum: link[2],
+                pfad: link[0],
+                titel: reinerText(teil.match(/class="event-title">([\s\S]*?)<\/h2>/)?.[1]),
+                komponist: reinerText(teil.match(/class="event-lead[^"]*">([\s\S]*?)<\/span>/)?.[1]),
+            };
+        })
+        .filter(Boolean);
+}
+
+/**
+ * Ein Termin aus seiner Seite: "Besetzung am …" (#cast) mit zwei Gruppen,
+ * swiper-role-type-K für die Rollen und -L für die Leitung. Namen stehen als
+ * Link oder, ohne eigene Seite, als <span>.
+ */
+export function wienAbend(html) {
+    const seite = String(html ?? '');
+    const start = seite.indexOf('id="cast"');
+    if (start < 0) return null;
+    const ende = seite.indexOf('scroll-section', start + 30);
+    const cast = seite.slice(start, ende < 0 ? undefined : ende);
+    const zeilen = [...cast.matchAll(/class="d-flex justify-content-between">\s*<p>([\s\S]*?)<\/p>\s*<div class="d-flex flex-column text-end">([\s\S]*?)<\/div>\s*<\/div>/g)]
+        .map(z => {
+            const vorher = cast.slice(0, z.index);
+            const art = [...vorher.matchAll(/swiper-role-type-([A-Z]+)/g)].pop()?.[1];
+            const namen = [...z[2].matchAll(/<(?:a|span)\b[^>]*>([\s\S]*?)<\/(?:a|span)>/g)].map(m => reinerText(m[1])).filter(Boolean);
+            return { art, rolle: reinerText(z[1]), namen };
+        });
+    const leitung = (muster) => zeilen.filter(z => z.art === 'L' && muster.test(z.rolle)).flatMap(z => z.namen);
+    const besetzung = zeilen
+        .filter(z => z.art === 'K' && z.rolle && !GRUPPE.test(z.rolle))
+        .flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
+    const abend = {};
+    const zeit = seite.match(/class="production-time">\s*(\d{1,2}:\d{2})/)?.[1];
+    if (zeit) abend.zeit = zeit.padStart(5, '0');
+    const dirigent = leitung(/^musikalische leitung$|^dirigat$/i);
+    // Auch "Inszenierung und Bühne" (La Bohème, Zeffirelli).
+    const regie = leitung(/^(inszenierung|regie)\b/i);
+    if (dirigent.length) abend.dirigent = dirigent.join(', ');
+    if (regie.length) abend.regie = regie.join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    return abend.dirigent || abend.regie || abend.besetzung ? abend : null;
+}
+
+async function wienLesen() {
+    const holen = async (pfad) => {
+        const r = await fetch(WSO + pfad, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) throw new Error(`${WSO}${pfad}: HTTP ${r.status}`);
+        return r.text();
+    };
+    const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Vienna' }).format(new Date());
+    const verzeichnis = werkVerzeichnis();
+    const erste = await holen('/kalender/oper/');
+    let seiten = 1;
+    const termine = new Map();
+    const aufnehmen = (html) => {
+        for (const k of wienKalender(html)) {
+            if (k.datum < heute) continue;
+            const werk = verzeichnis.get(titelSchluessel(k.titel));
+            if (!werk) continue;
+            // Nur der Anfang des Nachnamens, wie bei Leipzig.
+            const nachname = titelSchluessel(String(werk.composer || '').split(/\s+/).pop()).slice(0, 5);
+            if (k.komponist && nachname && !titelSchluessel(k.komponist).includes(nachname)) continue;
+            termine.set(`${werk.id}|${k.datum}`, k.pfad);
+        }
+    };
+    aufnehmen(erste);
+    const diesMonat = heute.slice(0, 7);
+    for (const { pfad, monat } of wienMonate(erste)) {
+        if (monat <= diesMonat) continue;   // der laufende Monat ist die erste Seite
+        await pause(1500);
+        try { aufnehmen(await holen(pfad)); seiten++; } catch (e) { console.warn(e.message); }
+    }
+    const abende = {};
+    for (const [schluessel, pfad] of termine) {
+        await pause(1500);
+        try {
+            const abend = wienAbend(await holen(pfad));
+            seiten++;
+            if (abend) abende[schluessel] = abend;
+        } catch (e) { console.warn(e.message); }
+    }
+    return { abende, seiten };
+}
+
+// ── Opernhaus Zürich ────────────────────────────────────────────────────
+
+/**
+ * Die Abende einer Stückseite aus ihren schema.org-Einträgen: je Vorstellung
+ * ein "Event" mit startDate und performer (Name, description = Rolle oder
+ * Aufgabe) – für genau diesen Abend, mit wechselndem Dirigat. Welche
+ * Aufgaben Rollen sind, sagt die Besetzungsliste der Seite (bio-legend); das
+ * Leitungsteam (Bühnenbild, Licht, Dramaturgie …) bleibt so draußen.
+ */
+export function zuerichAbende(html) {
+    const seite = String(html ?? '');
+    const rollen = new Set([...seite.matchAll(/<span class="function">([\s\S]*?)<\/span>/g)].map(m => reinerText(m[1])));
+    const abende = new Map();
+    for (const [, json] of seite.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        let e;
+        try { e = JSON.parse(json); } catch { continue; }
+        if (e?.['@type'] !== 'Event') continue;
+        const m = String(e.startDate || '').match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+        if (!m || abende.has(m[1])) continue;
+        // Im JSON stehen manche Zeichen noch als HTML ("Key&#039;mon Murrah").
+        const mit = (e.performer || []).map(p => ({ aufgabe: reinerText(p.description), name: reinerText(p.name) })).filter(p => p.name);
+        const team = (muster) => mit.filter(p => muster.test(p.aufgabe)).map(p => p.name);
+        const besetzung = mit.filter(p => rollen.has(p.aufgabe) && !GRUPPE.test(p.aufgabe)).map(p => ({ rolle: p.aufgabe, name: p.name }));
+        const abend = { zeit: m[2] };
+        const dirigent = team(/^musikalische leitung$/i);
+        const regie = team(/^(inszenierung|regie)\b/i);
+        if (dirigent.length) abend.dirigent = dirigent.join(', ');
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        if (abend.dirigent || abend.regie || abend.besetzung) abende.set(m[1], abend);
+    }
+    return [...abende].map(([datum, abend]) => ({ datum, abend }));
+}
+
+/** Die Stückseiten, auf die der Spielplan der App schon verlinkt – wie bei der Semperoper. */
+async function zuerichLesen() {
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'opernhaus-zuerich' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of zuerichAbende(await r.text())) abende[`${werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
+// ── Oper Köln ───────────────────────────────────────────────────────────
+
+/** Rollen und Namen aus einer Liste bko-role-grouped-roles (h3 oder h4 je Rolle). */
+function koelnRollen(html) {
+    return [...String(html ?? '').matchAll(/<h[34] class="bko-role-grouped-roles__title">([\s\S]*?)<\/h[34]>\s*<ul class="bko-role-grouped-roles__persons[^"]*"[^>]*>([\s\S]*?)<\/ul>/g)]
+        .map(([, rolle, liste]) => ({
+            rolle: reinerText(rolle),
+            namen: [...liste.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => reinerText(m[1]).replace(/\s*\/$/, '').trim()).filter(Boolean),
+            // Namen mit Schrägstrich dazwischen: noch offen, wer an diesem Abend singt.
+            offen: /<span aria-hidden="true">\s*\/\s*<\/span>/.test(liste),
+        }));
+}
+
+/**
+ * Die Abende einer Stückseite: je Termin ein verborgener Block
+ * (s-js-production-label) mit <time datetime="2027-05-02CEST18:00"> und der
+ * Besetzung dieses Abends, darin auch die Musikalische Leitung. Die
+ * Inszenierung steht einmal für die Produktion unter "Mitwirkende".
+ * Steht eine Rolle mit Schrägstrich da ("Malcolm: Wesley Harrison / Geonmuk
+ * Lim"), ist sie für diesen Abend noch offen und bleibt weg.
+ */
+export function koelnAbende(html) {
+    const seite = String(html ?? '');
+    const [kopf, ...termine] = seite.split('<div class="s-js-production-label">');
+    const regie = koelnRollen(kopf.split('mitwirkende</h2>')[1] || '')
+        // Auch "Inszenierung, Bühne und Kostüme" (Hoffmanns Erzählungen).
+        .filter(r => /^(inszenierung|regie)\b/i.test(r.rolle)).flatMap(r => r.namen);
+    const abende = new Map();
+    for (const teil of termine) {
+        const m = teil.match(/datetime="(\d{4}-\d{2}-\d{2})[A-Z]*(\d{2}:\d{2})/);
+        if (!m || abende.has(m[1])) continue;
+        const rollen = koelnRollen(teil.split('s-js-cast')[1] || '').filter(r => !r.offen && r.namen.length);
+        const dirigent = rollen.filter(r => /^musikalische leitung$/i.test(r.rolle)).flatMap(r => r.namen);
+        const besetzung = rollen
+            .filter(r => !/^musikalische leitung$|^(inszenierung|regie)\b/i.test(r.rolle) && !GRUPPE.test(r.rolle))
+            .flatMap(r => r.namen.map(name => ({ rolle: r.rolle, name })));
+        const abend = { zeit: m[2] };
+        if (dirigent.length) abend.dirigent = dirigent.join(', ');
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        if (abend.dirigent || besetzung.length) abende.set(m[1], abend);
+    }
+    return [...abende].map(([datum, abend]) => ({ datum, abend }));
+}
+
+/** Die Stückseiten, auf die der Spielplan der App schon verlinkt – wie bei der Semperoper. */
+async function koelnLesen() {
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'oper-koeln' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of koelnAbende(await r.text())) abende[`${werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -773,6 +1003,9 @@ export const LESER = {
     'oper-frankfurt': { lesen: frankfurtLesen, quelle: 'https://oper-frankfurt.de/de/spielplan/' },
     'staatstheater-mainz': { lesen: mainzLesen, quelle: 'https://www.staatstheater-mainz.com/premieren-26-27' },
     'hamburgische-staatsoper': { lesen: hamburgLesen, quelle: 'https://www.die-hamburgische-staatsoper.de/de/kalender/oper' },
+    'wiener-staatsoper': { lesen: wienLesen, quelle: 'https://www.wiener-staatsoper.at/kalender/oper/' },
+    'opernhaus-zuerich': { lesen: zuerichLesen, quelle: 'https://www.opernhaus.ch/spielplan/kalendarium/' },
+    'oper-koeln': { lesen: koelnLesen, quelle: 'https://www.oper.koeln/spielplan' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
