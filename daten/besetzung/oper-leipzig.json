@@ -1,6 +1,6 @@
 {
  "haus": "oper-leipzig",
- "stand": "2026-11-30",
+ "stand": "2026-12-01",
  "quelle": "https://www.oper-leipzig.de/de/programm",
  "abende": {
   "eugen-onegin|2026-11-28": {
@@ -691,6 +691,100 @@
     {
      "rolle": "Vorsänger",
      "name": "Ruben Olivares"
+    }
+   ]
+  },
+  "fledermaus|2026-12-30": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Engeli",
+   "regie": "Peter Lund",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Jeffery Krueger"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Friederike Meinke"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Marie-Luise Dreßen"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stanisław Napierała"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Andreas Rainer"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Mirjam Neururer"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Halldóra Ósk Helgadóttir"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Thomas Pigor"
+    }
+   ]
+  },
+  "fledermaus|2026-12-31": {
+   "zeit": "18:00",
+   "dirigent": "Tobias Engeli",
+   "regie": "Peter Lund",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Jeffery Krueger"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Friederike Meinke"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Marie-Luise Dreßen"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stanisław Napierała"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Andreas Rainer"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Mirjam Neururer"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Halldóra Ósk Helgadóttir"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Thomas Pigor"
     }
    ]
   },
@@ -2121,11 +2215,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
@@ -3569,11 +3663,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
@@ -3807,11 +3901,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {

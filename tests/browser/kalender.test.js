@@ -61,6 +61,25 @@ async function werkseite({ userAgent, installiert = false } = {}) {
     return { ctx, p, fehler };
 }
 
+/**
+ * Den Kalender-Knopf antippen, bis das Fenster offen ist. Auf GitHub ging ein
+ * Klick einmal ins Leere (1.12.2026, "Abbrechen schließt ohne Datei"): die
+ * Werkseite zeichnet sich nach dem Laden des Katalogs aus der Datenbank neu,
+ * und ein Klick genau dazwischen trifft den alten Knopf. Gewartet wird auf
+ * das Fenster selbst, nicht eine feste Zeit.
+ */
+async function wahlOeffnen(p, knopf = p.locator('#operaTermine .spielplan-zeile__kalender').first()) {
+    for (let versuch = 1; ; versuch++) {
+        await knopf.click();
+        try {
+            await p.waitForSelector('.kalender-wahl', { timeout: 3000 });
+            return;
+        } catch (e) {
+            if (versuch >= 3) throw e;
+        }
+    }
+}
+
 test('der Kalender steht neben dem Haus, nicht im Link', { skip: fehltPlaywright }, async () => {
     const { ctx, p } = await werkseite();
     try {
@@ -73,7 +92,7 @@ test('wählen, herunterladen: die Datei hat Ort, Uhrzeit und Link', { skip: fehl
     const { ctx, p, fehler } = await werkseite();
     try {
         const vorher = ctx.pages().length;
-        await p.click('#operaTermine .spielplan-zeile__kalender');
+        await wahlOeffnen(p);
         const tage = p.locator('.kalender-wahl .kalender-wahl__tag');
         await tage.first().waitFor();
         // Nur Kommendes; bekannte Zeit oder "Uhrzeit offen"
@@ -100,7 +119,7 @@ test('wählen, herunterladen: die Datei hat Ort, Uhrzeit und Link', { skip: fehl
 test('ohne Uhrzeit wird es ein ganztägiger Eintrag', { skip: fehltPlaywright }, async () => {
     const { ctx, p } = await werkseite();
     try {
-        await p.click('#operaTermine .spielplan-zeile__kalender');
+        await wahlOeffnen(p);
         const [download] = await Promise.all([p.waitForEvent('download'), p.locator('.kalender-wahl__tag').nth(1).click()]);
         const ics = fs.readFileSync(await download.path(), 'utf8');
         assert.match(ics, new RegExp(`DTSTART;VALUE=DATE:${iso(9).replace(/-/g, '')}`));
@@ -112,7 +131,7 @@ test('Abbrechen schließt ohne Datei', { skip: fehltPlaywright }, async () => {
     try {
         let geladen = false;
         p.on('download', () => { geladen = true; });
-        await p.click('#operaTermine .spielplan-zeile__kalender');
+        await wahlOeffnen(p);
         await p.click('#kalenderWahlAbbrechen');
         await p.waitForTimeout(300);
         assert.equal(await p.locator('.kalender-wahl').count(), 0);
@@ -127,7 +146,7 @@ test('auf dem iPhone öffnet sich die Datei vom Server in einem eigenen Fenster'
     try {
         let geladen = false;
         p.on('download', () => { geladen = true; });
-        await p.click('#operaTermine .spielplan-zeile__kalender');
+        await wahlOeffnen(p);
         await p.locator('.kalender-wahl__tag').first().click();
         await p.waitForTimeout(300);
         const geoeffnet = await p.evaluate(() => window.__geoeffnet);
@@ -144,7 +163,7 @@ test('in der installierten iPhone-App öffnet sich kein eigenes Fenster', { skip
     try {
         let geladen = false;
         p.on('download', () => { geladen = true; });
-        await p.click('#operaTermine .spielplan-zeile__kalender');
+        await wahlOeffnen(p);
         await p.locator('.kalender-wahl__tag').first().click();
         await p.waitForTimeout(500);
         assert.deepEqual(await p.evaluate(() => window.__geoeffnet), []);
@@ -174,7 +193,7 @@ test('die Datei, die das iPhone öffnet, liegt mit echtem Spielplan auch bereit'
         const knopf = p.locator('#operaTermine .spielplan-zeile__kalender').first();
         const haus = await knopf.getAttribute('data-haus');
         const eintrag = spielplan.find(e => e.werk === werk && e.haus === haus);
-        await knopf.click();
+        await wahlOeffnen(p, knopf);
         await p.locator('.kalender-wahl__tag').first().click();
         await p.waitForTimeout(300);
         const [[adresse]] = await p.evaluate(() => window.__geoeffnet);

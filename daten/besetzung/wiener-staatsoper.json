@@ -556,6 +556,147 @@
     }
    ]
   },
+  "fledermaus|2026-12-31": {
+   "zeit": "18:00",
+   "dirigent": "Franz Welser-Möst",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Julia Kleiter"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Patricia Nolz"
+    },
+    {
+     "rolle": "Alfred, ein Tenor",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Adrian Eröd"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Thomas Ebenstein"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nikola Hillebrand"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Olga Surikova"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Michael Niavarani"
+    }
+   ]
+  },
+  "fledermaus|2027-01-01": {
+   "zeit": "19:00",
+   "dirigent": "Franz Welser-Möst",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Julia Kleiter"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Patricia Nolz"
+    },
+    {
+     "rolle": "Alfred, ein Tenor",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Adrian Eröd"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Thomas Ebenstein"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nikola Hillebrand"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Olga Surikova"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Michael Niavarani"
+    }
+   ]
+  },
+  "fledermaus|2027-01-03": {
+   "zeit": "19:00",
+   "dirigent": "Franz Welser-Möst",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Julia Kleiter"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Patricia Nolz"
+    },
+    {
+     "rolle": "Alfred, ein Tenor",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Adrian Eröd"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Thomas Ebenstein"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nikola Hillebrand"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Olga Surikova"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Michael Niavarani"
+    }
+   ]
+  },
   "werther|2027-01-04": {
    "zeit": "19:00",
    "dirigent": "Marco Armiliato",
@@ -588,6 +729,53 @@
     {
      "rolle": "Johann",
      "name": "Hogeun Kim"
+    }
+   ]
+  },
+  "fledermaus|2027-01-06": {
+   "zeit": "19:00",
+   "dirigent": "Patrick Lange",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Julia Kleiter"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Patricia Nolz"
+    },
+    {
+     "rolle": "Alfred, ein Tenor",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Adrian Eröd"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Thomas Ebenstein"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nikola Hillebrand"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Olga Surikova"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Michael Niavarani"
     }
    ]
   },
