@@ -126,6 +126,17 @@ export function werkVerzeichnis(werke = operas, andere = ANDERE_TITEL) {
     return v;
 }
 
+/**
+ * Die ersten Buchstaben des Nachnamens eines Komponisten, für den Abgleich
+ * mit dem, was das Haus nennt ("Tschaikowski" wie "Tschaikowsky"). Zusätze
+ * wie "II" oder "(Sohn)" zählen nicht: "Johann Strauss II" ist "strau" –
+ * vorher war es "ii", und die Fledermaus fiel überall heraus (1.12.2026).
+ */
+export function nachnameAnfang(komponist) {
+    const teile = String(komponist ?? '').split(/\s+/).filter(t => t && !/^(\(.*\)|[ivx]+\.?|jr\.?|sr\.?|d\.\s*[aä]\.?|sohn|vater)$/i.test(t));
+    return titelSchluessel(teile.pop() || '').slice(0, 5);
+}
+
 const personName = (p) => [p.first_name, p.last_name].map(x => String(x ?? '').trim()).filter(Boolean).join(' ');
 /** Einzelne Menschen; Chor, Orchester und Komparserie stehen ohne Vornamen da. */
 const einzelne = (personen) => (personen || []).filter(p => String(p.first_name ?? '').trim()).map(personName).filter(Boolean);
@@ -137,7 +148,7 @@ export function leipzigAbend(e, verzeichnis) {
     // Derselbe Titel kann ein Ballett oder ein Schauspiel sein: der Komponist
     // muss stimmen, wenn das Haus einen nennt.
     // Nur der Anfang des Nachnamens: "Tschaikowski" und "Tschaikowsky".
-    const nachname = titelSchluessel(String(werk.composer || '').split(/\s+/).pop()).slice(0, 5);
+    const nachname = nachnameAnfang(werk.composer);
     if (e.writer && nachname && !titelSchluessel(e.writer).includes(nachname)) return null;
     const m = String(e.start || '').match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
     if (!m) return null;
@@ -679,7 +690,7 @@ async function hamburgLesen() {
         const werk = verzeichnis.get(titelSchluessel(k.titel));
         if (!werk) return false;
         // Nur der Anfang des Nachnamens, wie bei Leipzig.
-        const nachname = titelSchluessel(String(werk.composer || '').split(/\s+/).pop()).slice(0, 5);
+        const nachname = nachnameAnfang(werk.composer);
         if (k.komponist && nachname && !titelSchluessel(k.komponist).includes(nachname)) return false;
         k.werk = werk.id;
         return true;
@@ -865,7 +876,7 @@ async function wienLesen() {
             const werk = verzeichnis.get(titelSchluessel(k.titel));
             if (!werk) continue;
             // Nur der Anfang des Nachnamens, wie bei Leipzig.
-            const nachname = titelSchluessel(String(werk.composer || '').split(/\s+/).pop()).slice(0, 5);
+            const nachname = nachnameAnfang(werk.composer);
             if (k.komponist && nachname && !titelSchluessel(k.komponist).includes(nachname)) continue;
             termine.set(`${werk.id}|${k.datum}`, k.pfad);
         }

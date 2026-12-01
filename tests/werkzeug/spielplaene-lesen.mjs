@@ -931,11 +931,15 @@ async function seiteLaden(kontext, url, { terminSelektor, hauptteil, geduld = { 
     }
 }
 
+// Für {MONAT}: der Monat ausgeschrieben, klein und ohne Umlaut, wie ihn die
+// Wiener Staatsoper in ihre Adressen schreibt (/kalender/oper/2027/maerz/).
+const MONAT_IN_WORTEN = ['januar', 'februar', 'maerz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
+
 /**
- * Monatskalender: steht {JJJJ} und {MM} in einer Einstiegsadresse, wird sie
- * für jeden Monat von jetzt bis zum Ende des Fensters eingesetzt. So kommt
- * man bei Häusern, deren Spielplan nur einen Monat zeigt, an die ganze
- * Spielzeit.
+ * Monatskalender: steht {JJJJ} und {MM} (oder {MONAT}, ausgeschrieben) in
+ * einer Einstiegsadresse, wird sie für jeden Monat von jetzt bis zum Ende des
+ * Fensters eingesetzt. So kommt man bei Häusern, deren Spielplan nur einen
+ * Monat zeigt, an die ganze Spielzeit.
  */
 export function monatsAdressen(vorlage, fenster) {
     return monatsSeiten(vorlage, fenster).map(s => s.url);
@@ -948,13 +952,14 @@ export function monatsAdressen(vorlage, fenster) {
  * @returns {{url: string, monat: string|null}[]}
  */
 export function monatsSeiten(vorlage, fenster) {
-    if (!/\{JJJJ\}|\{MM\}/.test(vorlage)) return [{ url: vorlage, monat: null }];
+    if (!/\{JJJJ\}|\{MM\}|\{MONAT\}/.test(vorlage)) return [{ url: vorlage, monat: null }];
     const seiten = [];
     let [j, m] = fenster.von.split('-').map(Number);
     const [bj, bm] = fenster.bis.split('-').map(Number);
     while (j < bj || (j === bj && m <= bm)) {
         const mm = String(m).padStart(2, '0');
-        seiten.push({ url: vorlage.replaceAll('{JJJJ}', String(j)).replaceAll('{MM}', mm), monat: `${j}-${mm}` });
+        const url = vorlage.replaceAll('{JJJJ}', String(j)).replaceAll('{MM}', mm).replaceAll('{MONAT}', MONAT_IN_WORTEN[m - 1]);
+        seiten.push({ url, monat: `${j}-${mm}` });
         m += 1;
         if (m > 12) { m = 1; j += 1; }
     }

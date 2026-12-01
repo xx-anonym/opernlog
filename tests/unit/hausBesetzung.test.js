@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -364,4 +364,12 @@ test('Oper Köln: Abende je Termin, offene Rollen mit Schrägstrich weg, Chor we
     ]);
     assert.deepEqual(abende[0].abend.besetzung, [{ rolle: 'Macbeth', name: 'Daniel Luis de Vicente' }]);
     assert.deepEqual(abende[1].abend.besetzung.map(b => b.rolle), ['Macbeth', 'Malcolm']);
+});
+
+test('der Nachname des Komponisten ohne Zusätze wie "II" oder "(Sohn)"', () => {
+    assert.equal(nachnameAnfang('Johann Strauss II'), 'strau');
+    assert.equal(nachnameAnfang('Johann Strauss (Sohn)'), 'strau');
+    assert.equal(nachnameAnfang('Pjotr Iljitsch Tschaikowski'), 'tscha');
+    assert.equal(nachnameAnfang('Giuseppe Verdi'), 'verdi');
+    assert.equal(nachnameAnfang(''), '');
 });

@@ -735,3 +735,12 @@ test('die Uhrzeit eines vergangenen Termins gehört nicht zum Datum davor (Salzb
     assert.deepEqual(erg.termine, ['2026-11-14']);
     assert.equal(erg.zeiten['2026-11-14'], '15:00');
 });
+
+test('Monatsadressen auch mit ausgeschriebenem Monat (Wiener Staatsoper)', () => {
+    assert.deepEqual(monatsAdressen('https://www.wiener-staatsoper.at/kalender/oper/{JJJJ}/{MONAT}/', { von: '2026-12-01', bis: '2027-03-31' }), [
+        'https://www.wiener-staatsoper.at/kalender/oper/2026/dezember/',
+        'https://www.wiener-staatsoper.at/kalender/oper/2027/januar/',
+        'https://www.wiener-staatsoper.at/kalender/oper/2027/februar/',
+        'https://www.wiener-staatsoper.at/kalender/oper/2027/maerz/',
+    ]);
+});

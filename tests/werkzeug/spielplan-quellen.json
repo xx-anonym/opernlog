@@ -287,7 +287,7 @@
     "https://www.konzertundtheater.ch/spielplan"
   ],
   "wiener-staatsoper": [
-    "https://www.wiener-staatsoper.at/spielplan-tickets/"
+    "https://www.wiener-staatsoper.at/kalender/oper/{JJJJ}/{MONAT}/"
   ],
   "volksoper-wien": [
     "https://www.volksoper.at/spielplan/"
