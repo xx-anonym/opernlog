@@ -104,3 +104,35 @@ test('die Startseite zeigt erhaltene Anfragen weiter, gesendete nicht', { skip: 
         assert.equal(await p.locator('.page--home .friend-requests-section--gesendet').count(), 0);
     } finally { await ctx.close(); }
 });
+
+test('der QR-Knopf zeigt die Einladung bildschirmfüllend; Antippen schließt', { skip: fehltPlaywright }, async () => {
+    const { ctx, p, fehler } = await freunde({ anfragen: [] });
+    try {
+        await p.click('#einladungQrBtn');
+        await p.waitForSelector('.qr-fenster svg');
+        const lage = await p.$eval('.qr-fenster', el => {
+            const r = el.getBoundingClientRect();
+            return { breit: r.width, hoch: r.height, farbe: getComputedStyle(el).backgroundColor, link: el.dataset.link };
+        });
+        assert.deepEqual({ breit: lage.breit, hoch: lage.hoch }, { breit: 390, hoch: 844 }, 'nicht bildschirmfüllend');
+        assert.equal(lage.farbe, 'rgb(255, 255, 255)');
+        assert.match(lage.link, /#\/invite\/[A-Za-z0-9]+$/);
+        // Über der Leiste unten.
+        assert.equal(await p.evaluate(() => {
+            const r = document.querySelector('.tab-leiste')?.getBoundingClientRect();
+            return !r || document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('.qr-fenster') !== null;
+        }), true, 'die Leiste liegt über dem Code');
+
+        await p.click('.qr-fenster__code');
+        assert.equal(await p.locator('.qr-fenster').count(), 0);
+
+        // Noch einmal: derselbe Link, keine zweite Einladung.
+        await p.click('#einladungQrBtn');
+        await p.waitForSelector('.qr-fenster svg');
+        assert.equal(await p.getAttribute('.qr-fenster', 'data-link'), lage.link);
+        assert.equal(await p.evaluate(() => window.__einladungen.length), 1);
+        await p.keyboard.press('Escape');
+        assert.equal(await p.locator('.qr-fenster').count(), 0);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});

@@ -146,8 +146,9 @@ export function Navigation() {
       const page = link.dataset.page;
       const aktiv = page === 'home' ? (hash === '#/' || hash === '')
         // Nur das eigene Profil: auf dem eines Freundes ist man nicht "bei sich".
-        : page === 'profile' && link.classList.contains('tab-leiste__punkt') ? /^#\/profile(\/user-me)?$/.test(hash)
-        : page === 'profile' ? hash.startsWith('#/profile')
+        // Die Einstellungen gehören dazu – sonst erlosch "Profil" beim Öffnen.
+        : page === 'profile' && link.classList.contains('tab-leiste__punkt') ? /^#\/(profile(\/user-me)?|einstellungen)$/.test(hash)
+        : page === 'profile' ? hash.startsWith('#/profile') || hash === '#/einstellungen'
         // "#/opera/tosca" gehört zu "Opernwerke", "#/operas" sowieso.
         : page === 'operas' && link.classList.contains('tab-leiste__punkt') ? /^#\/operas?(\/|$|\?)/.test(hash)
         : !!page && hash.startsWith(`#/${page}`);

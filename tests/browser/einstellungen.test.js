@@ -51,6 +51,9 @@ test('das Zahnrad im eigenen Profil führt hin; "Profil bearbeiten" hat nur noch
         await p.waitForFunction(() => location.hash === '#/einstellungen');
         await p.waitForSelector('#einstellungen #editPrivacy');
         assert.equal((await p.textContent('.page--einstellungen h1')).trim(), 'Einstellungen');
+        // Ohne Einblenden, und unten bleibt "Profil" markiert – beides ließ die Seite beim Öffnen ruckeln.
+        assert.equal(await p.locator('.page--einstellungen.fade-in').count(), 0);
+        assert.equal(await p.getAttribute('.tab-leiste__punkt[data-page="profile"]', 'aria-current'), 'page');
         for (const sel of ['.mail-einstellungen', '#logoutBtn', '#datenExportBtn', '#deleteAccountBtn']) {
             assert.equal(await p.locator(`#einstellungen ${sel}`).count(), 1, `${sel} fehlt`);
         }

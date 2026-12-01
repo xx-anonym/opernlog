@@ -10,3 +10,6 @@ package-lock.json
 # und .github/workflows/vorschlaege-melden.yml.
 antwort.json
 antwort.txt
+
+# Arbeitsdateien der Supabase-CLI (functions deploy), nur lokal.
+supabase/.temp/

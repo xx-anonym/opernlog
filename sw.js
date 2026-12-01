@@ -70,6 +70,8 @@ const APP_SHELL = [
     './src/pages/Community.js',
     './src/pages/Home.js',
     './src/components/Anfragen.js',
+    './src/components/EinladungQr.js',
+    './src/qrcode.js',
     './src/pages/HouseDetail.js',
     './src/pages/Houses.js',
     './src/pages/Invite.js',

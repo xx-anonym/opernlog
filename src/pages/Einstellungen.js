@@ -31,7 +31,9 @@ const ANFRAGEN_WAHL = [
 
 export function EinstellungenPage() {
     const page = document.createElement('div');
-    page.className = 'page page--einstellungen fade-in';
+    // Ohne fade-in: das Einblenden von unten ließ die Seite beim Öffnen
+    // ruckeln (Jonas, 1.12.2026). Sie steht sofort da, wie das Profil.
+    page.className = 'page page--einstellungen';
     const user = store.getCurrentUser();
     const mitKonto = !!store.isConfigured && !!store.isCloud;
 

@@ -7824,6 +7824,73 @@ html.story-offen body {
     border-top: 1px solid var(--border);
 }
 
+/* Neben "Freunde einladen": der QR-Code, quadratisch. */
+.community-actions__qr {
+    width: 54px;
+    padding-left: 0;
+    padding-right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.community-actions__qr .icon {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+/* Die Einladung als QR-Code: der ganze Bildschirm weiß, über allem –
+ * auch über Kopf und Leiste. Weiß ist das Hellste, was eine Seite zeigen
+ * kann; die Displayhelligkeit selbst bleibt dem Gerät überlassen. */
+.qr-fenster {
+    z-index: 10050;
+    padding: 0;
+    background: #fff;
+    color: #111;
+    animation: none;
+}
+
+.qr-fenster .qr-fenster__flaeche {
+    background: #fff;
+    backdrop-filter: none;
+}
+
+.qr-fenster__inhalt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+}
+
+.qr-fenster__code svg {
+    display: block;
+    width: min(88vw, 76vh, 560px);
+    height: auto;
+}
+
+.qr-fenster__text {
+    margin: 0;
+    font-size: 16px;
+    color: #444;
+}
+
+.qr-fenster__zu {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #eee;
+    color: #111;
+    font-size: 20px;
+    cursor: pointer;
+}
+
 /* Die Seite Einstellungen (seit 1.12.2026): dieselben schlichten Zeilen wie
  * vorher im Fenster "Profil bearbeiten", nicht breiter als ein Formular. */
 .einstellungen {

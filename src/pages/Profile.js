@@ -698,6 +698,8 @@ function renderLocalProfile(page, userId, isMe) {
     ` : ''}
   `;
   zahlenKlappen(page, `profil-${userId}`);
+  // Die Einstellungen schon vorladen, damit sie beim Antippen sofort dastehen.
+  if (isMe) setTimeout(() => import('./Einstellungen.js').catch(() => {}), 1500);
 
   // Tab switching
   let activeTab = 'reviews';

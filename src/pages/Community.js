@@ -76,7 +76,13 @@ export function CommunityPage() {
         actions.className = 'community-actions';
         actions.innerHTML = `
                     <a href="#/invite" class="btn btn--primary btn--lg">${icon('link')} Freunde einladen</a>
+                    <button type="button" class="btn btn--outline btn--lg community-actions__qr" id="einladungQrBtn"
+                      title="Einladung als QR-Code zeigen" aria-label="Einladung als QR-Code zeigen">${icon('qr')}</button>
                 `;
+        // Daneben der QR-Code, zum Scannen von Handy zu Handy (Jonas, 1.12.2026).
+        actions.querySelector('#einladungQrBtn').addEventListener('click', (e) => {
+          import('../components/EinladungQr.js').then(m => m.einladungQrZeigen(e.currentTarget));
+        });
         content.appendChild(actions);
 
         if (following.length === 0) {
