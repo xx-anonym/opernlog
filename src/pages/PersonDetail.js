@@ -21,6 +21,7 @@ import { zurueckLink } from '../components/ZurueckLink.js';
 import { personBildImKopf } from '../components/PersonBild.js';
 import { ladePersonenIndex, kommendeAbende, lockererSchluessel } from '../data/personenIndex.js';
 import { heuteIso } from '../data/spielplanAbfrage.js';
+import { spielplan } from '../data/spielplan.js';
 
 /** "als Rigoletto und Macbeth", "am Pult", "Regie" – was jemand an einem Abend war. */
 export function alsText(als) {
@@ -147,29 +148,44 @@ function termineZeigen(ziel, name) {
         const heute = heuteIso();
         const abende = kommendeAbende(index?.nach.get(lockererSchluessel(name)), heute);
         if (!abende.length || !ziel.isConnected) return;
-        const zeile = (a) => {
+        // Die Zeile führt zur Seite des Hauses für diese Produktion (dort gibt
+        // es Karten), die Rolle rechts zur Werkseite (Jonas, 1.12.2026). Zwei
+        // Links in einer Zeile: der zum Haus spannt sich über die ganze Karte,
+        // die Rolle liegt darüber. Ohne Adresse des Hauses führt alles zum Werk.
+        const zeile = (a, i) => {
             const werk = operas.find(o => o.id === a.werk);
             const haus = operaHouses.find(h => h.id === a.haus);
             const [tag, ...rest] = datumKurz(a.datum).split(' ');
             const bild = plakat(werk?.image);
+            const werkSeite = `#/opera/${encodeURIComponent(a.werk)}`;
+            const extern = spielplan.find(e => e.werk === a.werk && e.haus === a.haus)?.url;
+            const zumHaus = /^https:\/\//i.test(extern || '') ? extern : null;
+            const ziel = zumHaus
+                ? `href="${escapeHTML(zumHaus)}" target="_blank" rel="noopener" title="Zur Seite von ${escapeHTML(haus?.name || 'dem Haus')}"`
+                : `href="${werkSeite}"`;
             return `
-          <li class="person-abende__eintrag">
-            <a class="person-abende__zeile" href="#/opera/${encodeURIComponent(a.werk)}">
+          <li class="person-abende__eintrag"${i >= SICHTBAR ? ' hidden' : ''}>
+            <div class="person-abende__zeile person-abende__zeile--termin">
               ${bild ? `<img class="person-abende__plakat" src="${escapeHTML(bild)}" alt="" loading="lazy" decoding="async">` : '<span class="person-abende__plakat person-abende__plakat--leer" aria-hidden="true"></span>'}
               <span class="person-abende__datum"><b>${escapeHTML(String(tag || '').replace(/\.$/, ''))}</b><span>${escapeHTML(rest.join(' '))}</span></span>
               <span class="person-abende__text">
-                <span class="person-abende__werk">${escapeHTML(werk?.title || a.werk)}</span>
+                <a class="person-abende__werk person-abende__ganz" ${ziel}>${escapeHTML(werk?.title || a.werk)}</a>
                 <span class="person-abende__haus">${escapeHTML([haus?.name, haus?.city].filter(Boolean).join(' · '))}</span>
               </span>
-              ${a.als ? `<span class="person-abende__als">${escapeHTML(alsText(a.als.split(/,\s*/)))}</span>` : ''}
-            </a>
+              ${a.als ? `<a class="person-abende__als" href="${werkSeite}">${escapeHTML(alsText(a.als.split(/,\s*/)))}</a>` : ''}
+            </div>
           </li>`;
         };
         ziel.innerHTML = `
           <h2 class="person-abende__titel">Demnächst auf der Bühne</h2>
           <p class="person-abende__unter">${abende.length} ${abende.length === 1 ? 'Abend' : 'Abende'} laut den Besetzungen der Häuser</p>
-          <ul class="person-abende">${abende.slice(0, SICHTBAR).map(zeile).join('')}</ul>
-          ${abende.length > SICHTBAR ? `<p class="person-abende__unter">und ${abende.length - SICHTBAR} weitere</p>` : ''}`;
+          <ul class="person-abende">${abende.map(zeile).join('')}</ul>
+          ${abende.length > SICHTBAR ? `<button type="button" class="btn btn--outline person-termine__mehr">${abende.length - SICHTBAR} weitere ${abende.length - SICHTBAR === 1 ? 'Abend' : 'Abende'} zeigen</button>` : ''}`;
+        // Aufklappen statt nur "und N weitere" (Jonas, 1.12.2026).
+        ziel.querySelector('.person-termine__mehr')?.addEventListener('click', (e) => {
+            ziel.querySelectorAll('.person-abende__eintrag[hidden]').forEach(li => { li.hidden = false; });
+            e.currentTarget.remove();
+        });
         ziel.hidden = false;
     });
 }

@@ -115,3 +115,50 @@ test('im Menü, #/person ohne Namen führt zur Übersicht, und die Personenseite
         assert.equal(await p.getAttribute('.nav-link[data-page="personen"]', 'class').then(c => c.includes('nav-link--active')), true);
     } finally { await ctx.close(); }
 });
+
+test('mehr als sechs kommende Abende: der Rest lässt sich aufklappen', { skip: fehltPlaywright }, async () => {
+    const viele = { stand: iso(0), personen: [{ id: 'olena-tokar', name: 'Olena Tokar',
+        abende: Array.from({ length: 9 }, (_, i) => [iso(i + 2), 'carmen', 'oper-leipzig', 'Micaëla']) }] };
+    const { ctx, p, fehler } = await oeffne('#/person/Olena%20Tokar', { index: viele });
+    try {
+        await p.waitForSelector('#personTermine:not([hidden]) .person-termine__mehr');
+        assert.equal(await p.locator('#personTermine .person-abende__eintrag:visible').count(), 6);
+        assert.match(await p.textContent('.person-termine__mehr'), /3 weitere Abende zeigen/);
+        await p.click('.person-termine__mehr');
+        assert.equal(await p.locator('#personTermine .person-abende__eintrag:visible').count(), 9);
+        assert.equal(await p.locator('.person-termine__mehr').count(), 0);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('ein kommender Abend führt zur Seite des Hauses, die Rolle zur Werkseite', { skip: fehltPlaywright }, async () => {
+    const { ctx, p, fehler } = await oeffne('#/person/Olena%20Tokar');
+    try {
+        await p.route('**/src/data/spielplan.js', r => r.fulfill({ status: 200, contentType: 'text/javascript', body:
+            `export const SPIELPLAN_STAND = '${iso(0)}'; export const SPIELPLAN_ZUSATZWERKE = [];
+             export const spielplan = [{ werk: 'carmen', haus: 'oper-leipzig', url: 'https://www.oper-leipzig.de/carmen', termine: ['${iso(3)}'] }];` }));
+        await p.reload();
+        await p.waitForSelector('#splash', { state: 'detached', timeout: 15000 });
+        await p.waitForSelector('#personTermine:not([hidden]) .person-abende__eintrag');
+        const erste = p.locator('#personTermine .person-abende__eintrag').first();
+        assert.equal(await erste.locator('.person-abende__ganz').getAttribute('href'), 'https://www.oper-leipzig.de/carmen');
+        assert.equal(await erste.locator('.person-abende__ganz').getAttribute('target'), '_blank');
+        assert.equal(await erste.locator('.person-abende__als').getAttribute('href'), '#/opera/carmen');
+        // Ein Klick mitten auf die Karte (nicht auf den Titel) geht zum Haus.
+        // Per Maus an die Stelle, wie ein Finger: Playwright selbst sähe dort
+        // den Link über dem Datum und wartete auf das Datum.
+        const box = await erste.locator('.person-abende__datum').boundingBox();
+        const oben = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className, [box.x + box.width / 2, box.y + box.height / 2]);
+        assert.match(oben, /person-abende__ganz/, 'über dem Datum liegt der Link zum Haus');
+        // Die Seite des Hauses nicht wirklich laden.
+        await ctx.route('https://www.oper-leipzig.de/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>Haus</p>' }));
+        const [neu] = await Promise.all([ctx.waitForEvent('page'), p.mouse.click(box.x + box.width / 2, box.y + box.height / 2)]);
+        await neu.waitForLoadState('domcontentloaded');
+        assert.equal(neu.url(), 'https://www.oper-leipzig.de/carmen');
+        await neu.close();
+        // Die Rolle führt zur Werkseite, in diesem Fenster.
+        await erste.locator('.person-abende__als').click();
+        await p.waitForFunction(() => location.hash === '#/opera/carmen');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});

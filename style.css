@@ -7487,6 +7487,56 @@ html.story-offen body {
     display: none;
 }
 
+/* Termin auf der Personenseite: die ganze Karte führt zum Haus (der Link
+ * am Werktitel spannt sich darüber), die Rolle rechts zur Werkseite. */
+.person-abende__zeile--termin {
+    position: relative;
+}
+
+.person-abende__ganz {
+    text-decoration: none;
+}
+
+.person-abende__ganz::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.person-abende__zeile--termin:hover {
+    border-color: rgba(201, 168, 76, 0.4);
+}
+
+.person-abende__zeile--termin .person-abende__als {
+    position: relative;
+    z-index: 1;
+    text-decoration: none;
+}
+
+.person-abende__zeile--termin .person-abende__als:hover {
+    background: rgba(139, 26, 43, 0.45);
+}
+
+.person-abende__ganz:focus-visible {
+    outline: none;
+}
+
+.person-abende__ganz:focus-visible::after {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* "N weitere Abende zeigen" unter "Demnächst auf der Bühne". */
+.person-termine__mehr {
+    margin-top: 12px;
+    width: 100%;
+}
+
+.person-abende__eintrag[hidden] {
+    display: none;
+}
+
 .person-abende__titel {
     font-family: var(--font-display);
     font-size: 24px;
