@@ -1,6 +1,6 @@
 {
  "haus": "staatsoper-berlin",
- "stand": "2026-11-30",
+ "stand": "2026-12-01",
  "quelle": "https://www.staatsoper-berlin.de/de/spielplan/",
  "abende": {
   "poppea|2026-11-24": {
@@ -321,7 +321,7 @@
    "besetzung": [
     {
      "rolle": "Tosca",
-     "name": "Aleksandra Kurzak"
+     "name": "Saioa Hernández"
     },
     {
      "rolle": "Cavaradossi",
@@ -2506,10 +2506,6 @@
      "name": "Roman Trekel"
     },
     {
-     "rolle": "Ein Steuermann",
-     "name": "N.N."
-    },
-    {
      "rolle": "Stimme eines jungen Seemanns, Ein Hirt",
      "name": "Siyabonga Maqungo"
     }
@@ -2545,10 +2541,6 @@
      "name": "Roman Trekel"
     },
     {
-     "rolle": "Ein Steuermann",
-     "name": "N.N."
-    },
-    {
      "rolle": "Stimme eines jungen Seemanns, Ein Hirt",
      "name": "Siyabonga Maqungo"
     }
@@ -2582,10 +2574,6 @@
     {
      "rolle": "Melot",
      "name": "Roman Trekel"
-    },
-    {
-     "rolle": "Ein Steuermann",
-     "name": "N.N."
     },
     {
      "rolle": "Stimme eines jungen Seemanns, Ein Hirt",
@@ -2977,6 +2965,7 @@
   "tannhaeuser|2027-03-20": {
    "zeit": "16:00",
    "dirigent": "Christian Thielemann",
+   "regie": "Sasha Waltz",
    "besetzung": [
     {
      "rolle": "Tannhäuser",
@@ -3062,6 +3051,7 @@
   "tannhaeuser|2027-03-23": {
    "zeit": "16:00",
    "dirigent": "Christian Thielemann",
+   "regie": "Sasha Waltz",
    "besetzung": [
     {
      "rolle": "Tannhäuser",
@@ -3147,6 +3137,7 @@
   "tannhaeuser|2027-03-26": {
    "zeit": "16:00",
    "dirigent": "Christian Thielemann",
+   "regie": "Sasha Waltz",
    "besetzung": [
     {
      "rolle": "Tannhäuser",

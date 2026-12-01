@@ -1,0 +1,3001 @@
+{
+ "haus": "staatstheater-stuttgart",
+ "stand": "2026-12-01",
+ "quelle": "https://www.staatsoper-stuttgart.de/spielplan/kalender/",
+ "abende": {
+  "haensel-gretel|2026-12-03": {
+   "zeit": "19:00",
+   "dirigent": "Dominic Limburg",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Gretel",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Luiza Willert"
+    }
+   ]
+  },
+  "la-traviata|2026-12-13": {
+   "zeit": "18:00",
+   "dirigent": "Roberto Kalb",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Johannes Kammler"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "lady-macbeth|2026-12-16": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Ulrike Schwab",
+   "besetzung": [
+    {
+     "rolle": "Katerina Ismailowa",
+     "name": "Rosie Aldridge"
+    },
+    {
+     "rolle": "Sergej",
+     "name": "Ladislav Elgr"
+    },
+    {
+     "rolle": "Boris Ismailow",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Sinowi Ismailow",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Aksinja/ Zwangsarbeiterin",
+     "name": "Heather Engebretson Čiča"
+    },
+    {
+     "rolle": "Der Schäbige",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Polizeichef/ Sergeant",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Hausknecht",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Erzähler/ Alter Zwangsarbeiter",
+     "name": "Andrew Bogard"
+    },
+    {
+     "rolle": "Pope",
+     "name": "Patrick Guetti"
+    },
+    {
+     "rolle": "Sonjetka",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Mühlenarbeiter / Bote",
+     "name": "Heiko Schulz"
+    },
+    {
+     "rolle": "Kutscher",
+     "name": "Hojong Song"
+    },
+    {
+     "rolle": "Verwalter",
+     "name": "Kyung Won Yu"
+    },
+    {
+     "rolle": "Betrunkener Gast",
+     "name": "Hee-Tae Kim"
+    },
+    {
+     "rolle": "Erzähler/ Live-Kamera",
+     "name": "Martin Mallon"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-19": {
+   "zeit": "19:00",
+   "dirigent": "Dominic Limburg",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Gretel",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Luiza Willert"
+    }
+   ]
+  },
+  "la-traviata|2026-12-21": {
+   "zeit": "19:30",
+   "dirigent": "Roberto Kalb",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Johannes Kammler"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Cole Bellamy"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-30": {
+   "zeit": "19:00",
+   "dirigent": "Dominic Limburg",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Gretel",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Luiza Willert"
+    }
+   ]
+  },
+  "la-traviata|2027-01-02": {
+   "zeit": "19:00",
+   "dirigent": "Roberto Kalb",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Johannes Kammler"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "lady-macbeth|2027-01-03": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Ulrike Schwab",
+   "besetzung": [
+    {
+     "rolle": "Katerina Ismailowa",
+     "name": "Rosie Aldridge"
+    },
+    {
+     "rolle": "Sergej",
+     "name": "Ladislav Elgr"
+    },
+    {
+     "rolle": "Boris Ismailow",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Sinowi Ismailow",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Aksinja/ Zwangsarbeiterin",
+     "name": "Heather Engebretson Čiča"
+    },
+    {
+     "rolle": "Der Schäbige",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Polizeichef/ Sergeant",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Hausknecht",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Erzähler/ Alter Zwangsarbeiter",
+     "name": "Andrew Bogard"
+    },
+    {
+     "rolle": "Pope",
+     "name": "Patrick Guetti"
+    },
+    {
+     "rolle": "Sonjetka",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Mühlenarbeiter / Bote",
+     "name": "Sebastian Bollacher"
+    },
+    {
+     "rolle": "Kutscher",
+     "name": "Alexander Efanov"
+    },
+    {
+     "rolle": "Verwalter",
+     "name": "Malte Kebschull"
+    },
+    {
+     "rolle": "Betrunkener Gast",
+     "name": "Ivan Yonkov"
+    },
+    {
+     "rolle": "Erzähler/ Live-Kamera",
+     "name": "Martin Mallon"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-07": {
+   "zeit": "19:00",
+   "dirigent": "Dominic Limburg",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Gretel",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Luiza Willert"
+    }
+   ]
+  },
+  "cenerentola|2027-01-10": {
+   "zeit": "18:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Alma Ruoqi Sun"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "cenerentola|2027-01-12": {
+   "zeit": "19:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Cole Bellamy"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "la-traviata|2027-01-16": {
+   "zeit": "19:00",
+   "dirigent": "Roberto Kalb",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Kyu Choi"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "la-boheme|2027-01-17": {
+   "zeit": "18:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Kang Wang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Cole Bellamy"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Michael Nagl"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Natasha Te Rupe-Wilson"
+    }
+   ]
+  },
+  "la-boheme|2027-01-21": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Johannes Kammler"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Michael Nagl"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Alma Ruoqi Sun"
+    }
+   ]
+  },
+  "lady-macbeth|2027-01-22": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Ulrike Schwab",
+   "besetzung": [
+    {
+     "rolle": "Katerina Ismailowa",
+     "name": "Rosie Aldridge"
+    },
+    {
+     "rolle": "Sergej",
+     "name": "Ladislav Elgr"
+    },
+    {
+     "rolle": "Boris Ismailow",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Sinowi Ismailow",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Aksinja/ Zwangsarbeiterin",
+     "name": "Heather Engebretson Čiča"
+    },
+    {
+     "rolle": "Der Schäbige",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Polizeichef/ Sergeant",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Hausknecht",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Erzähler/ Alter Zwangsarbeiter",
+     "name": "Andrew Bogard"
+    },
+    {
+     "rolle": "Pope",
+     "name": "Patrick Guetti"
+    },
+    {
+     "rolle": "Sonjetka",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Mühlenarbeiter / Bote",
+     "name": "Heiko Schulz"
+    },
+    {
+     "rolle": "Kutscher",
+     "name": "Hojong Song"
+    },
+    {
+     "rolle": "Verwalter",
+     "name": "Kyung Won Yu"
+    },
+    {
+     "rolle": "Betrunkener Gast",
+     "name": "Hee-Tae Kim"
+    },
+    {
+     "rolle": "Erzähler/ Live-Kamera",
+     "name": "Martin Mallon"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-01-23": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Calixto Bieito",
+   "besetzung": [
+    {
+     "rolle": "Donald",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Georg",
+     "name": "Kai Kluge"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Holländer",
+     "name": "Derek Welton"
+    },
+    {
+     "rolle": "Dämon",
+     "name": "Peter Luppa"
+    }
+   ]
+  },
+  "la-boheme|2027-01-24": {
+   "zeit": "19:30",
+   "dirigent": "Nicholas Carter",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Cole Bellamy"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Michael Nagl"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Natasha Te Rupe-Wilson"
+    }
+   ]
+  },
+  "cenerentola|2027-01-25": {
+   "zeit": "19:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "la-boheme|2027-01-26": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Michael Nagl"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Natasha Te Rupe-Wilson"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-01-30": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Calixto Bieito",
+   "besetzung": [
+    {
+     "rolle": "Donald",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Georg",
+     "name": "Kai Kluge"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Holländer",
+     "name": "Derek Welton"
+    },
+    {
+     "rolle": "Dämon",
+     "name": "Peter Luppa"
+    }
+   ]
+  },
+  "la-boheme|2027-01-31": {
+   "zeit": "19:30",
+   "dirigent": "Nicholas Carter",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Kang Wang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Cole Bellamy"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Johannes Kammler"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Natasha Te Rupe-Wilson"
+    }
+   ]
+  },
+  "la-boheme|2027-02-04": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Kang Wang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Cole Bellamy"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Alma Ruoqi Sun"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-06": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Calixto Bieito",
+   "besetzung": [
+    {
+     "rolle": "Donald",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Georg",
+     "name": "Kai Kluge"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Holländer",
+     "name": "Derek Welton"
+    },
+    {
+     "rolle": "Dämon",
+     "name": "Peter Luppa"
+    }
+   ]
+  },
+  "idomeneo|2027-02-07": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Oberpriester Neptuns",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Stimme Neptuns",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-12": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Calixto Bieito",
+   "besetzung": [
+    {
+     "rolle": "Donald",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Georg",
+     "name": "Kai Kluge"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Holländer",
+     "name": "Derek Welton"
+    },
+    {
+     "rolle": "Dämon",
+     "name": "Peter Luppa"
+    }
+   ]
+  },
+  "idomeneo|2027-02-13": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Oberpriester Neptuns",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Stimme Neptuns",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "cenerentola|2027-02-16": {
+   "zeit": "19:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Alma Ruoqi Sun"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-19": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Calixto Bieito",
+   "besetzung": [
+    {
+     "rolle": "Donald",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Georg",
+     "name": "Kai Kluge"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Holländer",
+     "name": "Derek Welton"
+    },
+    {
+     "rolle": "Dämon",
+     "name": "Peter Luppa"
+    }
+   ]
+  },
+  "idomeneo|2027-02-21": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Oberpriester Neptuns",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Stimme Neptuns",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "idomeneo|2027-02-23": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Oberpriester Neptuns",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Stimme Neptuns",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-24": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Calixto Bieito",
+   "besetzung": [
+    {
+     "rolle": "Donald",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Georg",
+     "name": "Kai Kluge"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Holländer",
+     "name": "Derek Welton"
+    },
+    {
+     "rolle": "Dämon",
+     "name": "Peter Luppa"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-27": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Calixto Bieito",
+   "besetzung": [
+    {
+     "rolle": "Donald",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Georg",
+     "name": "Kai Kluge"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Holländer",
+     "name": "Derek Welton"
+    },
+    {
+     "rolle": "Dämon",
+     "name": "Peter Luppa"
+    }
+   ]
+  },
+  "meistersinger|2027-02-28": {
+   "zeit": "16:00",
+   "dirigent": "John Fiore",
+   "regie": "Elisabeth Stöppler",
+   "besetzung": [
+    {
+     "rolle": "Hans Sachs",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Veit Pogner",
+     "name": "Nathan Berg"
+    },
+    {
+     "rolle": "Kunz Vogelgesang",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Konrad Nachtigal",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Sixtus Beckmesser",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Fritz Kothner",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Balthasar Zorn",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Ulrich Eisslinger",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Augustin Moser",
+     "name": "Sam Harris"
+    },
+    {
+     "rolle": "Hermann Ortel",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Hans Schwarz",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Hans Foltz",
+     "name": "Torben Jürgens"
+    },
+    {
+     "rolle": "Walther von Stolzing",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "David",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Eva",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Magdalene",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Nachtwächter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "meistersinger|2027-03-07": {
+   "zeit": "16:00",
+   "dirigent": "John Fiore",
+   "regie": "Elisabeth Stöppler",
+   "besetzung": [
+    {
+     "rolle": "Hans Sachs",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Veit Pogner",
+     "name": "Nathan Berg"
+    },
+    {
+     "rolle": "Kunz Vogelgesang",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Konrad Nachtigal",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Sixtus Beckmesser",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Fritz Kothner",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Balthasar Zorn",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Ulrich Eisslinger",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Augustin Moser",
+     "name": "Sam Harris"
+    },
+    {
+     "rolle": "Hermann Ortel",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Hans Schwarz",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Hans Foltz",
+     "name": "Torben Jürgens"
+    },
+    {
+     "rolle": "Walther von Stolzing",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "David",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Eva",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Magdalene",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Nachtwächter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "idomeneo|2027-03-13": {
+   "zeit": "19:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Oberpriester Neptuns",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Stimme Neptuns",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "meistersinger|2027-03-14": {
+   "zeit": "16:00",
+   "dirigent": "John Fiore",
+   "regie": "Elisabeth Stöppler",
+   "besetzung": [
+    {
+     "rolle": "Hans Sachs",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Veit Pogner",
+     "name": "Nathan Berg"
+    },
+    {
+     "rolle": "Kunz Vogelgesang",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Konrad Nachtigal",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Sixtus Beckmesser",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Fritz Kothner",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Balthasar Zorn",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Ulrich Eisslinger",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Augustin Moser",
+     "name": "Sam Harris"
+    },
+    {
+     "rolle": "Hermann Ortel",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Hans Schwarz",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Hans Foltz",
+     "name": "Torben Jürgens"
+    },
+    {
+     "rolle": "Walther von Stolzing",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "David",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Eva",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Magdalene",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Nachtwächter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "la-traviata|2027-03-15": {
+   "zeit": "19:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Kyu Choi"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Joseph Tancredi"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "meistersinger|2027-03-27": {
+   "zeit": "16:00",
+   "dirigent": "John Fiore",
+   "regie": "Elisabeth Stöppler",
+   "besetzung": [
+    {
+     "rolle": "Hans Sachs",
+     "name": "Martin Gantner"
+    },
+    {
+     "rolle": "Veit Pogner",
+     "name": "Nathan Berg"
+    },
+    {
+     "rolle": "Kunz Vogelgesang",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Konrad Nachtigal",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Sixtus Beckmesser",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Fritz Kothner",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Balthasar Zorn",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Ulrich Eisslinger",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Augustin Moser",
+     "name": "Sam Harris"
+    },
+    {
+     "rolle": "Hermann Ortel",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Hans Schwarz",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Hans Foltz",
+     "name": "Torben Jürgens"
+    },
+    {
+     "rolle": "Walther von Stolzing",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "David",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Eva",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Magdalene",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Nachtwächter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "cenerentola|2027-03-28": {
+   "zeit": "17:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "la-traviata|2027-03-30": {
+   "zeit": "19:00",
+   "dirigent": "Roberto Kalb",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Johannes Kammler"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Joseph Tancredi"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "cenerentola|2027-04-01": {
+   "zeit": "19:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Giulio Mastrototaro"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Cole Bellamy"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "la-traviata|2027-04-02": {
+   "zeit": "19:00",
+   "dirigent": "Roberto Kalb",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Kyu Choi"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Joseph Tancredi"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "meistersinger|2027-04-03": {
+   "zeit": "16:00",
+   "dirigent": "John Fiore",
+   "regie": "Elisabeth Stöppler",
+   "besetzung": [
+    {
+     "rolle": "Hans Sachs",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Veit Pogner",
+     "name": "Nathan Berg"
+    },
+    {
+     "rolle": "Kunz Vogelgesang",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Konrad Nachtigal",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Sixtus Beckmesser",
+     "name": "Björn Bürger"
+    },
+    {
+     "rolle": "Fritz Kothner",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Balthasar Zorn",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Ulrich Eisslinger",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Augustin Moser",
+     "name": "Sam Harris"
+    },
+    {
+     "rolle": "Hermann Ortel",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Hans Schwarz",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Hans Foltz",
+     "name": "Torben Jürgens"
+    },
+    {
+     "rolle": "Walther von Stolzing",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "David",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Eva",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Magdalene",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Nachtwächter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "la-traviata|2027-04-11": {
+   "zeit": "18:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Kyu Choi"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Joseph Tancredi"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "cenerentola|2027-04-13": {
+   "zeit": "19:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Giulio Mastrototaro"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "norma|2027-04-18": {
+   "zeit": "18:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Jossi Wieler, Sergio Morabito",
+   "besetzung": [
+    {
+     "rolle": "Pollione",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Oroveso",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Norma",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Adalgisa",
+     "name": "Laura Orueta"
+    }
+   ]
+  },
+  "norma|2027-04-24": {
+   "zeit": "19:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Jossi Wieler, Sergio Morabito",
+   "besetzung": [
+    {
+     "rolle": "Pollione",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Oroveso",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Norma",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Adalgisa",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Flavio",
+     "name": "Ilia Skvirskii"
+    }
+   ]
+  },
+  "la-traviata|2027-04-25": {
+   "zeit": "14:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Benedikt von Peter",
+   "besetzung": [
+    {
+     "rolle": "Violetta",
+     "name": "Nicole Chevalier"
+    },
+    {
+     "rolle": "Alfredo",
+     "name": "Atalla Ayan"
+    },
+    {
+     "rolle": "Germont",
+     "name": "Kyu Choi"
+    },
+    {
+     "rolle": "Flora",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Gastone / Giuseppe",
+     "name": "Joseph Tancredi"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Marchese d´Obigny",
+     "name": "Jasper Leever"
+    },
+    {
+     "rolle": "Dottore / Commissionario / Domestico di Flora",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "cenerentola|2027-04-26": {
+   "zeit": "19:00",
+   "dirigent": "Ramon Tebar",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Angelina",
+     "name": "Itzeli del Rosario"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Deanna Ray Eberhart von Fange"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Don Ramiro",
+     "name": "Alberto Robert"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Andrew Bogard"
+    }
+   ]
+  },
+  "norma|2027-04-27": {
+   "zeit": "19:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Jossi Wieler, Sergio Morabito",
+   "besetzung": [
+    {
+     "rolle": "Pollione",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Oroveso",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Norma",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Adalgisa",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Flavio",
+     "name": "Ilia Skvirskii"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-06": {
+   "zeit": "16:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Haushofmeister bei der Marschallin / Haushofmeister bei Faninal / Ein Wirt",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Charles Sy"
+    }
+   ]
+  },
+  "norma|2027-05-11": {
+   "zeit": "19:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Jossi Wieler, Sergio Morabito",
+   "besetzung": [
+    {
+     "rolle": "Pollione",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Oroveso",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Norma",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Adalgisa",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Flavio",
+     "name": "Ilia Skvirskii"
+    }
+   ]
+  },
+  "norma|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Jossi Wieler, Sergio Morabito",
+   "besetzung": [
+    {
+     "rolle": "Pollione",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Oroveso",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Norma",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Adalgisa",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Flavio",
+     "name": "Ilia Skvirskii"
+    }
+   ]
+  },
+  "turandot|2027-05-16": {
+   "zeit": "17:00",
+   "dirigent": "Valerio Galli",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Turandot",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Altoum",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Timur",
+     "name": "Aapo Kilpelä"
+    },
+    {
+     "rolle": "Calaf",
+     "name": "Diego Godoy"
+    },
+    {
+     "rolle": "Liu",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Ping",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Pang",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Pong",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Mandarin",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-17": {
+   "zeit": "17:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Haushofmeister bei der Marschallin / Haushofmeister bei Faninal / Ein Wirt",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Charles Sy"
+    }
+   ]
+  },
+  "turandot|2027-05-19": {
+   "zeit": "19:00",
+   "dirigent": "Valerio Galli",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Turandot",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Altoum",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Timur",
+     "name": "Aapo Kilpelä"
+    },
+    {
+     "rolle": "Calaf",
+     "name": "Diego Godoy"
+    },
+    {
+     "rolle": "Liu",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Ping",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Pang",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Pong",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Mandarin",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-23": {
+   "zeit": "17:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Haushofmeister bei der Marschallin / Haushofmeister bei Faninal / Ein Wirt",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Charles Sy"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-27": {
+   "zeit": "17:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Haushofmeister bei der Marschallin / Haushofmeister bei Faninal / Ein Wirt",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Charles Sy"
+    }
+   ]
+  },
+  "turandot|2027-05-28": {
+   "zeit": "19:00",
+   "dirigent": "Valerio Galli",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Turandot",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Altoum",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Timur",
+     "name": "Aapo Kilpelä"
+    },
+    {
+     "rolle": "Calaf",
+     "name": "Diego Godoy"
+    },
+    {
+     "rolle": "Liu",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Ping",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Pang",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Pong",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Mandarin",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "norma|2027-05-29": {
+   "zeit": "19:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Jossi Wieler, Sergio Morabito",
+   "besetzung": [
+    {
+     "rolle": "Pollione",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Oroveso",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Norma",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Adalgisa",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Flavio",
+     "name": "Ilia Skvirskii"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-30": {
+   "zeit": "17:00",
+   "dirigent": "Nicholas Carter",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Haushofmeister bei der Marschallin / Haushofmeister bei Faninal / Ein Wirt",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Charles Sy"
+    }
+   ]
+  },
+  "turandot|2027-05-31": {
+   "zeit": "19:00",
+   "dirigent": "Valerio Galli",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Turandot",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Altoum",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Timur",
+     "name": "Adam Palka"
+    },
+    {
+     "rolle": "Calaf",
+     "name": "Diego Godoy"
+    },
+    {
+     "rolle": "Liu",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Ping",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Pang",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Pong",
+     "name": "Oscar Encinas"
+    },
+    {
+     "rolle": "Mandarin",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "turandot|2027-06-05": {
+   "zeit": "19:00",
+   "dirigent": "Valerio Galli",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Turandot",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Altoum",
+     "name": "Heinz Göhrig"
+    },
+    {
+     "rolle": "Timur",
+     "name": "Adam Palka"
+    },
+    {
+     "rolle": "Calaf",
+     "name": "Diego Godoy"
+    },
+    {
+     "rolle": "Liu",
+     "name": "Esther Dierkes"
+    },
+    {
+     "rolle": "Ping",
+     "name": "Shigeo Ishino"
+    },
+    {
+     "rolle": "Pang",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Pong",
+     "name": "Oscar Encinas"
+    },
+    {
+     "rolle": "Mandarin",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "rosenkavalier|2027-06-06": {
+   "zeit": "17:00",
+   "dirigent": "Alexander Joel",
+   "regie": "Axel Ranisch",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin",
+     "name": "Simone Schneider"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "David Steffens"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Ida Ränzlöv"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Paweł Konik"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Claudia Muschio"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Catriona Smith"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Torsten Hofmann"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Franz Hawlata"
+    },
+    {
+     "rolle": "Haushofmeister bei der Marschallin / Haushofmeister bei Faninal / Ein Wirt",
+     "name": "Liam Forrest"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jaewoung Lee"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Charles Sy"
+    }
+   ]
+  },
+  "zauberflote|2027-06-11": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Barrie Kosky, Suzanne Andrade",
+   "besetzung": [
+    {
+     "rolle": "Sarastro, Sprecher",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alma Ruoqi Sun"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Josefin Feiler"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "zauberflote|2027-06-18": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Barrie Kosky, Suzanne Andrade",
+   "besetzung": [
+    {
+     "rolle": "Sarastro, Sprecher",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alma Ruoqi Sun"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Carmen Larios"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Josefin Feiler"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Elliott Carlton Hines"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "zauberflote|2027-06-21": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Barrie Kosky, Suzanne Andrade",
+   "besetzung": [
+    {
+     "rolle": "Sarastro, Sprecher",
+     "name": "Adam Palka"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alma Ruoqi Sun"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Carmen Larios"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Josefin Feiler"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Michael Nagl"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "zauberflote|2027-06-27": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Barrie Kosky, Suzanne Andrade",
+   "besetzung": [
+    {
+     "rolle": "Sarastro, Sprecher",
+     "name": "Adam Palka"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Charles Sy"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alma Ruoqi Sun"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Josefin Feiler"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Michael Nagl"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "zauberflote|2027-07-02": {
+   "zeit": "19:00",
+   "dirigent": "Omer Ein Zvi",
+   "regie": "Barrie Kosky, Suzanne Andrade",
+   "besetzung": [
+    {
+     "rolle": "Sarastro, Sprecher",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Moritz Kallenberg"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alma Ruoqi Sun"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Luiza Willert"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Josefin Feiler"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Maria Theresa Ullrich"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Stine Marie Fischer"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Michael Nagl"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Dominic Große"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Ilia Skvirskii"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Jaewoung Lee"
+    }
+   ]
+  },
+  "norma|2027-07-05": {
+   "zeit": "19:00",
+   "dirigent": "Vlad Iftinca",
+   "regie": "Jossi Wieler, Sergio Morabito",
+   "besetzung": [
+    {
+     "rolle": "Pollione",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Oroveso",
+     "name": "Goran Jurić"
+    },
+    {
+     "rolle": "Norma",
+     "name": "Diana Haller"
+    },
+    {
+     "rolle": "Adalgisa",
+     "name": "Laura Orueta"
+    },
+    {
+     "rolle": "Flavio",
+     "name": "Ilia Skvirskii"
+    }
+   ]
+  }
+ }
+}

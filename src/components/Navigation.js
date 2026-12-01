@@ -51,6 +51,10 @@ export function Navigation() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span>Opernwerke</span>
       </a>
+      <a class="nav-link" data-nav="#/personen" data-page="personen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+        <span>Personen</span>
+      </a>
       <a class="nav-link" data-nav="#/wishlist" data-page="wishlist">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span>Wunschliste</span>
@@ -149,6 +153,8 @@ export function Navigation() {
         // Die Einstellungen gehören dazu – sonst erlosch "Profil" beim Öffnen.
         : page === 'profile' && link.classList.contains('tab-leiste__punkt') ? /^#\/(profile(\/user-me)?|einstellungen)$/.test(hash)
         : page === 'profile' ? hash.startsWith('#/profile') || hash === '#/einstellungen'
+        // Eine Personenseite gehört zu "Personen" (seit 1.12.2026).
+        : page === 'personen' ? /^#\/person(en)?(\/|$)/.test(hash)
         // "#/opera/tosca" gehört zu "Opernwerke", "#/operas" sowieso.
         : page === 'operas' && link.classList.contains('tab-leiste__punkt') ? /^#\/operas?(\/|$|\?)/.test(hash)
         : !!page && hash.startsWith(`#/${page}`);

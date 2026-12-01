@@ -844,11 +844,32 @@ export function seitenErzeugen({ werke = operas, haeuser = operaHouses, komponis
 ${adressen.map(a => `  <url>\n    <loc>${maske(a)}</loc>\n    <lastmod>${stand}</lastmod>\n  </url>`).join('\n')}
 </urlset>
 `;
-    return { seiten, sitemap };
+    // Für die App (Bereich "Personen", seit 1.12.2026): wer wann wo auftritt,
+    // nur Kommendes, knapp als Zeilen [Datum, Werk, Haus, als]. Keine Seite,
+    // deshalb nicht in der Sitemap.
+    const ab = heute > stand ? heute : stand;
+    const personenIndex = {
+        stand,
+        personen: personen
+            .map(p => ({
+                id: p.id,
+                name: p.name,
+                abende: p.abende
+                    .filter(a => a.t.datum >= ab && werkMap.has(a.t.werk) && hausMap.has(a.t.haus))
+                    .map(a => [a.t.datum, a.t.werk, a.t.haus, a.als.filter(Boolean).join(', ')]),
+            }))
+            // Chöre und Orchester stehen manchmal als Name einer Rolle da
+            // ("Drei Knaben: Tölzer Knabenchor") – in der App sind sie keine Person.
+            .filter(p => p.abende.length && !ENSEMBLE.test(p.name)),
+    };
+    return { seiten, sitemap, personenIndex };
 }
 
+/** Name eines Chors oder Orchesters statt eines Menschen. */
+export const ENSEMBLE = /(knaben|kinder|kreuz|extra)?chor(e?s)?\b|orchester|philharmoni|statisterie/i;
+
 /** Schreibt alles; vorher werden die alten Seiten entfernt (ein Werk kann verschwinden). */
-export function seitenSchreiben({ seiten, sitemap }, wurzel = WURZEL) {
+export function seitenSchreiben({ seiten, sitemap, personenIndex }, wurzel = WURZEL) {
     for (const ordner of Object.values(ORDNER)) fs.rmSync(path.join(wurzel, ordner), { recursive: true, force: true });
     for (const [pfad, html] of seiten) {
         const ziel = path.join(wurzel, pfad);
@@ -856,6 +877,7 @@ export function seitenSchreiben({ seiten, sitemap }, wurzel = WURZEL) {
         fs.writeFileSync(ziel, html);
     }
     fs.writeFileSync(path.join(wurzel, 'sitemap.xml'), sitemap);
+    if (personenIndex) fs.writeFileSync(path.join(wurzel, ORDNER.person, 'personen.json'), JSON.stringify(personenIndex) + '\n');
     return seiten.size;
 }
 

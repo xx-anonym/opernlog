@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -372,4 +372,76 @@ test('der Nachname des Komponisten ohne Zusätze wie "II" oder "(Sohn)"', () => 
     assert.equal(nachnameAnfang('Pjotr Iljitsch Tschaikowski'), 'tscha');
     assert.equal(nachnameAnfang('Giuseppe Verdi'), 'verdi');
     assert.equal(nachnameAnfang(''), '');
+});
+
+test('"N. N." ist keine Person: Platzhalter fallen aus Besetzung, Dirigat und Regie', () => {
+    assert.deepEqual(ohnePlatzhalter({ zeit: '19:00', dirigent: 'Katharina Müllner, N.N.', regie: 'N. N.',
+        besetzung: [{ rolle: 'Carmen', name: 'Maria Kataeva' }, { rolle: 'Zuniga', name: 'NN' }, { rolle: 'Frasquita', name: ' n. n. ' }] }),
+    { zeit: '19:00', dirigent: 'Katharina Müllner', besetzung: [{ rolle: 'Carmen', name: 'Maria Kataeva' }] });
+    // Bleibt nichts übrig, fällt der Abend weg.
+    assert.equal(ohnePlatzhalter({ zeit: '19:00', dirigent: 'N. N.', besetzung: [{ rolle: 'X', name: 'N.N.' }] }), null);
+    assert.deepEqual(Object.keys(abendeOhnePlatzhalter({ 'a|2027-01-01': { dirigent: 'NN' }, 'b|2027-01-02': { regie: 'Anna Ann' } })), ['b|2027-01-02']);
+    // Namen, die nur so ähnlich aussehen, bleiben.
+    assert.equal(ohnePlatzhalter({ besetzung: [{ rolle: 'X', name: 'Nn Nnamdi' }] }).besetzung.length, 1);
+});
+
+// Staatsoper Stuttgart: Termine der Stückseite und das HTML von get-cast-and-crew (gekürzt).
+const STUTTGART = `<div class="nextperformances__performance accordion--is-open" itemscope> <div class="nextperformances__time">18:00 – 21:30<br>Opernhaus</div> <a href="/kalender-eintrag/9566/ical-2027-01-10-9566.ics">Termin speichern</a></div>
+<div class="nextperformances__performance" itemscope> <div class="nextperformances__time">19:00 – 22:30<br>Opernhaus</div> <a href="/kalender-eintrag/9567/ical-2027-01-12-9567.ics">Termin speichern</a></div>`;
+const STUTTGART_CAST = `<div class="nextperformances__rightcontent"> <div class="nextperformances__crew"> Musikalische Leitung <b><a href="/x" class="ci-16-0">Ramon Tebar</a></b><br /> Regie <b><a href="/x" class="ci-17-0">Andrea Moses</a></b><br /> B&#252;hne <b><a href="/x" class="ci-18-0">Susanne Gschwender</a></b><br /> </div>
+<div class="nextperformances__cast"> Angelina <b><a href="/x" class="ci-23-0">Itzeli del Rosario</a></b><br /> Don Ramiro <b><a href="/x" class="ci-27-0">Charles Sy</a></b><br /> Staatsorchester Stuttgart <b></b><br /> </div></div>`;
+
+test('Staatsoper Stuttgart: Termine mit Kennung aus dem Kalender-Link, Leitung und Rollen aus der Schnittstelle', () => {
+    assert.deepEqual(stuttgartTermine(STUTTGART), [
+        { id: '9566', datum: '2027-01-10', zeit: '18:00' },
+        { id: '9567', datum: '2027-01-12', zeit: '19:00' },
+    ]);
+    assert.deepEqual(stuttgartBesetzung(STUTTGART_CAST), {
+        team: [{ rolle: 'Musikalische Leitung', namen: ['Ramon Tebar'] }, { rolle: 'Regie', namen: ['Andrea Moses'] }, { rolle: 'Bühne', namen: ['Susanne Gschwender'] }],
+        rollen: [{ rolle: 'Angelina', namen: ['Itzeli del Rosario'] }, { rolle: 'Don Ramiro', namen: ['Charles Sy'] }],
+    });
+});
+
+// Staatsoper Hannover: je Termin ein article mit Datum im aria-label und den Paaren Rolle/Namen.
+const HANNOVER = `<ul class="ensemble-crew"> <li class="person"> <span class="person-role">Musikalische Leitung</span> <span class="person-names"><a class="tuser_name" href="/x">Mario Hartmuth</a></span> </li>
+<li class="person"> <span class="person-role">Inszenierung</span> <span class="person-names">Bastian Kraft</span> </li></ul>
+<article class="further-event " id="17996583" aria-label="Don Giovanni Samstag, 19. Juni 2027, 19:30 &ndash; 22:30 Uhr, Opernhaus"> <div class="further-event-ensemble-crew">
+<span class="person-role ">Musikalische Leitung: </span> <span class="person-names"><a class="tuser_name" href="/x">Mario Hartmuth</a></span>
+<span class="person-role ">Don Giovanni: </span> <span class="person-names"><a class="tuser_name" href="/x">Matteo Guerz&egrave;</a>,</span>
+<span class="person-role ">Zerlina: </span> <span class="person-names"><a class="tuser_name" href="/x">Julia Sturzlbaum</a></span>
+<span class="person-role ">Masetto: </span> <span class="person-names">Max Dollinger,</span>
+<span class="line-break"></span> <span class="person-names"><a class="tuser_name" href="/x"> Chor der Staatsoper Hannover</a></span> </div></article>
+<article class="further-event " id="1" aria-label="Ohne Datum"></article>`;
+
+test('Staatsoper Hannover: Datum und Beginn aus dem aria-label, Regie aus dem Produktionsteam, Chor ohne Rolle bleibt weg', () => {
+    assert.deepEqual(hannoverAbende(HANNOVER), [{ datum: '2027-06-19', abend: {
+        zeit: '19:30', dirigent: 'Mario Hartmuth', regie: 'Bastian Kraft',
+        besetzung: [{ rolle: 'Don Giovanni', name: 'Matteo Guerzè' }, { rolle: 'Zerlina', name: 'Julia Sturzlbaum' }, { rolle: 'Masetto', name: 'Max Dollinger' }],
+    } }]);
+});
+
+// Staatstheater Wiesbaden: Auswahl der Vorstellungen und das HTML der Schnittstelle.
+const WIESBADEN = `<div data-production-id="24"></div><select><option value="2067" selected>31.01.2027 18:00</option><option value="2108">05.02.2027 19:30</option><option value="x">Alle</option></select>`;
+const WIESBADEN_CAST = `<div class="productioncastandcrew__crewitem"> <h4 class="productioncastandcrew__crewrole">Musikalische Leitung:</h4> <div class="productioncastandcrew__crewnames"><a href="/x" class="ci-23-0">Holger Reinhardt</a></div> </div>
+<div class="productioncastandcrew__crewitem"> <h4 class="productioncastandcrew__crewrole">Inszenierung:</h4> <div class="productioncastandcrew__crewnames"><a href="/x" class="ci-24-0">Nikolaus Habjan</a></div> </div>
+<div class="productioncastandcrew__cast"> <a class="ensembleitem"><div class="ensembleitem__text"> <div class="ensembleitem__textitem ensembleitem__textitem--colored">Graf Almaviva:</div> <div class="ensembleitem__textitem">Joshua Sanders</div> </div></a>
+<a class="ensembleitem"><div class="ensembleitem__text"> <div class="ensembleitem__textitem ensembleitem__textitem--colored">Rosina:</div> <div class="ensembleitem__textitem">Fleuranne Brockway</div> </div></a></div>`;
+
+test('Staatstheater Wiesbaden: Vorstellungen aus der Auswahl, Leitung und Rollen aus der Schnittstelle', () => {
+    assert.deepEqual(wiesbadenTermine(WIESBADEN), { produktion: '24', termine: [
+        { id: '2067', datum: '2027-01-31', zeit: '18:00' },
+        { id: '2108', datum: '2027-02-05', zeit: '19:30' },
+    ] });
+    assert.deepEqual(wiesbadenBesetzung(WIESBADEN_CAST), {
+        team: [{ rolle: 'Musikalische Leitung', namen: ['Holger Reinhardt'] }, { rolle: 'Inszenierung', namen: ['Nikolaus Habjan'] }],
+        rollen: [{ rolle: 'Graf Almaviva', namen: ['Joshua Sanders'] }, { rolle: 'Rosina', namen: ['Fleuranne Brockway'] }],
+    });
+});
+
+test('Regie wird in allen Schreibweisen erkannt, Assistenz nicht', async () => {
+    const { REGIE } = await import('../werkzeug/besetzung-lesen.mjs');
+    for (const r of ['Inszenierung', 'Regie', 'Inszenierung und Bühne', 'Inszenierung, Bühne und Kostüme', 'Regie & Licht', 'Nach einer Inszenierung von', 'nach der Inszenierung von']) {
+        assert.ok(REGIE.test(r), r);
+    }
+    for (const r of ['Regieassistenz', 'Szenische Einstudierung', 'Musikalische Leitung']) assert.equal(REGIE.test(r), false, r);
 });

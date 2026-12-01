@@ -1,6 +1,6 @@
 {
  "haus": "semperoper",
- "stand": "2026-11-30",
+ "stand": "2026-12-01",
  "quelle": "https://www.semperoper.de/spielplan.html",
  "abende": {
   "carmen|2026-08-29": {
@@ -2155,7 +2155,7 @@
     },
     {
      "rolle": "Graf Danilo Danilowitsch",
-     "name": "Christoph Pohl"
+     "name": "Daniel Schmutzhard"
     },
     {
      "rolle": "Hanna Glawari",
@@ -2277,6 +2277,7 @@
   "la-boheme|2026-12-05": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -2331,6 +2332,7 @@
   "la-boheme|2026-12-07": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -2495,6 +2497,7 @@
   "la-boheme|2026-12-11": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -2722,6 +2725,7 @@
   "la-boheme|2026-12-19": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -2886,6 +2890,7 @@
   "la-boheme|2026-12-26": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -3066,6 +3071,7 @@
   "la-boheme|2027-01-02": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -3230,6 +3236,7 @@
   "la-boheme|2027-01-09": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -3418,6 +3425,7 @@
   "la-boheme|2027-01-16": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -3547,6 +3555,7 @@
   "pagliacci|2027-01-20": {
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
    "besetzung": [
     {
      "rolle": "Santuzza",
@@ -3573,6 +3582,7 @@
   "pagliacci|2027-01-23": {
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
    "besetzung": [
     {
      "rolle": "Santuzza",
@@ -3662,6 +3672,7 @@
   "pagliacci|2027-01-26": {
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
    "besetzung": [
     {
      "rolle": "Santuzza",
@@ -3688,6 +3699,7 @@
   "pagliacci|2027-01-29": {
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
    "besetzung": [
     {
      "rolle": "Santuzza",
@@ -3863,10 +3875,6 @@
      "name": "Anton Beliaev"
     },
     {
-     "rolle": "Erste Dame",
-     "name": "N.N."
-    },
-    {
      "rolle": "Zweite Dame",
      "name": "Nicole Chirka"
     },
@@ -3877,10 +3885,6 @@
     {
      "rolle": "Monostatos",
      "name": "Jongwoo Hong"
-    },
-    {
-     "rolle": "Sprecher",
-     "name": "N.N."
     },
     {
      "rolle": "Papagena",
@@ -3907,6 +3911,7 @@
   "la-boheme|2027-02-11": {
    "zeit": "19:00",
    "dirigent": "Lorenzo Passerini",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -3996,10 +4001,6 @@
      "name": "Anton Beliaev"
     },
     {
-     "rolle": "Erste Dame",
-     "name": "N.N."
-    },
-    {
      "rolle": "Zweite Dame",
      "name": "Nicole Chirka"
     },
@@ -4010,10 +4011,6 @@
     {
      "rolle": "Monostatos",
      "name": "Jongwoo Hong"
-    },
-    {
-     "rolle": "Sprecher",
-     "name": "N.N."
     },
     {
      "rolle": "Papagena",
@@ -4260,10 +4257,6 @@
      "name": "Mario Lerchenberger"
     },
     {
-     "rolle": "Michelis",
-     "name": "N.N."
-    },
-    {
      "rolle": "Panait",
      "name": "Simeon Esper"
     },
@@ -4457,10 +4450,6 @@
      "name": "Mario Lerchenberger"
     },
     {
-     "rolle": "Michelis",
-     "name": "N.N."
-    },
-    {
      "rolle": "Panait",
      "name": "Simeon Esper"
     },
@@ -4591,10 +4580,6 @@
      "name": "Mario Lerchenberger"
     },
     {
-     "rolle": "Michelis",
-     "name": "N.N."
-    },
-    {
      "rolle": "Panait",
      "name": "Simeon Esper"
     },
@@ -4720,10 +4705,6 @@
    "dirigent": "Killian Farrell",
    "regie": "Josef E. Köpplinger",
    "besetzung": [
-    {
-     "rolle": "Sarastro",
-     "name": "N.N."
-    },
     {
      "rolle": "Königin der Nacht",
      "name": "Maria Perlt-Gärtner"
@@ -4887,10 +4868,6 @@
      "name": "Mario Lerchenberger"
     },
     {
-     "rolle": "Michelis",
-     "name": "N.N."
-    },
-    {
      "rolle": "Panait",
      "name": "Simeon Esper"
     },
@@ -4962,10 +4939,6 @@
      "name": "Mario Lerchenberger"
     },
     {
-     "rolle": "Michelis",
-     "name": "N.N."
-    },
-    {
      "rolle": "Panait",
      "name": "Simeon Esper"
     },
@@ -5006,6 +4979,7 @@
   "fidelio|2027-04-03": {
    "zeit": "19:00",
    "dirigent": "Finnegan Downie Dear",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Florestan",
@@ -5210,6 +5184,7 @@
   "fidelio|2027-04-10": {
    "zeit": "19:00",
    "dirigent": "Finnegan Downie Dear",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Florestan",
@@ -5291,10 +5266,6 @@
      "name": "Mario Lerchenberger"
     },
     {
-     "rolle": "Michelis",
-     "name": "N.N."
-    },
-    {
      "rolle": "Panait",
      "name": "Simeon Esper"
     },
@@ -5335,6 +5306,7 @@
   "fidelio|2027-04-18": {
    "zeit": "16:00",
    "dirigent": "Finnegan Downie Dear",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Florestan",
@@ -5381,6 +5353,7 @@
   "fidelio|2027-04-23": {
    "zeit": "19:00",
    "dirigent": "Finnegan Downie Dear",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Florestan",
@@ -5431,6 +5404,7 @@
   "fidelio|2027-05-02": {
    "zeit": "19:00",
    "dirigent": "Finnegan Downie Dear",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Florestan",
@@ -5489,10 +5463,6 @@
     {
      "rolle": "Königin der Nacht",
      "name": "Annija Adamsone"
-    },
-    {
-     "rolle": "Pamina",
-     "name": "N.N."
     },
     {
      "rolle": "Tamino",
@@ -5620,10 +5590,6 @@
      "name": "Anton Beliaev"
     },
     {
-     "rolle": "Erste Dame",
-     "name": "N.N."
-    },
-    {
      "rolle": "Zweite Dame",
      "name": "Nicole Chirka"
     },
@@ -5666,16 +5632,8 @@
    "regie": "Josef E. Köpplinger",
    "besetzung": [
     {
-     "rolle": "Sarastro",
-     "name": "N.N."
-    },
-    {
      "rolle": "Königin der Nacht",
      "name": "Annija Adamsone"
-    },
-    {
-     "rolle": "Pamina",
-     "name": "N.N."
     },
     {
      "rolle": "Tamino",
@@ -5820,6 +5778,7 @@
   "la-boheme|2027-05-16": {
    "zeit": "19:00",
    "dirigent": "Adam Hickox",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -5840,10 +5799,6 @@
     {
      "rolle": "Schaunard",
      "name": "Anton Beliaev"
-    },
-    {
-     "rolle": "Colline",
-     "name": "N.N."
     },
     {
      "rolle": "Benoît",
@@ -5933,6 +5888,7 @@
   "la-boheme|2027-05-22": {
    "zeit": "19:00",
    "dirigent": "Adam Hickox",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -6029,10 +5985,6 @@
      "name": "Ekaterina Chayka-Rubinstein"
     },
     {
-     "rolle": "Sprecher",
-     "name": "N.N."
-    },
-    {
      "rolle": "Papagena",
      "name": "Dalia Medovnikov"
     },
@@ -6057,6 +6009,7 @@
   "la-boheme|2027-05-28": {
    "zeit": "19:00",
    "dirigent": "Adam Hickox",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -6150,10 +6103,6 @@
      "name": "Omar Montanari"
     },
     {
-     "rolle": "Don Basilio",
-     "name": "N.N."
-    },
-    {
      "rolle": "Barbarina",
      "name": "Dalia Medovnikov"
     },
@@ -6178,6 +6127,7 @@
   "la-boheme|2027-06-02": {
    "zeit": "19:00",
    "dirigent": "Adam Hickox",
+   "regie": "Christine Mielitz",
    "besetzung": [
     {
      "rolle": "Mimì",
@@ -6271,10 +6221,6 @@
      "name": "Omar Montanari"
     },
     {
-     "rolle": "Don Basilio",
-     "name": "N.N."
-    },
-    {
      "rolle": "Barbarina",
      "name": "Dalia Medovnikov"
     },
@@ -6322,20 +6268,12 @@
      "name": "Amartuvshin Enkhbat"
     },
     {
-     "rolle": "Il Conte di Lerma",
-     "name": "N.N."
-    },
-    {
      "rolle": "Tebaldo",
      "name": "Nicole Chirka"
     },
     {
      "rolle": "Il Grande Inquisitore",
      "name": "Morris Robinson"
-    },
-    {
-     "rolle": "Un Frate",
-     "name": "N.N."
     },
     {
      "rolle": "Voce dal cielo",
@@ -6393,20 +6331,12 @@
      "name": "Amartuvshin Enkhbat"
     },
     {
-     "rolle": "Il Conte di Lerma",
-     "name": "N.N."
-    },
-    {
      "rolle": "Tebaldo",
      "name": "Nicole Chirka"
     },
     {
      "rolle": "Il Grande Inquisitore",
      "name": "Morris Robinson"
-    },
-    {
-     "rolle": "Un Frate",
-     "name": "N.N."
     },
     {
      "rolle": "Voce dal cielo",
@@ -6472,10 +6402,6 @@
      "name": "Omar Montanari"
     },
     {
-     "rolle": "Don Basilio",
-     "name": "N.N."
-    },
-    {
      "rolle": "Barbarina",
      "name": "Dalia Medovnikov"
     },
@@ -6523,20 +6449,12 @@
      "name": "Amartuvshin Enkhbat"
     },
     {
-     "rolle": "Il Conte di Lerma",
-     "name": "N.N."
-    },
-    {
      "rolle": "Tebaldo",
      "name": "Nicole Chirka"
     },
     {
      "rolle": "Il Grande Inquisitore",
      "name": "Morris Robinson"
-    },
-    {
-     "rolle": "Un Frate",
-     "name": "N.N."
     },
     {
      "rolle": "Voce dal cielo",
@@ -6596,10 +6514,6 @@
     {
      "rolle": "Bartolo",
      "name": "Omar Montanari"
-    },
-    {
-     "rolle": "Don Basilio",
-     "name": "N.N."
     },
     {
      "rolle": "Barbarina",

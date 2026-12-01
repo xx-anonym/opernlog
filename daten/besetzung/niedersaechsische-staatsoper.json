@@ -1,0 +1,1969 @@
+{
+ "haus": "niedersaechsische-staatsoper",
+ "stand": "2026-12-01",
+ "quelle": "https://staatstheater-hannover.de/de_DE/spielplan/staatsoper",
+ "abende": {
+  "haensel-gretel|2026-12-04": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Valda Wilson"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna-Doris Capitelli"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Monika Walerowicz"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Yuxuan Wang"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yejin Kim"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-09": {
+   "zeit": "10:00",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Valda Wilson"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Maria Teresa dos Santos"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yejin Kim"
+    }
+   ]
+  },
+  "la-boheme|2026-12-09": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Chris Alexander",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Marie-Pierre Roy"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Junzhe Shu"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Serhii Moskalchuk"
+    },
+    {
+     "rolle": "Benoit",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Pflaumenverkäufer",
+     "name": "Jae Wook Yoo"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Won Wien Shim"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Simon Wittkowsky"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-11": {
+   "zeit": "10:00",
+   "dirigent": "Francesco Angelico",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Carmen Seibel"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna-Doris Capitelli"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Monika Walerowicz"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Yuxuan Wang"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yejin Kim"
+    }
+   ]
+  },
+  "la-boheme|2026-12-12": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Chris Alexander",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Cristiana Oliveira"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Junzhe Shu"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Benoit",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Pflaumenverkäufer",
+     "name": "Jae Wook Yoo"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Leon-Maurice Teichert"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Anton Sparmann"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-13": {
+   "zeit": "18:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Carmen Seibel"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Monika Walerowicz"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Maria Teresa dos Santos"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yejin Kim"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-16": {
+   "zeit": "10:00",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Carmen Seibel"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Maria Teresa dos Santos"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Theresa Geyer"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-17": {
+   "zeit": "11:00",
+   "dirigent": "Francesco Angelico",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Carmen Seibel"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna-Doris Capitelli"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Monika Walerowicz"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Maria Teresa dos Santos"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Theresa Geyer"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-19": {
+   "zeit": "15:00",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Carmen Seibel"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Yuxuan Wang"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Theresa Geyer"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-23": {
+   "zeit": "18:00",
+   "dirigent": "Francesco Angelico",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Valda Wilson"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna-Doris Capitelli"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Monika Walerowicz"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Yuxuan Wang"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Theresa Geyer"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-25": {
+   "zeit": "16:00",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Steffen Tiggeler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Valda Wilson"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Yuxuan Wang"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Theresa Geyer"
+    }
+   ]
+  },
+  "la-boheme|2026-12-27": {
+   "zeit": "16:00",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Chris Alexander",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Marie-Pierre Roy"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Junzhe Shu"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Benoit",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Pflaumenverkäufer",
+     "name": "Jae Wook Yoo"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Won Wien Shim"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Simon Wittkowsky"
+    }
+   ]
+  },
+  "la-boheme|2027-01-03": {
+   "zeit": "18:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Chris Alexander",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Cristiana Oliveira"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Junzhe Shu"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Serhii Moskalchuk"
+    },
+    {
+     "rolle": "Benoit",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Pflaumenverkäufer",
+     "name": "Jae Wook Yoo"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Leon-Maurice Teichert"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Simon Wittkowsky"
+    }
+   ]
+  },
+  "la-boheme|2027-01-09": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Chris Alexander",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Cristiana Oliveira"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Marie-Pierre Roy"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Junzhe Shu"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Benoit",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Pflaumenverkäufer",
+     "name": "Jae Wook Yoo"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Won Wien Shim"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Simon Wittkowsky"
+    }
+   ]
+  },
+  "cenerentola|2027-01-22": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Serhii Moskalchuk"
+    }
+   ]
+  },
+  "cenerentola|2027-01-29": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Max Dollinger"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Beatriz Miranda"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Serhii Moskalchuk"
+    }
+   ]
+  },
+  "cenerentola|2027-02-06": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Yannick Spanier"
+    }
+   ]
+  },
+  "rigoletto|2027-02-07": {
+   "zeit": "18:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Graf Monterone",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Jonathan Winell"
+    }
+   ]
+  },
+  "cenerentola|2027-02-10": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Max Dollinger"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Beatriz Miranda"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Serhii Moskalchuk"
+    }
+   ]
+  },
+  "rigoletto|2027-02-14": {
+   "zeit": "18:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Graf Monterone",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Jonathan Winell"
+    }
+   ]
+  },
+  "cenerentola|2027-02-26": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Yannick Spanier"
+    }
+   ]
+  },
+  "rigoletto|2027-03-04": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Graf Monterone",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Jonathan Winell"
+    }
+   ]
+  },
+  "cenerentola|2027-03-06": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Beatriz Miranda"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Serhii Moskalchuk"
+    }
+   ]
+  },
+  "rigoletto|2027-03-18": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Graf Monterone",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Jonathan Winell"
+    }
+   ]
+  },
+  "fidelio|2027-03-19": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "fidelio|2027-03-21": {
+   "zeit": "18:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "fidelio|2027-04-01": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "rigoletto|2027-04-02": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Graf Monterone",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Jonathan Winell"
+    }
+   ]
+  },
+  "cenerentola|2027-04-03": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Max Dollinger"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Yannick Spanier"
+    }
+   ]
+  },
+  "fidelio|2027-04-10": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "cenerentola|2027-04-11": {
+   "zeit": "16:00",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Beatriz Miranda"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Yannick Spanier"
+    }
+   ]
+  },
+  "fidelio|2027-04-13": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "rigoletto|2027-04-17": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anthea Barać"
+    },
+    {
+     "rolle": "Graf Monterone",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Jonathan Winell"
+    }
+   ]
+  },
+  "cenerentola|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Masaru Kumakura",
+   "regie": "Philipp Grigorian",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Simon Yang"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Max Dollinger"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Hanna Larissa Naujoks"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Cassandra Doyle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Serhii Moskalchuk"
+    }
+   ]
+  },
+  "lohengrin|2027-04-24": {
+   "zeit": "17:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Richard Brunel",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler, deutscher König",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Eric Laporte"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Clara Nadeshdin"
+    },
+    {
+     "rolle": "Friedrich von Telramund, brabantischer Graf",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Ortrud, seine Gemahlin",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Peter Schöne"
+    }
+   ]
+  },
+  "fidelio|2027-04-30": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "lohengrin|2027-05-02": {
+   "zeit": "17:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Richard Brunel",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler, deutscher König",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Eric Laporte"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Clara Nadeshdin"
+    },
+    {
+     "rolle": "Friedrich von Telramund, brabantischer Graf",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Ortrud, seine Gemahlin",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Edelknaben",
+     "name": "Chor der Staatsoper Hannover"
+    }
+   ]
+  },
+  "lohengrin|2027-05-06": {
+   "zeit": "17:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Richard Brunel",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler, deutscher König",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Eric Laporte"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Clara Nadeshdin"
+    },
+    {
+     "rolle": "Friedrich von Telramund, brabantischer Graf",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Ortrud, seine Gemahlin",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Edelknaben",
+     "name": "Chor der Staatsoper Hannover"
+    }
+   ]
+  },
+  "fidelio|2027-05-08": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "fidelio|2027-05-12": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Leonore",
+     "name": "Ann-Kathrin Niemczyk"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "lohengrin|2027-05-17": {
+   "zeit": "17:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Richard Brunel",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler, deutscher König",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Eric Laporte"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Clara Nadeshdin"
+    },
+    {
+     "rolle": "Friedrich von Telramund, brabantischer Graf",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Ortrud, seine Gemahlin",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Edelknaben",
+     "name": "Chor der Staatsoper Hannover"
+    }
+   ]
+  },
+  "fidelio|2027-06-04": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Eva-Maria Höckmayr",
+   "besetzung": [
+    {
+     "rolle": "Don Fernando",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Tilmann Unger"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Michał Prószyński"
+    }
+   ]
+  },
+  "lohengrin|2027-06-06": {
+   "zeit": "17:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Richard Brunel",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler, deutscher König",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Eric Laporte"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Clara Nadeshdin"
+    },
+    {
+     "rolle": "Friedrich von Telramund, brabantischer Graf",
+     "name": "Grga Peroš"
+    },
+    {
+     "rolle": "Ortrud, seine Gemahlin",
+     "name": "Ewa Vesin"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Peter Schöne"
+    },
+    {
+     "rolle": "Edelknaben",
+     "name": "Chor der Staatsoper Hannover"
+    }
+   ]
+  },
+  "madama-butterfly|2027-06-12": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Michał Prószyński"
+    },
+    {
+     "rolle": "Fürst Yamadori",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Die Mutter",
+     "name": "Carmen Fuggiss"
+    }
+   ]
+  },
+  "madama-butterfly|2027-06-15": {
+   "zeit": "19:30",
+   "dirigent": "Tobias Wögerer",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Michał Prószyński"
+    },
+    {
+     "rolle": "Fürst Yamadori",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Die Mutter",
+     "name": "Carmen Fuggiss"
+    }
+   ]
+  },
+  "madama-butterfly|2027-06-18": {
+   "zeit": "19:30",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Michał Prószyński"
+    },
+    {
+     "rolle": "Fürst Yamadori",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Die Mutter",
+     "name": "Carmen Fuggiss"
+    }
+   ]
+  },
+  "don-giovanni|2027-06-19": {
+   "zeit": "19:30",
+   "dirigent": "Mario Hartmuth",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Serhii Moskalchuk"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Max Dollinger"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Live-Zeichnerin",
+     "name": "Anni von Bergen"
+    }
+   ]
+  },
+  "madama-butterfly|2027-06-24": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Michał Prószyński"
+    },
+    {
+     "rolle": "Fürst Yamadori",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Die Mutter",
+     "name": "Carmen Fuggiss"
+    }
+   ]
+  },
+  "don-giovanni|2027-06-25": {
+   "zeit": "19:30",
+   "dirigent": "Mario Hartmuth",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Serhii Moskalchuk"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Max Dollinger"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Live-Zeichnerin",
+     "name": "Anni von Bergen"
+    }
+   ]
+  },
+  "madama-butterfly|2027-06-30": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Michał Prószyński"
+    },
+    {
+     "rolle": "Fürst Yamadori",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Die Mutter",
+     "name": "Carmen Fuggiss"
+    }
+   ]
+  },
+  "don-giovanni|2027-07-02": {
+   "zeit": "19:30",
+   "dirigent": "Mario Hartmuth",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Serhii Moskalchuk"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Julia Sturzlbaum"
+    },
+    {
+     "rolle": "Live-Zeichnerin",
+     "name": "Anni von Bergen"
+    }
+   ]
+  },
+  "madama-butterfly|2027-07-03": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Michał Prószyński"
+    },
+    {
+     "rolle": "Fürst Yamadori",
+     "name": "Juhyeon Kim"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Frank Schneiders"
+    },
+    {
+     "rolle": "Die Mutter",
+     "name": "Carmen Fuggiss"
+    }
+   ]
+  },
+  "don-giovanni|2027-07-04": {
+   "zeit": "16:00",
+   "dirigent": "Mario Hartmuth",
+   "regie": "Bastian Kraft",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Matteo Guerzè"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Daniel Eggert"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Olga Jelínková"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "SeungJick Kim"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Serhii Moskalchuk"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Yannick Spanier"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Ketevan Chuntishvili"
+    },
+    {
+     "rolle": "Live-Zeichnerin",
+     "name": "Anni von Bergen"
+    }
+   ]
+  }
+ }
+}

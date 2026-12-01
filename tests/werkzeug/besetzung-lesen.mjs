@@ -81,6 +81,18 @@
 // Inszenierung steht einmal unter "Mitwirkende". Namen mit Schrägstrich sind
 // für den Abend noch offen und bleiben weg, wie bei Frankfurt.
 //
+// Staatsoper Stuttgart (seit 1.12.2026): dasselbe System wie die Komische
+// Oper – je Termin eine Kennung (aus dem Kalender-Link der Stückseite), die
+// Besetzung aus /callbacks/get-cast-and-crew.json.
+//
+// Staatsoper Hannover (seit 1.12.2026): Die Stückseite hat je Termin ein
+// <article class="further-event"> mit Datum im aria-label und der Besetzung
+// als person-role / person-names. Die Inszenierung steht nur im Fließtext.
+//
+// Staatstheater Wiesbaden (seit 1.12.2026): Die Stückseite listet die
+// Vorstellungen in einer Auswahl ("31.01.2027 18:00"); die Besetzung je
+// Vorstellung liefert /api/production/<id>/cast/<vorstellung>/.
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -107,6 +119,13 @@ const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..
 export const ORDNER = 'daten/besetzung';
 const KENNUNG = 'Mozilla/5.0 (compatible; OpernLog-Spielplan; +https://opernlog.de)';
 const AUFHEBEN_TAGE = 400;
+
+/**
+ * Wer Regie führte, je nach Haus: "Inszenierung", "Regie", "Inszenierung und
+ * Bühne", "Regie & Licht", bei alten Produktionen "Nach einer Inszenierung
+ * von …" (Regie ist Jonas wichtig, 1.12.2026). Nicht "Regieassistenz".
+ */
+export const REGIE = /^(nach (einer|der)\s+)?(inszenierung|regie)(?![a-zäöü])/i;
 
 /** "Eugen Onegin" und "eugen onegin" sind gleich; Satzzeichen und Akzente zählen nicht. */
 export const titelSchluessel = (t) => String(t ?? '').toLowerCase()
@@ -159,12 +178,42 @@ export function leipzigAbend(e, verzeichnis) {
         .map(name => ({ rolle: String(c.role_obj?.name || '').trim(), name })));
     const abend = { zeit: m[2] };
     const dirigent = team('^musikalische leitung$|^dirigent');
-    const regie = team('^inszenierung$|^regie$');
+    const regie = team(REGIE.source);
     if (dirigent.length) abend.dirigent = dirigent.join(', ');
     if (regie.length) abend.regie = regie.join(', ');
     if (besetzung.length) abend.besetzung = besetzung;
     if (!abend.dirigent && !abend.regie && !abend.besetzung) return null;
     return { schluessel: `${werk.id}|${m[1]}`, abend };
+}
+
+// "N. N." (nomen nescio) ist kein Mensch, sondern der Platzhalter der Häuser
+// für eine noch offene Besetzung. Er stand 85-mal in den Dateien und wäre als
+// Person in der App gelandet (1.12.2026).
+const PLATZHALTER = /^(n\.?\s*n\.?|nn|tba|tbd|tbc)$/i;
+
+/** Ein Abend ohne Platzhalter-Namen – oder null, wenn dann nichts mehr übrig ist. */
+export function ohnePlatzhalter(abend) {
+    if (!abend) return null;
+    const echt = (name) => name && !PLATZHALTER.test(String(name).trim());
+    const neu = { ...abend };
+    for (const feld of ['dirigent', 'regie']) {
+        if (!neu[feld]) continue;
+        const namen = String(neu[feld]).split(/\s*,\s*/).filter(echt);
+        if (namen.length) neu[feld] = namen.join(', '); else delete neu[feld];
+    }
+    if (neu.besetzung) {
+        // Auch Rollen wie "Extrachor", die ein Leser noch nicht kannte.
+        neu.besetzung = neu.besetzung.filter(b => echt(b.name) && !GRUPPE.test(String(b.rolle || '')));
+        if (!neu.besetzung.length) delete neu.besetzung;
+    }
+    return neu.dirigent || neu.regie || neu.besetzung ? neu : null;
+}
+
+/** Alle Abende einer Datei ohne Platzhalter; leere fallen weg. */
+export function abendeOhnePlatzhalter(abende = {}) {
+    return Object.fromEntries(Object.entries(abende)
+        .map(([s, a]) => [s, ohnePlatzhalter(a)])
+        .filter(([, a]) => a));
 }
 
 /** Neu Gelesenes über das Alte legen; Altes bleibt, bis es zu alt ist. */
@@ -318,7 +367,7 @@ export function semperAbende(html) {
         const wer = (muster) => team.filter(z => muster.test(z.rolle)).flatMap(z => z.namen);
         const abend = { zeit: zeit[2] };
         const dirigent = wer(/^musikalische leitung$|^dirigent/i);
-        const regie = wer(/^inszenierung$|^regie$/i);
+        const regie = wer(REGIE);
         const besetzung = rollen.flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
         if (regie.length) abend.regie = regie.join(', ');
@@ -371,7 +420,8 @@ export function komischeBesetzung(html) {
     return { team: spalte('crew'), rollen: spalte('cast') };
 }
 
-const GRUPPE = /^(chor|chöre|kinderchor|orchester|statisterie|komparserie)/i;
+// Seit 1.12.2026 auch "Extrachor" (Wiesbaden).
+const GRUPPE = /^(chor|chöre|kinderchor|extrachor|orchester|statisterie|komparserie)/i;
 
 /**
  * Die Abende einer Produktion zusammensetzen. besetzungen: [{ datum, zeit, team, rollen }].
@@ -385,7 +435,7 @@ export function komischeAbende(besetzungen) {
         const abend = {};
         if (zeit) abend.zeit = zeit;
         const dirigent = wer(/^musikalische leitung$|^dirigent/i);
-        const regie = wer(/^inszenierung$|^regie$/i);
+        const regie = wer(REGIE);
         const besetzung = rollen
             .filter(r => !GRUPPE.test(r.rolle) && !(r.namen.length > 1 && einzeln.has(r.rolle)))
             .flatMap(r => r.namen.map(name => ({ rolle: r.rolle, name })));
@@ -450,7 +500,7 @@ export function staatsoperAbende(html) {
         const abend = {};
         if (m[4]) abend.zeit = `${m[4].padStart(2, '0')}:${m[5]}`;
         const dirigent = wer(/^musikalische leitung$|^dirigent/i);
-        const regie = wer(/^inszenierung$|^regie$/i);
+        const regie = wer(REGIE);
         const rollen = staatsoperListe(kuenstler).filter(z => !GRUPPE.test(z.rolle))
             .flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
@@ -506,7 +556,7 @@ export function deutscheAbende(html) {
         const abend = {};
         if (m[4]) abend.zeit = `${m[4].padStart(2, '0')}:${m[5]}`;
         const dirigent = wer(/^musikalische leitung$|^dirigent/i);
-        const regie = wer(/^inszenierung$|^regie$/i);
+        const regie = wer(REGIE);
         const besetzung = deutscheListe(block('ensemble', id))
             .filter(z => !GRUPPE.test(z.rolle))
             // "Solisten des Tölzer Knabenchores" ist keine einzelne Person.
@@ -560,7 +610,7 @@ export function frankfurtAbend(html) {
     const abend = {};
     if (beginn) abend.zeit = `${beginn[1].padStart(2, '0')}:${beginn[2]}`;
     const dirigent = wer(/^musikalische leitung$|^dirigent/i);
-    const regie = wer(/^inszenierung$|^regie$/i);
+    const regie = wer(REGIE);
     // Mit Schrägstrich: noch nicht entschieden, wer singt.
     const besetzung = rollen.filter(z => z.text && !z.text.includes('/') && !GRUPPE.test(z.rolle))
         .map(z => ({ rolle: z.rolle, name: z.text }));
@@ -626,7 +676,7 @@ export function hamburgKalender(html) {
                 datum, titel, komponist, stueck,
                 zeit: zeit ? `${zeit[1].padStart(2, '0')}:${zeit[2]}` : '',
                 dirigent: team(/^musikalische leitung$|^dirigent/i).join(', '),
-                regie: team(/^inszenierung$|^regie$/i).join(', '),
+                regie: team(REGIE).join(', '),
                 mit,
             };
         });
@@ -754,7 +804,7 @@ export function mainzAbende(html, beginn, weitere = []) {
     }).filter(z => z && z.rolle && z.text);
     const team = (muster) => zeilen.filter(z => muster.test(z.rolle));
     const dirigat = team(/^musikalische leitung$|^dirigent/i);
-    const regie = team(/^inszenierung|^regie/i);
+    const regie = team(REGIE);
     // Das Leitungsteam steht vor der ersten Leerzeile, die Rollen danach.
     const rollenBlock = block.split(/<br>\s*<br\s*\/?>/).slice(1).join('<br />');
     const rollen = zeilen.filter(z => rollenBlock.includes(z.rolle) && !GRUPPE.test(z.rolle) && !HH_GRUPPE.test(z.text));
@@ -852,7 +902,7 @@ export function wienAbend(html) {
     if (zeit) abend.zeit = zeit.padStart(5, '0');
     const dirigent = leitung(/^musikalische leitung$|^dirigat$/i);
     // Auch "Inszenierung und Bühne" (La Bohème, Zeffirelli).
-    const regie = leitung(/^(inszenierung|regie)\b/i);
+    const regie = leitung(REGIE);
     if (dirigent.length) abend.dirigent = dirigent.join(', ');
     if (regie.length) abend.regie = regie.join(', ');
     if (besetzung.length) abend.besetzung = besetzung;
@@ -925,7 +975,7 @@ export function zuerichAbende(html) {
         const besetzung = mit.filter(p => rollen.has(p.aufgabe) && !GRUPPE.test(p.aufgabe)).map(p => ({ rolle: p.aufgabe, name: p.name }));
         const abend = { zeit: m[2] };
         const dirigent = team(/^musikalische leitung$/i);
-        const regie = team(/^(inszenierung|regie)\b/i);
+        const regie = team(REGIE);
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
         if (regie.length) abend.regie = regie.join(', ');
         if (besetzung.length) abend.besetzung = besetzung;
@@ -973,7 +1023,7 @@ export function koelnAbende(html) {
     const [kopf, ...termine] = seite.split('<div class="s-js-production-label">');
     const regie = koelnRollen(kopf.split('mitwirkende</h2>')[1] || '')
         // Auch "Inszenierung, Bühne und Kostüme" (Hoffmanns Erzählungen).
-        .filter(r => /^(inszenierung|regie)\b/i.test(r.rolle)).flatMap(r => r.namen);
+        .filter(r => REGIE.test(r.rolle)).flatMap(r => r.namen);
     const abende = new Map();
     for (const teil of termine) {
         const m = teil.match(/datetime="(\d{4}-\d{2}-\d{2})[A-Z]*(\d{2}:\d{2})/);
@@ -981,7 +1031,7 @@ export function koelnAbende(html) {
         const rollen = koelnRollen(teil.split('s-js-cast')[1] || '').filter(r => !r.offen && r.namen.length);
         const dirigent = rollen.filter(r => /^musikalische leitung$/i.test(r.rolle)).flatMap(r => r.namen);
         const besetzung = rollen
-            .filter(r => !/^musikalische leitung$|^(inszenierung|regie)\b/i.test(r.rolle) && !GRUPPE.test(r.rolle))
+            .filter(r => !/^musikalische leitung$/i.test(r.rolle) && !REGIE.test(r.rolle) && !GRUPPE.test(r.rolle))
             .flatMap(r => r.namen.map(name => ({ rolle: r.rolle, name })));
         const abend = { zeit: m[2] };
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
@@ -1005,6 +1055,178 @@ async function koelnLesen() {
     return { abende, seiten: seiten.length };
 }
 
+// ── Staatsoper Stuttgart ────────────────────────────────────────────────
+
+/**
+ * Die Vorstellungen einer Stückseite: je Termin eine Kennung, das Datum aus
+ * dem Kalender-Link ("/kalender-eintrag/9567/ical-2027-01-12-9567.ics") und
+ * die Uhrzeit. Dasselbe System wie die Komische Oper, nur andere Klassen.
+ */
+export function stuttgartTermine(html) {
+    return String(html ?? '').split(/class="nextperformances__performance[\s"]/).slice(1).map(teil => {
+        const ics = teil.match(/\/kalender-eintrag\/(\d+)\/ical-(\d{4}-\d{2}-\d{2})-\d+\.ics/);
+        if (!ics) return null;
+        const zeit = reinerText(teil.match(/class="nextperformances__time">([\s\S]*?)<\/div>/)?.[1]).match(/\d{1,2}:\d{2}/)?.[0];
+        return { id: ics[1], datum: ics[2], zeit: zeit ? zeit.padStart(5, '0') : null };
+    }).filter(Boolean);
+}
+
+/** Leitung und Rollen aus dem HTML von get-cast-and-crew: Zeilen "Rolle <b>Namen</b><br />". */
+export function stuttgartBesetzung(html) {
+    const spalte = (art) => {
+        const teil = String(html ?? '').split(`nextperformances__${art}">`)[1]?.split('</div>')[0] || '';
+        return teil.split(/<br\s*\/?>/).map(zeile => ({
+            rolle: ohneTrennung(reinerText(zeile.split('<b>')[0])),
+            namen: [...zeile.matchAll(/class="ci-\d+-\d+">([\s\S]*?)<\/(?:a|span)>/g)].map(n => ohneTrennung(reinerText(n[1]))).filter(Boolean),
+        })).filter(z => z.rolle && z.namen.length);
+    };
+    return { team: spalte('crew'), rollen: spalte('cast') };
+}
+
+async function stuttgartLesen() {
+    const basis = 'https://www.staatsoper-stuttgart.de';
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'staatstheater-stuttgart' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    let abrufe = 0;
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        abrufe++;
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        const baselink = new URL(url).pathname;
+        const besetzungen = [];
+        for (const t of stuttgartTermine(await r.text())) {
+            await pause(1000);
+            const adresse = `${basis}/callbacks/get-cast-and-crew.json?performanceId=${encodeURIComponent(t.id)}&baselink=${encodeURIComponent(baselink)}`;
+            const c = await fetch(adresse, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+            abrufe++;
+            if (!c.ok) continue;
+            const d = await c.json().catch(() => null);
+            if (!d?.Html) continue;
+            besetzungen.push({ datum: t.datum, zeit: t.zeit, ...stuttgartBesetzung(d.Html) });
+        }
+        for (const { datum, abend } of komischeAbende(besetzungen)) abende[`${werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
+// ── Staatsoper Hannover ─────────────────────────────────────────────────
+
+/**
+ * Die Termine einer Stückseite: je Vorstellung ein <article class="further-event">
+ * mit Datum und Beginn im aria-label ("Don Giovanni Samstag, 19. Juni 2027,
+ * 19:30 – 22:30 Uhr, Opernhaus") und, aufklappbar, der Besetzung dieses
+ * Abends als Paare person-role / person-names. Chor und Orchester stehen ohne
+ * Rolle da und bleiben weg. Die Inszenierung steht nicht je Termin, sondern
+ * einmal im Produktionsteam (<li class="person">) und gilt für alle Abende.
+ */
+export function hannoverAbende(html) {
+    // Namen mit und ohne eigene Seite (Link): "Simon Yang," wie "<a …>Matteo Guerzè</a>,".
+    const namenAus = (teil) => reinerText(teil).split(/\s*[,/]\s*/).map(n => n.trim()).filter(Boolean);
+    const abende = [];
+    const produktionsRegie = [...String(html ?? '').matchAll(/<li class="person">\s*<span class="person-role\s*">([\s\S]*?)<\/span>\s*<span class="person-names">([\s\S]*?)<\/span>/g)]
+        // Auch "Nach einer Inszenierung von" (Hänsel und Gretel, eine alte Produktion).
+        .filter(([, rolle]) => REGIE.test(reinerText(rolle)))
+        .flatMap(([, , namen]) => namenAus(namen));
+    for (const [, label, inhalt] of String(html ?? '').matchAll(/<article class="further-event[^"]*"[^>]*aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
+        const text = entschluesseln(label);
+        const m = text.match(/(\d{1,2})\.\s*([A-Za-zäÄ]+)\s+(\d{4})/);
+        const monat = m && MONATE_LANG[m[2].toLowerCase()];
+        if (!monat) continue;
+        const zeit = text.match(/,\s*(\d{1,2}:\d{2})/)?.[1];
+        const paare = [...inhalt.matchAll(/<span class="person-role\s*">([\s\S]*?)<\/span>\s*<span class="person-names">([\s\S]*?)<\/span>/g)]
+            .map(([, rolle, namen]) => ({
+                rolle: reinerText(rolle).replace(/:\s*$/, ''),
+                namen: namenAus(namen),
+            }))
+            .filter(z => z.rolle && z.namen.length);
+        const dirigent = paare.filter(z => /^musikalische leitung$|^dirigent/i.test(z.rolle)).flatMap(z => z.namen);
+        const eigeneRegie = paare.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen);
+        const regie = eigeneRegie.length ? eigeneRegie : produktionsRegie;
+        const besetzung = paare
+            .filter(z => !/^musikalische leitung$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle))
+            .flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
+        const abend = {};
+        if (zeit) abend.zeit = zeit.padStart(5, '0');
+        if (dirigent.length) abend.dirigent = dirigent.join(', ');
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        if (abend.dirigent || abend.besetzung) abende.push({ datum: `${m[3]}-${monat}-${m[1].padStart(2, '0')}`, abend });
+    }
+    return abende;
+}
+
+async function hannoverLesen() {
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'niedersaechsische-staatsoper' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of hannoverAbende(await r.text())) abende[`${werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
+// ── Hessisches Staatstheater Wiesbaden ──────────────────────────────────
+
+/** Die Vorstellungen einer Stückseite aus der Auswahl "Besetzung am …": Kennung, Datum, Beginn. */
+export function wiesbadenTermine(html) {
+    const seite = String(html ?? '');
+    return {
+        produktion: seite.match(/data-production-id="(\d+)"/)?.[1] || seite.match(/data-production="(\d+)"/)?.[1] || null,
+        termine: [...seite.matchAll(/<option[^>]*value="(\d+)"[^>]*>\s*(\d{2})\.(\d{2})\.(\d{4})\s+(\d{1,2}:\d{2})\s*<\/option>/g)]
+            .map(([, id, t, m, j, zeit]) => ({ id, datum: `${j}-${m}-${t}`, zeit: zeit.padStart(5, '0') })),
+    };
+}
+
+/** Leitung (crewitem) und Rollen (ensembleitem) aus dem HTML der Schnittstelle /api/production/…/cast/…/. */
+export function wiesbadenBesetzung(html) {
+    const seite = String(html ?? '');
+    const team = [...seite.matchAll(/productioncastandcrew__crewrole">([\s\S]*?)<\/h4>\s*<div class="productioncastandcrew__crewnames">([\s\S]*?)<\/div>/g)]
+        .map(([, rolle, namen]) => ({
+            rolle: reinerText(rolle).replace(/:\s*$/, ''),
+            namen: [...namen.matchAll(/>([^<>]+)<\/(?:a|span)>/g)].map(n => reinerText(n[1])).filter(Boolean),
+        })).filter(z => z.rolle && z.namen.length);
+    const jeRolle = new Map();
+    for (const [, rolle, name] of seite.matchAll(/ensembleitem__textitem--colored">([\s\S]*?)<\/div>\s*<div class="ensembleitem__textitem">([\s\S]*?)<\/div>/g)) {
+        const r = reinerText(rolle).replace(/:\s*$/, '');
+        const n = reinerText(name);
+        if (!r || !n) continue;
+        jeRolle.set(r, [...(jeRolle.get(r) || []), n]);
+    }
+    return { team, rollen: [...jeRolle].map(([rolle, namen]) => ({ rolle, namen })) };
+}
+
+async function wiesbadenLesen() {
+    const basis = 'https://www.staatstheater-wiesbaden.de';
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'wuerttembergische-staatstheater' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    let abrufe = 0;
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        abrufe++;
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        const { produktion, termine } = wiesbadenTermine(await r.text());
+        if (!produktion) continue;
+        const baseLink = new URL(url).pathname;
+        const besetzungen = [];
+        for (const t of termine) {
+            await pause(1000);
+            const adresse = `${basis}/api/production/${produktion}/cast/${t.id}/?baseLink=${encodeURIComponent(baseLink)}&scope=`;
+            const c = await fetch(adresse, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+            abrufe++;
+            if (!c.ok) continue;
+            const d = await c.json().catch(() => null);
+            if (typeof d?.castAndCrew !== 'string') continue;
+            besetzungen.push({ datum: t.datum, zeit: t.zeit, ...wiesbadenBesetzung(d.castAndCrew) });
+        }
+        for (const { datum, abend } of komischeAbende(besetzungen)) abende[`${werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -1017,6 +1239,9 @@ export const LESER = {
     'wiener-staatsoper': { lesen: wienLesen, quelle: 'https://www.wiener-staatsoper.at/kalender/oper/' },
     'opernhaus-zuerich': { lesen: zuerichLesen, quelle: 'https://www.opernhaus.ch/spielplan/kalendarium/' },
     'oper-koeln': { lesen: koelnLesen, quelle: 'https://www.oper.koeln/spielplan' },
+    'staatstheater-stuttgart': { lesen: stuttgartLesen, quelle: 'https://www.staatsoper-stuttgart.de/spielplan/kalender/' },
+    'niedersaechsische-staatsoper': { lesen: hannoverLesen, quelle: 'https://staatstheater-hannover.de/de_DE/spielplan/staatsoper' },
+    'wuerttembergische-staatstheater': { lesen: wiesbadenLesen, quelle: 'https://www.staatstheater-wiesbaden.de/spielplan/' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -1045,6 +1270,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             fehler++;
         }
     }
+
+    // Platzhalter raus, in allen Häusern – auch in den nicht neu gelesenen.
+    for (const datei of Object.values(dateien)) datei.abende = abendeOhnePlatzhalter(datei.abende);
 
     const gedaechtnisDatei = path.join(WURZEL, SCHREIBWEISEN);
     const gedaechtnis = fs.existsSync(gedaechtnisDatei) ? JSON.parse(fs.readFileSync(gedaechtnisDatei, 'utf8')) : {};

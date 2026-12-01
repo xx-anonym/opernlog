@@ -1,0 +1,3200 @@
+{
+ "haus": "wuerttembergische-staatstheater",
+ "stand": "2026-12-01",
+ "quelle": "https://www.staatstheater-wiesbaden.de/spielplan/",
+ "abende": {
+  "la-boheme|2026-12-03": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Alyona Rostovskaya"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-12-04": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Oreste Cosimo"
+    },
+    {
+     "rolle": "Lindorf | Coppélius | Dr. Miracle | Dapertutto",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "La Muse | Nicklausse",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Olympia",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Giulietta",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Crespel | Maître Luther",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spalanzani | Nathanaël",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Andrès | Cochenille | Frantz | Pitichinaccio",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Peter Schlémil | Hermann",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Stimme der Mutter",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Wilhelm",
+     "name": "Seokwon Oh"
+    },
+    {
+     "rolle": "Wachtmeister",
+     "name": "Sunghwan Kim"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Julia Kraus"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Sven Samstag"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-11": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Beka Savić",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Solgerd Isalv"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "tosca|2026-12-12": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "José Cortés",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Der Messner",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Seokwon Oh"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Ein Schließer",
+     "name": "Sunghwan Kim"
+    },
+    {
+     "rolle": "Ein Hirt",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "la-boheme|2026-12-13": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Jihoon Park"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Yoontaek Rhim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-12-17": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Oreste Cosimo"
+    },
+    {
+     "rolle": "Lindorf | Coppélius | Dr. Miracle | Dapertutto",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "La Muse | Nicklausse",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Olympia",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Giulietta",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Crespel | Maître Luther",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spalanzani | Nathanaël",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Andrès | Cochenille | Frantz | Pitichinaccio",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Peter Schlémil | Hermann",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Stimme der Mutter",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Wilhelm",
+     "name": "Yoontaek Rhim"
+    },
+    {
+     "rolle": "Wachtmeister",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Julia Kraus"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Sven Samstag"
+    }
+   ]
+  },
+  "la-boheme|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Jihoon Park"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Alyona Rostovskaya"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Geon Kim"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-20": {
+   "zeit": "16:00",
+   "dirigent": "Paul Taubitz",
+   "regie": "Beka Savić",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Solgerd Isalv"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julietta Aleksanyan"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-21": {
+   "zeit": "10:00",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Beka Savić",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Solgerd Isalv"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-25": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Beka Savić",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Solgerd Isalv"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "la-boheme|2026-12-26": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Jihoon Park"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Geon Kim"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Yoontaek Rhim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "tosca|2026-12-27": {
+   "zeit": "18:00",
+   "dirigent": "Paul Taubitz",
+   "regie": "José Cortés",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Der Messner",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Seokwon Oh"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Ein Schließer",
+     "name": "Sunghwan Kim"
+    },
+    {
+     "rolle": "Ein Hirt",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-29": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Beka Savić",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Solgerd Isalv"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "la-boheme|2026-12-30": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Alyona Rostovskaya"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Geon Kim"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-12-31": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Oreste Cosimo"
+    },
+    {
+     "rolle": "Lindorf | Coppélius | Dr. Miracle | Dapertutto",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "La Muse | Nicklausse",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Olympia",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Giulietta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Crespel | Maître Luther",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spalanzani | Nathanaël",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Andrès | Cochenille | Frantz | Pitichinaccio",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Peter Schlémil | Hermann",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Stimme der Mutter",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Wilhelm",
+     "name": "Seokwon Oh"
+    },
+    {
+     "rolle": "Wachtmeister",
+     "name": "Sunghwan Kim"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Julia Kraus"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Sven Samstag"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-02": {
+   "zeit": "18:00",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Beka Savić",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Solgerd Isalv"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Molly Ryan"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2027-01-06": {
+   "zeit": "19:30",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Oreste Cosimo"
+    },
+    {
+     "rolle": "Lindorf | Coppélius | Dr. Miracle | Dapertutto",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "La Muse | Nicklausse",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Olympia",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Giulietta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Crespel | Maître Luther",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spalanzani | Nathanaël",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Andrès | Cochenille | Frantz | Pitichinaccio",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Peter Schlémil | Hermann",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Stimme der Mutter",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Wilhelm",
+     "name": "Yoontaek Rhim"
+    },
+    {
+     "rolle": "Wachtmeister",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Julia Kraus"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Sven Samstag"
+    }
+   ]
+  },
+  "la-boheme|2027-01-09": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Jihoon Park"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Yoontaek Rhim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2027-01-14": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Oreste Cosimo"
+    },
+    {
+     "rolle": "Lindorf | Coppélius | Dr. Miracle | Dapertutto",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "La Muse | Nicklausse",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Olympia",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Giulietta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Crespel | Maître Luther",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spalanzani | Nathanaël",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Andrès | Cochenille | Frantz | Pitichinaccio",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Peter Schlémil | Hermann",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Stimme der Mutter",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Wilhelm",
+     "name": "Seokwon Oh"
+    },
+    {
+     "rolle": "Wachtmeister",
+     "name": "Sunghwan Kim"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Julia Kraus"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Sven Samstag"
+    }
+   ]
+  },
+  "dido-aeneas|2027-01-23": {
+   "zeit": "19:30",
+   "dirigent": "Clemens Flick",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Dido | Erste Nereide",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Aeneas | Frühling",
+     "name": "Jack Lee"
+    },
+    {
+     "rolle": "Belinda | Zweite Nereide",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Zweite Frau | Geist | Venus",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Zauberin | Phoebus",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Erste Hexe | Erste Hirtin",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Zweite Hexe | Zweite Hirtin",
+     "name": "Maria Hegele"
+    },
+    {
+     "rolle": "Erster Matrose",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Er (He)",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Sie (She)",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Dritte Hirtin",
+     "name": "Petra Urban"
+    }
+   ]
+  },
+  "dido-aeneas|2027-01-29": {
+   "zeit": "19:30",
+   "dirigent": "Clemens Flick",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Dido | Erste Nereide",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Aeneas | Frühling",
+     "name": "Jack Lee"
+    },
+    {
+     "rolle": "Belinda | Zweite Nereide",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Zweite Frau | Geist | Venus",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Zauberin | Phoebus",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Erste Hexe | Erste Hirtin",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Zweite Hexe | Zweite Hirtin",
+     "name": "Maria Hegele"
+    },
+    {
+     "rolle": "Erster Matrose",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Er (He)",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Sie (She)",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Dritte Hirtin",
+     "name": "Petra Urban"
+    }
+   ]
+  },
+  "barbiere|2027-01-31": {
+   "zeit": "18:00",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Nikolaus Habjan",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Josef Jeongmeen Ahn"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Fiorello | Ein Offizier",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Max Konrad"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Angelo Konzett"
+    }
+   ]
+  },
+  "barbiere|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Nikolaus Habjan",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Josef Jeongmeen Ahn"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Fiorello | Ein Offizier",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Max Konrad"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Angelo Konzett"
+    }
+   ]
+  },
+  "dido-aeneas|2027-02-06": {
+   "zeit": "19:30",
+   "dirigent": "Clemens Flick",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Dido | Erste Nereide",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Aeneas | Frühling",
+     "name": "Jack Lee"
+    },
+    {
+     "rolle": "Belinda | Zweite Nereide",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Zweite Frau | Geist | Venus",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Zauberin | Phoebus",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Erste Hexe | Erste Hirtin",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Zweite Hexe | Zweite Hirtin",
+     "name": "Maria Hegele"
+    },
+    {
+     "rolle": "Erster Matrose",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Er (He)",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Sie (She)",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Dritte Hirtin",
+     "name": "Petra Urban"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2027-02-07": {
+   "zeit": "18:00",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Jason Kim"
+    },
+    {
+     "rolle": "Lindorf | Coppélius | Dr. Miracle | Dapertutto",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "La Muse | Nicklausse",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Olympia",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Giulietta",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Crespel | Maître Luther",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spalanzani | Nathanaël",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Andrès | Cochenille | Frantz | Pitichinaccio",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Peter Schlémil | Hermann",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Stimme der Mutter",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Julia Kraus"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Sven Samstag"
+    }
+   ]
+  },
+  "la-boheme|2027-02-19": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Jihoon Park"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Geon Kim"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "barbiere|2027-02-21": {
+   "zeit": "18:00",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Nikolaus Habjan",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Josef Jeongmeen Ahn"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Fiorello | Ein Offizier",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Max Konrad"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Angelo Konzett"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-27": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Matthias Piro",
+   "besetzung": [
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Lenskij",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Luisa Sagliano"
+    },
+    {
+     "rolle": "Larina",
+     "name": "Maria Bulgakova"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Judith Christ-Küchenmeister"
+    },
+    {
+     "rolle": "Saretzkij | Guillot",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Vladimir Emelin"
+    },
+    {
+     "rolle": "Hauptmann",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Triquet",
+     "name": "Nathan Bryon"
+    }
+   ]
+  },
+  "eugen-onegin|2027-03-04": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Matthias Piro",
+   "besetzung": [
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Lenskij",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Luisa Sagliano"
+    },
+    {
+     "rolle": "Larina",
+     "name": "Maria Bulgakova"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Judith Christ-Küchenmeister"
+    },
+    {
+     "rolle": "Saretzkij | Guillot",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Vladimir Emelin"
+    },
+    {
+     "rolle": "Hauptmann",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Triquet",
+     "name": "Nathan Bryon"
+    }
+   ]
+  },
+  "dido-aeneas|2027-03-07": {
+   "zeit": "16:00",
+   "dirigent": "Clemens Flick",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Dido | Erste Nereide",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Aeneas | Frühling",
+     "name": "Jack Lee"
+    },
+    {
+     "rolle": "Belinda | Zweite Nereide",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Zweite Frau | Geist | Venus",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Zauberin | Phoebus",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Erste Hexe | Erste Hirtin",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Zweite Hexe | Zweite Hirtin",
+     "name": "Maria Hegele"
+    },
+    {
+     "rolle": "Erster Matrose",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Er (He)",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Sie (She)",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Dritte Hirtin",
+     "name": "Petra Urban"
+    }
+   ]
+  },
+  "eugen-onegin|2027-03-14": {
+   "zeit": "18:00",
+   "dirigent": "Leo McFall",
+   "regie": "Matthias Piro",
+   "besetzung": [
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Lenskij",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Luisa Sagliano"
+    },
+    {
+     "rolle": "Larina",
+     "name": "Maria Bulgakova"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Judith Christ-Küchenmeister"
+    },
+    {
+     "rolle": "Saretzkij | Guillot",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Vladimir Emelin"
+    },
+    {
+     "rolle": "Hauptmann",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Triquet",
+     "name": "Nathan Bryon"
+    }
+   ]
+  },
+  "eugen-onegin|2027-03-17": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Matthias Piro",
+   "besetzung": [
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Lenskij",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Larina",
+     "name": "Maria Bulgakova"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Judith Christ-Küchenmeister"
+    },
+    {
+     "rolle": "Saretzkij | Guillot",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Vladimir Emelin"
+    },
+    {
+     "rolle": "Hauptmann",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Triquet",
+     "name": "Nathan Bryon"
+    }
+   ]
+  },
+  "la-boheme|2027-03-19": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Jihoon Park"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Yoontaek Rhim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "la-traviata|2027-03-25": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "regie": "Tom Goossens",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Giorgio Germont, sein Vater",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Annina, Violettas Dienerin",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Giuseppe, Violettas Diener",
+     "name": "Byungkok Hyun"
+    },
+    {
+     "rolle": "Giuseppe, Violettas Diener",
+     "name": "Koan-Sup Kim"
+    },
+    {
+     "rolle": "Floras Diener | Bote",
+     "name": "Christian Balzer"
+    },
+    {
+     "rolle": "Floras Diener | Bote",
+     "name": "Sunghwan Kim"
+    }
+   ]
+  },
+  "barbiere|2027-03-27": {
+   "zeit": "19:30",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Nikolaus Habjan",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Josef Jeongmeen Ahn"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Fiorello | Ein Offizier",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Max Konrad"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Angelo Konzett"
+    }
+   ]
+  },
+  "la-boheme|2027-03-28": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Geon Kim"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Petro-Pavlo Tkalenko"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "zauberflote|2027-03-29": {
+   "zeit": "16:00",
+   "dirigent": "Alejandro Jassán",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Celine Mun"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Laura Richter"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "1. Geharnischter | 1. Priester",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "2. Geharnischter | 2. Priester | Sprecher",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Ariana Lucas"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Limburger Domsingknaben"
+    }
+   ]
+  },
+  "mahagonny|2027-04-03": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Wolfgang Nägele",
+   "besetzung": [
+    {
+     "rolle": "Leokadja Begbick",
+     "name": "Tora Augestad"
+    },
+    {
+     "rolle": "Fatty, der Prokurist",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Dreieinigkeitsmoses",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Jenny",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Jim Mahoney",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Jack O'Brian | Tobby Higgins",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Bill, genannt Sparbüchsenbill",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Joe, Alaskawolfjoe",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eka Kuridze"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eunshil Jung"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Michaela Wielgus"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Izumi Geiger"
+    }
+   ]
+  },
+  "la-boheme|2027-04-07": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Aileen Schneider",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Kyungho Kim"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Yoontaek Rhim"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Patrick James Hurley"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Slawomir Wielgus"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Christian Balzer"
+    }
+   ]
+  },
+  "mahagonny|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Wolfgang Nägele",
+   "besetzung": [
+    {
+     "rolle": "Leokadja Begbick",
+     "name": "Tora Augestad"
+    },
+    {
+     "rolle": "Fatty, der Prokurist",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Dreieinigkeitsmoses",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Jenny",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Jim Mahoney",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Jack O'Brian | Tobby Higgins",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Bill, genannt Sparbüchsenbill",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Joe, Alaskawolfjoe",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eka Kuridze"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eunshil Jung"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Michaela Wielgus"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Izumi Geiger"
+    }
+   ]
+  },
+  "eugen-onegin|2027-04-10": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Matthias Piro",
+   "besetzung": [
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Lenskij",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Luisa Sagliano"
+    },
+    {
+     "rolle": "Larina",
+     "name": "Maria Bulgakova"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Judith Christ-Küchenmeister"
+    },
+    {
+     "rolle": "Saretzkij | Guillot",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Vladimir Emelin"
+    },
+    {
+     "rolle": "Hauptmann",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Triquet",
+     "name": "Nathan Bryon"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2027-04-11": {
+   "zeit": "19:30",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Jason Kim"
+    },
+    {
+     "rolle": "Lindorf | Coppélius | Dr. Miracle | Dapertutto",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "La Muse | Nicklausse",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Olympia",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Giulietta",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Crespel | Maître Luther",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Spalanzani | Nathanaël",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Andrès | Cochenille | Frantz | Pitichinaccio",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Peter Schlémil | Hermann",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Stimme der Mutter",
+     "name": "Silvia Hauer"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Julia Kraus"
+    },
+    {
+     "rolle": "Artistik",
+     "name": "Sven Samstag"
+    }
+   ]
+  },
+  "eugen-onegin|2027-04-12": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Matthias Piro",
+   "besetzung": [
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Lenskij",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Luisa Sagliano"
+    },
+    {
+     "rolle": "Larina",
+     "name": "Maria Bulgakova"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Judith Christ-Küchenmeister"
+    },
+    {
+     "rolle": "Saretzkij | Guillot",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Vladimir Emelin"
+    },
+    {
+     "rolle": "Hauptmann",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Triquet",
+     "name": "Nathan Bryon"
+    }
+   ]
+  },
+  "dido-aeneas|2027-04-16": {
+   "zeit": "19:30",
+   "dirigent": "Clemens Flick",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Dido | Erste Nereide",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Aeneas | Frühling",
+     "name": "Jack Lee"
+    },
+    {
+     "rolle": "Belinda | Zweite Nereide",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Zweite Frau | Geist | Venus",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Zauberin | Phoebus",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Erste Hexe | Erste Hirtin",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Zweite Hexe | Zweite Hirtin",
+     "name": "Maria Hegele"
+    },
+    {
+     "rolle": "Erster Matrose",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Er (He)",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Sie (She)",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Dritte Hirtin",
+     "name": "Petra Urban"
+    }
+   ]
+  },
+  "zauberflote|2027-04-17": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Celine Mun"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Laura Richter"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "1. Geharnischter | 1. Priester",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "2. Geharnischter | 2. Priester | Sprecher",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Limburger Domsingknaben"
+    }
+   ]
+  },
+  "mahagonny|2027-04-18": {
+   "zeit": "18:00",
+   "dirigent": "Paul Taubitz",
+   "regie": "Wolfgang Nägele",
+   "besetzung": [
+    {
+     "rolle": "Leokadja Begbick",
+     "name": "Tora Augestad"
+    },
+    {
+     "rolle": "Fatty, der Prokurist",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Dreieinigkeitsmoses",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Jenny",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Jim Mahoney",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Jack O'Brian | Tobby Higgins",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Bill, genannt Sparbüchsenbill",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Joe, Alaskawolfjoe",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eka Kuridze"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eunshil Jung"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Michaela Wielgus"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Izumi Geiger"
+    }
+   ]
+  },
+  "barbiere|2027-04-22": {
+   "zeit": "19:30",
+   "dirigent": "Holger Reinhardt",
+   "regie": "Nikolaus Habjan",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Hovhannes Karapetyan"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Josef Jeongmeen Ahn"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Fiorello | Ein Offizier",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Max Konrad"
+    },
+    {
+     "rolle": "Puppenspiel",
+     "name": "Angelo Konzett"
+    }
+   ]
+  },
+  "eugen-onegin|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Leo McFall",
+   "regie": "Matthias Piro",
+   "besetzung": [
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Lenskij",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Luisa Sagliano"
+    },
+    {
+     "rolle": "Larina",
+     "name": "Maria Bulgakova"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Judith Christ-Küchenmeister"
+    },
+    {
+     "rolle": "Saretzkij | Guillot",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Vladimir Emelin"
+    },
+    {
+     "rolle": "Hauptmann",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Triquet",
+     "name": "Nathan Bryon"
+    }
+   ]
+  },
+  "mahagonny|2027-04-24": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Wolfgang Nägele",
+   "besetzung": [
+    {
+     "rolle": "Leokadja Begbick",
+     "name": "Tora Augestad"
+    },
+    {
+     "rolle": "Fatty, der Prokurist",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Dreieinigkeitsmoses",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Jenny",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Jim Mahoney",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Jack O'Brian | Tobby Higgins",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Bill, genannt Sparbüchsenbill",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Joe, Alaskawolfjoe",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eka Kuridze"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eunshil Jung"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Michaela Wielgus"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Izumi Geiger"
+    }
+   ]
+  },
+  "la-traviata|2027-04-25": {
+   "zeit": "16:00",
+   "dirigent": "Alejandro Jassán",
+   "regie": "Tom Goossens",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Giorgio Germont, sein Vater",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Annina, Violettas Dienerin",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Giuseppe, Violettas Diener",
+     "name": "Byungkok Hyun"
+    },
+    {
+     "rolle": "Giuseppe, Violettas Diener",
+     "name": "Koan-Sup Kim"
+    },
+    {
+     "rolle": "Floras Diener | Bote",
+     "name": "Christian Balzer"
+    },
+    {
+     "rolle": "Floras Diener | Bote",
+     "name": "Sunghwan Kim"
+    }
+   ]
+  },
+  "pelleas|2027-05-01": {
+   "zeit": "18:00",
+   "dirigent": "Leo McFall",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Mari Eriksmoen"
+    },
+    {
+     "rolle": "Pelléas",
+     "name": "Theo Hoffman"
+    },
+    {
+     "rolle": "Golaud",
+     "name": "Nicolas Courjal"
+    },
+    {
+     "rolle": "Geneviève",
+     "name": "Sarah Connolly"
+    },
+    {
+     "rolle": "Arkel",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Ein Hirt",
+     "name": "Fabian-Jakob Balkhausen"
+    }
+   ]
+  },
+  "pelleas|2027-05-10": {
+   "zeit": "19:00",
+   "dirigent": "Leo McFall",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Mari Eriksmoen"
+    },
+    {
+     "rolle": "Pelléas",
+     "name": "Theo Hoffman"
+    },
+    {
+     "rolle": "Golaud",
+     "name": "Nicolas Courjal"
+    },
+    {
+     "rolle": "Geneviève",
+     "name": "Sarah Connolly"
+    },
+    {
+     "rolle": "Arkel",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Ein Hirt",
+     "name": "Fabian-Jakob Balkhausen"
+    }
+   ]
+  },
+  "pelleas|2027-05-17": {
+   "zeit": "18:00",
+   "dirigent": "Leo McFall",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Mari Eriksmoen"
+    },
+    {
+     "rolle": "Pelléas",
+     "name": "Theo Hoffman"
+    },
+    {
+     "rolle": "Golaud",
+     "name": "Nicolas Courjal"
+    },
+    {
+     "rolle": "Geneviève",
+     "name": "Sarah Connolly"
+    },
+    {
+     "rolle": "Arkel",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Ein Hirt",
+     "name": "Fabian-Jakob Balkhausen"
+    }
+   ]
+  },
+  "mahagonny|2027-06-03": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Wolfgang Nägele",
+   "besetzung": [
+    {
+     "rolle": "Leokadja Begbick",
+     "name": "Tora Augestad"
+    },
+    {
+     "rolle": "Fatty, der Prokurist",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Dreieinigkeitsmoses",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Jenny",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Jim Mahoney",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Jack O'Brian | Tobby Higgins",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Bill, genannt Sparbüchsenbill",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Joe, Alaskawolfjoe",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eka Kuridze"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eunshil Jung"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Michaela Wielgus"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Izumi Geiger"
+    }
+   ]
+  },
+  "zauberflote|2027-06-04": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Celine Mun"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Laura Richter"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "1. Geharnischter | 1. Priester",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "2. Geharnischter | 2. Priester | Sprecher",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Limburger Domsingknaben"
+    }
+   ]
+  },
+  "la-traviata|2027-06-05": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "regie": "Tom Goossens",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Giorgio Germont, sein Vater",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Camille Sherman"
+    },
+    {
+     "rolle": "Annina, Violettas Dienerin",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Giuseppe, Violettas Diener",
+     "name": "Byungkok Hyun"
+    },
+    {
+     "rolle": "Giuseppe, Violettas Diener",
+     "name": "Koan-Sup Kim"
+    },
+    {
+     "rolle": "Floras Diener | Bote",
+     "name": "Christian Balzer"
+    },
+    {
+     "rolle": "Floras Diener | Bote",
+     "name": "Sunghwan Kim"
+    }
+   ]
+  },
+  "mahagonny|2027-06-06": {
+   "zeit": "18:00",
+   "dirigent": "Paul Taubitz",
+   "regie": "Wolfgang Nägele",
+   "besetzung": [
+    {
+     "rolle": "Leokadja Begbick",
+     "name": "Tora Augestad"
+    },
+    {
+     "rolle": "Fatty, der Prokurist",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Dreieinigkeitsmoses",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Jenny",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Jim Mahoney",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Jack O'Brian | Tobby Higgins",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Bill, genannt Sparbüchsenbill",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Joe, Alaskawolfjoe",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eka Kuridze"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eunshil Jung"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Michaela Wielgus"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Izumi Geiger"
+    }
+   ]
+  },
+  "mahagonny|2027-06-10": {
+   "zeit": "19:30",
+   "dirigent": "Paul Taubitz",
+   "regie": "Wolfgang Nägele",
+   "besetzung": [
+    {
+     "rolle": "Leokadja Begbick",
+     "name": "Tora Augestad"
+    },
+    {
+     "rolle": "Fatty, der Prokurist",
+     "name": "Sascha Zarrabi"
+    },
+    {
+     "rolle": "Dreieinigkeitsmoses",
+     "name": "Fabian-Jakob Balkhausen"
+    },
+    {
+     "rolle": "Jenny",
+     "name": "Inna Fedorii"
+    },
+    {
+     "rolle": "Jim Mahoney",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Jack O'Brian | Tobby Higgins",
+     "name": "Joshua Sanders"
+    },
+    {
+     "rolle": "Bill, genannt Sparbüchsenbill",
+     "name": "Jaeyoung Ha"
+    },
+    {
+     "rolle": "Joe, Alaskawolfjoe",
+     "name": "Jonathan Macker"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eka Kuridze"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Eunshil Jung"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Michaela Wielgus"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Yeonjin Choi"
+    },
+    {
+     "rolle": "Girls",
+     "name": "Izumi Geiger"
+    }
+   ]
+  },
+  "perlenfischer|2027-06-17": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "regie": "FC Bergman",
+   "besetzung": [
+    {
+     "rolle": "Zurga",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Léïla",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Nadir",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Nurabad | Junger Zurga",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Junge Léïla",
+     "name": "Bianca Zueneli"
+    },
+    {
+     "rolle": "Junger Nadir",
+     "name": "Jan Deboom"
+    }
+   ]
+  },
+  "perlenfischer|2027-06-19": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "regie": "FC Bergman",
+   "besetzung": [
+    {
+     "rolle": "Zurga",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Léïla",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Nadir",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Nurabad | Junger Zurga",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Junge Léïla",
+     "name": "Bianca Zueneli"
+    },
+    {
+     "rolle": "Junger Nadir",
+     "name": "Jan Deboom"
+    }
+   ]
+  },
+  "perlenfischer|2027-06-23": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "regie": "FC Bergman",
+   "besetzung": [
+    {
+     "rolle": "Zurga",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Léïla",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Nadir",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Nurabad | Junger Zurga",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Junge Léïla",
+     "name": "Bianca Zueneli"
+    },
+    {
+     "rolle": "Junger Nadir",
+     "name": "Jan Deboom"
+    }
+   ]
+  },
+  "dido-aeneas|2027-06-24": {
+   "zeit": "19:30",
+   "dirigent": "Clemens Flick",
+   "regie": "Andrea Moses",
+   "besetzung": [
+    {
+     "rolle": "Dido | Erste Nereide",
+     "name": "Fleuranne Brockway"
+    },
+    {
+     "rolle": "Aeneas | Frühling",
+     "name": "Jack Lee"
+    },
+    {
+     "rolle": "Belinda | Zweite Nereide",
+     "name": "Molly Ryan"
+    },
+    {
+     "rolle": "Zweite Frau | Geist | Venus",
+     "name": "Tatev Baroyan"
+    },
+    {
+     "rolle": "Zauberin | Phoebus",
+     "name": "Richard Trey Smagur"
+    },
+    {
+     "rolle": "Erste Hexe | Erste Hirtin",
+     "name": "Galina Benevich"
+    },
+    {
+     "rolle": "Zweite Hexe | Zweite Hirtin",
+     "name": "Maria Hegele"
+    },
+    {
+     "rolle": "Erster Matrose",
+     "name": "Nathan Bryon"
+    },
+    {
+     "rolle": "Er (He)",
+     "name": "Aldomir Mollov"
+    },
+    {
+     "rolle": "Sie (She)",
+     "name": "Shirli Polena"
+    },
+    {
+     "rolle": "Dritte Hirtin",
+     "name": "Petra Urban"
+    }
+   ]
+  },
+  "perlenfischer|2027-06-25": {
+   "zeit": "19:30",
+   "dirigent": "Alejandro Jassán",
+   "regie": "FC Bergman",
+   "besetzung": [
+    {
+     "rolle": "Zurga",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Léïla",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Nadir",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Nurabad | Junger Zurga",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Junge Léïla",
+     "name": "Bianca Zueneli"
+    },
+    {
+     "rolle": "Junger Nadir",
+     "name": "Jan Deboom"
+    }
+   ]
+  },
+  "perlenfischer|2027-06-27": {
+   "zeit": "18:00",
+   "dirigent": "Alejandro Jassán",
+   "regie": "FC Bergman",
+   "besetzung": [
+    {
+     "rolle": "Zurga",
+     "name": "Sam Park"
+    },
+    {
+     "rolle": "Léïla",
+     "name": "Sarah Yang"
+    },
+    {
+     "rolle": "Nadir",
+     "name": "Katleho Mokhoabane"
+    },
+    {
+     "rolle": "Nurabad | Junger Zurga",
+     "name": "Young Doo Park"
+    },
+    {
+     "rolle": "Junge Léïla",
+     "name": "Bianca Zueneli"
+    },
+    {
+     "rolle": "Junger Nadir",
+     "name": "Jan Deboom"
+    }
+   ]
+  }
+ }
+}

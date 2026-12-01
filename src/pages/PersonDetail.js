@@ -19,6 +19,8 @@ import { icon } from '../components/Icon.js';
 import { escapeHTML, datumKurz, einblendVerzoegerung } from '../utils.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 import { personBildImKopf } from '../components/PersonBild.js';
+import { ladePersonenIndex, kommendeAbende, lockererSchluessel } from '../data/personenIndex.js';
+import { heuteIso } from '../data/spielplanAbfrage.js';
 
 /** "als Rigoletto und Macbeth", "am Pult", "Regie" – was jemand an einem Abend war. */
 export function alsText(als) {
@@ -119,8 +121,10 @@ export function PersonDetailPage(param) {
           }).join('')}
         </ul>` : `
         <p class="person-abende__leer">Noch kein Abend mit ${escapeHTML(anzeigeName)} in deinem Tagebuch.</p>`}
+        <div class="person-termine" id="personTermine" hidden></div>
       </div>
     `;
+    termineZeigen(page.querySelector('#personTermine'), anzeigeName);
     // Bild und Kurzbeschreibung von Wikipedia in den Kopf, wenn es ein Bild
     // gibt und der Artikel zu dem passt, was sie an diesen Abenden war. Ohne
     // eigene Abende – etwa über die Review eines Freundes hierher gekommen –
@@ -130,3 +134,43 @@ export function PersonDetailPage(param) {
     personBildImKopf(page.querySelector('.person-hero'), anzeigeName, als);
     return page;
 }
+
+const SICHTBAR = 6;
+
+/**
+ * "Demnächst auf der Bühne": die kommenden Abende aus den Besetzungen der
+ * Häuser (person/personen.json, seit 1.12.2026). Bleibt weg, wenn die Person
+ * dort nicht vorkommt oder nichts mehr ansteht.
+ */
+function termineZeigen(ziel, name) {
+    ladePersonenIndex().then(index => {
+        const heute = heuteIso();
+        const abende = kommendeAbende(index?.nach.get(lockererSchluessel(name)), heute);
+        if (!abende.length || !ziel.isConnected) return;
+        const zeile = (a) => {
+            const werk = operas.find(o => o.id === a.werk);
+            const haus = operaHouses.find(h => h.id === a.haus);
+            const [tag, ...rest] = datumKurz(a.datum).split(' ');
+            const bild = plakat(werk?.image);
+            return `
+          <li class="person-abende__eintrag">
+            <a class="person-abende__zeile" href="#/opera/${encodeURIComponent(a.werk)}">
+              ${bild ? `<img class="person-abende__plakat" src="${escapeHTML(bild)}" alt="" loading="lazy" decoding="async">` : '<span class="person-abende__plakat person-abende__plakat--leer" aria-hidden="true"></span>'}
+              <span class="person-abende__datum"><b>${escapeHTML(String(tag || '').replace(/\.$/, ''))}</b><span>${escapeHTML(rest.join(' '))}</span></span>
+              <span class="person-abende__text">
+                <span class="person-abende__werk">${escapeHTML(werk?.title || a.werk)}</span>
+                <span class="person-abende__haus">${escapeHTML([haus?.name, haus?.city].filter(Boolean).join(' · '))}</span>
+              </span>
+              ${a.als ? `<span class="person-abende__als">${escapeHTML(alsText(a.als.split(/,\s*/)))}</span>` : ''}
+            </a>
+          </li>`;
+        };
+        ziel.innerHTML = `
+          <h2 class="person-abende__titel">Demnächst auf der Bühne</h2>
+          <p class="person-abende__unter">${abende.length} ${abende.length === 1 ? 'Abend' : 'Abende'} laut den Besetzungen der Häuser</p>
+          <ul class="person-abende">${abende.slice(0, SICHTBAR).map(zeile).join('')}</ul>
+          ${abende.length > SICHTBAR ? `<p class="person-abende__unter">und ${abende.length - SICHTBAR} weitere</p>` : ''}`;
+        ziel.hidden = false;
+    });
+}
+

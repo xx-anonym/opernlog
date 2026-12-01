@@ -44,11 +44,11 @@ import { LandingPage, landingZeigen } from './components/Landing.js';
 // Ohne Netz kommen sie aus dem Service Worker (APP_SHELL in sw.js).
 const SEITEN_MODULE = {
     houses: ['Houses'], house: ['HouseDetail'], operas: ['Operas'], opera: ['OperaDetail'],
-    composer: ['ComposerDetail'], person: ['PersonDetail'], datenschutz: ['Datenschutz'],
+    composer: ['ComposerDetail'], person: ['PersonDetail', 'Personen'], datenschutz: ['Datenschutz'],
     bildnachweise: ['Bildnachweise'], log: ['LogVisit'], diary: ['Diary'], visit: ['VisitDetail'],
     profile: ['Profile'], lists: ['Lists'], list: ['ListDetail'], wishlist: ['ListDetail', 'Wishlist'],
     community: ['Community'], naehe: ['Naehe'], sammlungen: ['Sammlungen'], season: ['SeasonReview'],
-    invite: ['Invite'], einstellungen: ['Einstellungen'],
+    invite: ['Invite'], einstellungen: ['Einstellungen'], personen: ['Personen', 'PersonDetail'],
 };
 const SEITEN_GELADEN = {};
 // Seiten nur mit Konto. Die Einladung (#/invite) ist bewusst nicht dabei:
@@ -773,7 +773,11 @@ class App {
                 page = SEITEN_GELADEN.ComposerDetailPage(param);
                 break;
             case 'person':
-                page = SEITEN_GELADEN.PersonDetailPage(param);
+                // #/person ohne Namen: die Übersicht (seit 1.12.2026).
+                page = param ? SEITEN_GELADEN.PersonDetailPage(param) : SEITEN_GELADEN.PersonenPage();
+                break;
+            case 'personen':
+                page = SEITEN_GELADEN.PersonenPage();
                 break;
             case 'datenschutz':
                 page = SEITEN_GELADEN.DatenschutzPage();

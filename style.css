@@ -7362,6 +7362,131 @@ html.story-offen body {
     text-align: center;
     color: var(--text-muted);
 }
+/* ── Personen (#/personen, seit 1.12.2026) ─────────────────────────────── */
+.personen-suche {
+    display: block;
+    margin-bottom: 24px;
+}
+
+.personen-suche__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* 16px: kleiner zoomt Safari auf dem iPhone beim Antippen hinein. */
+.personen-suche__feld {
+    font-size: max(16px, 1em);
+}
+
+.personen-abschnitt {
+    margin-bottom: 32px;
+}
+
+.personen-abschnitt__titel {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.personen-kreis {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #8b1a2b, #c9a84c);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.personen-kreis--gross {
+    width: 64px;
+    height: 64px;
+    font-size: 20px;
+}
+
+/* Deine Stimmen: Karten in einer Reihe, auf dem Handy seitlich wischbar. */
+.personen-reihe {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+}
+
+.personen-reihe::-webkit-scrollbar {
+    display: none;
+}
+
+.personen-karte {
+    flex-shrink: 0;
+    width: 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.personen-karte__name {
+    font-size: 13px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.personen-karte__unter {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.personen-zeile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.personen-zeile:hover .personen-zeile__name {
+    color: var(--gold);
+}
+
+.personen-zeile__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.personen-zeile__name {
+    font-weight: 600;
+}
+
+.personen-zeile__unter {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.personen-leer {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.personen-treffer[hidden],
+#personenAbschnitte[hidden] {
+    display: none;
+}
+
 .person-abende__titel {
     font-family: var(--font-display);
     font-size: 24px;
