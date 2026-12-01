@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -440,8 +440,65 @@ test('Staatstheater Wiesbaden: Vorstellungen aus der Auswahl, Leitung und Rollen
 
 test('Regie wird in allen Schreibweisen erkannt, Assistenz nicht', async () => {
     const { REGIE } = await import('../werkzeug/besetzung-lesen.mjs');
-    for (const r of ['Inszenierung', 'Regie', 'Inszenierung und Bühne', 'Inszenierung, Bühne und Kostüme', 'Regie & Licht', 'Nach einer Inszenierung von', 'nach der Inszenierung von']) {
+    for (const r of ['Inszenierung', 'Regie', 'Inszenierung und Bühne', 'Inszenierung, Bühne und Kostüme', 'Regie & Licht', 'Nach einer Inszenierung von', 'nach der Inszenierung von', 'Rekreation der Inszenierung der Salzburger Festspiele 1992 von']) {
         assert.ok(REGIE.test(r), r);
     }
     for (const r of ['Regieassistenz', 'Szenische Einstudierung', 'Musikalische Leitung']) assert.equal(REGIE.test(r), false, r);
+});
+
+// Nationaltheater Mannheim: Termine der Stückseite und das "Abendbesetzung"-Fenster.
+const MANNHEIM = `<div class="productionnextperformances__item "> <div class="productionnextperformances__date">Do, 04.02.2027, 19:30 Uhr</div>
+<a href="#" class="js-marker-get-cast-and-crew-popup" data-performance-id="4568">Abendbesetzung</a> <a href="/kalender-eintrag/4568/ical-2027-02-04-4568.ics">iCal</a> </div>`;
+const MANNHEIM_POPUP = `<div class="castandcrewpopup__section"> <div class="castandcrewpopup__crew"> <div class="castandcrewpopup__itemwrapper">
+<div class="castandcrewpopup__item"><span class="castandcrewpopup__role">Musikalische Leitung</span><span class="castandcrewpopup__names"><a href="/x" class="ci-16-0">Anton Legkii</a></span></div>
+<div class="castandcrewpopup__item"><span class="castandcrewpopup__role">Regie</span><span class="castandcrewpopup__names"><a href="/x" class="ci-17-0">Cordula D&#228;uper</a></span></div> </div> </div>
+<div class="castandcrewpopup__cast"> <div class="castandcrewpopup__itemwrapper">
+<div class="castandcrewpopup__item"><span class="castandcrewpopup__role">Don Ramiro</span><span class="castandcrewpopup__names"><a href="/x" class="ci-22-0">Rafael Helbig-Kostka</a></span></div> </div> </div> </div>`;
+
+test('Nationaltheater Mannheim: Termine aus dem Kalender-Link, Abendbesetzung aus dem Fenster', () => {
+    assert.deepEqual(mannheimTermine(MANNHEIM), [{ id: '4568', datum: '2027-02-04', zeit: '19:30' }]);
+    assert.deepEqual(mannheimBesetzung(MANNHEIM_POPUP), {
+        team: [{ rolle: 'Musikalische Leitung', namen: ['Anton Legkii'] }, { rolle: 'Regie', namen: ['Cordula Däuper'] }],
+        rollen: [{ rolle: 'Don Ramiro', namen: ['Rafael Helbig-Kostka'] }],
+    });
+});
+
+test('Volksoper Wien: Kennungen und Regie von der Seite, der Abend aus der Schnittstelle', () => {
+    const seite = `<button data-event-id="101">x</button><button data-event-id="102">y</button><button data-event-id="101">z</button>
+<p class="d-flex flex-column"> <span class="role">nach einer Inszenierung von</span> <span class="name"> <a href="/x">Robert Herzl</a> </span> </p>`;
+    assert.deepEqual(volksoperSeite(seite), { termine: ['101', '102'], regie: ['Robert Herzl'] });
+    assert.deepEqual(volksoperAbend({ datum: '2026-12-31', cast: { 11065: [
+        { name: 'Asher Fisch', info: 'Musikalische Leitung' },
+        { name: 'Hedwig Ritter', info: 'Rosalinde, seine Frau' },
+        { name: 'Chor der Volksoper', info: 'Chor' },
+    ] } }, ['Robert Herzl']), { datum: '2026-12-31', abend: {
+        dirigent: 'Asher Fisch', regie: 'Robert Herzl', besetzung: [{ rolle: 'Rosalinde, seine Frau', name: 'Hedwig Ritter' }],
+    } });
+    assert.equal(volksoperAbend({ datum: 'kaputt' }), null);
+});
+
+// Badisches Staatstheater Karlsruhe: Nachnamen je Termin, volle Namen aus der Besetzungsliste.
+const KARLSRUHE = `<b>Sonntag, 2.5.</b>, 18:30 - ca. 21:05<p>Großes Haus<br><span class="small">ML Willig; Rosalinde von Eisenstein: Ks. Schlingensiepen, Adele, deren Kammerzofe: Taratorkina, Prinz Orlofsky: Janke, Gefängnisdirektor Frank: Youngkwang Oh, Dr. Blind: Unbekannt</span></p>
+<b>Samstag, 8.5.</b>, 19:00 - ca. 21:35<p>Großes Haus<br><span class="small">ML Wagner; Prinz Orlofsky: Lang</span></p>
+<b>Freitag, 11.12.</b>, 19:30<p><span class="small">ML Willig; Prinz Orlofsky: Janke</span></p>
+<table><caption class="visually-hidden">Besetzung</caption><tbody>
+<tr><th scope="row"><b>Rosalinde von Eisenstein</b></th><td><a href="x">Kammersängerin Ina Schlingensiepen </a></td></tr>
+<tr><th scope="row"><b>Adele, deren Kammerzofe</b></th><td><a href="x">Anastasiya Taratorkina </a></td></tr>
+<tr><th scope="row"><b>Prinz Orlofsky</b></th><td><a href="x">Marie-Sophie Janke </a></td></tr><tr><td></td><td><a href="x">Melanie Lang </a></td></tr>
+<tr><th scope="row"><b></b></th><td>&nbsp</td></tr><tr><td></td><td><a href="x">Badischer Staatsopernchor </a></td></tr>
+<tr><th scope="row"><b>Musikalische Leitung</b></th><td><a href="x">Johannes Willig </a></td></tr><tr><td></td><td><a href="x">Ulrich Wagner </a></td></tr>
+<tr><th scope="row"><b>Regie</b></th><td><a href="x">Tobias Ribitzki </a></td></tr>
+</tbody></table>`;
+
+test('Badisches Staatstheater: Nachnamen werden zu vollen Namen, Rollen mit Komma bleiben ganz, Unbekannte fallen weg', () => {
+    const abende = karlsruheAbende(KARLSRUHE, 2026);
+    assert.deepEqual(abende.map(a => a.datum), ['2027-05-02', '2027-05-08', '2026-12-11']);
+    assert.deepEqual(abende[0].abend, { zeit: '18:30', dirigent: 'Johannes Willig', regie: 'Tobias Ribitzki', besetzung: [
+        { rolle: 'Rosalinde von Eisenstein', name: 'Ina Schlingensiepen' },
+        { rolle: 'Adele, deren Kammerzofe', name: 'Anastasiya Taratorkina' },
+        { rolle: 'Prinz Orlofsky', name: 'Marie-Sophie Janke' },
+        { rolle: 'Gefängnisdirektor Frank', name: 'Youngkwang Oh' },
+    ] });
+    assert.equal(abende[1].abend.dirigent, 'Ulrich Wagner');
+    assert.deepEqual(abende[1].abend.besetzung, [{ rolle: 'Prinz Orlofsky', name: 'Melanie Lang' }]);
 });

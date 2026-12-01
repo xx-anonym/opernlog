@@ -1,0 +1,2164 @@
+{
+ "haus": "nationaltheater-mannheim",
+ "stand": "2026-12-01",
+ "quelle": "https://www.nationaltheater-mannheim.de/spielplan/",
+ "abende": {
+  "zauberflote|2026-12-13": {
+   "zeit": "18:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Sprecher / Priester",
+     "name": "Thomas Jesatko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Rebecca Blanz"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Marie-Belle Sandis"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Julia Faylenbogen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Serena Hart"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Thomas Jesatko"
+    },
+    {
+     "rolle": "1. Knabe",
+     "name": "Paul Wittmann"
+    },
+    {
+     "rolle": "2. Knabe",
+     "name": "Julian Castello Lohmann"
+    },
+    {
+     "rolle": "3. Knabe",
+     "name": "Julian Knorr"
+    }
+   ]
+  },
+  "simon-boccanegra|2026-12-19": {
+   "zeit": "19:00",
+   "dirigent": "Luka Hauser",
+   "regie": "Yona Kim",
+   "besetzung": [
+    {
+     "rolle": "Simon Boccanegra",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Jacopo Fiesco/Andrea",
+     "name": "Renatus Mészár"
+    },
+    {
+     "rolle": "Paolo Albiani",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Pietro",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Maria, Boccanegras Tochter, unter dem Namen Amelia Grimaldi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Gabriele Adorno",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Ein Hauptmann der Bogenschützen",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "zauberflote|2026-12-26": {
+   "zeit": "19:00",
+   "dirigent": "Luka Hauser",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Sprecher / Priester",
+     "name": "Thomas Jesatko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Astrid Kessler"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Julia Faylenbogen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Uwe Eikötter"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Thomas Jesatko"
+    },
+    {
+     "rolle": "1. Knabe",
+     "name": "Paul Stehle"
+    },
+    {
+     "rolle": "2. Knabe",
+     "name": "Oskari Lehtola"
+    },
+    {
+     "rolle": "3. Knabe",
+     "name": "Julian Knorr"
+    }
+   ]
+  },
+  "zauberflote|2026-12-31": {
+   "zeit": "19:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Renatus Mészár"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Sprecher / Priester",
+     "name": "Thomas Jesatko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Astrid Kessler"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Thomas Jesatko"
+    },
+    {
+     "rolle": "1. Knabe",
+     "name": "Paul Wittmann"
+    },
+    {
+     "rolle": "2. Knabe",
+     "name": "Oskari Lehtola"
+    },
+    {
+     "rolle": "3. Knabe",
+     "name": "David Weigold"
+    }
+   ]
+  },
+  "nabucco|2027-01-01": {
+   "zeit": "19:00",
+   "dirigent": "Luka Hauser",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Nabucco",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Ismaele",
+     "name": "Nattha Thammathi"
+    },
+    {
+     "rolle": "Zaccaria",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Abigaille",
+     "name": "Csilla Boross"
+    },
+    {
+     "rolle": "Fenena",
+     "name": "Julia Faylenbogen"
+    },
+    {
+     "rolle": "Il Gran Sacerdote",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Abdallo",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "nabucco|2027-01-03": {
+   "zeit": "18:00",
+   "dirigent": "Luka Hauser",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Nabucco",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Ismaele",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Zaccaria",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Abigaille",
+     "name": "Csilla Boross"
+    },
+    {
+     "rolle": "Fenena",
+     "name": "Julia Faylenbogen"
+    },
+    {
+     "rolle": "Il Gran Sacerdote",
+     "name": "Renatus Mészár"
+    },
+    {
+     "rolle": "Abdallo",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "nabucco|2027-01-17": {
+   "zeit": "18:00",
+   "dirigent": "Luka Hauser",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Nabucco",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Ismaele",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Zaccaria",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Abigaille",
+     "name": "Frédérique Friess"
+    },
+    {
+     "rolle": "Fenena",
+     "name": "Marie-Belle Sandis"
+    },
+    {
+     "rolle": "Il Gran Sacerdote",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Abdallo",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "nabucco|2027-01-22": {
+   "zeit": "19:30",
+   "dirigent": "Luka Hauser",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Nabucco",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Ismaele",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Zaccaria",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Abigaille",
+     "name": "Frédérique Friess"
+    },
+    {
+     "rolle": "Fenena",
+     "name": "Julia Faylenbogen"
+    },
+    {
+     "rolle": "Il Gran Sacerdote",
+     "name": "Renatus Mészár"
+    },
+    {
+     "rolle": "Abdallo",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "cenerentola|2027-01-30": {
+   "zeit": "19:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "cenerentola|2027-02-04": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "cenerentola|2027-02-10": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "nabucco|2027-02-13": {
+   "zeit": "19:00",
+   "dirigent": "Luka Hauser, Anton Legkii",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "cenerentola|2027-02-18": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "cenerentola|2027-02-26": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "la-boheme|2027-02-27": {
+   "zeit": "19:00",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "la-boheme|2027-03-06": {
+   "zeit": "19:30",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "cenerentola|2027-03-07": {
+   "zeit": "19:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "la-boheme|2027-03-20": {
+   "zeit": "19:00",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "parsifal|2027-03-26": {
+   "zeit": "17:00",
+   "dirigent": "Gábor Káli",
+   "regie": "Hans Schüler",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Renatus Mészár"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Julia Faylenbogen"
+    },
+    {
+     "rolle": "1. Gralsritter",
+     "name": "Taylor Wallbank"
+    },
+    {
+     "rolle": "2. Gralsritter",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Knappe Sopran",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Knappe Mezzo",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Knappe Tenor 1",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Knappe Tenor 2",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Blume I 1",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Blume I 2",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Blume I 3",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Blume II 1",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Blume II 2",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Blume II 3 / Stimme aus der Höhe",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "la-boheme|2027-03-27": {
+   "zeit": "18:00",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "cenerentola|2027-03-28": {
+   "zeit": "19:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "parsifal|2027-03-29": {
+   "zeit": "17:00",
+   "dirigent": "Gábor Káli",
+   "regie": "Hans Schüler",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Renatus Mészár"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Julia Faylenbogen"
+    },
+    {
+     "rolle": "1. Gralsritter",
+     "name": "Taylor Wallbank"
+    },
+    {
+     "rolle": "2. Gralsritter",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Knappe Sopran",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Knappe Mezzo",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Knappe Tenor 1",
+     "name": "Vuyisa Xipu"
+    },
+    {
+     "rolle": "Knappe Tenor 2",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Blume I 1",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Blume I 2",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Blume I 3",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Blume II 1",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Blume II 2",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Blume II 3 / Stimme aus der Höhe",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "nabucco|2027-04-01": {
+   "zeit": "19:30",
+   "dirigent": "Luka Hauser, Anton Legkii",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "cenerentola|2027-04-02": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "la-boheme|2027-04-03": {
+   "zeit": "19:00",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "nabucco|2027-04-04": {
+   "zeit": "18:00",
+   "dirigent": "Luka Hauser, Anton Legkii",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "la-boheme|2027-04-07": {
+   "zeit": "19:30",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "la-boheme|2027-04-17": {
+   "zeit": "19:00",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "nabucco|2027-04-18": {
+   "zeit": "19:00",
+   "dirigent": "Luka Hauser, Anton Legkii",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "cenerentola|2027-04-24": {
+   "zeit": "19:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Cordula Däuper",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Stephanos Tsirakoglou"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Ruth Häde"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Young Kwon"
+    }
+   ]
+  },
+  "la-boheme|2027-04-25": {
+   "zeit": "18:00",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "la-boheme|2027-04-29": {
+   "zeit": "19:30",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "nabucco|2027-05-02": {
+   "zeit": "18:00",
+   "dirigent": "Luka Hauser, Anton Legkii",
+   "regie": "Christian von Götz",
+   "besetzung": [
+    {
+     "rolle": "Anna",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Frau mit der Asche",
+     "name": "Verena Hierholzer"
+    },
+    {
+     "rolle": "Bewegungschor",
+     "name": "Bewegungschor des Nationaltheaters"
+    }
+   ]
+  },
+  "la-traviata|2027-05-09": {
+   "zeit": "18:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Luise Kautz",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Taylor Wallbank"
+    }
+   ]
+  },
+  "la-traviata|2027-05-11": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Luise Kautz",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Taylor Wallbank"
+    }
+   ]
+  },
+  "la-traviata|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Luise Kautz",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Taylor Wallbank"
+    }
+   ]
+  },
+  "la-boheme|2027-05-17": {
+   "zeit": "18:00",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "la-boheme|2027-05-21": {
+   "zeit": "19:30",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "la-traviata|2027-05-23": {
+   "zeit": "18:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Luise Kautz",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Taylor Wallbank"
+    }
+   ]
+  },
+  "la-traviata|2027-05-29": {
+   "zeit": "18:00",
+   "dirigent": "Anton Legkii",
+   "regie": "Luise Kautz",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Taylor Wallbank"
+    }
+   ]
+  },
+  "la-boheme|2027-06-15": {
+   "zeit": "19:30",
+   "regie": "Raimund Voigt",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Irakli Kakhidze"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joachim Goltz"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Thomas Berau"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Zinzi Frohwein"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Amelia Scicolone"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Dominic Gaston"
+    }
+   ]
+  },
+  "la-traviata|2027-06-17": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Luise Kautz",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Taylor Wallbank"
+    }
+   ]
+  },
+  "la-traviata|2027-06-26": {
+   "zeit": "19:30",
+   "dirigent": "Anton Legkii",
+   "regie": "Luise Kautz",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Seunghee Kho"
+    },
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Estelle Kruger"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Sung Min Song"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Evez Abdulla"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Nikola Diskić"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Rommie Rochell"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yaara Attias"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Yejy Nam"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dominic Gaston"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Raphael Wittmer"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Zacharías Galaviz-Guerra"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Ilya Lapich"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Benjamin Gautier"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Sung Ha"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Young Kwon"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Taylor Wallbank"
+    }
+   ]
+  }
+ }
+}

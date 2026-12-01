@@ -11,7 +11,7 @@
 
 import { besetzungsZeile } from './besetzung.js';
 
-export const HAEUSER_MIT_BESETZUNG = ['oper-leipzig', 'semperoper', 'komische-oper-berlin', 'staatsoper-berlin', 'deutsche-oper-berlin', 'oper-frankfurt', 'hamburgische-staatsoper', 'staatstheater-mainz', 'wiener-staatsoper', 'opernhaus-zuerich', 'oper-koeln', 'staatstheater-stuttgart', 'niedersaechsische-staatsoper', 'wuerttembergische-staatstheater'];
+export const HAEUSER_MIT_BESETZUNG = ['oper-leipzig', 'semperoper', 'komische-oper-berlin', 'staatsoper-berlin', 'deutsche-oper-berlin', 'oper-frankfurt', 'hamburgische-staatsoper', 'staatstheater-mainz', 'wiener-staatsoper', 'opernhaus-zuerich', 'oper-koeln', 'staatstheater-stuttgart', 'niedersaechsische-staatsoper', 'wuerttembergische-staatstheater', 'nationaltheater-mannheim', 'volksoper-wien', 'badisches-staatstheater'];
 export const BESETZUNG_ORDNER = 'daten/besetzung';
 
 const geladen = new Map();

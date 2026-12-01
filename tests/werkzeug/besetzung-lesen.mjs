@@ -93,6 +93,19 @@
 // Vorstellungen in einer Auswahl ("31.01.2027 18:00"); die Besetzung je
 // Vorstellung liefert /api/production/<id>/cast/<vorstellung>/.
 //
+// Nationaltheater Mannheim (seit 1.12.2026): Termine mit Kennung aus dem
+// Kalender-Link der Stückseite, die Abendbesetzung aus
+// /callbacks/get-cast-and-crew-popup.json.
+//
+// Volksoper Wien (seit 1.12.2026): Die Produktionsseite nennt die Kennungen
+// der Vorstellungen (data-event-id) und das Leitungsteam; die Besetzung je
+// Vorstellung liefert /rest/event-v3/get-besetzung?eventId=….
+//
+// Badisches Staatstheater Karlsruhe (seit 1.12.2026): je Termin nur
+// Nachnamen ("ML Willig; Rosalinde: Ks. Schlingensiepen, …"); die vollen
+// Namen kommen aus der Besetzungsliste der Stückseite. Wer dort fehlt und
+// nur mit Nachnamen dasteht, bleibt weg.
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -125,7 +138,9 @@ const AUFHEBEN_TAGE = 400;
  * Bühne", "Regie & Licht", bei alten Produktionen "Nach einer Inszenierung
  * von …" (Regie ist Jonas wichtig, 1.12.2026). Nicht "Regieassistenz".
  */
-export const REGIE = /^(nach (einer|der)\s+)?(inszenierung|regie)(?![a-zäöü])/i;
+// Dazu Umschreibungen der Volksoper wie "Rekreation der Inszenierung der
+// Salzburger Festspiele 1992 von" (Salome, Luc Bondy): "… Inszenierung … von".
+export const REGIE = /^(nach (einer|der)\s+)?(inszenierung|regie)(?![a-zäöü])|\binszenierung\b.*\bvon$/i;
 
 /** "Eugen Onegin" und "eugen onegin" sind gleich; Satzzeichen und Akzente zählen nicht. */
 export const titelSchluessel = (t) => String(t ?? '').toLowerCase()
@@ -1227,6 +1242,202 @@ async function wiesbadenLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Nationaltheater Mannheim ─────────────────────────────────────────────
+
+/** Die Vorstellungen einer Stückseite: Kennung und Datum aus dem Kalender-Link, Beginn aus der Zeile davor. */
+export function mannheimTermine(html) {
+    return String(html ?? '').split('class="productionnextperformances__item').slice(1).map(teil => {
+        const ics = teil.match(/\/kalender-eintrag\/(\d+)\/ical-(\d{4}-\d{2}-\d{2})-\d+\.ics/);
+        if (!ics) return null;
+        const zeit = reinerText(teil.match(/class="productionnextperformances__date">([\s\S]*?)<\/div>/)?.[1]).match(/(\d{1,2}):(\d{2})/);
+        return { id: ics[1], datum: ics[2], zeit: zeit ? `${zeit[1].padStart(2, '0')}:${zeit[2]}` : null };
+    }).filter(Boolean);
+}
+
+/** Leitung und Rollen aus dem HTML von get-cast-and-crew-popup ("Abendbesetzung"). */
+export function mannheimBesetzung(html) {
+    const spalte = (art) => {
+        const teil = String(html ?? '').split(`castandcrewpopup__${art}"`)[1]?.split(/castandcrewpopup__(?:cast|crew)"/)[0] || '';
+        return [...teil.matchAll(/castandcrewpopup__role">([\s\S]*?)<\/span>\s*<span class="castandcrewpopup__names">([\s\S]*?)<\/span>\s*<\/div>/g)]
+            .map(([, rolle, namen]) => ({
+                rolle: ohneTrennung(reinerText(rolle)),
+                namen: [...namen.matchAll(/class="ci-\d+-\d+">([\s\S]*?)<\/(?:a|span)>/g)].map(n => ohneTrennung(reinerText(n[1]))).filter(Boolean),
+            }))
+            .filter(z => z.rolle && z.namen.length);
+    };
+    return { team: spalte('crew'), rollen: spalte('cast') };
+}
+
+async function mannheimLesen() {
+    const basis = 'https://www.nationaltheater-mannheim.de';
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'nationaltheater-mannheim' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    let abrufe = 0;
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        abrufe++;
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        // "/spielplan/aschenputtel/4520/" → "/spielplan/aschenputtel/", so wie die Seite es schickt.
+        const baselink = new URL(url).pathname.replace(/\d+\/?$/, '');
+        const besetzungen = [];
+        for (const t of mannheimTermine(await r.text())) {
+            await pause(1000);
+            const adresse = `${basis}/callbacks/get-cast-and-crew-popup.json?performanceId=${encodeURIComponent(t.id)}&baselink=${encodeURIComponent(baselink)}`;
+            const c = await fetch(adresse, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+            abrufe++;
+            if (!c.ok) continue;
+            const d = await c.json().catch(() => null);
+            if (d?.ResultCode !== 'Ok' || !d.Html) continue;
+            besetzungen.push({ datum: t.datum, zeit: t.zeit, ...mannheimBesetzung(d.Html) });
+        }
+        for (const { datum, abend } of komischeAbende(besetzungen)) abende[`${werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
+// ── Volksoper Wien ──────────────────────────────────────────────────────
+
+/** Kennungen der Vorstellungen einer Produktionsseite und die Regie aus dem Leitungsteam. */
+export function volksoperSeite(html) {
+    const seite = String(html ?? '');
+    const regie = [...seite.matchAll(/<span class="role">([\s\S]*?)<\/span>\s*<span class="name">([\s\S]*?)<\/span>\s*(?=<\/p>|<span class="role">)/g)]
+        .filter(([, rolle]) => REGIE.test(reinerText(rolle)))
+        .flatMap(([, , namen]) => reinerText(namen).split(/\s*,\s*/).filter(Boolean));
+    return { termine: [...new Set([...seite.matchAll(/data-event-id="(\d+)"/g)].map(m => m[1]))], regie: [...new Set(regie)] };
+}
+
+/** Ein Abend aus /rest/event-v3/get-besetzung: { datum, cast: { produktion: [{ name, info }] } }. */
+export function volksoperAbend(daten, regie = []) {
+    const datum = String(daten?.datum || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) return null;
+    const alle = Object.values(daten?.cast || {}).flat().map(x => ({ rolle: reinerText(x?.info), name: reinerText(x?.name) })).filter(x => x.name);
+    const dirigent = alle.filter(x => /^musikalische leitung$|^dirigent/i.test(x.rolle)).map(x => x.name);
+    const eigeneRegie = alle.filter(x => REGIE.test(x.rolle)).map(x => x.name);
+    const besetzung = alle.filter(x => x.rolle && !/^musikalische leitung$|^dirigent/i.test(x.rolle) && !REGIE.test(x.rolle) && !GRUPPE.test(x.rolle));
+    const abend = {};
+    if (dirigent.length) abend.dirigent = [...new Set(dirigent)].join(', ');
+    const r = eigeneRegie.length ? eigeneRegie : regie;
+    if (r.length) abend.regie = [...new Set(r)].join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    return abend.dirigent || abend.besetzung ? { datum, abend } : null;
+}
+
+async function volksoperLesen() {
+    const basis = 'https://www.volksoper.at';
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'volksoper-wien' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    let abrufe = 0;
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        abrufe++;
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        const { termine, regie } = volksoperSeite(await r.text());
+        for (const id of termine) {
+            await pause(1000);
+            const c = await fetch(`${basis}/rest/event-v3/get-besetzung?eventId=${encodeURIComponent(id)}`, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+            abrufe++;
+            if (!c.ok) continue;
+            const a = volksoperAbend(await c.json().catch(() => null), regie);
+            if (a) abende[`${werk}|${a.datum}`] = a.abend;
+        }
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
+// ── Badisches Staatstheater Karlsruhe ───────────────────────────────────
+
+const TITEL = /^(kammers[äa]nger(in)?|ks\.?|ksin\.?|prof\.|dr\.)\s+/i;
+const ohneTitel = (name) => { let n = String(name ?? '').trim(); while (TITEL.test(n)) n = n.replace(TITEL, ''); return n.trim(); };
+
+/**
+ * Die Besetzungsliste der Produktion: Rolle → volle Namen. Zweitbesetzungen
+ * stehen in Folgezeilen ohne Rolle; danach kommen Chor und Orchester ohne
+ * Rolle und das Leitungsteam.
+ */
+export function karlsruheListe(html) {
+    const tabelle = String(html ?? '').split('<caption class="visually-hidden">Besetzung</caption>')[1]?.split('</table>')[0] || '';
+    const liste = new Map();
+    let rolle = null;
+    for (const [, th, td] of tabelle.matchAll(/<tr>\s*(?:<th[^>]*>([\s\S]*?)<\/th>|<td>\s*<\/td>)\s*<td>([\s\S]*?)<\/td>\s*<\/tr>/g)) {
+        if (th !== undefined) rolle = reinerText(th) || null;
+        const name = ohneTitel(reinerText(td));
+        if (!rolle || !name || /^\s*$/.test(name)) { if (th === undefined && !/\S/.test(name)) rolle = null; continue; }
+        liste.set(rolle, [...(liste.get(rolle) || []), name]);
+    }
+    return liste;
+}
+
+/**
+ * Die Termine der Stückseite mit der Besetzung je Abend. Dort stehen nur
+ * Nachnamen ("ML Willig; Rosalinde von Eisenstein: Ks. Schlingensiepen,
+ * Adele, deren Kammerzofe: Taratorkina, …"); die vollen Namen kommen aus der
+ * Besetzungsliste. Wer dort nicht steht und nur mit Nachnamen genannt ist,
+ * bleibt weg – ein halber Name wäre eine falsche Person.
+ *
+ * @param {number} spielzeit  das Jahr, in dem die Spielzeit beginnt (Termine ohne Jahr)
+ */
+export function karlsruheAbende(html, spielzeit) {
+    const seite = String(html ?? '');
+    const liste = karlsruheListe(seite);
+    const alle = [...new Set([...liste.values()].flat())];
+    const schluessel = (t) => titelSchluessel(ohneTitel(t));
+    const voll = (kurz, bevorzugt = []) => {
+        const k = schluessel(kurz);
+        if (!k) return null;
+        const passt = (n) => { const s = schluessel(n); return s === k || s.endsWith(` ${k}`); };
+        const treffer = [...new Set([...bevorzugt.filter(passt), ...alle.filter(passt)])];
+        if (treffer.length) return treffer[0];
+        return /\s/.test(ohneTitel(kurz).trim()) ? ohneTitel(kurz).trim() : null;
+    };
+    const aus = (muster) => [...liste].filter(([r]) => muster.test(r)).flatMap(([, n]) => n);
+    const dirigenten = aus(/^musikalische leitung$|^dirigent/i);
+    const regie = aus(REGIE);
+    const abende = [];
+    for (const [, tag, monat, zeit, zeile] of seite.matchAll(/<b>[A-Za-zäöüÄÖÜ]+,\s*(\d{1,2})\.(\d{1,2})\.<\/b>,\s*(\d{1,2}:\d{2})[\s\S]*?<span class="small">([\s\S]*?)<\/span>/g)) {
+        const text = reinerText(zeile);
+        const [vorne, hinten = ''] = text.includes(';') ? text.split(/;\s*/, 2) : ['', text];
+        const ml = vorne.match(/^ML\s+(.+)$/i)?.[1];
+        // "Rolle: Name, Rolle, mit Komma: Name, …" – Namen enthalten kein Komma, Rollen schon.
+        const teile = hinten.split(/:\s*/);
+        const paare = [];
+        for (let i = 1; i < teile.length; i++) {
+            const rolle = i === 1 ? teile[0].trim() : teile[i - 1].slice(teile[i - 1].indexOf(',') + 1).trim();
+            const wert = i === teile.length - 1 ? teile[i] : teile[i].split(',')[0];
+            paare.push({ rolle, kurz: wert.trim() });
+        }
+        const besetzung = paare
+            .filter(p => p.rolle && !GRUPPE.test(p.rolle))
+            .map(p => ({ rolle: p.rolle, name: voll(p.kurz, liste.get(p.rolle) || []) }))
+            .filter(p => p.name);
+        const m = Number(monat);
+        const abend = { zeit: zeit.padStart(5, '0') };
+        const dirigent = ml ? voll(ml, dirigenten) : null;
+        if (dirigent) abend.dirigent = dirigent;
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        if (abend.dirigent || abend.besetzung) {
+            abende.push({ datum: `${m >= 8 ? spielzeit : spielzeit + 1}-${String(m).padStart(2, '0')}-${tag.padStart(2, '0')}`, abend });
+        }
+    }
+    return abende;
+}
+
+async function karlsruheLesen() {
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'badisches-staatstheater' && e.url).map(e => [e.url, e.werk])).entries()];
+    const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+    const spielzeit = Number(heute.slice(0, 4)) - (Number(heute.slice(5, 7)) >= 8 ? 0 : 1);
+    const abende = {};
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of karlsruheAbende(await r.text(), spielzeit)) abende[`${werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -1242,6 +1453,9 @@ export const LESER = {
     'staatstheater-stuttgart': { lesen: stuttgartLesen, quelle: 'https://www.staatsoper-stuttgart.de/spielplan/kalender/' },
     'niedersaechsische-staatsoper': { lesen: hannoverLesen, quelle: 'https://staatstheater-hannover.de/de_DE/spielplan/staatsoper' },
     'wuerttembergische-staatstheater': { lesen: wiesbadenLesen, quelle: 'https://www.staatstheater-wiesbaden.de/spielplan/' },
+    'nationaltheater-mannheim': { lesen: mannheimLesen, quelle: 'https://www.nationaltheater-mannheim.de/spielplan/' },
+    'volksoper-wien': { lesen: volksoperLesen, quelle: 'https://www.volksoper.at/spielplan/' },
+    'badisches-staatstheater': { lesen: karlsruheLesen, quelle: 'https://staatstheater-karlsruhe.de/programm/' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

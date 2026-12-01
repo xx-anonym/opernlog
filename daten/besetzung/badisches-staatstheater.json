@@ -1,0 +1,1707 @@
+{
+ "haus": "badisches-staatstheater",
+ "stand": "2026-12-01",
+ "quelle": "https://staatstheater-karlsruhe.de/programm/",
+ "abende": {
+  "tote-stadt|2026-12-10": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Sara De Franco"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-12": {
+   "zeit": "19:00",
+   "dirigent": "Katharina Morin",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "rigoletto|2026-12-17": {
+   "zeit": "19:30",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Der Herzog von Mantua",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Konstantin Gorny"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Dylan Glenn"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf von Ceprano / Ein Gerichtsdiener",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Die Gräfin / Page",
+     "name": "Katharina Bierweiler"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-26": {
+   "zeit": "17:00",
+   "dirigent": "Katharina Morin",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "tote-stadt|2026-12-29": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-30": {
+   "zeit": "19:00",
+   "dirigent": "Katharina Morin",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "la-traviata|2027-01-07": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Marquis D'Obigny",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Liangliang Zhao"
+    },
+    {
+     "rolle": "Joseph",
+     "name": "Shichao Cheng"
+    },
+    {
+     "rolle": "Ein Diener / Ein Kommisionär",
+     "name": "Alexander Huck"
+    }
+   ]
+  },
+  "rigoletto|2027-01-19": {
+   "zeit": "19:30",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Der Herzog von Mantua",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Liangliang Zhao"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Dylan Glenn"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf von Ceprano / Ein Gerichtsdiener",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Die Gräfin / Page",
+     "name": "Katharina Bierweiler"
+    }
+   ]
+  },
+  "tote-stadt|2027-01-24": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "lohengrin|2027-01-30": {
+   "zeit": "16:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "König Heinrich",
+     "name": "Konstantin Gorny"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Brabantische Edle",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Severin, de Cunzo, Youngkwang Oh, Gottfried",
+     "name": "Phillip Hohner"
+    }
+   ]
+  },
+  "la-traviata|2027-01-31": {
+   "zeit": "18:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Marquis D'Obigny",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Liangliang Zhao"
+    },
+    {
+     "rolle": "Joseph",
+     "name": "Shichao Cheng"
+    },
+    {
+     "rolle": "Ein Diener / Ein Kommisionär",
+     "name": "Alexander Huck"
+    }
+   ]
+  },
+  "tote-stadt|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Sara De Franco"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "lohengrin|2027-02-07": {
+   "zeit": "17:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "König Heinrich",
+     "name": "Konstantin Gorny"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Brabantische Edle",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Severin, de Cunzo, Youngkwang Oh, Gottfried",
+     "name": "Phillip Hohner"
+    }
+   ]
+  },
+  "lohengrin|2027-02-14": {
+   "zeit": "17:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "König Heinrich",
+     "name": "Konstantin Gorny"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Brabantische Edle",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Severin, de Cunzo, Youngkwang Oh, Gottfried",
+     "name": "Phillip Hohner"
+    }
+   ]
+  },
+  "tote-stadt|2027-02-17": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "la-traviata|2027-03-13": {
+   "zeit": "19:00",
+   "dirigent": "Johannes Willig",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Marquis D'Obigny",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Liangliang Zhao"
+    },
+    {
+     "rolle": "Joseph",
+     "name": "Shichao Cheng"
+    },
+    {
+     "rolle": "Ein Diener / Ein Kommisionär",
+     "name": "Alexander Huck"
+    }
+   ]
+  },
+  "la-traviata|2027-03-19": {
+   "zeit": "19:30",
+   "dirigent": "Katharina Morin",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Marquis D'Obigny",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Liangliang Zhao"
+    },
+    {
+     "rolle": "Joseph",
+     "name": "Shichao Cheng"
+    },
+    {
+     "rolle": "Ein Diener / Ein Kommisionär",
+     "name": "Alexander Huck"
+    }
+   ]
+  },
+  "tote-stadt|2027-03-20": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Sara De Franco"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "lohengrin|2027-03-21": {
+   "zeit": "16:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "König Heinrich",
+     "name": "Konstantin Gorny"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Brabantische Edle",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Severin, de Cunzo, Youngkwang Oh, Gottfried",
+     "name": "Phillip Hohner"
+    }
+   ]
+  },
+  "tote-stadt|2027-03-26": {
+   "zeit": "18:00",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "lohengrin|2027-03-28": {
+   "zeit": "17:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "König Heinrich",
+     "name": "Konstantin Gorny"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Brabantische Edle",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Severin, de Cunzo, Youngkwang Oh, Gottfried",
+     "name": "Phillip Hohner"
+    }
+   ]
+  },
+  "arabella|2027-04-04": {
+   "zeit": "18:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "tote-stadt|2027-04-08": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Christoph von Bernuth",
+   "besetzung": [
+    {
+     "rolle": "Paul",
+     "name": "Vincent Wolfsteiner"
+    },
+    {
+     "rolle": "Marie/Marietta",
+     "name": "Nina Bezu"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
+     "rolle": "Juliette",
+     "name": "Sara De Franco"
+    },
+    {
+     "rolle": "Lucienne",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Victorin",
+     "name": "Beomjin Angelo Kim"
+    },
+    {
+     "rolle": "Fritz",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Graf Albert",
+     "name": "Klaus Schneider"
+    }
+   ]
+  },
+  "arabella|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "la-traviata|2027-04-11": {
+   "zeit": "16:00",
+   "dirigent": "Katharina Morin",
+   "regie": "Achim Thorwald",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Ralitsa Ralinova"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Marquis D'Obigny",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Liangliang Zhao"
+    },
+    {
+     "rolle": "Joseph",
+     "name": "Shichao Cheng"
+    },
+    {
+     "rolle": "Ein Diener / Ein Kommisionär",
+     "name": "Alexander Huck"
+    }
+   ]
+  },
+  "arabella|2027-04-15": {
+   "zeit": "19:30",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "lohengrin|2027-04-25": {
+   "zeit": "17:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "König Heinrich",
+     "name": "Konstantin Gorny"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Kihun Yoon"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Leonardo Lee"
+    },
+    {
+     "rolle": "Brabantische Edle",
+     "name": "Klaus Schneider"
+    },
+    {
+     "rolle": "Severin, de Cunzo, Youngkwang Oh, Gottfried",
+     "name": "Phillip Hohner"
+    }
+   ]
+  },
+  "fledermaus|2027-05-02": {
+   "zeit": "18:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Rosalinde von Eisenstein",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Adele, deren Kammerzofe",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Youngkwang Oh"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "fledermaus|2027-05-08": {
+   "zeit": "19:00",
+   "dirigent": "Johannes Willig",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Rosalinde von Eisenstein",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Adele, deren Kammerzofe",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Youngkwang Oh"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "arabella|2027-05-16": {
+   "zeit": "16:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Barbara Dobrzanska"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "arabella|2027-05-19": {
+   "zeit": "19:30",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "fledermaus|2027-05-28": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Rosalinde von Eisenstein",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Adele, deren Kammerzofe",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Youngkwang Oh"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "fledermaus|2027-06-02": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Willig",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Rosalinde von Eisenstein",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Adele, deren Kammerzofe",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Youngkwang Oh"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "fledermaus|2027-06-11": {
+   "zeit": "19:30",
+   "dirigent": "Ulrich Wagner",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Rosalinde von Eisenstein",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Adele, deren Kammerzofe",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Youngkwang Oh"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "arabella|2027-06-19": {
+   "zeit": "19:00",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "fledermaus|2027-06-23": {
+   "zeit": "19:30",
+   "dirigent": "Ulrich Wagner",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Rosalinde von Eisenstein",
+     "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Adele, deren Kammerzofe",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Armin Kolarczyk"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Marie-Sophie Janke"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Youngkwang Oh"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Christina Niessen"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Sara De Franco"
+    }
+   ]
+  },
+  "arabella|2027-06-24": {
+   "zeit": "19:30",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "suor-angelica|2027-07-03": {
+   "zeit": "18:00",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "18",
+     "name": "30 Einführung"
+    }
+   ]
+  },
+  "arabella|2027-07-06": {
+   "zeit": "19:30",
+   "dirigent": "GMD Georg Fritzsch",
+   "regie": "Brigitte Fassbaender",
+   "besetzung": [
+    {
+     "rolle": "Arabella",
+     "name": "Irina Simmes"
+    },
+    {
+     "rolle": "Zdenka",
+     "name": "Anastasiya Taratorkina"
+    },
+    {
+     "rolle": "Graf Waldner - Rittmeister a.D.",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Adelaide - seine Frau",
+     "name": "Melanie Lang"
+    },
+    {
+     "rolle": "Mandryka",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Matteo - Jägeroffizier",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Graf Elemer",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Graf Dominik",
+     "name": "Oğulcan Yılmaz"
+    },
+    {
+     "rolle": "Graf Lamoral",
+     "name": "Robert Youngkwang Oh"
+    },
+    {
+     "rolle": "Fiaker-Milli",
+     "name": "Martha Eason"
+    },
+    {
+     "rolle": "Eine Kartenaufschlägerin",
+     "name": "Christina Niessen"
+    }
+   ]
+  },
+  "suor-angelica|2027-07-09": {
+   "zeit": "19:00",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "15",
+     "name": "30 Einführung"
+    }
+   ]
+  },
+  "suor-angelica|2027-07-18": {
+   "zeit": "16:00",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "18",
+     "name": "30 Einführung"
+    }
+   ]
+  },
+  "suor-angelica|2027-07-21": {
+   "zeit": "19:00",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "18",
+     "name": "30 Einführung"
+    }
+   ]
+  }
+ }
+}

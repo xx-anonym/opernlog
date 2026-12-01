@@ -1,0 +1,2361 @@
+{
+ "haus": "volksoper-wien",
+ "stand": "2026-12-01",
+ "quelle": "https://www.volksoper.at/spielplan/",
+ "abende": {
+  "zauberflote|2026-09-08": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "zauberflote|2026-09-10": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Juliette Khalil"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Finley Hasler"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "fledermaus|2026-09-11": {
+   "dirigent": "Michael Papadopoulos",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Johanna Arrouas"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Alexandra Flood"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdienerin",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Gabor Oberegger"
+    }
+   ]
+  },
+  "zauberflote|2026-09-14": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Leopold Sommer"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "fledermaus|2026-09-16": {
+   "dirigent": "Michael Papadopoulos",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Johanna Arrouas"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Alexandra Flood"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdienerin",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Gabor Oberegger"
+    }
+   ]
+  },
+  "zauberflote|2026-09-17": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "zauberflote|2026-09-20": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Gemma Nha"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Yasushi Hirano"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Julia Koci"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Finley Hasler"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "zauberflote|2026-09-25": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Gemma Nha"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Yasushi Hirano"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anita Götz"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Leopold Sommer"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "la-boheme|2026-09-27": {
+   "dirigent": "Alexander Joel",
+   "regie": "Harry Kupfer",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Chelsea Guo"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Gustavo Quaresma"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Obstverkäufer",
+     "name": "Daniel Strasser"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Steven Reed Fiske"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Daniel Pannermayr"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Thomas Büscher"
+    }
+   ]
+  },
+  "la-boheme|2026-10-01": {
+   "dirigent": "Alexander Joel",
+   "regie": "Harry Kupfer",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Marian Olszewski"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Obstverkäufer",
+     "name": "Rey Alan Lacuin"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Alexander Geiger"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Vladimir Polovinchik"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Thomas Büscher"
+    }
+   ]
+  },
+  "la-boheme|2026-10-03": {
+   "dirigent": "Alexander Joel",
+   "regie": "Harry Kupfer",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Chelsea Guo"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Jason Kim"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Mairinger"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Obstverkäufer",
+     "name": "Daniel Strasser"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Steven Reed Fiske"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Daniel Pannermayr"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Mamuka Nikolaishvili"
+    }
+   ]
+  },
+  "la-boheme|2026-10-09": {
+   "dirigent": "Michael Papadopoulos",
+   "regie": "Harry Kupfer",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Gustavo Quaresma"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Obstverkäufer",
+     "name": "Rey Alan Lacuin"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Alexander Geiger"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Vladimir Polovinchik"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Thomas Büscher"
+    }
+   ]
+  },
+  "zauberflote|2026-10-11": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Timothy Fallon"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Gemma Nha"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Morris Robinson"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Anna Simińska"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Julia Koci"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Yasushi Hirano"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "zauberflote|2026-10-12": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Rebecca Nelsen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Morris Robinson"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Julia Koci"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Hannah Fheodoroff"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Robert Bartneck"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Finley Hasler"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "la-boheme|2026-10-14": {
+   "dirigent": "Michael Papadopoulos",
+   "regie": "Harry Kupfer",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Chelsea Guo"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Jason Kim"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Marian Olszewski"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Obstverkäufer",
+     "name": "Daniel Strasser"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Steven Reed Fiske"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Daniel Pannermayr"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Mamuka Nikolaishvili"
+    }
+   ]
+  },
+  "zauberflote|2026-10-15": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Rebecca Nelsen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Morris Robinson"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Anna Simińska"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Julia Koci"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Hannah Fheodoroff"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Robert Bartneck"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Leopold Sommer"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "zauberflote|2026-10-17": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Rebecca Nelsen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Morris Robinson"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Anna Simińska"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Julia Koci"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Robert Bartneck"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "fledermaus|2026-10-21": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Annette Dasch"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Juliette Khalil"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Timothy Fallon"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdienerin",
+     "name": "Gerhard Ernst"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Alexander Kemal Weinheber"
+    }
+   ]
+  },
+  "fledermaus|2026-10-25": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Annette Dasch"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Timothy Fallon"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Gerhard Ernst"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Alexander Kemal Weinheber"
+    }
+   ]
+  },
+  "zauberflote|2026-10-27": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Lauren Urquhart"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Morris Robinson"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Anna Simińska"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Julia Koci"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Finley Hasler"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "zauberflote|2026-10-29": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Lauren Urquhart"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Morris Robinson"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Anna Simińska"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Julia Koci"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "zauberflote|2026-11-06": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Lauren Urquhart"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Annie Fassea"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Janice van Rooy"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Robert Bartneck"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "salome|2026-11-08": {
+   "dirigent": "Mikhail Agrest",
+   "regie": "Luc Bondy",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Wolfgang Ablinger-Sperrhacke"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Page",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Erster Jude",
+     "name": "Norbert Ernst"
+    },
+    {
+     "rolle": "Zweiter Jude",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Dritter Jude",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Vierter Jude",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Fünfter Jude",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Nazarener",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Zweiter Nazarener",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Erster Soldat",
+     "name": "Fabián García"
+    },
+    {
+     "rolle": "Zweiter Soldat",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Sklave",
+     "name": "Janice van Rooy"
+    }
+   ]
+  },
+  "salome|2026-11-12": {
+   "dirigent": "Mikhail Agrest",
+   "regie": "Luc Bondy",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Wolfgang Ablinger-Sperrhacke"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Page",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Erster Jude",
+     "name": "Norbert Ernst"
+    },
+    {
+     "rolle": "Zweiter Jude",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Dritter Jude",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Vierter Jude",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Fünfter Jude",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Nazarener",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Zweiter Nazarener",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Erster Soldat",
+     "name": "Fabián García"
+    },
+    {
+     "rolle": "Zweiter Soldat",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Sklave",
+     "name": "Janice van Rooy"
+    }
+   ]
+  },
+  "fledermaus|2026-11-13": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Annette Dasch"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Modestas Sedlevičius"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Timothy Fallon"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Gerhard Ernst"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Alexander Kemal Weinheber"
+    }
+   ]
+  },
+  "salome|2026-11-16": {
+   "dirigent": "Mikhail Agrest",
+   "regie": "Luc Bondy",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Wolfgang Ablinger-Sperrhacke"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Page",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Erster Jude",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Zweiter Jude",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Dritter Jude",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Vierter Jude",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Fünfter Jude",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Nazarener",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Zweiter Nazarener",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Erster Soldat",
+     "name": "Fabián García"
+    },
+    {
+     "rolle": "Zweiter Soldat",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Sklave",
+     "name": "Janice van Rooy"
+    }
+   ]
+  },
+  "zauberflote|2026-11-19": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Timothy Fallon"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Lauren Urquhart"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Paula Nocker"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Annie Fassea"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Janice van Rooy"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Robert Bartneck"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Sebastian Reinthaller"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Leopold Sommer"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "zauberflote|2026-12-08": {
+   "dirigent": "Christoph Altstaedt",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Rebecca Nelsen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Annie Fassea"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-14": {
+   "dirigent": "Ulf Schirmer",
+   "regie": "Karl Dönch",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Hannah Fheodoroff"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Janice van Rooy"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Jamie Petutschnig"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-23": {
+   "dirigent": "Andreas Schüller",
+   "regie": "Karl Dönch",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Janice van Rooy"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Jamie Petutschnig"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-25": {
+   "dirigent": "Andreas Schüller",
+   "regie": "Karl Dönch",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Hannah Fheodoroff"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Janice van Rooy"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Jamie Petutschnig"
+    }
+   ]
+  },
+  "zauberflote|2026-12-28": {
+   "dirigent": "Christoph Altstaedt",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Annie Fassea"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Hannah Fheodoroff"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Andreas Mocnik"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "fledermaus|2026-12-31": {
+   "dirigent": "Asher Fisch",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schmutzhard"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Michael Arivony"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Gerhard Ernst"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Gabor Oberegger"
+    }
+   ]
+  },
+  "fledermaus|2027-01-01": {
+   "dirigent": "Asher Fisch",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Annette Dasch"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Juliette Khalil"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Marco Di Sapia"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Gerhard Ernst"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Gabor Oberegger"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-03": {
+   "dirigent": "Christoph Altstaedt",
+   "regie": "Karl Dönch",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Hannah Fheodoroff"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Jamie Petutschnig"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-06": {
+   "dirigent": "Christoph Altstaedt",
+   "regie": "Karl Dönch",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Annely Peebo"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Hannah Fheodoroff"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Sophie Patterson"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Janice van Rooy"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Jamie Petutschnig"
+    }
+   ]
+  },
+  "zauberflote|2027-01-13": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lionel von Lawrence"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Annie Fassea"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Sophie Patterson"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Jasmin White"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Felix Pacher"
+    },
+    {
+     "rolle": "Drei Knaben",
+     "name": "Wiener Sängerknaben"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Finley Hasler"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  }
+ }
+}
