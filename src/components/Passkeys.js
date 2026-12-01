@@ -116,6 +116,8 @@ export function passkeyBereich(nutzerId, dienste = {}) {
         }
     });
 
-    laden();
+    // Fertig, wenn die Liste steht – die Seite Einstellungen wartet darauf,
+    // damit sie nicht Zeile für Zeile aufgebaut erscheint.
+    bereich.bereit = laden();
     return bereich;
 }

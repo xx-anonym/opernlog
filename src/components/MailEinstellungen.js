@@ -57,7 +57,8 @@ export function mailBereich(dienste = {}) {
     }
 
     stand.textContent = 'Wird geprüft …';
-    Promise.resolve().then(() => d.istAn())
+    // Fertig, wenn der Stand feststeht (siehe Passkeys.js).
+    bereich.bereit = Promise.resolve().then(() => d.istAn())
         .then(an => zeige(an !== false))
         .catch(err => {
             // Ohne Stand lieber keinen Knopf: er schaltete womöglich das

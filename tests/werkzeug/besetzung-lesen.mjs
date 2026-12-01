@@ -624,11 +624,22 @@ export function hamburgRollen(html) {
 
 /** Ein Kalenderabend mit den Rollen seiner Stückseite in unserer Form – oder null. */
 export function hamburgAbend(k, rollen = []) {
-    const besetzung = k.mit.map(p => {
-        const passend = rollen.filter(r => r.id === p.id && !GRUPPE.test(r.rolle) && (!r.daten || r.daten.includes(k.datum)));
-        const rolle = [...new Set(passend.map(r => r.rolle))].join(', ');
-        return { rolle, name: p.name };
-    });
+    // In der Reihenfolge der Rollenliste auf der Stückseite, wie bei den
+    // anderen Häusern – nicht in der des Kalenders. Der nennt die Namen in
+    // eigener Folge; bei La Bohème standen Mimì und Musetta so erst hinter
+    // Benoît (Jonas, 1.12.2026). Wer keine Rolle hat, bleibt hinten.
+    const stelle = p => {
+        const i = rollen.findIndex(r => r.id === p.id && !GRUPPE.test(r.rolle) && (!r.daten || r.daten.includes(k.datum)));
+        return i < 0 ? Infinity : i;
+    };
+    const besetzung = k.mit
+        .map((p, i) => ({ p, i, stelle: stelle(p) }))
+        .sort((a, b) => a.stelle - b.stelle || a.i - b.i)
+        .map(({ p }) => {
+            const passend = rollen.filter(r => r.id === p.id && !GRUPPE.test(r.rolle) && (!r.daten || r.daten.includes(k.datum)));
+            const rolle = [...new Set(passend.map(r => r.rolle))].join(', ');
+            return { rolle, name: p.name };
+        });
     const abend = {};
     if (k.zeit) abend.zeit = k.zeit;
     if (k.dirigent) abend.dirigent = k.dirigent;

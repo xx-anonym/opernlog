@@ -121,7 +121,8 @@ export function mitteilungenBereich(dienste = {}) {
     }
 
     stand.textContent = 'Wird geprüft …';
-    Promise.resolve().then(() => d.istAn())
+    // Fertig, wenn der Stand feststeht (siehe Passkeys.js).
+    bereich.bereit = Promise.resolve().then(() => d.istAn())
         .then(an => (an ? zeigeAn() : zeigeAus()))
         .catch(err => {
             console.error('Mitteilungen prüfen', err);

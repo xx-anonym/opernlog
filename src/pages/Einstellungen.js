@@ -46,6 +46,12 @@ export function EinstellungenPage() {
     const ziel = page.querySelector('#einstellungen');
 
     if (mitKonto) {
+        // Erst zeigen, wenn alle Bereiche ihren Stand kennen: sonst wuchs die
+        // Seite beim Öffnen Stück für Stück, weil jeder Bereich einzeln beim
+        // Server nachfragt (Jonas, 1.12.2026). Spätestens nach gut einer
+        // Sekunde erscheint sie trotzdem – ein hängendes Netz soll sie nicht
+        // verstecken.
+        ziel.classList.add('einstellungen--wartet');
         ziel.appendChild(anfragenBereich());
 
         // Mitteilungen zuerst: sie betreffen den Alltag, Passkeys braucht
@@ -67,6 +73,11 @@ export function EinstellungenPage() {
         // sie oft vorher mitnehmen.
         ziel.appendChild(datenExportBereich());
         ziel.appendChild(loeschenBereich(user));
+
+        const bereit = [...ziel.children].map(el => el.bereit).filter(Boolean);
+        const spaetestens = new Promise(r => setTimeout(r, 1200));
+        Promise.race([Promise.allSettled(bereit), spaetestens])
+            .then(() => ziel.classList.remove('einstellungen--wartet'));
     }
 
     const links = document.createElement('p');
@@ -94,7 +105,7 @@ function anfragenBereich() {
     const wahl = bereich.querySelector('#editPrivacy');
     let gespeichert = 'everyone';
 
-    sb.getFriendRequestPrivacy(store._profile?.id)
+    bereich.bereit = sb.getFriendRequestPrivacy(store._profile?.id)
         .then(wert => { gespeichert = wert; wahl.value = wert; })
         .catch(e => console.error('[Anfragen-Einstellung laden]', e))
         .finally(() => { wahl.disabled = false; });

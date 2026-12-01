@@ -7897,6 +7897,17 @@ html.story-offen body {
     max-width: 560px;
 }
 
+/* Bis alle Bereiche ihren Stand kennen: unsichtbar, aber mit ihrem Platz –
+ * danach in einem Schwung da, kurz eingeblendet, ohne Bewegung. */
+.einstellungen {
+    transition: opacity 0.12s ease;
+}
+
+.einstellungen--wartet {
+    visibility: hidden;
+    opacity: 0;
+}
+
 .einstellungen__abmelden {
     margin-top: 24px;
     text-align: center;

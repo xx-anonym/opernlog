@@ -224,6 +224,17 @@ test('Hamburgische Staatsoper: Namen aus dem Kalender, Rollen von der Stückseit
     assert.deepEqual(hamburgAbend(k).besetzung[0], { rolle: '', name: 'Yaritza Véliz' });
 });
 
+test('Hamburgische Staatsoper: die Besetzung folgt der Rollenliste, nicht dem Kalender', () => {
+    // Der Kalender nennt Flora vor Violetta und einen Gast ohne Rolle zuerst.
+    const k = { datum: '2027-01-14', mit: [
+        { id: '1', name: 'Gast ohne Rolle' },
+        { id: '39912864', name: 'Kady Evanyshyn' },
+        { id: '39915829', name: 'Yaritza Véliz' },
+    ] };
+    assert.deepEqual(hamburgAbend(k, hamburgRollen(HAMBURG_STUECK)).besetzung.map(b => b.name),
+        ['Yaritza Véliz', 'Kady Evanyshyn', 'Gast ohne Rolle']);
+});
+
 // Staatstheater Mainz: Besetzung je Produktion, Zweitbesetzung mit ihren
 // Abenden in Klammern (gekürzt nach der Lohengrin-Seite).
 const MAINZ = `TERMINE<br/> 04.10.2026 &rarr; Premiere, 21.11.2026, 20.12.2026 <br/><br/> <p>Theaterrestaurant</p> </div> <div class='column'> BESETZUNG<br/> <p><em>Musikalische Leitung:</em> <a href="x">Gabriel Venzago</a><br /> <em>Inszenierung und Kost&uuml;me:</em> <a href="x">Erik Raskopf</a><br /> <em>Choreinstudierung:</em> Sebastian Hernandez-Laverny<br /> <br><br /> <em>Lohengrin:</em> <a href="x">Corby Welch</a> / Heiko B&ouml;rner (6.11., 21.11.)<br /> <em>Ortrud</em>: Julija Vasiljeva<br /> <em>Fenena:</em> Verena T&ouml;njes / Karina Repova<br /> <em>Vier Edeldamen:</em> Dohyun Lee, Paula Maria M&uuml;ller&ast;<br /> <br><br /> Chor des Staatstheater Mainz</p> </div>`;
