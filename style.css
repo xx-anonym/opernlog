@@ -7365,7 +7365,7 @@ html.story-offen body {
 /* ── Personen (#/personen, seit 1.12.2026) ─────────────────────────────── */
 .personen-suche {
     display: block;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
 }
 
 .personen-suche__label {
@@ -7378,6 +7378,54 @@ html.story-offen body {
 /* 16px: kleiner zoomt Safari auf dem iPhone beim Antippen hinein. */
 .personen-suche__feld {
     font-size: max(16px, 1em);
+    padding-right: 46px;
+}
+
+.personen-suche__eingabe {
+    position: relative;
+}
+
+.personen-suche__feld::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.personen-suche__loeschen {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    width: 36px;
+    height: 36px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 28px/1 var(--font-body);
+    cursor: pointer;
+}
+
+.personen-suche__loeschen:hover {
+    color: var(--gold);
+}
+
+.personen-suche__loeschen:focus-visible,
+.personen-filter .chip:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.personen-filter {
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+}
+
+.personen-filter__titel {
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
 }
 
 .personen-abschnitt {
@@ -7485,6 +7533,12 @@ html.story-offen body {
 .personen-treffer[hidden],
 #personenAbschnitte[hidden] {
     display: none;
+}
+
+.personen-treffer__anzahl {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--text-muted);
 }
 
 /* Termin auf der Personenseite: die ganze Karte führt zum Haus (der Link

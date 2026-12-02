@@ -96,6 +96,47 @@ test('die Suche findet eigene und fremde Namen und führt auf die Personenseite'
     } finally { await ctx.close(); }
 });
 
+test('Rollenfilter, Trefferzahl und Tastatur machen die Suche bedienbar', { skip: fehltPlaywright }, async () => {
+    const rollen = { stand: iso(0), personen: [
+        { id: 'sopran', name: 'Sopran Beispiel', abende: [[iso(2), 'tosca', 'semperoper', 'Floria Tosca']] },
+        { id: 'dirigent', name: 'Dirigent Beispiel', abende: [[iso(3), 'tosca', 'semperoper', 'Dirigat']] },
+        { id: 'regie', name: 'Regie Beispiel', abende: [[iso(4), 'tosca', 'semperoper', 'Regie']] },
+    ] };
+    const { ctx, p, fehler } = await oeffne('#/personen', { index: rollen, besuche: [] });
+    try {
+        await p.waitForSelector('#vielAufDerBuehne');
+        assert.equal(await p.getAttribute('[data-rolle="alle"]', 'aria-pressed'), 'true');
+
+        await p.click('[data-rolle="dirigat"]');
+        await p.waitForFunction(() => document.querySelector('#vielAufDerBuehne')?.textContent.includes('Dirigent Beispiel'));
+        assert.deepEqual(await namen(p, '#vielAufDerBuehne .personen-zeile__name'), ['Dirigent Beispiel']);
+        assert.equal(await p.getAttribute('[data-rolle="dirigat"]', 'aria-pressed'), 'true');
+        assert.equal(await p.getAttribute('[data-rolle="alle"]', 'aria-pressed'), 'false');
+
+        await p.click('[data-rolle="alle"]');
+        await p.click('[data-rolle="regie"]');
+        await p.waitForFunction(() => document.querySelector('#vielAufDerBuehne')?.textContent.includes('Regie Beispiel'));
+        assert.deepEqual(await namen(p, '#vielAufDerBuehne .personen-zeile__name'), ['Regie Beispiel']);
+
+        await p.click('[data-rolle="alle"]');
+        await p.fill('#personenSuche', 'beispiel');
+        await p.waitForSelector('#personenTreffer .personen-zeile');
+        assert.match(await p.textContent('.personen-treffer__anzahl'), /3 Treffer/);
+        await p.press('#personenSuche', 'ArrowDown');
+        assert.equal(await p.evaluate(() => document.activeElement?.classList.contains('personen-zeile')), true);
+        await p.keyboard.press('Escape');
+        assert.equal(await p.inputValue('#personenSuche'), '');
+        assert.equal(await p.isHidden('#personenAbschnitte'), false);
+        assert.equal(await p.evaluate(() => document.activeElement?.id), 'personenSuche');
+
+        await p.fill('#personenSuche', 'sopran');
+        await p.waitForSelector('#personenSucheLoeschen:not([hidden])');
+        await p.click('#personenSucheLoeschen');
+        assert.equal(await p.inputValue('#personenSuche'), '');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
 test('ohne Termine-Datei bleibt "Deine Stimmen", der Rest fehlt ohne Fehler', { skip: fehltPlaywright }, async () => {
     const { ctx, p, fehler } = await oeffne('#/personen', { index: null });
     try {

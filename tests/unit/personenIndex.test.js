@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { aufbereiten, kommendeAbende, vielAufDerBuehne, wiederZuHoeren, deineStimmen, personSuchen, lockererSchluessel } from '../../src/data/personenIndex.js';
+import { aufbereiten, kommendeAbende, vielAufDerBuehne, wiederZuHoeren, deineStimmen, personSuchen, lockererSchluessel, rollenVon, PERSONEN_ROLLEN } from '../../src/data/personenIndex.js';
 
 const INDEX = aufbereiten({
     stand: '2026-12-01',
@@ -52,6 +52,24 @@ test('wieder zu hören: wer aus den eigenen Abenden bald auftritt, der nächste 
 
 test('deine Stimmen: die häufigsten zuerst', () => {
     assert.deepEqual(deineStimmen(eigene(['B', 1], ['A', 4], ['C', 4])).map(s => s.name), ['A', 'C', 'B']);
+});
+
+test('Rollen: Gesang, Dirigat und Regie filtern die Auswahl', () => {
+    assert.deepEqual(rollenVon('Floria Tosca'), [PERSONEN_ROLLEN.GESANG]);
+    assert.deepEqual(rollenVon(['Dirigat', 'Regie']), [PERSONEN_ROLLEN.DIRIGAT, PERSONEN_ROLLEN.REGIE]);
+    assert.deepEqual(vielAufDerBuehne(INDEX, '2026-12-01', { rollen: [PERSONEN_ROLLEN.DIRIGAT] }).map(v => v.person.name), ['Christian Thielemann']);
+    // Reine Regie fehlt ohne Filter bewusst, ist über den Regie-Chip aber da.
+    assert.deepEqual(vielAufDerBuehne(INDEX, '2026-12-01', { rollen: [PERSONEN_ROLLEN.REGIE] }).map(v => v.person.name), ['Barrie Kosky']);
+    assert.deepEqual(personSuchen('kosky', { index: INDEX, rollen: [PERSONEN_ROLLEN.GESANG] }), []);
+    assert.deepEqual(personSuchen('kosky', { index: INDEX, rollen: [PERSONEN_ROLLEN.REGIE] }).map(t => t.name), ['Barrie Kosky']);
+
+    const mitRollen = new Map([
+        ['s', { name: 'Sopran', abende: [{ als: ['Mimì'] }, { als: ['Mimì'] }] }],
+        ['d', { name: 'Dirigent', abende: [{ als: ['Dirigat'] }] }],
+        ['r', { name: 'Regie', abende: [{ als: ['Regie'] }] }],
+    ]);
+    assert.deepEqual(deineStimmen(mitRollen, { rollen: [PERSONEN_ROLLEN.GESANG] }).map(s => s.name), ['Sopran']);
+    assert.deepEqual(deineStimmen(mitRollen, { rollen: [PERSONEN_ROLLEN.DIRIGAT, PERSONEN_ROLLEN.REGIE] }).map(s => s.name), ['Dirigent', 'Regie']);
 });
 
 test('Suche: eigene zuerst, jeder Name einmal, Anfang vor Mitte', () => {

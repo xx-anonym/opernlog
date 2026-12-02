@@ -13,15 +13,59 @@ import { suchFormen } from '../utils.js';
 /** Derselbe Mensch, auch wenn ein Haus "Eve-Maud" und ein anderes "Ève-Maud" schreibt. */
 export const lockererSchluessel = (name) => suchFormen(String(name ?? '').replace(/\s+/g, ' ').trim())[0];
 
+/** Die drei Bereiche auf der Personenübersicht. */
+export const PERSONEN_ROLLEN = Object.freeze({
+    GESANG: 'gesang',
+    DIRIGAT: 'dirigat',
+    REGIE: 'regie',
+});
+
+/**
+ * Ordnet eine oder mehrere Rollen den Filtern zu. Eine Besetzungszeile ohne
+ * ausgeschriebene Rolle ist weiterhin Gesang – die Häuser lassen sie oft weg.
+ */
+export function rollenVon(als) {
+    const werte = (Array.isArray(als) ? als : [als])
+        .map(wert => String(wert || '').trim())
+        .filter(Boolean);
+    if (!werte.length) return [PERSONEN_ROLLEN.GESANG];
+    const rollen = new Set();
+    for (const wert of werte) {
+        if (/^dirigat$/i.test(wert)) rollen.add(PERSONEN_ROLLEN.DIRIGAT);
+        else if (/^regie$/i.test(wert)) rollen.add(PERSONEN_ROLLEN.REGIE);
+        else rollen.add(PERSONEN_ROLLEN.GESANG);
+    }
+    return [...rollen];
+}
+
+/** Passt eine Besetzung zu mindestens einem der ausgewählten Bereiche? */
+export function rollePasst(als, auswahl = null) {
+    const aktiv = new Set(auswahl || []);
+    return !aktiv.size || rollenVon(als).some(rolle => aktiv.has(rolle));
+}
+
+const suchDaten = (name) => {
+    const formen = suchFormen(String(name ?? ''));
+    return { schluessel: formen[0] || '', formen };
+};
+
+const passtSuche = (formen, anfrage) => formen.some(form => form.includes(anfrage));
+const beginntSuche = (formen, anfrage) => formen.some(form => form.startsWith(anfrage) || form.includes(` ${anfrage}`)) ? 0 : 1;
+
+const indexHatRolle = (person, auswahl) => (person?.abende || []).some(([, , , als]) => rollePasst(als, auswahl));
+const eigeneHatRolle = (person, auswahl) => (person?.abende || []).some(abend => rollePasst(abend.als, auswahl));
+
 /** Die Datei in eine Form zum Nachschlagen bringen. */
 export function aufbereiten(daten) {
     const personen = Array.isArray(daten?.personen) ? daten.personen : [];
     const nach = new Map();
+    const suche = [];
     for (const p of personen) {
-        const s = lockererSchluessel(p.name);
-        if (s && !nach.has(s)) nach.set(s, p);
+        const daten = suchDaten(p.name);
+        if (daten.schluessel && !nach.has(daten.schluessel)) nach.set(daten.schluessel, p);
+        suche.push({ person: p, ...daten });
     }
-    return { stand: daten?.stand || null, personen, nach };
+    return { stand: daten?.stand || null, personen, nach, suche };
 }
 
 let geladen = null;
@@ -66,11 +110,15 @@ const nurRegie = (als) => /^regie$/i.test(String(als || '').trim());
  *
  * @returns {{ person: object, abende: number, haeuser: string[] }[]}  haeuser: alle der Spielzeit
  */
-export function vielAufDerBuehne(index, heute, { tage = 30, n = 12, bis = null } = {}) {
+export function vielAufDerBuehne(index, heute, { tage = 30, n = 12, bis = null, rollen = null } = {}) {
     const ende = bis || datumPlus(heute, tage);
+    const mitRollenfilter = new Set(rollen || []).size > 0;
     return (index?.personen || [])
         .map(person => {
-            const kommend = kommendeAbende(person, heute).filter(a => !nurRegie(a.als));
+            let kommend = kommendeAbende(person, heute).filter(a => rollePasst(a.als, rollen));
+            // Ohne Filter bleibt die bisherige Auswahl erhalten: reine Regie
+            // zählt nicht als "auf der Bühne". Mit dem Regie-Filter aber schon.
+            if (!mitRollenfilter) kommend = kommend.filter(a => !nurRegie(a.als));
             const bald = kommend.filter(a => a.datum <= ende);
             return { person, abende: bald.length, haeuser: [...new Set(kommend.map(a => a.haus))] };
         })
@@ -87,11 +135,11 @@ export function vielAufDerBuehne(index, heute, { tage = 30, n = 12, bis = null }
  * @param {Map} eigene    aus personen() in src/data/besetzung.js
  * @returns {{ name: string, mitDir: number, naechster: object, weitere: number }[]}
  */
-export function wiederZuHoeren(index, eigene, heute, { n = 10 } = {}) {
+export function wiederZuHoeren(index, eigene, heute, { n = 10, rollen = null } = {}) {
     const treffer = [];
     for (const p of eigene?.values?.() || []) {
         const imIndex = index?.nach?.get(lockererSchluessel(p.name));
-        const kommend = kommendeAbende(imIndex, heute);
+        const kommend = kommendeAbende(imIndex, heute).filter(a => rollePasst(a.als, rollen));
         if (!kommend.length) continue;
         treffer.push({ name: p.name, mitDir: p.abende.length, naechster: kommend[0], weitere: kommend.length - 1 });
     }
@@ -104,37 +152,40 @@ export function wiederZuHoeren(index, eigene, heute, { n = 10 } = {}) {
  * "Deine Stimmen": die Menschen, die man am häufigsten erlebt hat – auf der
  * Bühne, am Pult und in der Regie –, die häufigsten zuerst.
  */
-export function deineStimmen(eigene, { n = 12 } = {}) {
+export function deineStimmen(eigene, { n = 12, rollen = null } = {}) {
     return [...(eigene?.values?.() || [])]
-        .map(p => ({ name: p.name, abende: p.abende.length }))
+        .map(p => ({ name: p.name, abende: p.abende.filter(a => rollePasst(a.als, rollen)).length }))
+        .filter(p => p.abende > 0)
         .sort((a, b) => (b.abende - a.abende) || a.name.localeCompare(b.name, 'de'))
         .slice(0, n);
 }
 
 /** Suche über die eigenen Personen und den Index; jeder Name einmal, eigene zuerst. */
-export function personSuchen(anfrage, { index = null, eigene = null, n = 20 } = {}) {
+export function personSuchen(anfrage, { index = null, eigene = null, n = 20, rollen = null } = {}) {
     const [q] = suchFormen(String(anfrage ?? '').trim());
     if (!q) return [];
-    const passt = (name) => suchFormen(name).some(f => f.includes(q));
+    const hatRollenfilter = new Set(rollen || []).size > 0;
     const gesehen = new Set();
     const ergebnis = [];
     for (const p of eigene?.values?.() || []) {
-        const s = lockererSchluessel(p.name);
-        if (!passt(p.name) || gesehen.has(s)) continue;
-        gesehen.add(s);
-        ergebnis.push({ name: p.name, mitDir: p.abende.length, imIndex: index?.nach?.get(s) || null });
+        const daten = suchDaten(p.name);
+        const imIndex = index?.nach?.get(daten.schluessel) || null;
+        const passtRolle = !hatRollenfilter || eigeneHatRolle(p, rollen) || indexHatRolle(imIndex, rollen);
+        if (!passtSuche(daten.formen, q) || !passtRolle || gesehen.has(daten.schluessel)) continue;
+        gesehen.add(daten.schluessel);
+        ergebnis.push({ name: p.name, mitDir: p.abende.length, imIndex, formen: daten.formen });
     }
-    for (const p of index?.personen || []) {
-        const s = lockererSchluessel(p.name);
-        if (!passt(p.name) || gesehen.has(s)) continue;
-        gesehen.add(s);
-        ergebnis.push({ name: p.name, mitDir: 0, imIndex: p });
+    const indexSuche = index?.suche || (index?.personen || []).map(person => ({ person, ...suchDaten(person.name) }));
+    for (const { person, schluessel, formen } of indexSuche) {
+        if (!passtSuche(formen, q) || !indexHatRolle(person, rollen) || gesehen.has(schluessel)) continue;
+        gesehen.add(schluessel);
+        ergebnis.push({ name: person.name, mitDir: 0, imIndex: person, formen });
     }
     // Wer mit dem Gesuchten beginnt, zuerst: "net" findet Netrebko vor Antonetti.
-    const anfang = (name) => suchFormen(name).some(f => f.startsWith(q) || f.includes(` ${q}`)) ? 0 : 1;
     return ergebnis
-        .sort((a, b) => (anfang(a.name) - anfang(b.name)) || (b.mitDir - a.mitDir) || a.name.localeCompare(b.name, 'de'))
-        .slice(0, n);
+        .sort((a, b) => (beginntSuche(a.formen, q) - beginntSuche(b.formen, q)) || (b.mitDir - a.mitDir) || a.name.localeCompare(b.name, 'de'))
+        .slice(0, n)
+        .map(({ formen, ...treffer }) => treffer);
 }
 
 function datumPlus(iso, tage) {
