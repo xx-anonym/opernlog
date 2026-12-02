@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -657,4 +657,21 @@ test('Tiroler Landestheater: Abende aus der Auswahl, Besetzung eines Abends aus 
         + zeile('Don José, Sergeant', a('Jenish Ysmanov')) + zeile('Carmen', a('Camilla Lehmeier') + a('Bernarda Klinar')) + zeile('Chor', 'Chor des Tiroler Landestheaters');
     assert.deepEqual(innsbruckAbend(html), { dirigent: 'Lorenz C. Aichner', regie: 'Armin Petras', besetzung: [{ rolle: 'Don José, Sergeant', name: 'Jenish Ysmanov' }] });
     assert.equal(innsbruckAbend(''), null);
+});
+
+test('Theater Bielefeld: Kacheln mit kleinen Rollen, "Heute als" je Termin, mehrere Dirigate ohne Pult', () => {
+    assert.equal(rolleGross('königin der nacht'), 'Königin der Nacht');
+    assert.equal(rolleGross('nick bottom, weber (pyramus)'), 'Nick Bottom, Weber (Pyramus)');
+    assert.equal(rolleGross('zweiter geharnischter /erster priester'), 'Zweiter Geharnischter / Erster Priester');
+    const kachel = (name, rolle) => `<li><div><a aria-label="${name}, ${rolle}" href="/person/x"><span class="textlink">${name} </span></a><p>${rolle}</p></div></li>`;
+    const html = `<h2>\n Auf der Bühne\n</h2><ul>${kachel('Robin Davis', 'musikalische leitung')}${kachel('Victoria Leshkevich', 'pamina und papagena')}${kachel('Mayan Goldenfeld', 'pamina und papagena')}${kachel('Veronika Lee', 'königin der nacht')}${kachel('Opernchor', 'chor')}</ul></section>
+<h2>Das Team</h2><ul>${kachel('Kai Anne Schuhmacher', 'inszenierung')}<li><span>Lisa Dä</span>&shy;<span>ß</span><span>ler</span><p>bühne</p></li></ul></section>
+<div>12.12.2026</div><div>19:30</div><span>Heute als Pamina und Papagena: Mayan Goldenfeld</span><div>23.12.2026</div><span>Heute als Pamina und Papagena: Victoria Leshkevich</span><div>31.01.2027</div>`;
+    const abende = bielefeldAbende(html, ['2026-12-12', '2026-12-23', '2027-01-31'], { '2026-12-12': '19:30' });
+    assert.deepEqual(abende[0], { datum: '2026-12-12', abend: { zeit: '19:30', dirigent: 'Robin Davis', regie: 'Kai Anne Schuhmacher',
+        besetzung: [{ rolle: 'Pamina und Papagena', name: 'Mayan Goldenfeld' }, { rolle: 'Königin der Nacht', name: 'Veronika Lee' }] } });
+    assert.equal(abende[1].abend.besetzung[0].name, 'Victoria Leshkevich');
+    assert.deepEqual(abende[2].abend.besetzung, [{ rolle: 'Königin der Nacht', name: 'Veronika Lee' }]);
+    const zweiPulte = html.replace(kachel('Robin Davis', 'musikalische leitung'), kachel('Gregor Rot', 'dirigat') + kachel('Anne Hinrichsen', 'dirigat'));
+    assert.equal(bielefeldAbende(zweiPulte, ['2026-12-12'])[0].abend.dirigent, undefined);
 });

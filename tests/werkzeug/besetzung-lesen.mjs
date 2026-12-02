@@ -141,6 +141,10 @@
 // POST /api/activity/casts mit der Nummer des Abends. Genau so liest es auch
 // dieses Werkzeug, mit Pause dazwischen.
 //
+// Theater Bielefeld (seit 2.12.2026): Stückseite mit Kacheln "Auf der Bühne"
+// und "Das Team", Rollen klein geschrieben; wer an einem Termin eine doppelt
+// besetzte Rolle singt, steht dort als "Heute als <Rolle>: <Name>".
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -2041,6 +2045,83 @@ async function innsbruckLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Theater Bielefeld ───────────────────────────────────────────────────
+
+const BIELEFELD_TEAM = /bühne|kostüm|licht|video|choreo|dramaturg|einstudierung|ausstattung|mitarbeit|assistenz|pädagog|betreuung|director|spielleitung/i;
+// Mehrere Dirigate ohne Angabe, wer wann dirigiert: dann bleibt das Pult leer.
+const BIELEFELD_DIRIGAT = /musikalische leitung|dirigat|dirigent/;
+const KLEINE_WOERTER = new Set(['der', 'die', 'das', 'des', 'dem', 'den', 'und', 'von', 'vom', 'zu', 'zur', 'zum', 'im', 'in', 'am', 'an', 'aus', 'auf', 'mit', 'als', 'of', 'the', 'and', 'de', 'di', 'del', 'della', 'la', 'le', 'il', 'du', 'et']);
+
+/** Bielefeld schreibt Rollen klein ("königin der nacht"); groß wie überall sonst: "Königin der Nacht". */
+export function rolleGross(rolle) {
+    return String(rolle ?? '').replace(/\s*\/\s*/g, ' / ').trim().split(' ')
+        .map((w, i) => (i && KLEINE_WOERTER.has(w) ? w : w.replace(/^([("„]?)(\p{L})/u, (_, vor, b) => vor + b.toLocaleUpperCase('de'))))
+        .join(' ');
+}
+
+/**
+ * Eine Stückseite des Theaters Bielefeld: "Auf der Bühne" und "Das Team" als
+ * Kacheln (Name, darunter die Rolle klein geschrieben). Singen zwei eine
+ * Rolle, steht beim Termin "Heute als Pamina und Papagena: Mayan Goldenfeld".
+ * Die Termine kommen aus dem Spielplan der App.
+ */
+export function bielefeldAbende(html, termine = [], zeiten = {}) {
+    const seite = String(html ?? '');
+    const kacheln = (ueberschrift) => {
+        const i = seite.search(new RegExp(`>\\s*${ueberschrift}\\s*<`));
+        if (i < 0) return [];
+        return [...seite.slice(i).split('</section>')[0].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, li]) => {
+            const teile = entschluesseln(li.replace(/<[^>]+>/g, '|')).split('|').map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+            return teile.length >= 2 ? { name: teile.slice(0, -1).join(''), rolle: teile.at(-1) } : null;
+        }).filter(Boolean);
+    };
+    const alle = [...kacheln('Auf der Bühne'), ...kacheln('Das Team')];
+    const jeRolle = new Map();
+    for (const { name, rolle } of alle) jeRolle.set(rolle.toLowerCase(), [...(jeRolle.get(rolle.toLowerCase()) || []), name]);
+    // "Heute als …" je Termin: hinter jedem Datum bis zum nächsten.
+    const text = entschluesseln(seite.replace(/<[^>]+>/g, '\n'));
+    const heute = new Map();
+    let datum = null;
+    for (const zeile of text.split('\n').map(z => z.trim()).filter(Boolean)) {
+        const d = zeile.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        if (d) { datum = `${d[3]}-${d[2]}-${d[1]}`; continue; }
+        const h = zeile.match(/^Heute als (.+?):\s*(.+)$/);
+        if (h && datum) heute.set(datum, [...(heute.get(datum) || []), { rolle: h[1].toLowerCase(), name: h[2].trim() }]);
+    }
+    return termine.map(datum => {
+        const abend = {};
+        const zeit = String(zeiten[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];
+        if (zeit) abend.zeit = zeit.padStart(5, '0');
+        const regie = [];
+        const besetzung = [];
+        const pult = [...new Set([...jeRolle].filter(([rolle]) => BIELEFELD_DIRIGAT.test(rolle)).flatMap(([, namen]) => namen))];
+        if (pult.length === 1) abend.dirigent = pult[0];
+        for (const [rolle, namen] of jeRolle) {
+            if (BIELEFELD_DIRIGAT.test(rolle)) continue;
+            const angesagt = (heute.get(datum) || []).find(h => h.rolle === rolle)?.name;
+            const wer = angesagt || (namen.length === 1 ? namen[0] : null);
+            if (!wer) continue;
+            if (/^(inszenierung|regie)$/.test(rolle)) regie.push(wer);
+            else if (!BIELEFELD_TEAM.test(rolle) && !GRUPPE.test(rolle) && !/^die drei knaben$/.test(rolle)) besetzung.push({ rolle: rolleGross(rolle), name: wer });
+        }
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        return abend.dirigent || abend.besetzung ? { datum, abend } : null;
+    }).filter(Boolean);
+}
+
+async function bielefeldLesen() {
+    const seiten = spielplan.filter(e => e.haus === 'theater-bielefeld' && e.url);
+    const abende = {};
+    for (const e of seiten) {
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of bielefeldAbende(await r.text(), e.termine, e.zeiten || {})) abende[`${e.werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -2062,6 +2143,7 @@ export const LESER = {
     'dnt-weimar': { lesen: weimarLesen, quelle: 'https://www.dnt-weimar.de/de/programm/' },
     'oper-halle': { lesen: halleLesen, quelle: 'https://www.buehnen-halle.de/de/program' },
     'festspielhaus-baden-baden': { lesen: badenBadenLesen, quelle: 'https://www.festspielhaus.de/de/programm?genre=2' },
+    'theater-bielefeld': { lesen: bielefeldLesen, quelle: 'https://www.buo-bielefeld.de/theater/aktuelle-spielzeit/gesang' },
     'oper-graz': { lesen: grazLesen, quelle: 'https://oper-graz.buehnen-graz.com/spielplan/' },
     'tiroler-landestheater': { lesen: innsbruckLesen, quelle: 'https://www.landestheater.at/spielplan' },
     'grand-theatre-geneve': { lesen: genfLesen, quelle: 'https://www.gtg.ch/saison-26-27/' },

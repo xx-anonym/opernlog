@@ -1,0 +1,1484 @@
+{
+ "haus": "theater-bielefeld",
+ "stand": "2026-12-02",
+ "quelle": "https://www.buo-bielefeld.de/theater/aktuelle-spielzeit/gesang",
+ "abende": {
+  "zauberflote|2026-10-10": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "zauberflote|2026-10-20": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "zauberflote|2026-10-25": {
+   "zeit": "15:00",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "il-trovatore|2026-10-31": {
+   "zeit": "19:30",
+   "regie": "Lorenzo Fioroni",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Conte di Luna",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Inèz",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Ruiz / Ein Bote",
+     "name": "Andrei Skliarenko"
+    }
+   ]
+  },
+  "il-trovatore|2026-11-07": {
+   "zeit": "19:30",
+   "regie": "Lorenzo Fioroni",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Conte di Luna",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Inèz",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Ruiz / Ein Bote",
+     "name": "Andrei Skliarenko"
+    }
+   ]
+  },
+  "zauberflote|2026-11-12": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "zauberflote|2026-11-22": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2026-11-23": {
+   "zeit": "20:20",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "zauberflote|2026-11-28": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2026-12-05": {
+   "zeit": "19:30",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2026-12-08": {
+   "zeit": "19:30",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "zauberflote|2026-12-12": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Pamina und Papagena",
+     "name": "Mayan Goldenfeld"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "il-trovatore|2026-12-15": {
+   "zeit": "19:30",
+   "regie": "Lorenzo Fioroni",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Conte di Luna",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Inèz",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Ruiz / Ein Bote",
+     "name": "Andrei Skliarenko"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2026-12-17": {
+   "zeit": "19:30",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "zauberflote|2026-12-23": {
+   "zeit": "18:00",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Pamina und Papagena",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "zauberflote|2026-12-25": {
+   "zeit": "18:00",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Pamina und Papagena",
+     "name": "Mayan Goldenfeld"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2026-12-27": {
+   "zeit": "19:30",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "il-trovatore|2026-12-29": {
+   "zeit": "19:30",
+   "regie": "Lorenzo Fioroni",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Conte di Luna",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Inèz",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Ruiz / Ein Bote",
+     "name": "Andrei Skliarenko"
+    }
+   ]
+  },
+  "il-trovatore|2027-01-08": {
+   "zeit": "19:30",
+   "regie": "Lorenzo Fioroni",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Conte di Luna",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Inèz",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Ruiz / Ein Bote",
+     "name": "Andrei Skliarenko"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2027-01-23": {
+   "zeit": "19:30",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "zauberflote|2027-01-31": {
+   "zeit": "18:00",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2027-02-03": {
+   "zeit": "19:30",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "zauberflote|2027-02-06": {
+   "zeit": "18:00",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "zauberflote|2027-02-09": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "zauberflote|2027-02-19": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2027-02-21": {
+   "zeit": "15:00",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "zauberflote|2027-02-26": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "zauberflote|2027-03-07": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis",
+   "regie": "Kai Anne Schuhmacher",
+   "besetzung": [
+    {
+     "rolle": "Papageno",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Cornelie Isenbürger"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Sprecher / Dritter Mann",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Erster Geharnischter / Zweiter Priester / Zweiter Mann",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Zweiter Geharnischter / Erster Priester / Erster Mann",
+     "name": "Daniel Alejandro Cobos Ortiz"
+    }
+   ]
+  },
+  "midsummer-nights-dream|2027-03-27": {
+   "zeit": "19:30",
+   "regie": "Nadja Loschky",
+   "besetzung": [
+    {
+     "rolle": "Oberon",
+     "name": "Nils Wanderer"
+    },
+    {
+     "rolle": "Tytania",
+     "name": "Veronika Lee"
+    },
+    {
+     "rolle": "Lysander",
+     "name": "Christopher Diffey"
+    },
+    {
+     "rolle": "Hermia",
+     "name": "Marta Wryk"
+    },
+    {
+     "rolle": "Demetrius",
+     "name": "Todd Boyce"
+    },
+    {
+     "rolle": "Helena",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Nick Bottom, Weber (Pyramus)",
+     "name": "Evgueniy Alexiev"
+    },
+    {
+     "rolle": "Francis Flute, Balgmacher (Thisbe)",
+     "name": "Andrei Skliarenko"
+    },
+    {
+     "rolle": "Peter Quince, Zimmermann (Thisbes Vater)",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Robin Starveling, Schneider (Thisbes Mutter)",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Tom Snout, Kesselflilcker (Pyramus' Vater)",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Snug, Tischler (Löwe)",
+     "name": "Moon Soo Park"
+    },
+    {
+     "rolle": "Theseus",
+     "name": "Bryan Boyce"
+    },
+    {
+     "rolle": "Hippolyta",
+     "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "tosca|2027-05-01": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis"
+  },
+  "tosca|2027-05-07": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis"
+  },
+  "tosca|2027-05-30": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis"
+  },
+  "tosca|2027-06-13": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis"
+  },
+  "tosca|2027-06-25": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis"
+  },
+  "tosca|2027-07-04": {
+   "zeit": "15:00",
+   "dirigent": "Robin Davis"
+  },
+  "tosca|2027-07-06": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis"
+  },
+  "tosca|2027-07-10": {
+   "zeit": "19:30",
+   "dirigent": "Robin Davis"
+  }
+ }
+}
