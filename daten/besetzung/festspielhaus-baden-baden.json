@@ -1,0 +1,306 @@
+{
+ "haus": "festspielhaus-baden-baden",
+ "stand": "2026-12-02",
+ "quelle": "https://www.festspielhaus.de/de/programm?genre=2",
+ "abende": {
+  "zauberflote|2026-12-18": {
+   "zeit": "18:00",
+   "dirigent": "Iván Fischer",
+   "regie": "Iván Fischer",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher / Zweiter Priester / Zweiter Geharnischter",
+     "name": "Peter Harvey"
+    },
+    {
+     "rolle": "Erster Priester / Erster Geharnischter",
+     "name": "Zoltán Megyesi"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alina Wunderlin"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Mirella Hagen"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Olivia Vermeulen"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Marie Seidler"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Sarah Maria Sun"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Markus Werba"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Stuart Patterson"
+    }
+   ]
+  },
+  "zauberflote|2026-12-20": {
+   "zeit": "17:00",
+   "dirigent": "Iván Fischer",
+   "regie": "Iván Fischer",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher / Zweiter Priester / Zweiter Geharnischter",
+     "name": "Peter Harvey"
+    },
+    {
+     "rolle": "Erster Priester / Erster Geharnischter",
+     "name": "Zoltán Megyesi"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Alina Wunderlin"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Mirella Hagen"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Olivia Vermeulen"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Marie Seidler"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Sarah Maria Sun"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Markus Werba"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Stuart Patterson"
+    }
+   ]
+  },
+  "fidelio|2027-03-20": {
+   "zeit": "18:00",
+   "dirigent": "Joana Mallwitz",
+   "regie": "Krzysztof Warlikowski",
+   "besetzung": [
+    {
+     "rolle": "Leonore",
+     "name": "Vera-Lotte Boecker"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Sean Panikkar"
+    },
+    {
+     "rolle": "Don Fernando",
+     "name": "Manuel Winckhler"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Chelsea Zurflüh"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Magnus Dietrich"
+    }
+   ]
+  },
+  "fidelio|2027-03-23": {
+   "zeit": "18:00",
+   "dirigent": "Joana Mallwitz",
+   "regie": "Krzysztof Warlikowski",
+   "besetzung": [
+    {
+     "rolle": "Leonore",
+     "name": "Vera-Lotte Boecker"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Sean Panikkar"
+    },
+    {
+     "rolle": "Don Fernando",
+     "name": "Manuel Winckhler"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Chelsea Zurflüh"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Magnus Dietrich"
+    }
+   ]
+  },
+  "fidelio|2027-03-28": {
+   "zeit": "18:00",
+   "dirigent": "Joana Mallwitz",
+   "regie": "Krzysztof Warlikowski",
+   "besetzung": [
+    {
+     "rolle": "Leonore",
+     "name": "Vera-Lotte Boecker"
+    },
+    {
+     "rolle": "Florestan",
+     "name": "Sean Panikkar"
+    },
+    {
+     "rolle": "Don Fernando",
+     "name": "Manuel Winckhler"
+    },
+    {
+     "rolle": "Don Pizarro",
+     "name": "Johannes Martin Kränzle"
+    },
+    {
+     "rolle": "Rocco",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Marzelline",
+     "name": "Chelsea Zurflüh"
+    },
+    {
+     "rolle": "Jaquino",
+     "name": "Magnus Dietrich"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-05-15": {
+   "zeit": "18:00",
+   "dirigent": "François-Xavier Roth",
+   "regie": "Sebastian Kranner",
+   "besetzung": [
+    {
+     "rolle": "Der Holländer",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Johanni van Oostrum"
+    },
+    {
+     "rolle": "Daland",
+     "name": "Hans-Peter König"
+    },
+    {
+     "rolle": "Erik",
+     "name": "Maximilian Schmitt"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "David Fischer"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Natalie Lewis"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-05-17": {
+   "zeit": "17:00",
+   "dirigent": "François-Xavier Roth",
+   "regie": "Sebastian Kranner",
+   "besetzung": [
+    {
+     "rolle": "Der Holländer",
+     "name": "Tomasz Konieczny"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Johanni van Oostrum"
+    },
+    {
+     "rolle": "Daland",
+     "name": "Hans-Peter König"
+    },
+    {
+     "rolle": "Erik",
+     "name": "Maximilian Schmitt"
+    },
+    {
+     "rolle": "Steuermann",
+     "name": "David Fischer"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Natalie Lewis"
+    }
+   ]
+  },
+  "la-traviata|2027-08-22": {
+   "zeit": "17:00",
+   "dirigent": "Marco Armiliato",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Lisette Oropesa"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Loriana Castellano"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Galeano Salas"
+    },
+    {
+     "rolle": "Giogio Germont",
+     "name": "Luca Salsi"
+    }
+   ]
+  }
+ }
+}

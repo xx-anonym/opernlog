@@ -1,0 +1,1402 @@
+{
+ "haus": "grand-theatre-geneve",
+ "stand": "2026-12-02",
+ "quelle": "https://www.gtg.ch/saison-26-27/",
+ "abende": {
+  "nozze-di-figaro|2026-12-13": {
+   "zeit": "17:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-15": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-17": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-18": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-20": {
+   "zeit": "15:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-22": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-26": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-28": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-29": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-31": {
+   "zeit": "19:00",
+   "dirigent": "Marta Gardolińska",
+   "regie": "Jetske Mijnssen",
+   "besetzung": [
+    {
+     "rolle": "Le Comte Almaviva",
+     "name": "Jarrett Ott"
+    },
+    {
+     "rolle": "La Comtesse Almaviva",
+     "name": "Siobhan Stagg"
+    },
+    {
+     "rolle": "Suzanne",
+     "name": "Lauranne Oliva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Philippe Sly"
+    },
+    {
+     "rolle": "Chérubin",
+     "name": "Benedetta Torre"
+    },
+    {
+     "rolle": "Marceline",
+     "name": "Monica Bacelli"
+    },
+    {
+     "rolle": "Bartholo",
+     "name": "Laurent Naouri"
+    },
+    {
+     "rolle": "Bazile / Don Curzio",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Barberine",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2027-02-06": {
+   "zeit": "19:30",
+   "dirigent": "Jader Bignamini",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Melissa Petit"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Salome Jicia"
+    },
+    {
+     "rolle": "La Comtesse de Folleville",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "La Marquise Melibea",
+     "name": "Teresa Iervolino"
+    },
+    {
+     "rolle": "Le Comte de Libenskof",
+     "name": "Maxim Mironov"
+    },
+    {
+     "rolle": "Le Chevalier Belfiore",
+     "name": "Jack Swanson"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Michael Mofidian"
+    },
+    {
+     "rolle": "Don Alvaro",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Le Baron de Trombonok",
+     "name": "Michele Govi"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Nicola Alaimo"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Varduhi Khachatryan"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Magali Duceau-Berly"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Rémi Garin"
+    },
+    {
+     "rolle": "Gelsomino / Zefirino",
+     "name": "José Pazos"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rodrigo Garcia"
+    },
+    {
+     "rolle": "Delia",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2027-02-08": {
+   "zeit": "19:30",
+   "dirigent": "Jader Bignamini",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Melissa Petit"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Salome Jicia"
+    },
+    {
+     "rolle": "La Comtesse de Folleville",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "La Marquise Melibea",
+     "name": "Teresa Iervolino"
+    },
+    {
+     "rolle": "Le Comte de Libenskof",
+     "name": "Maxim Mironov"
+    },
+    {
+     "rolle": "Le Chevalier Belfiore",
+     "name": "Jack Swanson"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Michael Mofidian"
+    },
+    {
+     "rolle": "Don Alvaro",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Le Baron de Trombonok",
+     "name": "Michele Govi"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Nicola Alaimo"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Varduhi Khachatryan"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Magali Duceau-Berly"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Rémi Garin"
+    },
+    {
+     "rolle": "Gelsomino / Zefirino",
+     "name": "José Pazos"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rodrigo Garcia"
+    },
+    {
+     "rolle": "Delia",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2027-02-10": {
+   "zeit": "19:30",
+   "dirigent": "Jader Bignamini",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Melissa Petit"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Salome Jicia"
+    },
+    {
+     "rolle": "La Comtesse de Folleville",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "La Marquise Melibea",
+     "name": "Teresa Iervolino"
+    },
+    {
+     "rolle": "Le Comte de Libenskof",
+     "name": "Maxim Mironov"
+    },
+    {
+     "rolle": "Le Chevalier Belfiore",
+     "name": "Jack Swanson"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Michael Mofidian"
+    },
+    {
+     "rolle": "Don Alvaro",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Le Baron de Trombonok",
+     "name": "Michele Govi"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Nicola Alaimo"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Varduhi Khachatryan"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Magali Duceau-Berly"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Rémi Garin"
+    },
+    {
+     "rolle": "Gelsomino / Zefirino",
+     "name": "José Pazos"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rodrigo Garcia"
+    },
+    {
+     "rolle": "Delia",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2027-02-12": {
+   "zeit": "19:30",
+   "dirigent": "Jader Bignamini",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Melissa Petit"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Salome Jicia"
+    },
+    {
+     "rolle": "La Comtesse de Folleville",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "La Marquise Melibea",
+     "name": "Teresa Iervolino"
+    },
+    {
+     "rolle": "Le Comte de Libenskof",
+     "name": "Maxim Mironov"
+    },
+    {
+     "rolle": "Le Chevalier Belfiore",
+     "name": "Jack Swanson"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Michael Mofidian"
+    },
+    {
+     "rolle": "Don Alvaro",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Le Baron de Trombonok",
+     "name": "Michele Govi"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Nicola Alaimo"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Varduhi Khachatryan"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Magali Duceau-Berly"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Rémi Garin"
+    },
+    {
+     "rolle": "Gelsomino / Zefirino",
+     "name": "José Pazos"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rodrigo Garcia"
+    },
+    {
+     "rolle": "Delia",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2027-02-14": {
+   "zeit": "15:00",
+   "dirigent": "Jader Bignamini",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Melissa Petit"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Salome Jicia"
+    },
+    {
+     "rolle": "La Comtesse de Folleville",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "La Marquise Melibea",
+     "name": "Teresa Iervolino"
+    },
+    {
+     "rolle": "Le Comte de Libenskof",
+     "name": "Maxim Mironov"
+    },
+    {
+     "rolle": "Le Chevalier Belfiore",
+     "name": "Jack Swanson"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Michael Mofidian"
+    },
+    {
+     "rolle": "Don Alvaro",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Le Baron de Trombonok",
+     "name": "Michele Govi"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Nicola Alaimo"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Varduhi Khachatryan"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Magali Duceau-Berly"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Rémi Garin"
+    },
+    {
+     "rolle": "Gelsomino / Zefirino",
+     "name": "José Pazos"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rodrigo Garcia"
+    },
+    {
+     "rolle": "Delia",
+     "name": "Fanny Soyer"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-03-07": {
+   "zeit": "17:00",
+   "dirigent": "Ben Glassberg",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Pavel Yankovski"
+    },
+    {
+     "rolle": "Dick Johnson (Ramerrez)",
+     "name": "Arturo Chacón-Cruz"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Enrico Casari"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Lorenzo Mazzucchelli"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Damien Gastl"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Vladimir Kazakov"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Nicolas Carré"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Satriya Krisna"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Marin Yonchev"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Igor Gnidii"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Carine Séchaye"
+    },
+    {
+     "rolle": "Jose Castro",
+     "name": "Marc Mazuir"
+    },
+    {
+     "rolle": "Un postillon",
+     "name": "Jaime Caicompai"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-03-09": {
+   "zeit": "19:30",
+   "dirigent": "Ben Glassberg",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Pavel Yankovski"
+    },
+    {
+     "rolle": "Dick Johnson (Ramerrez)",
+     "name": "Arturo Chacón-Cruz"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Enrico Casari"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Lorenzo Mazzucchelli"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Damien Gastl"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Vladimir Kazakov"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Nicolas Carré"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Satriya Krisna"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Marin Yonchev"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Igor Gnidii"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Carine Séchaye"
+    },
+    {
+     "rolle": "Jose Castro",
+     "name": "Marc Mazuir"
+    },
+    {
+     "rolle": "Un postillon",
+     "name": "Jaime Caicompai"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-03-11": {
+   "zeit": "19:30",
+   "dirigent": "Ben Glassberg",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Pavel Yankovski"
+    },
+    {
+     "rolle": "Dick Johnson (Ramerrez)",
+     "name": "Arturo Chacón-Cruz"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Enrico Casari"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Lorenzo Mazzucchelli"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Damien Gastl"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Vladimir Kazakov"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Nicolas Carré"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Satriya Krisna"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Marin Yonchev"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Igor Gnidii"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Carine Séchaye"
+    },
+    {
+     "rolle": "Jose Castro",
+     "name": "Marc Mazuir"
+    },
+    {
+     "rolle": "Un postillon",
+     "name": "Jaime Caicompai"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-03-14": {
+   "zeit": "15:00",
+   "dirigent": "Ben Glassberg",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Pavel Yankovski"
+    },
+    {
+     "rolle": "Dick Johnson (Ramerrez)",
+     "name": "Arturo Chacón-Cruz"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Enrico Casari"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Lorenzo Mazzucchelli"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Damien Gastl"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Vladimir Kazakov"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Nicolas Carré"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Satriya Krisna"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Marin Yonchev"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Igor Gnidii"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Carine Séchaye"
+    },
+    {
+     "rolle": "Jose Castro",
+     "name": "Marc Mazuir"
+    },
+    {
+     "rolle": "Un postillon",
+     "name": "Jaime Caicompai"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-03-17": {
+   "zeit": "19:30",
+   "dirigent": "Ben Glassberg",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Pavel Yankovski"
+    },
+    {
+     "rolle": "Dick Johnson (Ramerrez)",
+     "name": "Arturo Chacón-Cruz"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Enrico Casari"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Lorenzo Mazzucchelli"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Damien Gastl"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Vladimir Kazakov"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Nicolas Carré"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Satriya Krisna"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Marin Yonchev"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Igor Gnidii"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Carine Séchaye"
+    },
+    {
+     "rolle": "Jose Castro",
+     "name": "Marc Mazuir"
+    },
+    {
+     "rolle": "Un postillon",
+     "name": "Jaime Caicompai"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-03-20": {
+   "zeit": "19:30",
+   "dirigent": "Ben Glassberg",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Pavel Yankovski"
+    },
+    {
+     "rolle": "Dick Johnson (Ramerrez)",
+     "name": "Arturo Chacón-Cruz"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Enrico Casari"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Lorenzo Mazzucchelli"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Damien Gastl"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Glen Cunningham"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Vladimir Kazakov"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Nicolas Carré"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Satriya Krisna"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Marin Yonchev"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Igor Gnidii"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Joshua Morris"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Carine Séchaye"
+    },
+    {
+     "rolle": "Jose Castro",
+     "name": "Marc Mazuir"
+    },
+    {
+     "rolle": "Un postillon",
+     "name": "Jaime Caicompai"
+    }
+   ]
+  },
+  "candide|2027-06-24": {
+   "zeit": "19:30",
+   "dirigent": "Guillaume Tourniaire",
+   "besetzung": [
+    {
+     "rolle": "Pangloss / Martin",
+     "name": "Lambert Wilson"
+    },
+    {
+     "rolle": "Candide",
+     "name": "Michael Porter"
+    },
+    {
+     "rolle": "Cunégonde",
+     "name": "Kathryn Lewek"
+    },
+    {
+     "rolle": "La Vieille Dame",
+     "name": "Natalie Dessay"
+    },
+    {
+     "rolle": "Maximilien",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Le Capitaine",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Paquette",
+     "name": "Fanny Soyer"
+    },
+    {
+     "rolle": "Le Gouverneur / Vanderdendur",
+     "name": "Glen Cunningham"
+    }
+   ]
+  },
+  "candide|2027-06-25": {
+   "zeit": "19:30",
+   "dirigent": "Guillaume Tourniaire",
+   "besetzung": [
+    {
+     "rolle": "Pangloss / Martin",
+     "name": "Lambert Wilson"
+    },
+    {
+     "rolle": "Candide",
+     "name": "Michael Porter"
+    },
+    {
+     "rolle": "Cunégonde",
+     "name": "Kathryn Lewek"
+    },
+    {
+     "rolle": "La Vieille Dame",
+     "name": "Natalie Dessay"
+    },
+    {
+     "rolle": "Maximilien",
+     "name": "Jared Mac Werlein"
+    },
+    {
+     "rolle": "Le Capitaine",
+     "name": "Georgiy Derbas-Richter"
+    },
+    {
+     "rolle": "Paquette",
+     "name": "Fanny Soyer"
+    },
+    {
+     "rolle": "Le Gouverneur / Vanderdendur",
+     "name": "Glen Cunningham"
+    }
+   ]
+  }
+ }
+}

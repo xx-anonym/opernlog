@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -593,4 +593,29 @@ ${zeile('Musikalische Leitung', '<a href="x" class="ci-16-0">Rub&#233;n Dubrovsk
         zeit: '19:30', dirigent: 'Rubén Dubrovsky', regie: 'Bruno Klimek',
         besetzung: [{ rolle: 'Don Ramiro', name: 'Mykhailo Kushlyk' }, { rolle: 'Clorinda', name: 'Christina Clark' }],
     });
+});
+
+test('Festspielhaus Baden-Baden: Datum aus schema.org, Namen auch im Knopf, Leitung und Inszenierung in einer Person', () => {
+    const zeile = (name, rolle, knopf = false) => `<li class="event-role__item" data-v-1>${knopf ? '<button type="button" class="x" data-v-1>' : ''}<strong data-v-1>${name}</strong>${knopf ? '</button>' : ''}<span class="body" data-v-1>${rolle}</span></li>`;
+    const html = `<script type="application/ld+json">{"@type":"Event","name":"Die Zauberflöte","startDate":"2026-12-18T18:00:00+01:00"}</script>
+<ul class="event-role__list">${zeile('Iván Fischer', 'Musikalische Leitung und Inszenierung', true)}${zeile('Ágnes Kuthy', 'Silhouette')}${zeile('Franz-Josef Selig', 'Sarastro', true)}${zeile('Ricardo Frenzel Baudisch', 'Priester / Sklave')}${zeile('Thomas Zisterer', 'Priester / Sklave')}${zeile('Budapest Festival Orchestra', 'Orchester')}${zeile('St. Florianer Sängerknaben', 'Drei Knaben')}${zeile('Sebastian Kranner', 'Szenische Gestaltung')}</ul>`;
+    assert.deepEqual(badenBadenAbend(html), { datum: '2026-12-18', abend: {
+        zeit: '18:00', dirigent: 'Iván Fischer', regie: 'Iván Fischer, Sebastian Kranner',
+        besetzung: [{ rolle: 'Sarastro', name: 'Franz-Josef Selig' }],
+    } });
+    assert.equal(badenBadenAbend('<p>keine Seite</p>'), null);
+});
+
+test('Grand Théâtre de Genève: französische Termine, Zweitbesetzung mit ihren Abenden', () => {
+    assert.deepEqual(genfDaten('18, 28 décembre 2026 et 2 janvier 2027'), ['2026-12-18', '2026-12-28', '2027-01-02']);
+    const html = `<p><strong>DISTRIBUTION</strong></p>
+<p><strong>Direction musicale</strong> Marta Gardolińska<br><strong>Mise en scène</strong> Jetske Mijnssen<br><strong>Costumes</strong> Gideon Davey</p>
+<p><strong>Figaro</strong> Philippe Sly (13, 15 décembre 2026) | Jared Mac Werlein (18 décembre 2026)<br><strong>Antonio</strong> Jared Mac Werlein, Joshua Morris (18 décembre 2026)<br><strong>Suzanne</strong> Lauranne Oliva<br><strong>Barberine</strong> Fanny Soyer | Anna Muster</p>
+<p>Avec le soutien de …</p>`;
+    const abende = genfAbende(html, ['2026-12-13', '2026-12-18'], { '2026-12-13': '17:00', '2026-12-18': '19:00' });
+    assert.deepEqual(abende.map(a => a.abend.besetzung), [
+        [{ rolle: 'Figaro', name: 'Philippe Sly' }, { rolle: 'Antonio', name: 'Jared Mac Werlein' }, { rolle: 'Suzanne', name: 'Lauranne Oliva' }],
+        [{ rolle: 'Figaro', name: 'Jared Mac Werlein' }, { rolle: 'Antonio', name: 'Joshua Morris' }, { rolle: 'Suzanne', name: 'Lauranne Oliva' }],
+    ]);
+    assert.deepEqual({ ...abende[0].abend, besetzung: undefined }, { zeit: '17:00', dirigent: 'Marta Gardolińska', regie: 'Jetske Mijnssen', besetzung: undefined });
 });

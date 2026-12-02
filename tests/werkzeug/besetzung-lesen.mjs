@@ -124,6 +124,15 @@
 // Besetzung des Abends aus /api/production/<Stück>/cast/<Abend>/; nur das
 // HTML darin ist anders aufgebaut (Spalten "Besetzung" und "Team").
 //
+// Festspielhaus Baden-Baden (seit 2.12.2026): jede Vorstellung hat ihre
+// eigene Seite (/de/programm/beethoven-fidelio/89, /90 …), verlinkt aus der
+// Opernübersicht; Datum aus dem schema.org-Eintrag, Mitwirkende als
+// "Name – Rolle".
+//
+// Grand Théâtre de Genève (seit 2.12.2026): Besetzung je Produktion unter
+// DISTRIBUTION, französisch; Zweitbesetzungen mit ihren Terminen in Klammern
+// ("(18, 28 décembre 2026)"). Die Termine kommen aus dem Spielplan der App.
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -1728,6 +1737,150 @@ async function essenLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Festspielhaus Baden-Baden ───────────────────────────────────────────
+
+// Leitungsteam ohne Dirigat und Regie: fällt aus der Besetzung.
+const BB_TEAM = /bühne|kostüm|licht|video|choreo|dramaturg|einstudierung|ausstattung|mitarbeit|assistenz|klangregie|sounddesign|illustration|silhouette|animation/i;
+// Ohne eigenes Ensemble leitet oft eine Person Musik und Szene zugleich
+// ("Musikalische Leitung und Inszenierung"), konzertante Abende haben eine
+// "Szenische Gestaltung".
+const BB_DIRIGAT = /^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo|inszenierung|regie))?$|^dirigent/i;
+const BB_REGIE = /^szenische (?:gestaltung|einrichtung)|und (?:inszenierung|regie)$/i;
+
+/**
+ * Eine Abendseite: Datum und Beginn aus dem schema.org-Eintrag, Mitwirkende
+ * aus der Liste "Name – Rolle" (<strong>Name</strong><span>Rolle</span>, bei Namen mit
+ * eigener Seite steckt <strong> in einem <button>).
+ * Mehrere Namen für eine Rolle: am Abend noch offen, die Rolle bleibt weg.
+ */
+export function badenBadenAbend(html) {
+    const seite = String(html ?? '');
+    const beginn = seite.match(/"@type":"Event"[\s\S]*?"startDate":"(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+    if (!beginn) return null;
+    const zeilen = [...seite.matchAll(/<li class="event-role__item"[^>]*>\s*(?:<button[^>]*>\s*)?<strong[^>]*>([\s\S]*?)<\/strong>\s*(?:<\/button>\s*)?(?:<span[^>]*>([\s\S]*?)<\/span>)?/g)]
+        .map(([, name, rolle]) => ({ name: reinerText(name), rolle: reinerText(rolle || '') }))
+        // Knabenchöre singen oft die drei Knaben: eine Gruppe, keine Person.
+        .filter(z => z.name && z.rolle && !/knaben|chor|orchest|ensemble|kinder/i.test(z.name));
+    const jeRolle = new Map();
+    for (const z of zeilen) jeRolle.set(z.rolle, [...(jeRolle.get(z.rolle) || []), z.name]);
+    const dirigent = zeilen.filter(z => BB_DIRIGAT.test(z.rolle)).map(z => z.name);
+    const regie = zeilen.filter(z => REGIE.test(z.rolle) || BB_REGIE.test(z.rolle)).map(z => z.name);
+    const besetzung = [...jeRolle]
+        .filter(([rolle, namen]) => namen.length === 1 && !BB_DIRIGAT.test(rolle) && !/^musikalische leitung/i.test(rolle) && !REGIE.test(rolle) && !BB_REGIE.test(rolle) && !BB_TEAM.test(rolle) && !GRUPPE.test(rolle))
+        .map(([rolle, [name]]) => ({ rolle, name }));
+    const abend = { zeit: beginn[2] };
+    if (dirigent.length === 1) abend.dirigent = dirigent[0];
+    if (regie.length) abend.regie = [...new Set(regie)].join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    if (!abend.dirigent && !abend.besetzung) return null;
+    return { datum: beginn[1], abend };
+}
+
+async function badenBadenLesen() {
+    const basis = 'https://www.festspielhaus.de';
+    const eintraege = spielplan.filter(e => e.haus === 'festspielhaus-baden-baden' && e.url);
+    // Jeder Abend hat seine eigene Seite (/de/programm/beethoven-fidelio/89, /90, …);
+    // das Werk ergibt sich aus dem Namen der Seite, wie ihn der Spielplan kennt.
+    const werkJeName = new Map(eintraege.map(e => [new URL(e.url).pathname.split('/')[3], e.werk]));
+    const r = await fetch(`${basis}/de/programm?genre=2`, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+    if (!r.ok) throw new Error(`Opernübersicht: HTTP ${r.status}`);
+    const seiten = [...new Set([...(await r.text()).matchAll(/href="(\/de\/programm\/([a-z0-9-]+)\/\d+)"/g)]
+        .filter(([, , name]) => werkJeName.has(name)).map(([, pfad]) => pfad))];
+    // Was der Spielplan sonst kennt (Ergänzungen von Hand), auch.
+    for (const e of eintraege) { const p = new URL(e.url).pathname; if (!seiten.includes(p)) seiten.push(p); }
+    const abende = {};
+    for (const pfad of seiten) {
+        await pause(1500);
+        const s = await fetch(basis + pfad, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!s.ok) { console.warn(`${pfad}: HTTP ${s.status}`); continue; }
+        const a = badenBadenAbend(await s.text());
+        if (a) abende[`${werkJeName.get(pfad.split('/')[3])}|${a.datum}`] = a.abend;
+    }
+    return { abende, seiten: seiten.length + 1 };
+}
+
+// ── Grand Théâtre de Genève ─────────────────────────────────────────────
+
+const MOIS = { janvier: '01', 'février': '02', fevrier: '02', mars: '03', avril: '04', mai: '05', juin: '06', juillet: '07', 'août': '08', aout: '08', septembre: '09', octobre: '10', novembre: '11', 'décembre': '12', decembre: '12' };
+const GTG_REGIE = /^mise en sc[eè]ne/i;
+const GTG_DIRIGAT = /^direction musicale/i;
+const GTG_TEAM = /^(direction|mise en sc|sc[ée]nograph|costume|lumi[eè]re|dramaturg|chor[ée]graph|vid[ée]o|collaboration|d[ée]cor|assistan|conception|r[ée]alisation|cr[ée]ation)/i;
+
+/** "13, 15 et 31 décembre 2026, 2 janvier 2027" → ['2026-12-13', '2026-12-15', '2026-12-31', '2027-01-02'] */
+export function genfDaten(text) {
+    const daten = [];
+    let offen = [];
+    for (const [, zahl, mois, jahr] of String(text ?? '').matchAll(/(\d{1,2})(?:er)?|([a-zéû]+)\s+(\d{4})/gi)) {
+        if (zahl) { offen.push(zahl); continue; }
+        const m = MOIS[mois.toLowerCase()];
+        if (!m) { offen = []; continue; }
+        daten.push(...offen.map(t => `${jahr}-${m}-${t.padStart(2, '0')}`));
+        offen = [];
+    }
+    return daten;
+}
+
+/**
+ * Die Abende einer Stückseite: unter DISTRIBUTION zuerst das Leitungsteam,
+ * dann die Rollen, je Zeile "<strong>Rolle</strong> Name". Singen mehrere,
+ * stehen ihre Termine in Klammern ("Philippe Sly (13, 15 … décembre 2026) |
+ * Jared Mac Werlein (18, 28 décembre 2026)"); wer ohne Termine dabeisteht,
+ * singt die übrigen – sind es zwei ohne Termine, bleibt die Rolle offen.
+ *
+ * @param {string[]} termine  die Termine aus dem Spielplan der App
+ * @param {Record<string,string>} zeiten
+ */
+export function genfAbende(html, termine = [], zeiten = {}) {
+    const seite = String(html ?? '');
+    const block = seite.split('<strong>DISTRIBUTION</strong>')[1]?.split(/Avec le soutien|<div class="item/)[0] || '';
+    const absaetze = [...block.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1]);
+    const zeilen = (absatz) => absatz.split(/<br\s*\/?>/).map(z => {
+        const rolle = reinerText(z.match(/<strong>([\s\S]*?)<\/strong>/)?.[1] || '');
+        const text = reinerText(z.replace(/<strong>[\s\S]*?<\/strong>/, ''));
+        return rolle && text ? { rolle, text } : null;
+    }).filter(Boolean);
+    // Leitungsteam und Rollen stehen mal in getrennten Absätzen, mal in einem.
+    const alle = absaetze.flatMap(zeilen);
+    const team = alle.filter(z => GTG_TEAM.test(z.rolle));
+    const rollen = alle.filter(z => !GTG_TEAM.test(z.rolle));
+    const dirigent = team.filter(z => GTG_DIRIGAT.test(z.rolle)).map(z => z.text);
+    const regie = team.filter(z => GTG_REGIE.test(z.rolle)).map(z => z.text);
+    // Je Rolle: wer an welchem Abend singt.
+    const jeAbend = new Map(termine.map(t => [t, []]));
+    for (const { rolle, text } of rollen) {
+        const teile = text.split(/\s*\|\s*|,\s*(?=[A-ZÀ-Ý][^,()]*\()/).map(t => t.trim()).filter(Boolean);
+        const mit = teile.map(t => ({ name: t.replace(/\s*\([^)]*\)\s*$/, '').trim(), daten: genfDaten(t.match(/\(([^)]*)\)/)?.[1] || '') }));
+        const datiert = mit.filter(m => m.daten.length);
+        const ohne = mit.filter(m => !m.daten.length);
+        for (const t of termine) {
+            const da = datiert.filter(m => m.daten.includes(t));
+            const wer = da.length === 1 ? da[0].name : (!da.length && ohne.length === 1 ? ohne[0].name : null);
+            if (wer && !/[()\d]/.test(wer)) jeAbend.get(t).push({ rolle, name: wer });
+        }
+    }
+    return termine.map(datum => {
+        const abend = {};
+        const zeit = String(zeiten[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];
+        if (zeit) abend.zeit = zeit.padStart(5, '0');
+        if (dirigent.length === 1) abend.dirigent = dirigent[0];
+        if (regie.length) abend.regie = regie.join(', ');
+        if (jeAbend.get(datum).length) abend.besetzung = jeAbend.get(datum);
+        return abend.dirigent || abend.besetzung ? { datum, abend } : null;
+    }).filter(Boolean);
+}
+
+async function genfLesen() {
+    const seiten = spielplan.filter(e => e.haus === 'grand-theatre-geneve' && e.url);
+    const abende = {};
+    for (const e of seiten) {
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of genfAbende(await r.text(), e.termine, e.zeiten || {})) abende[`${e.werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -1748,6 +1901,8 @@ export const LESER = {
     'badisches-staatstheater': { lesen: karlsruheLesen, quelle: 'https://staatstheater-karlsruhe.de/programm/' },
     'dnt-weimar': { lesen: weimarLesen, quelle: 'https://www.dnt-weimar.de/de/programm/' },
     'oper-halle': { lesen: halleLesen, quelle: 'https://www.buehnen-halle.de/de/program' },
+    'festspielhaus-baden-baden': { lesen: badenBadenLesen, quelle: 'https://www.festspielhaus.de/de/programm?genre=2' },
+    'grand-theatre-geneve': { lesen: genfLesen, quelle: 'https://www.gtg.ch/saison-26-27/' },
     'theater-essen': { lesen: essenLesen, quelle: 'https://www.theater-essen.de/spielplan/' },
     'staatstheater-braunschweig': { lesen: braunschweigLesen, quelle: 'https://staatstheater-braunschweig.de/programm/spielplan' },
 };
