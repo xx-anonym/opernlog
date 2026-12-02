@@ -113,6 +113,12 @@
 // einzelnen Abenden singt, hat seine Termine dabei ("30.10."). Die Jahre
 // kommen aus dem Spielplan der App.
 //
+// Staatstheater Braunschweig (seit 2.12.2026): Die Stückseite listet die
+// Termine mit Uhrzeit und einem Link "Details" je Abend; die Seite des
+// Abends zeigt "Besetzung am 21.05.2027": links das Leitungsteam, rechts die
+// Rollen. Stehen bei einer Rolle mehrere Namen, ist sie für den Abend noch
+// offen und bleibt weg.
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -1593,6 +1599,68 @@ async function halleLesen() {
     return { abende, seiten: seiten.length };
 }
 
+// ── Staatstheater Braunschweig ──────────────────────────────────────────
+
+const BS = 'https://staatstheater-braunschweig.de';
+
+/** Die Termine der Stückseite: [{ datum, zeit, pfad }] – pfad ist die Seite des Abends. */
+export function braunschweigTermine(html) {
+    return String(html ?? '').split('<div class="production-eventlist-item">').slice(1).map(eintrag => {
+        const d = eintrag.match(/production-eventlist-date">\s*[A-Za-z]{2}\s+(\d{2})\.(\d{2})\.(\d{4})/);
+        const z = eintrag.match(/production-eventlist-date">\s*(\d{1,2}):(\d{2})\s*</);
+        const pfad = eintrag.match(/href="(\/produktion\/[^"]+)"[^>]*>\s*Details/)?.[1];
+        if (!d || !pfad) return null;
+        return { datum: `${d[3]}-${d[2]}-${d[1]}`, zeit: z ? `${z[1].padStart(2, '0')}:${z[2]}` : null, pfad };
+    }).filter(Boolean);
+}
+
+/** Die Besetzung auf der Seite eines Abends: { datum, abend } – oder null ohne "Besetzung am …". */
+export function braunschweigAbend(html) {
+    const block = String(html ?? '').split('class="production-castlist"')[1]?.split('castlist-spacer-bottom')[0] || '';
+    const d = block.match(/<h3>\s*Besetzung\s+am\s+(\d{2})\.(\d{2})\.(\d{4})\s*<\/h3>/);
+    if (!d) return null;
+    const spalten = block.split(/<div class="col-md-6 castlist-casts[^"]*"\s*>/).slice(1);
+    const team = weimarZeilen(spalten[0]);
+    const rollen = weimarZeilen(spalten.slice(1).join(''));
+    const dirigent = team.filter(z => /^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(z.rolle)).flatMap(z => z.namen);
+    const regie = team.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen);
+    const besetzung = rollen
+        .filter(z => z.namen.length === 1 && !GRUPPE.test(z.rolle) && !/^band$/i.test(z.rolle))
+        .map(z => ({ rolle: z.rolle, name: z.namen[0] }));
+    const abend = {};
+    if (dirigent.length === 1) abend.dirigent = dirigent[0];
+    if (regie.length) abend.regie = regie.join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    if (!abend.dirigent && !abend.besetzung) return null;
+    return { datum: `${d[3]}-${d[2]}-${d[1]}`, abend };
+}
+
+async function braunschweigLesen() {
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'staatstheater-braunschweig' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    let abrufe = 0;
+    const holen = async (url) => {
+        abrufe++;
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); return null; }
+        return r.text();
+    };
+    for (const [url, werk] of seiten) {
+        const stueck = await holen(url);
+        if (!stueck) continue;
+        for (const termin of braunschweigTermine(stueck)) {
+            await pause(1000);
+            const seite = await holen(BS + termin.pfad);
+            const a = seite && braunschweigAbend(seite);
+            // Nur wenn die Seite wirklich diesen Abend meint.
+            if (!a || a.datum !== termin.datum) continue;
+            abende[`${werk}|${a.datum}`] = termin.zeit ? { zeit: termin.zeit, ...a.abend } : a.abend;
+        }
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -1613,6 +1681,7 @@ export const LESER = {
     'badisches-staatstheater': { lesen: karlsruheLesen, quelle: 'https://staatstheater-karlsruhe.de/programm/' },
     'dnt-weimar': { lesen: weimarLesen, quelle: 'https://www.dnt-weimar.de/de/programm/' },
     'oper-halle': { lesen: halleLesen, quelle: 'https://www.buehnen-halle.de/de/program' },
+    'staatstheater-braunschweig': { lesen: braunschweigLesen, quelle: 'https://staatstheater-braunschweig.de/programm/spielplan' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

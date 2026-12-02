@@ -1,0 +1,1453 @@
+{
+ "haus": "staatstheater-braunschweig",
+ "stand": "2026-12-02",
+ "quelle": "https://staatstheater-braunschweig.de/programm/spielplan",
+ "abende": {
+  "la-boheme|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Ben Baur",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Hyunjai Marco Lee"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Steffen Doberauer"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Ross Coughanour"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Burkhard Bauche"
+    }
+   ]
+  },
+  "zauberflote|2027-01-15": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-01-22": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-01-29": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-01-31": {
+   "zeit": "18:00",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-02-06": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-02-11": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-02-14": {
+   "zeit": "18:00",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-02-27": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-03-13": {
+   "zeit": "19:30",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jasurbek Khaydarov"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rainer Mesecke"
+    }
+   ]
+  },
+  "zauberflote|2027-03-13": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-03-18": {
+   "zeit": "19:30",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jasurbek Khaydarov"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rainer Mesecke"
+    }
+   ]
+  },
+  "zauberflote|2027-03-18": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-03-21": {
+   "zeit": "18:00",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-04-03": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-04-04": {
+   "zeit": "19:30",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jasurbek Khaydarov"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rainer Mesecke"
+    }
+   ]
+  },
+  "zauberflote|2027-04-10": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-04-11": {
+   "zeit": "18:00",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-04-16": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-04-18": {
+   "zeit": "18:00",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jasurbek Khaydarov"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rainer Mesecke"
+    }
+   ]
+  },
+  "zauberflote|2027-04-25": {
+   "zeit": "18:00",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-04-28": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-01": {
+   "zeit": "19:30",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jasurbek Khaydarov"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rainer Mesecke"
+    }
+   ]
+  },
+  "zauberflote|2027-05-01": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "zauberflote|2027-05-06": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-08": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jasurbek Khaydarov"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rainer Mesecke"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-16": {
+   "zeit": "14:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jasurbek Khaydarov"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Rainer Mesecke"
+    }
+   ]
+  },
+  "carmen|2027-05-21": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Philipp Kapeller"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aytaj Shikhalizada"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  },
+  "zauberflote|2027-05-22": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "carmen|2027-05-23": {
+   "zeit": "18:00",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Marius Pallesen"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Isabel Stüber Malagamba"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  },
+  "carmen|2027-05-26": {
+   "zeit": "19:30",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Philipp Kapeller"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aytaj Shikhalizada"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-28": {
+   "zeit": "19:30",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Daisy Evans",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Ekaterina Kudryavtseva"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sabine Ritterbusch"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Basilio, Don Curzio",
+     "name": "Sebastian Seibert"
+    }
+   ]
+  },
+  "zauberflote|2027-05-29": {
+   "zeit": "19:30",
+   "dirigent": "Dominik Tremel",
+   "regie": "Anaïs Durand-Mauptit",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Jonas Julian Niemann"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Amy Lombardi"
+    },
+    {
+     "rolle": "Papageno I Kratky-Baschik, Impressario der fahrenden Truppe",
+     "name": "Ivan Marković"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Lea Sophie Salfeld"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Heiner Take"
+    },
+    {
+     "rolle": "Papagena I Monostatos",
+     "name": "Kathrin Berg"
+    }
+   ]
+  },
+  "carmen|2027-06-03": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Philipp Kapeller"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aytaj Shikhalizada"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  },
+  "carmen|2027-06-06": {
+   "zeit": "14:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Philipp Kapeller"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aytaj Shikhalizada"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  },
+  "carmen|2027-06-09": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Philipp Kapeller"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aytaj Shikhalizada"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  },
+  "carmen|2027-06-11": {
+   "zeit": "19:30",
+   "dirigent": "Alexander Sinan Binder",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Zachariah N. Kariithi"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Sebastian Seibert"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Isabel Stüber Malagamba"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  },
+  "carmen|2027-06-18": {
+   "zeit": "19:30",
+   "dirigent": "Friedrich Praetorius",
+   "regie": "Sonja Trebes",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Marius Pallesen"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Sungjun Cho"
+    },
+    {
+     "rolle": "Dancaïro, Schmuggler",
+     "name": "Markus Auerbach"
+    },
+    {
+     "rolle": "Remendado, Schmuggler",
+     "name": "Philipp Kapeller"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Rainer Mesecke"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aytaj Shikhalizada"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Franziska Zwink"
+    },
+    {
+     "rolle": "Micaëla, Bauernmädchen",
+     "name": "Victoria Leshkevich"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Milda Tubelytė"
+    },
+    {
+     "rolle": "Journalist",
+     "name": "Mattias Schamberger"
+    },
+    {
+     "rolle": "Lillas Pastia, Schankwirt",
+     "name": "Tobias Beyer"
+    }
+   ]
+  }
+ }
+}

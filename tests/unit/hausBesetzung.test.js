@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -544,4 +544,34 @@ ${zeile('Carmen', person('Yulia Sokolik', ['26.09.']), person('Anna Zweit', ['16
     assert.deepEqual(abende[0], { datum: '2026-09-26', abend: { zeit: '19:30', dirigent: 'Andreas Wolf', regie: 'Walter Sutcliffe',
         besetzung: [{ rolle: 'Carmen', name: 'Yulia Sokolik' }, { rolle: 'Zuniga', name: 'Michael Zehe' }] } });
     assert.equal(abende[1].abend.besetzung[0].name, 'Anna Zweit');
+});
+
+test('Staatstheater Braunschweig: Termine mit Link je Abend, Besetzung am Abend, offene Rollen und Band weg', () => {
+    const stueck = `<div class="production-eventlist"><h4>Termine</h4>
+<div class="production-eventlist-item"><div class="production-eventlist-item-row"><div class="production-eventlist-date"> Fr 21.05.2027 </div></div>
+<div class="production-eventlist-item-row"><div class="production-eventlist-date"> 19:30 </div></div>
+<div class="production-eventlist-prodlink"><a href="/produktion/carmen-9037"> Details ↦ </a></div></div>
+<div class="production-eventlist-item"><div class="production-eventlist-item-row"><div class="production-eventlist-date"> So 06.06.2027 </div></div>
+<div class="production-eventlist-item-row"><div class="production-eventlist-date"> 14:30 </div></div>
+<div class="production-eventlist-prodlink"><a href="/produktion/carmen-9041"> Details ↦ </a></div></div></div>`;
+    assert.deepEqual(braunschweigTermine(stueck), [
+        { datum: '2027-05-21', zeit: '19:30', pfad: '/produktion/carmen-9037' },
+        { datum: '2027-06-06', zeit: '14:30', pfad: '/produktion/carmen-9041' },
+    ]);
+    const abend = `<div class="production-castlist">
+        <h3>
+            Besetzung
+            am 21.05.2027
+        </h3>
+        <div class="row"><div class="col-md-6 castlist-casts" > <!-- Music --> Musikalische Leitung: <a href="/p?1"> Alexander Sinan Binder </a> <br> Regie: Sonja Trebes <br> Bühne: Dirk Becker, Verena Metzger <br> </div>
+        <div class="col-md-6 castlist-casts castlist-right" > Orchester: <a href="x">Staatsorchester Braunschweig</a> <br> Chor: <a href="x">Chor des Staatstheaters Braunschweig, </a><a href="x">Extrachor</a> <br>
+        Don José: <a href="x"> Kwonsoo Jeon </a> <br> Micaëla, Bauernmädchen: Victoria Leshkevich <br> Carmen: Aytaj Shikhalizada, Isabel Stüber Malagamba <br> Band: Emma Naughton <br> </div></div>
+        <div class="castlist-spacer-bottom"></div></div>`;
+    assert.deepEqual(braunschweigAbend(abend), { datum: '2027-05-21', abend: {
+        dirigent: 'Alexander Sinan Binder', regie: 'Sonja Trebes', besetzung: [
+            { rolle: 'Don José', name: 'Kwonsoo Jeon' },
+            { rolle: 'Micaëla, Bauernmädchen', name: 'Victoria Leshkevich' },
+        ] } });
+    // Die Stückseite ohne Datum ("Besetzung") ist kein Abend.
+    assert.equal(braunschweigAbend(abend.replace(/Besetzung\s+am 21\.05\.2027/, 'Besetzung')), null);
 });
