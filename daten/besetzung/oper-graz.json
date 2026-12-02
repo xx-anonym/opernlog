@@ -1,0 +1,1942 @@
+{
+ "haus": "oper-graz",
+ "stand": "2026-12-02",
+ "quelle": "https://oper-graz.buehnen-graz.com/spielplan/",
+ "abende": {
+  "la-boheme|2026-11-28": {
+   "zeit": "19:30",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    }
+   ]
+  },
+  "la-boheme|2026-12-02": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Katharina Melnikova"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Majkend Hasa"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dimitri Fontolan"
+    }
+   ]
+  },
+  "la-boheme|2026-12-04": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Katharina Melnikova"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Sangyeon Chae"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Gihwang Yoon"
+    }
+   ]
+  },
+  "la-boheme|2026-12-10": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Katharina Melnikova"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Majkend Hasa"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dimitri Fontolan"
+    }
+   ]
+  },
+  "la-boheme|2026-12-16": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Katharina Melnikova"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Sangyeon Chae"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Gihwang Yoon"
+    }
+   ]
+  },
+  "la-boheme|2026-12-20": {
+   "zeit": "15:00",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Katharina Melnikova"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Majkend Hasa"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dimitri Fontolan"
+    }
+   ]
+  },
+  "la-boheme|2026-12-27": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Braun",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Katharina Melnikova"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Sangyeon Chae"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Gihwang Yoon"
+    }
+   ]
+  },
+  "la-boheme|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Majkend Hasa"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dimitri Fontolan"
+    }
+   ]
+  },
+  "la-boheme|2027-01-14": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Sangyeon Chae"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Gihwang Yoon"
+    }
+   ]
+  },
+  "la-boheme|2027-01-16": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Majkend Hasa"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dimitri Fontolan"
+    }
+   ]
+  },
+  "rusalka|2027-01-23": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "rusalka|2027-01-27": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "la-boheme|2027-02-03": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Braun",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Sangyeon Chae"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Gihwang Yoon"
+    }
+   ]
+  },
+  "rusalka|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "la-boheme|2027-02-10": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Braun",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Majkend Hasa"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dimitri Fontolan"
+    }
+   ]
+  },
+  "rusalka|2027-02-11": {
+   "zeit": "19:30",
+   "dirigent": "Ulises Maino",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Katrin Wundsam"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "la-boheme|2027-02-12": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Braun",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Sangyeon Chae"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Gihwang Yoon"
+    }
+   ]
+  },
+  "la-boheme|2027-02-24": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Braun",
+   "regie": "Tobias Ribitzki",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Pavel Petrov"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Ivan Oreščanin"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Markus Butter"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Martin Fournier"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Majkend Hasa"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dimitri Fontolan"
+    }
+   ]
+  },
+  "rusalka|2027-02-27": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "rusalka|2027-03-07": {
+   "zeit": "15:00",
+   "dirigent": "Francesco Angelico",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "rusalka|2027-03-12": {
+   "zeit": "19:30",
+   "dirigent": "Ulises Maino",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "rusalka|2027-03-14": {
+   "zeit": "15:00",
+   "dirigent": "Ulises Maino",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "rusalka|2027-03-18": {
+   "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "rusalka|2027-04-02": {
+   "zeit": "17:30",
+   "dirigent": "Francesco Angelico",
+   "regie": "Vasily Barkhatov",
+   "besetzung": [
+    {
+     "rolle": "Prinz",
+     "name": "Otar Jorjikia"
+    },
+    {
+     "rolle": "Die fremde Fürstin",
+     "name": "Dshamilja Kaiser"
+    },
+    {
+     "rolle": "Rusalka",
+     "name": "Nadja Mchantaf"
+    },
+    {
+     "rolle": "Wassermann",
+     "name": "Daeho Kim"
+    },
+    {
+     "rolle": "Ježibaba",
+     "name": "Martina Mikelić"
+    },
+    {
+     "rolle": "Heger",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Küchenjunge",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Erste Elfe",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Zweite Elfe",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Dritte Elfe",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "Jäger",
+     "name": "Markus Butter"
+    }
+   ]
+  },
+  "elektra|2027-05-14": {
+   "zeit": "18:30",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "elektra|2027-05-22": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "elektra|2027-05-26": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "elektra|2027-05-30": {
+   "zeit": "18:00",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "elektra|2027-06-03": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-06-06": {
+   "zeit": "18:00",
+   "dirigent": "Marius Burkert",
+   "regie": "Barbara-David Brüesch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Amor",
+     "name": "Ann-Kathrin Adam"
+    }
+   ]
+  },
+  "elektra|2027-06-10": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-06-11": {
+   "zeit": "17:30",
+   "dirigent": "Marius Burkert",
+   "regie": "Barbara-David Brüesch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Amor",
+     "name": "Ann-Kathrin Adam"
+    }
+   ]
+  },
+  "elektra|2027-06-12": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-06-13": {
+   "zeit": "18:00",
+   "dirigent": "Marius Burkert",
+   "regie": "Barbara-David Brüesch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Amor",
+     "name": "Ann-Kathrin Adam"
+    }
+   ]
+  },
+  "elektra|2027-06-18": {
+   "zeit": "19:30",
+   "dirigent": "Vassilis Christopoulos",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-06-19": {
+   "zeit": "19:00",
+   "dirigent": "Marius Burkert",
+   "regie": "Barbara-David Brüesch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Amor",
+     "name": "Ann-Kathrin Adam"
+    }
+   ]
+  },
+  "elektra|2027-06-20": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Braun",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "elektra|2027-06-23": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Braun",
+   "regie": "Elena Artisi",
+   "besetzung": [
+    {
+     "rolle": "Elektra",
+     "name": "Aile Asszonyi"
+    },
+    {
+     "rolle": "Klytämnestra",
+     "name": "Michaela Schuster"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Ägisth",
+     "name": "Jörg Schneider"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "1. Magd | Die Vertraute",
+     "name": "Neira Muhić"
+    },
+    {
+     "rolle": "2. Magd | Die Schleppträgerin",
+     "name": "Leah Bedenko"
+    },
+    {
+     "rolle": "3. Magd",
+     "name": "Anna Brull"
+    },
+    {
+     "rolle": "4. Magd",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "5. Magd",
+     "name": "Hanna Park"
+    },
+    {
+     "rolle": "Ein junger Diener",
+     "name": "Jianwei Liu"
+    },
+    {
+     "rolle": "Die Aufseherin",
+     "name": "Marijana Nikolić"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-06-24": {
+   "zeit": "19:00",
+   "dirigent": "Marius Burkert",
+   "regie": "Barbara-David Brüesch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Corina Koller"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Sofia Vinnik"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Nikita Ivasechko"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Ted Black"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Ekaterina Solunya"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Wilfried Zelinka"
+    },
+    {
+     "rolle": "Amor",
+     "name": "Ann-Kathrin Adam"
+    }
+   ]
+  }
+ }
+}

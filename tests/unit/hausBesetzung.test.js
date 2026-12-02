@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -633,4 +633,28 @@ test('Namen ohne Titel, Klammerzusatz und Leerraum; Chöre, Ballett und Tanzschu
     assert.deepEqual(ohnePlatzhalter({ regie: 'FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)', besetzung: [{ rolle: 'Drei Knaben', name: 'Tölzer Knabenchor' }, { rolle: 'Annina', name: 'KS Dalia Schaechter' }] }),
         { regie: 'FC Bergman', besetzung: [{ rolle: 'Annina', name: 'Dalia Schaechter' }] });
     assert.equal(ohnePlatzhalter({ besetzung: [{ rolle: 'Spielleitung', name: 'Anna Muster' }, { rolle: 'Ausstattung', name: 'Bert Muster' }] }), null);
+});
+
+test('Oper Graz: Zweitbesetzungen mit Monat und Tag in Klammern', () => {
+    const termine = ['2026-12-02', '2027-01-08', '2027-02-24'];
+    assert.deepEqual(grazDaten('Dez: 2, 4, Jän: 8', termine), ['2026-12-02', '2027-01-08']);
+    const li = (rolle, namen) => `<li><span class="role">\n${rolle}: </span>${namen}</li>`;
+    const html = `<ul class="leading-team nlist">${li('Musikalische Leitung', "<a class='name' href='x'>Vassilis Christopoulos</a> (Dez: 2, Jan: 8) / <a class='name' href='y'>Johannes Braun</a> (Feb: 24)")}${li('Inszenierung', "<span class='name'>Tobias Ribitzki</span>")}${li('Chor', "<span class='name'>Johannes Köhler</span>")}</ul>
+<ul class="artists nlist">${li('Mimì', "<span class='name'>Corina Koller</span>")}${li('Musetta', "<a class='name'>Hanna Park</a> (Jan: 8, Feb: 24) / <a class='name'>Katharina Melnikova</a> (Dez: 2)")}${li('Benoît', "<span class='name'>Markus Butter</span> / <span class='name'>Wilfried Zelinka</span>")}</ul>`;
+    const abende = grazAbende(html, termine, { '2026-12-02': '19:30-21:45' });
+    assert.deepEqual(abende[0], { datum: '2026-12-02', abend: { zeit: '19:30', dirigent: 'Vassilis Christopoulos', regie: 'Tobias Ribitzki',
+        besetzung: [{ rolle: 'Mimì', name: 'Corina Koller' }, { rolle: 'Musetta', name: 'Katharina Melnikova' }] } });
+    assert.equal(abende[2].abend.dirigent, 'Johannes Braun');
+    assert.deepEqual(abende[2].abend.besetzung[1], { rolle: 'Musetta', name: 'Hanna Park' });
+});
+
+test('Tiroler Landestheater: Abende aus der Auswahl, Besetzung eines Abends aus der Schnittstelle', () => {
+    assert.deepEqual(innsbruckTermine('<select id="activities-dropdown"><option value="63056"\n>\n 5.6.27\n</option><option value="63066">10.7.27</option></select>'),
+        [{ id: '63056', datum: '2027-06-05' }, { id: '63066', datum: '2027-07-10' }]);
+    const zeile = (rolle, namen) => `<div class="production__cast-role">\n<span class="text text--label">${rolle}</span>\n\n<span class="production__cast-role-names">\n${namen}            </span>\n</div>`;
+    const a = (n) => `<a href="x" data-person-id="1">${n}</a>`;
+    const html = zeile('Musikalische Leitung', a('Lorenz C. Aichner')) + zeile('Regie', a('Armin Petras')) + zeile('Bühne &amp; Video', a('Peta Schickart'))
+        + zeile('Don José, Sergeant', a('Jenish Ysmanov')) + zeile('Carmen', a('Camilla Lehmeier') + a('Bernarda Klinar')) + zeile('Chor', 'Chor des Tiroler Landestheaters');
+    assert.deepEqual(innsbruckAbend(html), { dirigent: 'Lorenz C. Aichner', regie: 'Armin Petras', besetzung: [{ rolle: 'Don José, Sergeant', name: 'Jenish Ysmanov' }] });
+    assert.equal(innsbruckAbend(''), null);
 });

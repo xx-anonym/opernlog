@@ -1,0 +1,2221 @@
+{
+ "haus": "tiroler-landestheater",
+ "stand": "2026-12-02",
+ "quelle": "https://www.landestheater.at/spielplan",
+ "abende": {
+  "un-ballo-in-maschera|2026-09-30": {
+   "zeit": "19:30",
+   "dirigent": "Stephan Zilias",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Blake"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-02": {
+   "zeit": "19:30",
+   "dirigent": "Stephan Zilias",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Tyler Clark"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-04": {
+   "zeit": "19:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Stanislav Vorobyov"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Blake"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-08": {
+   "zeit": "19:30",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Blake"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-10": {
+   "zeit": "19:00",
+   "dirigent": "Chenglin Li",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Rajiv Cerezo Chugani"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Tyler Clark"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-18": {
+   "zeit": "19:00",
+   "dirigent": "Chenglin Li",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Blake"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-22": {
+   "zeit": "19:30",
+   "dirigent": "Stephan Zilias",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Tyler Clark"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-24": {
+   "zeit": "19:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Christoph Seidl"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Blake"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-11-20": {
+   "zeit": "19:30",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Tyler Clark"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-05": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-12-06": {
+   "zeit": "18:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Blake"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-12": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-20": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-26": {
+   "zeit": "15:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Andreas Mattersberger"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Ulpiana Aliaj"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-01-09": {
+   "zeit": "19:00",
+   "dirigent": "Stephan Zilias",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Gustavo",
+     "name": "Kazuki Yoshida"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Rajiv Cerezo Chugani"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Viktorija Kaminskaite"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Marta Świderska"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Silvano / Cristiano",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Samuel / Graf Ribbing",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Tom / Graf Horn",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Ein Richter / Ein Diener Amelias",
+     "name": "William Tyler Clark"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-10": {
+   "zeit": "15:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-17": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-21": {
+   "zeit": "19:30",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-27": {
+   "zeit": "19:30",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "haensel-gretel|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "don-giovanni|2027-02-13": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "don-giovanni|2027-02-21": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Susanne Langbein"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "don-giovanni|2027-02-26": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "haensel-gretel|2027-03-03": {
+   "zeit": "11:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "don-giovanni|2027-03-04": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "haensel-gretel|2027-03-05": {
+   "zeit": "19:30",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "don-giovanni|2027-03-07": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "haensel-gretel|2027-03-11": {
+   "zeit": "19:30",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Ulpiana Aliaj"
+    }
+   ]
+  },
+  "don-giovanni|2027-03-14": {
+   "zeit": "18:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "don-giovanni|2027-03-21": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "don-giovanni|2027-03-31": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "haensel-gretel|2027-04-02": {
+   "zeit": "19:30",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Nada Zimmermann",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Vera Egorova"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Bernarda Klinar"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Paul Schweinester"
+    },
+    {
+     "rolle": "Sandmännchen & Taumännchen",
+     "name": "Annina Wachter"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-17": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Susanne Langbein"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "lohengrin|2027-04-18": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-22": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Susanne Langbein"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "lohengrin|2027-04-23": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-24": {
+   "zeit": "19:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Susanne Langbein"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "lohengrin|2027-05-02": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  },
+  "don-giovanni|2027-05-05": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Susanne Langbein"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "lohengrin|2027-05-09": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  },
+  "don-giovanni|2027-05-13": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Susanne Langbein"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "don-giovanni|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Anna-Sophie Mahler",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Il Commendatore",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Susanne Langbein"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Anastasia Lerman"
+    }
+   ]
+  },
+  "lohengrin|2027-05-23": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  },
+  "lohengrin|2027-05-30": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  },
+  "carmen|2027-06-05": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-06-13": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-06-16": {
+   "zeit": "19:30",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-06-18": {
+   "zeit": "19:30",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "lohengrin|2027-06-19": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  },
+  "carmen|2027-06-20": {
+   "zeit": "18:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-06-25": {
+   "zeit": "19:30",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-06-27": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-07-01": {
+   "zeit": "19:30",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-07-03": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-07-08": {
+   "zeit": "19:30",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "carmen|2027-07-10": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz C. Aichner",
+   "regie": "Armin Petras",
+   "besetzung": [
+    {
+     "rolle": "Don José, Sergeant",
+     "name": "Jenish Ysmanov"
+    },
+    {
+     "rolle": "Escamillo, Torero",
+     "name": "Jacob Phillips"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Jakob Nistler"
+    },
+    {
+     "rolle": "Dancaïre",
+     "name": "William Blake"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Sailer"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Benjamin Chamandy"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Camilla Lehmeier"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Anastasia Lerman"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Annina Wachter"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Bernarda Klinar"
+    }
+   ]
+  },
+  "lohengrin|2027-07-11": {
+   "zeit": "17:00",
+   "dirigent": "Gerrit Prießnitz",
+   "regie": "Jasmina Hadžiahmetović",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Johannes Maria Wimmer"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Tomislav Mužek"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Mojca Erdmann"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Tommi Hakala"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Nadine Lehner"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Oleh Lebedyev"
+    }
+   ]
+  }
+ }
+}

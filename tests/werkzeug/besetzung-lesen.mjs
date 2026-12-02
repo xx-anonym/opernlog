@@ -133,6 +133,14 @@
 // DISTRIBUTION, französisch; Zweitbesetzungen mit ihren Terminen in Klammern
 // ("(18, 28 décembre 2026)"). Die Termine kommen aus dem Spielplan der App.
 //
+// Oper Graz (seit 2.12.2026): Besetzung je Produktion, Zweitbesetzungen mit
+// ihren Terminen in Klammern ("(Dez: 2, 4, Jan: 8)") – wie in Genf.
+//
+// Tiroler Landestheater Innsbruck (seit 2.12.2026): die Produktionsseite hat
+// eine Auswahl der Abende; die Besetzung je Abend holt die Seite selbst per
+// POST /api/activity/casts mit der Nummer des Abends. Genau so liest es auch
+// dieses Werkzeug, mit Pause dazwischen.
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -1899,6 +1907,140 @@ async function genfLesen() {
     return { abende, seiten: seiten.length };
 }
 
+// ── Oper Graz ───────────────────────────────────────────────────────────
+
+const GRAZ_MONATE = { jan: '01', 'jän': '01', feb: '02', 'mär': '03', mrz: '03', apr: '04', mai: '05', jun: '06', jul: '07', aug: '08', sep: '09', okt: '10', nov: '11', dez: '12' };
+const GRAZ_TEAM = /^(bühne|kostüm|licht|dramaturg|chor|kinderchor|singschul|choreo|video|einstudierung|ausstattung|mitarbeit|assistenz)/i;
+
+/** "Dez: 2, 4, 10, Jan: 8" → die passenden Termine aus dem Spielplan der App. */
+export function grazDaten(text, termine = []) {
+    const tage = [];
+    let monat = null;
+    for (const teil of String(text ?? '').split(/,\s*/)) {
+        const m = teil.trim().match(/^(?:(\p{L}+)\.?:\s*)?(\d{1,2})$/u);
+        if (!m) continue;
+        if (m[1]) monat = GRAZ_MONATE[m[1].slice(0, 3).toLowerCase()] || null;
+        if (monat) tage.push(`${monat}-${m[2].padStart(2, '0')}`);
+    }
+    return termine.filter(t => tage.includes(t.slice(5)));
+}
+
+/** Wer an einem Termin dran ist: eindeutig datiert, sonst der einzige ohne Termine, sonst niemand. */
+function amTermin(teile, termin) {
+    const da = teile.filter(t => t.daten.includes(termin));
+    const ohne = teile.filter(t => !t.daten.length);
+    if (da.length === 1) return da[0].name;
+    return !da.length && ohne.length === 1 ? ohne[0].name : null;
+}
+
+/**
+ * Eine Produktionsseite der Oper Graz: "Besetzung" mit Leitungsteam
+ * (ul.leading-team) und Rollen (ul.artists), je Zeile "Rolle: Name". Singen
+ * mehrere, stehen ihre Termine dahinter: "Hanna Park (Jan: 8, 14) /
+ * Katharina Melnikova (Dez: 2, 4)". Die Termine kommen aus dem Spielplan.
+ */
+export function grazAbende(html, termine = [], zeiten = {}) {
+    const zeilen = [...String(html ?? '').matchAll(/<ul class="(leading-team|artists) nlist">([\s\S]*?)<\/ul>/g)]
+        .flatMap(([, art, ul]) => [...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, li]) => {
+            const rolle = reinerText(li.match(/<span class="role">([\s\S]*?)<\/span>/)?.[1] || '').replace(/\s*:\s*$/, '');
+            const teile = li.replace(/<span class="role">[\s\S]*?<\/span>/, '').split(/\s\/\s/).map(t => ({
+                name: reinerText(t.replace(/\([^)]*\)/g, '')),
+                daten: grazDaten(reinerText(t).match(/\(([^)]*)\)/)?.[1] || '', termine),
+            })).filter(t => t.name);
+            return { team: art === 'leading-team', rolle, teile };
+        }))
+        .filter(z => z.rolle && z.teile.length);
+    return termine.map(datum => {
+        const abend = {};
+        const zeit = String(zeiten[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];
+        if (zeit) abend.zeit = zeit.padStart(5, '0');
+        const regie = [];
+        const besetzung = [];
+        for (const z of zeilen) {
+            const wer = amTermin(z.teile, datum);
+            if (!wer) continue;
+            if (/^musikalische leitung/i.test(z.rolle)) { if (z.team) abend.dirigent = wer; }
+            else if (/^(inszenierung|regie)/i.test(z.rolle)) regie.push(wer);
+            else if (!z.team && !GRAZ_TEAM.test(z.rolle) && !GRUPPE.test(z.rolle)) besetzung.push({ rolle: z.rolle, name: wer });
+        }
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        return abend.dirigent || abend.besetzung ? { datum, abend } : null;
+    }).filter(Boolean);
+}
+
+async function grazLesen() {
+    const seiten = spielplan.filter(e => e.haus === 'oper-graz' && e.url);
+    const abende = {};
+    for (const e of seiten) {
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of grazAbende(await r.text(), e.termine, e.zeiten || {})) abende[`${e.werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
+// ── Tiroler Landestheater Innsbruck ─────────────────────────────────────
+
+const INNSBRUCK_TEAM = /bühne|kostüm|licht|video|choreo|dramaturg|einstudierung|ausstattung|mitarbeit|assistenz|spielleitung/i;
+
+/** Die Auswahl der Abende auf der Produktionsseite: <option value="63056">5.6.27</option>. */
+export function innsbruckTermine(html) {
+    return [...String(html ?? '').matchAll(/<option value="(\d+)"[^>]*>\s*(\d{1,2})\.(\d{1,2})\.(\d{2})\s*</g)]
+        .map(([, id, t, m, j]) => ({ id, datum: `20${j}-${m.padStart(2, '0')}-${t.padStart(2, '0')}` }));
+}
+
+/** Die Besetzung eines Abends (das "template" aus /api/activity/casts): Rolle über den Namen. */
+export function innsbruckAbend(template) {
+    const zeilen = [...String(template ?? '').matchAll(/<div class="production__cast-role">\s*<span class="text text--label">([\s\S]*?)<\/span>[\s\S]*?<span class="production__cast-role-names">([\s\S]*?)<\/span>\s*<\/div>/g)]
+        .map(([, rolle, namen]) => {
+            const verlinkt = [...namen.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(m => reinerText(m[1]));
+            return { rolle: reinerText(rolle), namen: (verlinkt.length ? verlinkt : reinerText(namen).split(/\s*,\s*/)).filter(Boolean) };
+        })
+        .filter(z => z.rolle && z.namen.length);
+    const abend = {};
+    const dirigat = zeilen.find(z => /^musikalische leitung$|^dirigent/i.test(z.rolle));
+    if (dirigat?.namen.length === 1) abend.dirigent = dirigat.namen[0];
+    const regie = zeilen.filter(z => /^(regie|inszenierung)$/i.test(z.rolle)).flatMap(z => z.namen);
+    if (regie.length) abend.regie = regie.join(', ');
+    const besetzung = zeilen
+        .filter(z => z.namen.length === 1 && !/^musikalische leitung|^dirigent|^regie$|^inszenierung$/i.test(z.rolle)
+            && !INNSBRUCK_TEAM.test(z.rolle) && !GRUPPE.test(z.rolle))
+        .map(z => ({ rolle: z.rolle, name: z.namen[0] }));
+    if (besetzung.length) abend.besetzung = besetzung;
+    return abend.dirigent || abend.besetzung ? abend : null;
+}
+
+async function innsbruckLesen() {
+    const eintraege = spielplan.filter(e => e.haus === 'tiroler-landestheater' && e.url);
+    const abende = {};
+    let abrufe = 0;
+    for (const e of eintraege) {
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        abrufe++;
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        await pause(1500);
+        for (const { id, datum } of innsbruckTermine(await r.text())) {
+            if (!(e.termine || []).includes(datum)) continue;
+            // Dieselbe Abfrage, die die Seite beim Wechsel des Datums stellt.
+            const a = await fetch('https://www.landestheater.at/api/activity/casts', {
+                method: 'POST',
+                headers: { 'User-Agent': KENNUNG, 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ data: { productionId: '', activityId: id, format: 'template', allCasts: false } }),
+            });
+            abrufe++;
+            await pause(1500);
+            if (!a.ok) { console.warn(`Innsbruck ${e.werk} ${datum}: HTTP ${a.status}`); continue; }
+            const abend = innsbruckAbend((await a.json())?.template);
+            if (!abend) continue;
+            const zeit = String(e.zeiten?.[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];
+            abende[`${e.werk}|${datum}`] = zeit ? { zeit: zeit.padStart(5, '0'), ...abend } : abend;
+        }
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -1920,6 +2062,8 @@ export const LESER = {
     'dnt-weimar': { lesen: weimarLesen, quelle: 'https://www.dnt-weimar.de/de/programm/' },
     'oper-halle': { lesen: halleLesen, quelle: 'https://www.buehnen-halle.de/de/program' },
     'festspielhaus-baden-baden': { lesen: badenBadenLesen, quelle: 'https://www.festspielhaus.de/de/programm?genre=2' },
+    'oper-graz': { lesen: grazLesen, quelle: 'https://oper-graz.buehnen-graz.com/spielplan/' },
+    'tiroler-landestheater': { lesen: innsbruckLesen, quelle: 'https://www.landestheater.at/spielplan' },
     'grand-theatre-geneve': { lesen: genfLesen, quelle: 'https://www.gtg.ch/saison-26-27/' },
     'theater-essen': { lesen: essenLesen, quelle: 'https://www.theater-essen.de/spielplan/' },
     'staatstheater-braunschweig': { lesen: braunschweigLesen, quelle: 'https://staatstheater-braunschweig.de/programm/spielplan' },
