@@ -29,6 +29,22 @@ const ROLLEN = [
     { id: PERSONEN_ROLLEN.DIRIGAT, text: 'Dirigat' },
     { id: PERSONEN_ROLLEN.REGIE, text: 'Regie' },
 ];
+const ROLLEN_SPEICHER = 'personen_rollen';
+const ROLLEN_IDS = new Set(ROLLEN.map(rolle => rolle.id));
+
+/** Die Auswahl bleibt beim Blick auf eine Person und bei Zurück erhalten. */
+function rollenLaden() {
+    try {
+        const rollen = JSON.parse(sessionStorage.getItem(ROLLEN_SPEICHER) || '[]');
+        return new Set(Array.isArray(rollen) ? rollen.filter(rolle => ROLLEN_IDS.has(rolle)) : []);
+    } catch {
+        return new Set();
+    }
+}
+
+function rollenSichern(rollen) {
+    try { sessionStorage.setItem(ROLLEN_SPEICHER, JSON.stringify([...rollen])); } catch { /* ohne Speicher: nur dieser Blick */ }
+}
 
 /** Eine Zeile: Kreis mit Initialen, Name, darunter eine Angabe. */
 function zeile(name, unter) {
@@ -90,7 +106,7 @@ export function PersonenPage() {
     const treffer = page.querySelector('#personenTreffer');
     const abschnitte = page.querySelector('#personenAbschnitte');
     const rollenLeiste = page.querySelector('#personenRollen');
-    const aktiveRollen = new Set();
+    const aktiveRollen = rollenLaden();
     let indexLaedt = true;
     let indexFehlt = false;
     let suchenUhr = null;
@@ -113,6 +129,8 @@ export function PersonenPage() {
             knopf.setAttribute('aria-pressed', String(aktiv));
         });
     }
+
+    rollenAktualisieren();
 
     function abschnitteZeichnen() {
         const stimmen = deineStimmen(eigene, { rollen: aktiveRollen });
@@ -205,6 +223,7 @@ export function PersonenPage() {
         if (rolle === 'alle') aktiveRollen.clear();
         else if (aktiveRollen.has(rolle)) aktiveRollen.delete(rolle);
         else aktiveRollen.add(rolle);
+        rollenSichern(aktiveRollen);
         rollenAktualisieren();
         abschnitteZeichnen();
         clearTimeout(suchenUhr);

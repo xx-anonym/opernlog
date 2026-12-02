@@ -137,6 +137,25 @@ export function PersonDetailPage(param) {
 }
 
 const SICHTBAR = 6;
+const TERMINE_SPEICHER = 'personen_offene_termine';
+
+/** Aufgeklappte Terminlisten bleiben beim Blick auf ein Werk geöffnet. */
+function termineOffen(name) {
+    try {
+        const offen = JSON.parse(sessionStorage.getItem(TERMINE_SPEICHER) || '{}');
+        return !!offen[lockererSchluessel(name)];
+    } catch {
+        return false;
+    }
+}
+
+function termineAlsOffenMerken(name) {
+    try {
+        const offen = JSON.parse(sessionStorage.getItem(TERMINE_SPEICHER) || '{}');
+        offen[lockererSchluessel(name)] = true;
+        sessionStorage.setItem(TERMINE_SPEICHER, JSON.stringify(offen));
+    } catch { /* ohne Speicher: nur dieser Blick */ }
+}
 
 /**
  * "Demnächst auf der Bühne": die kommenden Abende aus den Besetzungen der
@@ -176,14 +195,16 @@ function termineZeigen(ziel, name) {
             </div>
           </li>`;
         };
+        const offen = termineOffen(name);
         ziel.innerHTML = `
           <h2 class="person-abende__titel">Demnächst auf der Bühne</h2>
           <p class="person-abende__unter">${abende.length} ${abende.length === 1 ? 'Abend' : 'Abende'} laut den Besetzungen der Häuser</p>
-          <ul class="person-abende">${abende.map(zeile).join('')}</ul>
-          ${abende.length > SICHTBAR ? `<button type="button" class="btn btn--outline person-termine__mehr">${abende.length - SICHTBAR} weitere ${abende.length - SICHTBAR === 1 ? 'Abend' : 'Abende'} zeigen</button>` : ''}`;
+          <ul class="person-abende">${abende.map((abend, i) => zeile(abend, offen ? 0 : i)).join('')}</ul>
+          ${!offen && abende.length > SICHTBAR ? `<button type="button" class="btn btn--outline person-termine__mehr">${abende.length - SICHTBAR} weitere ${abende.length - SICHTBAR === 1 ? 'Abend' : 'Abende'} zeigen</button>` : ''}`;
         // Aufklappen statt nur "und N weitere" (Jonas, 1.12.2026).
         ziel.querySelector('.person-termine__mehr')?.addEventListener('click', (e) => {
             ziel.querySelectorAll('.person-abende__eintrag[hidden]').forEach(li => { li.hidden = false; });
+            termineAlsOffenMerken(name);
             e.currentTarget.remove();
         });
         ziel.hidden = false;

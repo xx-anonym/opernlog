@@ -113,6 +113,15 @@ test('Rollenfilter, Trefferzahl und Tastatur machen die Suche bedienbar', { skip
         assert.equal(await p.getAttribute('[data-rolle="dirigat"]', 'aria-pressed'), 'true');
         assert.equal(await p.getAttribute('[data-rolle="alle"]', 'aria-pressed'), 'false');
 
+        // Ein Blick auf die Person und Zurück lässt den gefilterten Überblick
+        // stehen, statt ihn wieder auf "Alle" zu setzen.
+        await p.evaluate(() => { location.hash = '#/person/Dirigent%20Beispiel'; });
+        await p.waitForSelector('.page--person-detail');
+        await p.goBack();
+        await p.waitForSelector('.page--personen');
+        await p.waitForFunction(() => document.querySelector('#vielAufDerBuehne')?.textContent.includes('Dirigent Beispiel'));
+        assert.equal(await p.getAttribute('[data-rolle="dirigat"]', 'aria-pressed'), 'true');
+
         await p.click('[data-rolle="alle"]');
         await p.click('[data-rolle="regie"]');
         await p.waitForFunction(() => document.querySelector('#vielAufDerBuehne')?.textContent.includes('Regie Beispiel'));
@@ -166,6 +175,13 @@ test('mehr als sechs kommende Abende: der Rest lässt sich aufklappen', { skip: 
         assert.equal(await p.locator('#personTermine .person-abende__eintrag:visible').count(), 6);
         assert.match(await p.textContent('.person-termine__mehr'), /3 weitere Abende zeigen/);
         await p.click('.person-termine__mehr');
+        assert.equal(await p.locator('#personTermine .person-abende__eintrag:visible').count(), 9);
+        assert.equal(await p.locator('.person-termine__mehr').count(), 0);
+        // Die geöffneten Abende bleiben auch nach einem Blick auf ein Werk offen.
+        await p.evaluate(() => { location.hash = '#/opera/carmen'; });
+        await p.waitForFunction(() => location.hash === '#/opera/carmen');
+        await p.goBack();
+        await p.waitForSelector('#personTermine:not([hidden]) .person-abende__eintrag');
         assert.equal(await p.locator('#personTermine .person-abende__eintrag:visible').count(), 9);
         assert.equal(await p.locator('.person-termine__mehr').count(), 0);
         assert.deepEqual(fehler, []);
