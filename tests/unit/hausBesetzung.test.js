@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, weimarAbende, halleAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -192,6 +192,11 @@ test('Oper Frankfurt: Termine aus dem Kalender, je Termin Leitung und Rollen, of
         ] },
     });
     assert.equal(frankfurtAbend('<html>ohne Termin</html>'), null);
+    // Wer dirigiert und zugleich Hammerklavier spielt (Così, 2.12.2026), dirigiert.
+    const hammerklavier = FRANKFURT_TERMIN.replace('<dt>Musikalische Leitung</dt>', '<dt>Musikalische Leitung, Hammerklavier</dt>');
+    assert.equal(frankfurtAbend(hammerklavier).abend.dirigent, 'Pier Giorgio Morandi');
+    // Eine andere Leitung ist kein Dirigat.
+    assert.equal(frankfurtAbend(FRANKFURT_TERMIN.replace('<dt>Musikalische Leitung</dt>', '<dt>Musikalische Leitung Kinderchor</dt>')).abend.dirigent, undefined);
 });
 
 // Hamburgische Staatsoper: ein Tag des Kalenders und die Besetzung der
@@ -383,6 +388,8 @@ test('"N. N." ist keine Person: Platzhalter fallen aus Besetzung, Dirigat und Re
     assert.deepEqual(Object.keys(abendeOhnePlatzhalter({ 'a|2027-01-01': { dirigent: 'NN' }, 'b|2027-01-02': { regie: 'Anna Ann' } })), ['b|2027-01-02']);
     // Namen, die nur so ähnlich aussehen, bleiben.
     assert.equal(ohnePlatzhalter({ besetzung: [{ rolle: 'X', name: 'Nn Nnamdi' }] }).besetzung.length, 1);
+    // Zerlegungsreste aus Uhrzeiten (Karlsruhe, 2.12.2026) fallen weg.
+    assert.equal(ohnePlatzhalter({ regie: 'Hinrich Horstkotte', besetzung: [{ rolle: '18', name: '30 Einführung' }] }).besetzung, undefined);
 });
 
 // Staatsoper Stuttgart: Termine der Stückseite und das HTML von get-cast-and-crew (gekürzt).
@@ -501,6 +508,20 @@ test('Badisches Staatstheater: Nachnamen werden zu vollen Namen, Rollen mit Komm
     ] });
     assert.equal(abende[1].abend.dirigent, 'Ulrich Wagner');
     assert.deepEqual(abende[1].abend.besetzung, [{ rolle: 'Prinz Orlofsky', name: 'Melanie Lang' }]);
+});
+
+test('Karlsruhe: Dirigent aus dem Ensemble, wenn er nicht in der Besetzungsliste steht; Uhrzeiten sind keine Rollen', () => {
+    const ensemble = karlsruheEnsemble('<p><a href="ensemble/id/4774/">Giuseppe Barile</a><br></p><p><a href="ensemble/id/13/">Johannes Willig</a></p><p><a href="ensemble/id/9/">Chor</a></p>');
+    assert.deepEqual(ensemble, ['Giuseppe Barile', 'Johannes Willig']);
+    const seite = `<caption class="visually-hidden">Besetzung</caption><tr><th>Gilda</th><td>Anastasiya Taratorkina</td></tr><tr><th>Musikalische Leitung</th><td>Johannes Willig</td></tr></table>
+<b>Donnerstag, 17.12.</b>, 19:30 - 22:15<p>Großes Haus<br><span class="small">ML Barile; Gilda: Taratorkina</span>
+<b>Samstag, 3.7.</b>, 18:00<p>Großes Haus<br><span class="small">18:30 Einführung</span>`;
+    assert.deepEqual(karlsruheAbende(seite, 2026, ensemble), [{ datum: '2026-12-17', abend: {
+        zeit: '19:30', dirigent: 'Giuseppe Barile', besetzung: [{ rolle: 'Gilda', name: 'Anastasiya Taratorkina' }] } }]);
+    // Ohne Ensemble bleibt der halbe Name weg – nie "Barile" allein.
+    assert.equal(karlsruheAbende(seite, 2026)[0].abend.dirigent, undefined);
+    // Passen zwei Ensemblenamen, ist es offen.
+    assert.equal(karlsruheAbende(seite, 2026, ['Giuseppe Barile', 'Maria Barile'])[0].abend.dirigent, undefined);
 });
 
 test('DNT Weimar: Termine aus der Auswahl, Besetzung je Block, Regie aus dem Team', () => {

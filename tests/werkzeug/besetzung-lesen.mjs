@@ -199,7 +199,7 @@ export function leipzigAbend(e, verzeichnis) {
     const besetzung = (e.cast_objs || []).flatMap(c => einzelne(c.persons_objs)
         .map(name => ({ rolle: String(c.role_obj?.name || '').trim(), name })));
     const abend = { zeit: m[2] };
-    const dirigent = team('^musikalische leitung$|^dirigent');
+    const dirigent = team('^musikalische leitung(?:\\s*(?:,|und|&)\\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent');
     const regie = team(REGIE.source);
     if (dirigent.length) abend.dirigent = dirigent.join(', ');
     if (regie.length) abend.regie = regie.join(', ');
@@ -225,7 +225,10 @@ export function ohnePlatzhalter(abend) {
     }
     if (neu.besetzung) {
         // Auch Rollen wie "Extrachor", die ein Leser noch nicht kannte.
-        neu.besetzung = neu.besetzung.filter(b => echt(b.name) && !GRUPPE.test(String(b.rolle || '')));
+        // Seit 2.12.2026 auch Zerlegungsreste: Ziffern im Namen oder eine
+        // Rolle ohne Buchstaben ("18" / "30 Einführung" aus einer Uhrzeit).
+        neu.besetzung = neu.besetzung.filter(b => echt(b.name) && !/\d/.test(b.name)
+            && !GRUPPE.test(String(b.rolle || '')) && (!b.rolle || /\p{L}/u.test(b.rolle)));
         if (!neu.besetzung.length) delete neu.besetzung;
     }
     return neu.dirigent || neu.regie || neu.besetzung ? neu : null;
@@ -388,7 +391,7 @@ export function semperAbende(html) {
         const rollen = castListe(teil.match(/ni-cast-section ni-cast-stars">([\s\S]*?)<\/ul>/)?.[1]);
         const wer = (muster) => team.filter(z => muster.test(z.rolle)).flatMap(z => z.namen);
         const abend = { zeit: zeit[2] };
-        const dirigent = wer(/^musikalische leitung$|^dirigent/i);
+        const dirigent = wer(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
         const regie = wer(REGIE);
         const besetzung = rollen.flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
@@ -456,7 +459,7 @@ export function komischeAbende(besetzungen) {
         const wer = (muster) => team.filter(z => muster.test(z.rolle)).flatMap(z => z.namen);
         const abend = {};
         if (zeit) abend.zeit = zeit;
-        const dirigent = wer(/^musikalische leitung$|^dirigent/i);
+        const dirigent = wer(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
         const regie = wer(REGIE);
         const besetzung = rollen
             .filter(r => !GRUPPE.test(r.rolle) && !(r.namen.length > 1 && einzeln.has(r.rolle)))
@@ -521,7 +524,7 @@ export function staatsoperAbende(html) {
         const wer = (muster) => team.filter(z => muster.test(z.rolle)).flatMap(z => z.namen);
         const abend = {};
         if (m[4]) abend.zeit = `${m[4].padStart(2, '0')}:${m[5]}`;
-        const dirigent = wer(/^musikalische leitung$|^dirigent/i);
+        const dirigent = wer(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
         const regie = wer(REGIE);
         const rollen = staatsoperListe(kuenstler).filter(z => !GRUPPE.test(z.rolle))
             .flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
@@ -577,7 +580,7 @@ export function deutscheAbende(html) {
         const wer = (muster) => team.filter(z => muster.test(z.rolle)).flatMap(z => z.namen);
         const abend = {};
         if (m[4]) abend.zeit = `${m[4].padStart(2, '0')}:${m[5]}`;
-        const dirigent = wer(/^musikalische leitung$|^dirigent/i);
+        const dirigent = wer(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
         const regie = wer(REGIE);
         const besetzung = deutscheListe(block('ensemble', id))
             .filter(z => !GRUPPE.test(z.rolle))
@@ -631,7 +634,7 @@ export function frankfurtAbend(html) {
     const wer = (muster) => team.filter(z => muster.test(z.rolle)).map(z => z.text).filter(Boolean);
     const abend = {};
     if (beginn) abend.zeit = `${beginn[1].padStart(2, '0')}:${beginn[2]}`;
-    const dirigent = wer(/^musikalische leitung$|^dirigent/i);
+    const dirigent = wer(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
     const regie = wer(REGIE);
     // Mit Schrägstrich: noch nicht entschieden, wer singt.
     const besetzung = rollen.filter(z => z.text && !z.text.includes('/') && !GRUPPE.test(z.rolle))
@@ -697,7 +700,7 @@ export function hamburgKalender(html) {
             return {
                 datum, titel, komponist, stueck,
                 zeit: zeit ? `${zeit[1].padStart(2, '0')}:${zeit[2]}` : '',
-                dirigent: team(/^musikalische leitung$|^dirigent/i).join(', '),
+                dirigent: team(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i).join(', '),
                 regie: team(REGIE).join(', '),
                 mit,
             };
@@ -825,7 +828,7 @@ export function mainzAbende(html, beginn, weitere = []) {
         return m ? { rolle: reinerText(m[1]).replace(/:$/, ''), text: reinerText(m[2].replace(/<\/?em>/g, '')).replace(/^[,:\s]+|[,\s]+$/g, '') } : null;
     }).filter(z => z && z.rolle && z.text);
     const team = (muster) => zeilen.filter(z => muster.test(z.rolle));
-    const dirigat = team(/^musikalische leitung$|^dirigent/i);
+    const dirigat = team(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
     const regie = team(REGIE);
     // Das Leitungsteam steht vor der ersten Leerzeile, die Rollen danach.
     const rollenBlock = block.split(/<br>\s*<br\s*\/?>/).slice(1).join('<br />');
@@ -922,7 +925,7 @@ export function wienAbend(html) {
     const abend = {};
     const zeit = seite.match(/class="production-time">\s*(\d{1,2}:\d{2})/)?.[1];
     if (zeit) abend.zeit = zeit.padStart(5, '0');
-    const dirigent = leitung(/^musikalische leitung$|^dirigat$/i);
+    const dirigent = leitung(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigat$/i);
     // Auch "Inszenierung und Bühne" (La Bohème, Zeffirelli).
     const regie = leitung(REGIE);
     if (dirigent.length) abend.dirigent = dirigent.join(', ');
@@ -996,7 +999,7 @@ export function zuerichAbende(html) {
         const team = (muster) => mit.filter(p => muster.test(p.aufgabe)).map(p => p.name);
         const besetzung = mit.filter(p => rollen.has(p.aufgabe) && !GRUPPE.test(p.aufgabe)).map(p => ({ rolle: p.aufgabe, name: p.name }));
         const abend = { zeit: m[2] };
-        const dirigent = team(/^musikalische leitung$/i);
+        const dirigent = team(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$/i);
         const regie = team(REGIE);
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
         if (regie.length) abend.regie = regie.join(', ');
@@ -1051,9 +1054,9 @@ export function koelnAbende(html) {
         const m = teil.match(/datetime="(\d{4}-\d{2}-\d{2})[A-Z]*(\d{2}:\d{2})/);
         if (!m || abende.has(m[1])) continue;
         const rollen = koelnRollen(teil.split('s-js-cast')[1] || '').filter(r => !r.offen && r.namen.length);
-        const dirigent = rollen.filter(r => /^musikalische leitung$/i.test(r.rolle)).flatMap(r => r.namen);
+        const dirigent = rollen.filter(r => /^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$/i.test(r.rolle)).flatMap(r => r.namen);
         const besetzung = rollen
-            .filter(r => !/^musikalische leitung$/i.test(r.rolle) && !REGIE.test(r.rolle) && !GRUPPE.test(r.rolle))
+            .filter(r => !/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$/i.test(r.rolle) && !REGIE.test(r.rolle) && !GRUPPE.test(r.rolle))
             .flatMap(r => r.namen.map(name => ({ rolle: r.rolle, name })));
         const abend = { zeit: m[2] };
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
@@ -1162,11 +1165,11 @@ export function hannoverAbende(html) {
                 namen: namenAus(namen),
             }))
             .filter(z => z.rolle && z.namen.length);
-        const dirigent = paare.filter(z => /^musikalische leitung$|^dirigent/i.test(z.rolle)).flatMap(z => z.namen);
+        const dirigent = paare.filter(z => /^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(z.rolle)).flatMap(z => z.namen);
         const eigeneRegie = paare.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen);
         const regie = eigeneRegie.length ? eigeneRegie : produktionsRegie;
         const besetzung = paare
-            .filter(z => !/^musikalische leitung$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle))
+            .filter(z => !/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle))
             .flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
         const abend = {};
         if (zeit) abend.zeit = zeit.padStart(5, '0');
@@ -1319,9 +1322,9 @@ export function volksoperAbend(daten, regie = []) {
     const datum = String(daten?.datum || '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) return null;
     const alle = Object.values(daten?.cast || {}).flat().map(x => ({ rolle: reinerText(x?.info), name: reinerText(x?.name) })).filter(x => x.name);
-    const dirigent = alle.filter(x => /^musikalische leitung$|^dirigent/i.test(x.rolle)).map(x => x.name);
+    const dirigent = alle.filter(x => /^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(x.rolle)).map(x => x.name);
     const eigeneRegie = alle.filter(x => REGIE.test(x.rolle)).map(x => x.name);
-    const besetzung = alle.filter(x => x.rolle && !/^musikalische leitung$|^dirigent/i.test(x.rolle) && !REGIE.test(x.rolle) && !GRUPPE.test(x.rolle));
+    const besetzung = alle.filter(x => x.rolle && !/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(x.rolle) && !REGIE.test(x.rolle) && !GRUPPE.test(x.rolle));
     const abend = {};
     if (dirigent.length) abend.dirigent = [...new Set(dirigent)].join(', ');
     const r = eigeneRegie.length ? eigeneRegie : regie;
@@ -1383,9 +1386,19 @@ export function karlsruheListe(html) {
  * Besetzungsliste. Wer dort nicht steht und nur mit Nachnamen genannt ist,
  * bleibt weg – ein halber Name wäre eine falsche Person.
  *
+ * Seit 2.12.2026 zusätzlich das Ensemble des Hauses (karlsruheEnsemble):
+ * Dirigiert ein Kapellmeister, der nicht in der Besetzungsliste steht
+ * ("ML Barile" bei Rigoletto, die Liste nennt nur Johannes Willig), kommt
+ * der volle Name von dort – aber nur, wenn genau eine Person passt.
+ *
+ * Termine ohne Besetzung tragen manchmal nur "18:30 Einführung"; Uhrzeiten
+ * werden vor dem Zerlegen entfernt, sonst wäre "18" eine Rolle und
+ * "30 Einführung" ein Sänger.
+ *
  * @param {number} spielzeit  das Jahr, in dem die Spielzeit beginnt (Termine ohne Jahr)
+ * @param {string[]} [ensemble]  volle Namen aus /ensemble/
  */
-export function karlsruheAbende(html, spielzeit) {
+export function karlsruheAbende(html, spielzeit, ensemble = []) {
     const seite = String(html ?? '');
     const liste = karlsruheListe(seite);
     const alle = [...new Set([...liste.values()].flat())];
@@ -1396,14 +1409,16 @@ export function karlsruheAbende(html, spielzeit) {
         const passt = (n) => { const s = schluessel(n); return s === k || s.endsWith(` ${k}`); };
         const treffer = [...new Set([...bevorzugt.filter(passt), ...alle.filter(passt)])];
         if (treffer.length) return treffer[0];
+        const imHaus = [...new Set(ensemble.map(ohneTitel).filter(passt))];
+        if (imHaus.length === 1) return imHaus[0];
         return /\s/.test(ohneTitel(kurz).trim()) ? ohneTitel(kurz).trim() : null;
     };
     const aus = (muster) => [...liste].filter(([r]) => muster.test(r)).flatMap(([, n]) => n);
-    const dirigenten = aus(/^musikalische leitung$|^dirigent/i);
+    const dirigenten = aus(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
     const regie = aus(REGIE);
     const abende = [];
     for (const [, tag, monat, zeit, zeile] of seite.matchAll(/<b>[A-Za-zäöüÄÖÜ]+,\s*(\d{1,2})\.(\d{1,2})\.<\/b>,\s*(\d{1,2}:\d{2})[\s\S]*?<span class="small">([\s\S]*?)<\/span>/g)) {
-        const text = reinerText(zeile);
+        const text = reinerText(zeile).replace(/\b\d{1,2}[:.]\d{2}\b(\s*Uhr)?/g, ' ').trim();
         const [vorne, hinten = ''] = text.includes(';') ? text.split(/;\s*/, 2) : ['', text];
         const ml = vorne.match(/^ML\s+(.+)$/i)?.[1];
         // "Rolle: Name, Rolle, mit Komma: Name, …" – Namen enthalten kein Komma, Rollen schon.
@@ -1415,9 +1430,9 @@ export function karlsruheAbende(html, spielzeit) {
             paare.push({ rolle, kurz: wert.trim() });
         }
         const besetzung = paare
-            .filter(p => p.rolle && !GRUPPE.test(p.rolle))
+            .filter(p => /\p{L}/u.test(p.rolle) && !GRUPPE.test(p.rolle))
             .map(p => ({ rolle: p.rolle, name: voll(p.kurz, liste.get(p.rolle) || []) }))
-            .filter(p => p.name);
+            .filter(p => p.name && !/\d/.test(p.name));
         const m = Number(monat);
         const abend = { zeit: zeit.padStart(5, '0') };
         const dirigent = ml ? voll(ml, dirigenten) : null;
@@ -1431,15 +1446,25 @@ export function karlsruheAbende(html, spielzeit) {
     return abende;
 }
 
+/** Die vollen Namen der Ensembleseite (<a href="ensemble/id/4774/">Giuseppe Barile</a>). */
+export function karlsruheEnsemble(html) {
+    return [...new Set([...String(html ?? '').matchAll(/<a href="[^"]*ensemble\/id\/\d+\/?">([^<]+)<\/a>/g)]
+        .map(([, name]) => ohneTitel(reinerText(name))).filter(n => /\s/.test(n)))];
+}
+
 async function karlsruheLesen() {
     const seiten = [...new Map(spielplan.filter(e => e.haus === 'badisches-staatstheater' && e.url).map(e => [e.url, e.werk])).entries()];
     const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
     const spielzeit = Number(heute.slice(0, 4)) - (Number(heute.slice(5, 7)) >= 8 ? 0 : 1);
     const abende = {};
+    let ensemble = [];
+    const e = await fetch('https://staatstheater-karlsruhe.de/ensemble/', { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+    if (e.ok) ensemble = karlsruheEnsemble(await e.text()); else console.warn(`Karlsruhe Ensemble: HTTP ${e.status}`);
+    await pause(1500);
     for (const [url, werk] of seiten) {
         const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
         if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
-        for (const { datum, abend } of karlsruheAbende(await r.text(), spielzeit)) abende[`${werk}|${datum}`] = abend;
+        for (const { datum, abend } of karlsruheAbende(await r.text(), spielzeit, ensemble)) abende[`${werk}|${datum}`] = abend;
         await pause(1500);
     }
     return { abende, seiten: seiten.length };
@@ -1475,9 +1500,9 @@ export function weimarAbende(html) {
     for (const [id, datum] of daten) {
         const zeilen = bloecke.get(id);
         if (!zeilen?.length) continue;
-        const dirigent = zeilen.filter(z => /^musikalische leitung$|^dirigent/i.test(z.rolle)).flatMap(z => z.namen);
+        const dirigent = zeilen.filter(z => /^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(z.rolle)).flatMap(z => z.namen);
         const besetzung = zeilen
-            .filter(z => !/^musikalische leitung$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle))
+            .filter(z => !/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle))
             .flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
         const abend = {};
         if (dirigent.length) abend.dirigent = dirigent.join(', ');
@@ -1538,10 +1563,10 @@ export function halleAbende(html, termine = [], zeiten = {}) {
     };
     return termine.map(datum => {
         const wer = (muster) => liste.filter(z => muster.test(z.rolle)).flatMap(z => fuer(z.personen, datum));
-        const dirigent = wer(/^musikalische leitung$|^dirigent/i);
+        const dirigent = wer(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
         const regie = wer(REGIE);
         const besetzung = liste
-            .filter(z => !/^musikalische leitung$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle) && !HALLE_TEAM.test(z.rolle))
+            .filter(z => !/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle) && !HALLE_TEAM.test(z.rolle))
             .flatMap(z => fuer(z.personen, datum).map(name => ({ rolle: z.rolle, name })));
         const abend = {};
         const zeit = String(zeiten[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];

@@ -1,6 +1,6 @@
 {
  "haus": "badisches-staatstheater",
- "stand": "2026-12-01",
+ "stand": "2026-12-02",
  "quelle": "https://staatstheater-karlsruhe.de/programm/",
  "abende": {
   "tote-stadt|2026-12-10": {
@@ -79,6 +79,7 @@
   },
   "rigoletto|2026-12-17": {
    "zeit": "19:30",
+   "dirigent": "Giuseppe Barile",
    "regie": "Anna Drescher",
    "besetzung": [
     {
@@ -147,6 +148,10 @@
     {
      "rolle": "Gretel",
      "name": "Ina Schlingensiepen"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Melanie Lang"
     },
     {
      "rolle": "Sandmännchen / Taumännchen",
@@ -281,6 +286,7 @@
   },
   "rigoletto|2027-01-19": {
    "zeit": "19:30",
+   "dirigent": "Giuseppe Barile",
    "regie": "Anna Drescher",
    "besetzung": [
     {
@@ -1201,7 +1207,7 @@
     },
     {
      "rolle": "Gefängnisdirektor Frank",
-     "name": "Youngkwang Oh"
+     "name": "Robert Youngkwang Oh"
     },
     {
      "rolle": "Dr. Blind",
@@ -1240,7 +1246,7 @@
     },
     {
      "rolle": "Gefängnisdirektor Frank",
-     "name": "Youngkwang Oh"
+     "name": "Robert Youngkwang Oh"
     },
     {
      "rolle": "Dr. Blind",
@@ -1381,7 +1387,7 @@
     },
     {
      "rolle": "Gefängnisdirektor Frank",
-     "name": "Youngkwang Oh"
+     "name": "Robert Youngkwang Oh"
     },
     {
      "rolle": "Dr. Blind",
@@ -1420,7 +1426,7 @@
     },
     {
      "rolle": "Gefängnisdirektor Frank",
-     "name": "Youngkwang Oh"
+     "name": "Robert Youngkwang Oh"
     },
     {
      "rolle": "Dr. Blind",
@@ -1459,7 +1465,7 @@
     },
     {
      "rolle": "Gefängnisdirektor Frank",
-     "name": "Youngkwang Oh"
+     "name": "Robert Youngkwang Oh"
     },
     {
      "rolle": "Dr. Blind",
@@ -1549,7 +1555,7 @@
     },
     {
      "rolle": "Gefängnisdirektor Frank",
-     "name": "Youngkwang Oh"
+     "name": "Robert Youngkwang Oh"
     },
     {
      "rolle": "Dr. Blind",
@@ -1614,13 +1620,7 @@
   },
   "suor-angelica|2027-07-03": {
    "zeit": "18:00",
-   "regie": "Hinrich Horstkotte",
-   "besetzung": [
-    {
-     "rolle": "18",
-     "name": "30 Einführung"
-    }
-   ]
+   "regie": "Hinrich Horstkotte"
   },
   "arabella|2027-07-06": {
    "zeit": "19:30",
@@ -1675,33 +1675,15 @@
   },
   "suor-angelica|2027-07-09": {
    "zeit": "19:00",
-   "regie": "Hinrich Horstkotte",
-   "besetzung": [
-    {
-     "rolle": "15",
-     "name": "30 Einführung"
-    }
-   ]
+   "regie": "Hinrich Horstkotte"
   },
   "suor-angelica|2027-07-18": {
    "zeit": "16:00",
-   "regie": "Hinrich Horstkotte",
-   "besetzung": [
-    {
-     "rolle": "18",
-     "name": "30 Einführung"
-    }
-   ]
+   "regie": "Hinrich Horstkotte"
   },
   "suor-angelica|2027-07-21": {
    "zeit": "19:00",
-   "regie": "Hinrich Horstkotte",
-   "besetzung": [
-    {
-     "rolle": "18",
-     "name": "30 Einführung"
-    }
-   ]
+   "regie": "Hinrich Horstkotte"
   }
  }
 }
