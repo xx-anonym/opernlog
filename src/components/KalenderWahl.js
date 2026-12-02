@@ -20,6 +20,7 @@ import { heuteIso, terminMitWochentag, zeitText } from '../data/spielplanAbfrage
 import { kalenderEintrag, kalenderDateiname, kalenderHerunterladen } from '../kalender.js';
 import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 import { tippen } from '../haptik.js';
+import { besetzungZeichen, besetzungZeichenZeigen, besetzungUmschalten } from './AbendBesetzung.js';
 
 /** Hängt das Fenster an und gibt es zurück – oder null, wenn es nichts zu wählen gibt. */
 export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteIso(), herunterladen = kalenderHerunterladen, mitKonto = store.hatKonto } = {}) {
@@ -45,6 +46,7 @@ export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteI
                 <span>${terminMitWochentag(t, heute)}</span>
                 <span class="kalender-wahl__zeit">${escapeHTML(zeitText(eintrag.zeiten?.[t]) || 'Uhrzeit offen')}</span>
               </button>
+              ${besetzungZeichen(werk, haus, t)}
               ${mitKonto ? vormerkKnopf(t, !!store.planFuer(werkId, hausId, t)) : ''}
             </div>`).join('')}
         </div>
@@ -70,6 +72,7 @@ export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteI
     // Ein Zuhörer für alle "Vormerken"-Knöpfe; der Knopf schaltet an Ort und
     // Stelle um, das Fenster bleibt offen – man merkt sich oft zwei Abende.
     modal.querySelector('.kalender-wahl__liste').addEventListener('click', async (e) => {
+        if (besetzungUmschalten(e.target.closest('.naehe-abend__besetzung'))) return;
         const knopf = e.target.closest('.kalender-wahl__vormerken');
         if (!knopf || knopf.disabled) return;
         const datum = knopf.dataset.datum;
@@ -81,6 +84,7 @@ export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteI
     });
 
     document.body.appendChild(modal);
+    besetzungZeichenZeigen(modal);
     return modal;
 }
 

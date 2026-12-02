@@ -8601,7 +8601,8 @@ html.story-offen body {
 }
 
 .naehe-abend__kalender,
-.naehe-abend__vormerken {
+.naehe-abend__vormerken,
+.naehe-abend__besetzung {
     flex: 0 0 auto;
     padding: 6px;
     border: 1px solid var(--border);
@@ -8612,14 +8613,83 @@ html.story-offen body {
 }
 
 .naehe-abend__kalender .icon,
-.naehe-abend__vormerken .icon {
+.naehe-abend__vormerken .icon,
+.naehe-abend__besetzung .icon {
     width: 16px;
     height: 16px;
 }
 
-/* Lesezeichen und Kalender stehen als Paar enger beisammen. */
-.naehe-abend__vormerken + .naehe-abend__kalender {
+/* Besetzung, Lesezeichen und Kalender stehen als Gruppe enger beisammen. */
+.naehe-abend__vormerken + .naehe-abend__kalender,
+.naehe-abend__besetzung + .naehe-abend__vormerken,
+.naehe-abend__besetzung + .naehe-abend__kalender {
     margin-left: -6px;
+}
+
+.naehe-abend__besetzung[aria-expanded="true"] {
+    color: var(--gold);
+    border-color: rgba(201, 168, 76, 0.45);
+}
+
+/* Aufgeklappt unter der Zeile: wer an diesem Abend dirigiert und singt. */
+.abend-besetzung {
+    margin: 0 0 4px 56px;
+    padding: 8px 0 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 13px;
+}
+
+.abend-besetzung dl {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: 3px 12px;
+    margin: 0 0 8px;
+}
+
+.abend-besetzung dl > div {
+    display: contents;
+}
+
+.abend-besetzung .abend-besetzung__erste > dt,
+.abend-besetzung .abend-besetzung__erste > dd {
+    margin-top: 8px;
+}
+
+.abend-besetzung dt {
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.abend-besetzung dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.abend-besetzung a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.abend-besetzung__quelle {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+    .abend-besetzung {
+        margin-left: 0;
+    }
+}
+
+/* Im Fenster "Termine": so hoch wie die Zeile, die Tafel ohne Einzug. */
+.kalender-wahl__zeile .naehe-abend__besetzung {
+    padding: 0 10px;
+}
+
+.kalender-wahl__liste .abend-besetzung {
+    margin: 0 0 6px;
+    padding: 4px 4px 8px;
 }
 
 .naehe-abend__vormerken--an {

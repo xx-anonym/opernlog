@@ -20,6 +20,7 @@ import { HouseMap } from '../components/HouseMap.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { kalenderEintrag, kalenderDateiname, kalenderHerunterladen } from '../kalender.js';
 import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
+import { besetzungZeichen, besetzungZeichenZeigen, besetzungUmschalten } from '../components/AbendBesetzung.js';
 import { vormerkZeichen, vormerkZeichenUmschalten } from '../components/KalenderWahl.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 
@@ -289,6 +290,7 @@ export function NaehePage() {
               ${abende.length - gezeigt.length} weitere Abende zeigen
             </button>` : ''}`;
         liste.appendChild(spielplanQuelle());
+        besetzungZeichenZeigen(liste);
 
         liste.querySelector('#naeheMehr')?.addEventListener('click', () => {
             alleZeigen = true;
@@ -326,6 +328,7 @@ export function NaehePage() {
 
     // Ein Zuhörer für alle Kalender- und Vormerk-Knöpfe der Liste.
     page.querySelector('#naeheListe').addEventListener('click', (e) => {
+        if (besetzungUmschalten(e.target.closest('.naehe-abend__besetzung'))) return;
         const knopf = e.target.closest('.naehe-abend__kalender, .naehe-abend__vormerken');
         if (!knopf) return;
         const { werk: werkId, haus: hausId, datum } = knopf.dataset;
@@ -516,7 +519,7 @@ export function NaehePage() {
     return page;
 }
 
-/** Eine Zeile: Uhrzeit, Werk, Haus, Entfernung, Vormerken, Kalender. */
+/** Eine Zeile: Uhrzeit, Werk, Haus, Entfernung, Besetzung, Vormerken, Kalender. */
 function abendZeile(a, aufWunschliste) {
     const werk = operas.find(o => o.id === a.werk);
     const zeit = zeitText(a.zeit);
@@ -532,6 +535,7 @@ function abendZeile(a, aufWunschliste) {
             ? `<span class="naehe-abend__stern" title="Auf deiner Wunschliste">${icon('star', { filled: true })}</span>` : ''}${escapeHTML(werk.title)}</a>
           <span class="naehe-abend__wo">${haus} · ${escapeHTML(a.haus.city || '')}${a.km !== null ? ` · ${a.km} km` : ''}</span>
         </div>
+        ${besetzungZeichen(werk, a.haus, a.datum)}
         ${vormerkZeichen(werk, a.haus, a.datum)}
         <button type="button" class="naehe-abend__kalender" data-werk="${escapeHTML(a.werk)}" data-haus="${escapeHTML(a.haus.id)}" data-datum="${a.datum}"
           title="In den Kalender" aria-label="${escapeHTML(`In den Kalender: ${werk.title}, ${a.haus.name}`)}">${icon('calendar')}</button>

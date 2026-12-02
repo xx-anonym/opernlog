@@ -182,6 +182,7 @@ const APP_SHELL = [
     './src/components/SpielplanBlock.js',
     './src/components/Neuigkeit.js',
     './src/components/KalenderWahl.js',
+    './src/components/AbendBesetzung.js',
     './src/kalender.js',
     './src/neuigkeiten.js',
     './src/components/Mitteilungen.js',

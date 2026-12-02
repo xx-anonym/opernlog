@@ -20,6 +20,7 @@ import { spielplanQuelle } from '../components/SpielplanBlock.js';
 import { kalenderEintrag, kalenderDateiname, kalenderHerunterladen } from '../kalender.js';
 import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 import { vormerkZeichen, vormerkZeichenUmschalten } from '../components/KalenderWahl.js';
+import { besetzungZeichen, besetzungZeichenZeigen, besetzungUmschalten } from '../components/AbendBesetzung.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 
 // Die nächsten zwei Abende stehen da, der Rest klappt auf (Jonas'
@@ -70,6 +71,7 @@ function demnaechstHier(bereich, house) {
             ? `<span class="naehe-abend__stern" title="Auf deiner Wunschliste">${icon('star', { filled: true })}</span>` : ''}${escapeHTML(werk.title)}</a>
           <span class="naehe-abend__wo">${escapeHTML(kurzname(werk.composer))}${beimHaus}</span>
         </div>
+        ${besetzungZeichen(werk, house, a.datum)}
         ${vormerkZeichen(werk, house, a.datum)}
         <button type="button" class="naehe-abend__kalender" data-werk="${escapeHTML(werk.id)}" data-datum="${a.datum}"
           title="In den Kalender" aria-label="${escapeHTML(`In den Kalender: ${werk.title}, ${a.datum}`)}">${icon('calendar')}</button>
@@ -96,6 +98,7 @@ function demnaechstHier(bereich, house) {
           ${alle ? 'Weniger zeigen' : `Alle ${abende.length} Abende zeigen`}
         </button>` : ''}`;
     bereich.appendChild(spielplanQuelle());
+    besetzungZeichenZeigen(bereich);
   };
 
   bereich.addEventListener('click', (e) => {
@@ -107,6 +110,7 @@ function demnaechstHier(bereich, house) {
       if (!alle) bereich.scrollIntoView({ block: 'start', behavior: 'smooth' });
       return;
     }
+    if (besetzungUmschalten(e.target.closest('.naehe-abend__besetzung'))) return;
     const knopf = e.target.closest('.naehe-abend__kalender, .naehe-abend__vormerken');
     if (!knopf) return;
     const abend = abende.find(a => a.werk === knopf.dataset.werk && a.datum === knopf.dataset.datum);
