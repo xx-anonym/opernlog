@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -55,7 +55,7 @@ test('der Abend in der Form eines Besuchs, für mitwirkendeVorschlag', () => {
 
 test('nur Häuser mit Datei werden gefragt; ohne Netz kommt null und beim nächsten Mal ein neuer Versuch', async () => {
     let n = 0;
-    assert.equal(await ladeHausBesetzung('bayerische-staatsoper', { abruf: async () => { n++; } }), null);
+    assert.equal(await ladeHausBesetzung('haus-ohne-besetzung', { abruf: async () => { n++; } }), null);
     assert.equal(n, 0);
     assert.equal(await ladeHausBesetzung('oper-leipzig', { abruf: async () => { n++; throw new Error('offline'); } }), null);
     const d = await ladeHausBesetzung('oper-leipzig', { abruf: async () => { n++; return { ok: true, json: async () => ({ abende: {} }) }; } });
@@ -99,6 +99,28 @@ test('Semperoper: je Termin Datum, Zeit, Dirigat, Regie und Besetzung; Orchester
         { datum: '2026-09-19', abend: { zeit: '18:00', besetzung: [{ rolle: 'Don José', name: 'Tomislav Mužek' }] } },
     ]);
     assert.deepEqual(semperAbende('<html>keine Termine</html>'), []);
+});
+
+test('Bayerische Staatsoper: Terminadressen und die drei Besetzungslisten ergeben einen Abend', () => {
+    const start = 'https://www.staatsoper.de/stuecke/die-zauberfloete';
+    assert.deepEqual(bayerischerTermin(`${start}/2026-12-03-1900-16154`), {
+        url: `${start}/2026-12-03-1900-16154`, produktion: start, datum: '2026-12-03', zeit: '19:00',
+    });
+    assert.equal(bayerischerTermin(start), null);
+    assert.deepEqual(bayerischeTermine([
+        { href: 'https://www.staatsoper.de/stuecke/die-zauberfloete/2026-12-06-1700-16156' },
+        { href: 'https://www.staatsoper.de/stuecke/la-traviata/2026-12-05-1900-16157' },
+    ], start).map(t => [t.datum, t.zeit]), [['2026-12-06', '17:00']]);
+
+    const listen = [
+        [{ rolle: 'Musikalische Leitung', namen: ['Michele Spotti'] }, { rolle: 'Inszenierung', namen: ['August Everding'] }, { rolle: 'Bühne', namen: ['Jürgen Rose'] }],
+        [{ rolle: 'Sarastro', namen: ['Franz-Josef Selig'] }, { rolle: 'Drei Knaben', namen: ['Solist(en) Tölzer Knabenchor'] }, { rolle: 'Papageno', namen: ['Konstantin Krimmel'] }],
+        [{ rolle: 'Bayerischer Staatsopernchor', namen: ['Bayerischer Staatsopernchor'] }],
+    ];
+    assert.deepEqual(bayerischerAbend(listen, '19:00'), {
+        zeit: '19:00', dirigent: 'Michele Spotti', regie: 'August Everding',
+        besetzung: [{ rolle: 'Sarastro', name: 'Franz-Josef Selig' }, { rolle: 'Papageno', name: 'Konstantin Krimmel' }],
+    });
 });
 
 test('jedes Haus mit Leser steht in der App, und umgekehrt', () => {

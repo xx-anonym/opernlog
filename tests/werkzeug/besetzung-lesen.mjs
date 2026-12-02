@@ -145,10 +145,13 @@
 // und "Das Team", Rollen klein geschrieben; wer an einem Termin eine doppelt
 // besetzte Rolle singt, steht dort als "Heute als <Rolle>: <Name>".
 //
-// Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
-// (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
-// wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
-// entsteht erst im Browser.
+// Bayerische Staatsoper (seit 3.12.2026): Die Seite einer einzelnen
+// Vorstellung zeigt das Leitungsteam und danach die Rollen mit den Namen in
+// drei Listen. Die Staatsoper sperrt Abrufe aus Rechenzentren; deshalb läuft
+// dieser Leser nur ausdrücklich auf dem eigenen Rechner, nie im wöchentlichen
+// GitHub-Lauf. Die Terminseiten kommen von den bereits übernommenen
+// Spielplan-Links. Deutsche Oper am Rhein: die Besetzung je Abend entsteht
+// erst im Browser.
 //
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
@@ -164,7 +167,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { operas } from '../../src/data/operas.js';
-import { ANDERE_TITEL } from './spielplaene-lesen.mjs';
+import { ANDERE_TITEL, seite, sparsam } from './spielplaene-lesen.mjs';
 import { spielplan } from '../../src/data/spielplan.js';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -499,6 +502,97 @@ export function komischeBesetzung(html) {
 
 // Seit 1.12.2026 auch "Extrachor" (Wiesbaden).
 const GRUPPE = /^(chor|chöre|kinderchor|extrachor|orchester|statisterie|komparserie)/i;
+
+// ── Bayerische Staatsoper ───────────────────────────────────────────────
+
+const BAYERISCHE = 'https://www.staatsoper.de';
+const BAYERISCHE_TERMIN = /^(\/stuecke\/[^/]+)\/(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})-\d+\/?$/;
+
+/** Eine Terminadresse der Bayerischen Staatsoper, oder null für eine reine Stückseite. */
+export function bayerischerTermin(url) {
+    try {
+        const u = new URL(url);
+        const m = u.pathname.match(BAYERISCHE_TERMIN);
+        return m ? { url: u.href, produktion: `${u.origin}${m[1]}`, datum: m[2], zeit: `${m[3]}:${m[4]}` } : null;
+    } catch { return null; }
+}
+
+/** Die Terminseiten einer Produktion, einschließlich der schon geöffneten. */
+export function bayerischeTermine(links, start) {
+    let produktion;
+    try {
+        const s = new URL(start);
+        produktion = bayerischerTermin(s.href)?.produktion || `${s.origin}${s.pathname.replace(/\/$/, '')}`;
+    } catch { return []; }
+    return [...new Map([start, ...(links || []).map(l => l.href)].map(url => {
+        const termin = bayerischerTermin(url);
+        return termin && termin.produktion === produktion ? [termin.url, termin] : null;
+    }).filter(Boolean)).values()].sort((a, b) => a.datum.localeCompare(b.datum) || a.zeit.localeCompare(b.zeit));
+}
+
+/** Leitung und Rollen der Bayerischen Staatsoper in der Form der App. */
+export function bayerischerAbend(listen, zeit) {
+    const [team = [], rollen = []] = Array.isArray(listen) ? listen : [];
+    const namen = muster => team.filter(e => muster.test(e.rolle)).flatMap(e => e.namen);
+    const abend = {};
+    if (/^\d{2}:\d{2}$/.test(zeit || '')) abend.zeit = zeit;
+    const dirigent = namen(/^musikalische leitung$|^dirigat/i);
+    const regie = namen(REGIE);
+    const besetzung = rollen
+        .filter(e => !GRUPPE.test(e.rolle))
+        .flatMap(e => e.namen
+            .filter(name => !/(^|\s)(chor|knabenchor|orchester|statisterie|komparserie)(\s|$)/i.test(name))
+            .map(name => ({ rolle: e.rolle, name })));
+    if (dirigent.length) abend.dirigent = dirigent.join(', ');
+    if (regie.length) abend.regie = regie.join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    return abend.dirigent || abend.regie || abend.besetzung ? abend : null;
+}
+
+async function bayerischeLesen() {
+    if (process.env.GITHUB_ACTIONS) throw new Error('nur lokal: Die Bayerische Staatsoper sperrt GitHub-Rechenzentren');
+    const modul = await import(pathToFileURL(path.join(WURZEL, 'tests/browser/node_modules/playwright/index.js')).href);
+    const playwright = modul.chromium ? modul : modul.default;
+    const browser = await playwright.chromium.launch();
+    try {
+        const kontext = await sparsam(await browser.newContext({ userAgent: KENNUNG }));
+        const seiten = spielplan.filter(e => e.haus === 'bayerische-staatsoper' && e.url);
+        const abende = {};
+        const ziele = new Map();
+        let gelesen = 0;
+        const aufnehmen = (werk, termin, daten) => {
+            const abend = bayerischerAbend(daten.besetzungslisten, termin.zeit);
+            if (abend) abende[`${werk}|${termin.datum}`] = abend;
+        };
+        for (const eintrag of seiten) {
+            try {
+                const daten = await seite(kontext, eintrag.url, { besetzungslisten: true });
+                gelesen++;
+                if (daten.status >= 400) { console.warn(`${eintrag.url}: HTTP ${daten.status}`); continue; }
+                const offen = new Set(eintrag.termine || []);
+                const aktuell = bayerischerTermin(daten.endUrl);
+                if (aktuell && offen.has(aktuell.datum)) aufnehmen(eintrag.werk, aktuell, daten);
+                for (const termin of bayerischeTermine(daten.links, daten.endUrl)) {
+                    if (!offen.has(termin.datum) || termin.url === daten.endUrl) continue;
+                    ziele.set(termin.url, { werk: eintrag.werk, termin });
+                }
+            } catch (e) { console.warn(`${eintrag.url}: ${e.message.split('\n')[0]}`); }
+            await pause(1200);
+        }
+        for (const { werk, termin } of ziele.values()) {
+            try {
+                const daten = await seite(kontext, termin.url, { besetzungslisten: true });
+                gelesen++;
+                if (daten.status >= 400) { console.warn(`${termin.url}: HTTP ${daten.status}`); continue; }
+                aufnehmen(werk, termin, daten);
+            } catch (e) { console.warn(`${termin.url}: ${e.message.split('\n')[0]}`); }
+            await pause(1200);
+        }
+        return { abende, seiten: gelesen };
+    } finally {
+        await browser.close();
+    }
+}
 
 /**
  * Die Abende einer Produktion zusammensetzen. besetzungen: [{ datum, zeit, team, rollen }].
@@ -2327,6 +2421,7 @@ async function krefeldLesen() {
 }
 
 export const LESER = {
+    'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
     'komische-oper-berlin': { lesen: komischeLesen, quelle: 'https://www.komische-oper-berlin.de/spielplan/' },
@@ -2369,8 +2464,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const dateien = Object.fromEntries(fs.existsSync(ordner)
         ? fs.readdirSync(ordner).filter(f => f.endsWith('.json')).map(f => [f.replace(/\.json$/, ''), JSON.parse(fs.readFileSync(path.join(ordner, f), 'utf8'))])
         : []);
-    for (const [haus, { lesen, quelle }] of Object.entries(LESER)) {
-        if (nurAngleichen || (gewaehlt.length && !gewaehlt.includes(haus))) continue;
+    for (const [haus, { lesen, quelle, lokal = false }] of Object.entries(LESER)) {
+        // Die Bayerische Staatsoper lässt nur Abrufe vom eigenen Rechner zu.
+        // Ohne eine ausdrücklich genannte Haus-ID bleibt sie daher aus dem
+        // automatischen GitHub-Lauf heraus.
+        if (nurAngleichen || (gewaehlt.length ? !gewaehlt.includes(haus) : lokal)) continue;
         const alt = dateien[haus]?.abende || {};
         try {
             const { abende, seiten } = await lesen();

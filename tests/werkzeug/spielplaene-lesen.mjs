@@ -702,7 +702,7 @@ function netzwaechter(p) {
  *   für jede Seite warten
  */
 export { seiteLaden as seite };
-async function seiteLaden(kontext, url, { terminSelektor, hauptteil, geduld = { wiederholungen: 2 } } = {}) {
+async function seiteLaden(kontext, url, { terminSelektor, hauptteil, besetzungslisten = false, geduld = { wiederholungen: 2 } } = {}) {
     const p = await kontext.newPage();
     try {
         const ruhe = netzwaechter(p);
@@ -829,7 +829,7 @@ async function seiteLaden(kontext, url, { terminSelektor, hauptteil, geduld = { 
                 if (nachher <= vorher) break;
             }
         }
-        const daten = await p.evaluate(({ terminSelektor, hauptteil }) => {
+        const daten = await p.evaluate(({ terminSelektor, hauptteil, besetzungslisten }) => {
             // hauptteil (spielplan-quellen.json): wo der Inhalt steht, wenn
             // <main> etwas anderes ist – bei Burg Gars der Kontaktkasten.
             // Ein fast leeres <main> ist nicht der Inhalt: bei Neubrandenburg
@@ -885,6 +885,26 @@ async function seiteLaden(kontext, url, { terminSelektor, hauptteil, geduld = { 
                 const v = e.getAttribute('datetime').trim();
                 if (/^20\d\d-\d\d-\d\d[T ]\d/.test(v)) ereignisse.push({ start: v.replace(' ', 'T'), ende: '' });
             }
+            // Die Bayerische Staatsoper gliedert den Besetzungsblock in
+            // Listen: zuerst Leitungsteam, dann Rollen, zum Schluss Chor und
+            // Orchester. Der Besetzungsleser nutzt das nur bei diesem Haus;
+            // für den allgemeinen Spielplan bleibt es ausgeschaltet.
+            const listen = () => {
+                if (!besetzungslisten) return null;
+                const kopf = [...document.querySelectorAll('h1, h2, h3, h4')]
+                    .find(e => e.textContent.trim().toLocaleLowerCase('de') === 'besetzung');
+                const bereich = kopf?.closest('.content-container') || kopf?.parentElement?.parentElement;
+                if (!bereich) return [];
+                const sauber = t => (t || '').replace(/\s+/g, ' ').trim();
+                return [...bereich.querySelectorAll(':scope > ul.cast-list')].map(ul => [...ul.querySelectorAll(':scope > li')]
+                    .map(li => {
+                        const rolle = sauber(li.querySelector('strong')?.textContent);
+                        const namenTeil = li.querySelector('strong')?.nextElementSibling;
+                        const links = [...(namenTeil?.querySelectorAll('a') || [])].map(a => sauber(a.textContent)).filter(Boolean);
+                        const namen = links.length ? links : [sauber(namenTeil?.textContent)].filter(Boolean);
+                        return { rolle, namen };
+                    }).filter(e => e.rolle && e.namen.length));
+            };
             return {
                 titel: document.title,
                 h1: [...document.querySelectorAll('h1, h2')].slice(0, 3).map(h => h.innerText).join(' | '),
@@ -892,6 +912,7 @@ async function seiteLaden(kontext, url, { terminSelektor, hauptteil, geduld = { 
                 ganzerText: document.body.innerText,
                 zusatz: attribute + ' ' + ldDaten.join(' '),
                 ereignisse,
+                besetzungslisten: listen(),
                 // Links im zugeklappten Menü haben keinen sichtbaren Text. Für
                 // Übersichtsseiten zählt ihr Text trotzdem (menueText): in
                 // Zürich führt nur das Menü zur Spielzeit. Für Werke nicht –
@@ -924,7 +945,7 @@ async function seiteLaden(kontext, url, { terminSelektor, hauptteil, geduld = { 
                     text: (e.closest('li, tr, article, [class*="item"]') || e.parentElement)?.textContent.replace(/\s+/g, ' ').trim().slice(0, 300) || '',
                 })) : null,
             };
-        }, { terminSelektor: terminSelektor || null, hauptteil: hauptteil || null });
+        }, { terminSelektor: terminSelektor || null, hauptteil: hauptteil || null, besetzungslisten });
         return { status: antwort?.status() ?? 0, endUrl: p.url(), ...daten };
     } finally {
         await p.close();

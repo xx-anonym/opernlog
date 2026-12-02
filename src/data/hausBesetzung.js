@@ -1,7 +1,7 @@
 // Dirigat, Regie und Besetzung, wie das Haus sie für einen Abend angibt
 // (Beta, seit 23.11.2026). Gelesen von tests/werkzeug/besetzung-lesen.mjs
-// nach daten/besetzung/<haus>.json – Oper Leipzig, Semperoper, Komische Oper,
-// Staatsoper, Deutsche Oper Berlin, Oper Frankfurt, Hamburgische
+// nach daten/besetzung/<haus>.json – Bayerische Staatsoper, Oper Leipzig,
+// Semperoper, Komische Oper, Staatsoper, Deutsche Oper Berlin, Oper Frankfurt, Hamburgische
 // Staatsoper und Staatstheater Mainz, die das je Vorstellung veröffentlichen
 // (Mainz je Produktion, mit den Abenden der Zweitbesetzung).
 //
@@ -11,7 +11,7 @@
 
 import { besetzungsZeile } from './besetzung.js';
 
-export const HAEUSER_MIT_BESETZUNG = ['oper-leipzig', 'semperoper', 'komische-oper-berlin', 'staatsoper-berlin', 'deutsche-oper-berlin', 'oper-frankfurt', 'hamburgische-staatsoper', 'staatstheater-mainz', 'wiener-staatsoper', 'opernhaus-zuerich', 'oper-koeln', 'staatstheater-stuttgart', 'niedersaechsische-staatsoper', 'wuerttembergische-staatstheater', 'nationaltheater-mannheim', 'volksoper-wien', 'badisches-staatstheater', 'dnt-weimar', 'oper-halle', 'staatstheater-braunschweig', 'theater-essen', 'festspielhaus-baden-baden', 'grand-theatre-geneve', 'oper-graz', 'tiroler-landestheater', 'theater-bielefeld', 'buehnen-bern', 'theater-krefeld-mg'];
+export const HAEUSER_MIT_BESETZUNG = ['bayerische-staatsoper', 'oper-leipzig', 'semperoper', 'komische-oper-berlin', 'staatsoper-berlin', 'deutsche-oper-berlin', 'oper-frankfurt', 'hamburgische-staatsoper', 'staatstheater-mainz', 'wiener-staatsoper', 'opernhaus-zuerich', 'oper-koeln', 'staatstheater-stuttgart', 'niedersaechsische-staatsoper', 'wuerttembergische-staatstheater', 'nationaltheater-mannheim', 'volksoper-wien', 'badisches-staatstheater', 'dnt-weimar', 'oper-halle', 'staatstheater-braunschweig', 'theater-essen', 'festspielhaus-baden-baden', 'grand-theatre-geneve', 'oper-graz', 'tiroler-landestheater', 'theater-bielefeld', 'buehnen-bern', 'theater-krefeld-mg'];
 export const BESETZUNG_ORDNER = 'daten/besetzung';
 
 const geladen = new Map();

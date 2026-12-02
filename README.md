@@ -276,6 +276,19 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
   node tests/werkzeug/spielplan-uebernehmen.mjs haus.json --dazu
   ```
 
+  Dirigat, Regie und Rollen liest `besetzung-lesen.mjs` in eigene Dateien
+  unter `daten/besetzung/`. Die Bayerische Staatsoper blockiert GitHub-
+  Rechenzentren; ihr Leser bleibt deshalb im wöchentlichen Lauf aus und wird
+  auf einem eigenen Rechner gezielt gestartet:
+
+  ```sh
+  node tests/werkzeug/besetzung-lesen.mjs bayerische-staatsoper
+  ```
+
+  Mit `--trocken` zeigt der Befehl nur die Unterschiede. Der Lauf nimmt die
+  bereits im Spielplan gespeicherten Terminseiten, liest dort die tagesgenaue
+  Besetzung und schreibt die Datei erst nach erfolgreichem Abruf.
+
   Ein Haus, das über das Admin-Formular angelegt wird (`catalog_houses`),
   liest das Werkzeug mit, sobald es in `spielplan-quellen.json` Einstiegsseiten
   hat. Dort trägt es `"ausDatenbank": true`, damit die Prüfung ohne Netz es

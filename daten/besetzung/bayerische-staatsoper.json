@@ -1,0 +1,5989 @@
+{
+ "haus": "bayerische-staatsoper",
+ "stand": "2026-12-03",
+ "quelle": "https://www.staatsoper.de/spielplan/",
+ "abende": {
+  "ariadne-naxos|2026-10-12": {
+   "zeit": "19:00",
+   "dirigent": "Robin Ticciati",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Kurt Rydl"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Martin Gantner"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Brian Jagde"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Ein Tanzmeister",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Brighella",
+     "name": "Lucas van Lierop"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Emily Sierra"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Eirin Rognerud"
+    }
+   ]
+  },
+  "ariadne-naxos|2026-10-16": {
+   "zeit": "19:00",
+   "dirigent": "Robin Ticciati",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Kurt Rydl"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Martin Gantner"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Brian Jagde"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Ein Tanzmeister",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Brighella",
+     "name": "Lucas van Lierop"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Emily Sierra"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Eirin Rognerud"
+    }
+   ]
+  },
+  "ariadne-naxos|2026-10-19": {
+   "zeit": "19:00",
+   "dirigent": "Robin Ticciati",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Kurt Rydl"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Martin Gantner"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Brian Jagde"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Ein Tanzmeister",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Brighella",
+     "name": "Lucas van Lierop"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Emily Sierra"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Eirin Rognerud"
+    }
+   ]
+  },
+  "ariadne-naxos|2026-10-23": {
+   "zeit": "19:00",
+   "dirigent": "Robin Ticciati",
+   "regie": "Robert Carsen",
+   "besetzung": [
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Kurt Rydl"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Martin Gantner"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Brian Jagde"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Ein Tanzmeister",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sabine Devieilhe"
+    },
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Anja Kampe"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Joel Williams"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Brighella",
+     "name": "Lucas van Lierop"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Emily Sierra"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Eirin Rognerud"
+    }
+   ]
+  },
+  "ring-siegfried|2026-10-29": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Simone Schneider"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-10-31": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Johannes Erath",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Piotr Beczała"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Anna Pirozzi"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Yulia Matochkina"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Erika Baikoff"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Oberster Richter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Diener Amelias",
+     "name": "Michael Butler"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-01": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Siegfried (Kind)",
+     "name": "Quentin Becker"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Simone Schneider"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-11-03": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Johannes Erath",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Piotr Beczała"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Anna Pirozzi"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Yulia Matochkina"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Erika Baikoff"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Oberster Richter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Diener Amelias",
+     "name": "Michael Butler"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-04": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Siegfried (Kind)",
+     "name": "Felix Fröbel"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Simone Schneider"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-11-06": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Johannes Erath",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Piotr Beczała"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Anna Pirozzi"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Yulia Matochkina"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Erika Baikoff"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Oberster Richter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Diener Amelias",
+     "name": "Michael Butler"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-07": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Siegfried (Kind)",
+     "name": "Quentin Becker"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Simone Schneider"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-11-09": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Johannes Erath",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Piotr Beczała"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Anna Pirozzi"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Yulia Matochkina"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Erika Baikoff"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Oberster Richter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Diener Amelias",
+     "name": "Michael Butler"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-10": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Siegfried (Kind)",
+     "name": "Felix Fröbel"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Simone Schneider"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2026-11-12": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Johannes Erath",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Piotr Beczała"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Anna Pirozzi"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Yulia Matochkina"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Erika Baikoff"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Oberster Richter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Diener Amelias",
+     "name": "Michael Butler"
+    }
+   ]
+  },
+  "la-boheme|2026-11-13": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Juliana Grigoryan"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Saimir Pirgu"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Davide Luciano"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Giorgi Manoshvili"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Ein Zöllner",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "la-boheme|2026-11-15": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Juliana Grigoryan"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Saimir Pirgu"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Davide Luciano"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Giorgi Manoshvili"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Ein Zöllner",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "la-boheme|2026-11-17": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Juliana Grigoryan"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Saimir Pirgu"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Davide Luciano"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Giorgi Manoshvili"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Ein Zöllner",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "zauberflote|2026-11-20": {
+   "zeit": "19:00",
+   "dirigent": "Michele Spotti",
+   "regie": "August Everding",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Tareq Nazmi"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Jasmin Delfs"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Dritter Priester",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Vierter Priester",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Tobias Neumann"
+    }
+   ]
+  },
+  "la-boheme|2026-11-21": {
+   "zeit": "18:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Juliana Grigoryan"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Saimir Pirgu"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Davide Luciano"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Giorgi Manoshvili"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Ein Zöllner",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "zauberflote|2026-11-22": {
+   "zeit": "19:00",
+   "dirigent": "Michele Spotti",
+   "regie": "August Everding",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Jasmin Delfs"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Dritter Priester",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Vierter Priester",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Burkhard Kosche"
+    }
+   ]
+  },
+  "la-boheme|2026-11-24": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Otto Schenk",
+   "besetzung": [
+    {
+     "rolle": "Mimì",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Juliana Grigoryan"
+    },
+    {
+     "rolle": "Rodolfo",
+     "name": "Saimir Pirgu"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Davide Luciano"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Giorgi Manoshvili"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Ein Zöllner",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "zauberflote|2026-11-27": {
+   "zeit": "18:00",
+   "dirigent": "Michele Spotti",
+   "regie": "August Everding",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Jasmin Delfs"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Lilit Davtyan"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Dritter Priester",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Vierter Priester",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Tobias Neumann"
+    }
+   ]
+  },
+  "zauberflote|2026-11-29": {
+   "zeit": "17:00",
+   "dirigent": "Michele Spotti",
+   "regie": "August Everding",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Jasmin Delfs"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Erika Baikoff"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Dritter Priester",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Vierter Priester",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Burkhard Kosche"
+    }
+   ]
+  },
+  "zauberflote|2026-12-03": {
+   "zeit": "19:00",
+   "dirigent": "Michele Spotti",
+   "regie": "August Everding",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Jasmin Delfs"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Erika Baikoff"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Dritter Priester",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Vierter Priester",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Tobias Neumann"
+    }
+   ]
+  },
+  "la-traviata|2026-12-05": {
+   "zeit": "19:00",
+   "dirigent": "Valentin Uryupin",
+   "regie": "Günter Krämer",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Rosa Feola"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Ben Bliss"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Simon Keenlyside"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Gärtner",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "zauberflote|2026-12-06": {
+   "zeit": "17:00",
+   "dirigent": "Michele Spotti",
+   "regie": "August Everding",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Julian Prégardien"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Jasmin Delfs"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Liv Redpath"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Dritter Priester",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Vierter Priester",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Markus Baumeister"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Jurij Diez"
+    },
+    {
+     "rolle": "Drei Sklaven",
+     "name": "Burkhard Kosche"
+    }
+   ]
+  },
+  "la-traviata|2026-12-08": {
+   "zeit": "19:00",
+   "dirigent": "Valentin Uryupin",
+   "regie": "Günter Krämer",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Rosa Feola"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Ben Bliss"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Simon Keenlyside"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Gärtner",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "la-traviata|2026-12-11": {
+   "zeit": "19:00",
+   "dirigent": "Valentin Uryupin",
+   "regie": "Günter Krämer",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Rosa Feola"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Ben Bliss"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Simon Keenlyside"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Gärtner",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "la-traviata|2026-12-13": {
+   "zeit": "18:00",
+   "dirigent": "Valentin Uryupin",
+   "regie": "Günter Krämer",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Rosa Feola"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Ben Bliss"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Simon Keenlyside"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Gärtner",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "la-traviata|2026-12-16": {
+   "zeit": "19:00",
+   "dirigent": "Valentin Uryupin",
+   "regie": "Günter Krämer",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Rosa Feola"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Ben Bliss"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Simon Keenlyside"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Ein Gärtner",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "fledermaus|2026-12-31": {
+   "zeit": "18:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Rachel Willis-Sørensen"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Martin Winkler"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "John Holiday"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Miriam Neumaier"
+    },
+    {
+     "rolle": "Frosch I",
+     "name": "Max Pollak"
+    },
+    {
+     "rolle": "Frosch II",
+     "name": "Franz Josef Strohmeier"
+    }
+   ]
+  },
+  "fledermaus|2027-01-03": {
+   "zeit": "17:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Rachel Willis-Sørensen"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Martin Winkler"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "John Holiday"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Miriam Neumaier"
+    },
+    {
+     "rolle": "Frosch I",
+     "name": "Max Pollak"
+    },
+    {
+     "rolle": "Frosch II",
+     "name": "Franz Josef Strohmeier"
+    }
+   ]
+  },
+  "fledermaus|2027-01-05": {
+   "zeit": "19:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Rachel Willis-Sørensen"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Martin Winkler"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "John Holiday"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Miriam Neumaier"
+    },
+    {
+     "rolle": "Frosch I",
+     "name": "Max Pollak"
+    },
+    {
+     "rolle": "Frosch II",
+     "name": "Franz Josef Strohmeier"
+    }
+   ]
+  },
+  "fledermaus|2027-01-07": {
+   "zeit": "19:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Rachel Willis-Sørensen"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Martin Winkler"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "John Holiday"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Miriam Neumaier"
+    },
+    {
+     "rolle": "Frosch I",
+     "name": "Max Pollak"
+    },
+    {
+     "rolle": "Frosch II",
+     "name": "Franz Josef Strohmeier"
+    }
+   ]
+  },
+  "fledermaus|2027-01-10": {
+   "zeit": "17:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Rachel Willis-Sørensen"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Martin Winkler"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "John Holiday"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Miriam Neumaier"
+    },
+    {
+     "rolle": "Frosch I",
+     "name": "Max Pollak"
+    },
+    {
+     "rolle": "Frosch II",
+     "name": "Franz Josef Strohmeier"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-15": {
+   "zeit": "19:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "David Hermann",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Der Komtur",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Vera-Lotte Boecker"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Giovanni Sala"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Samantha Hankey"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Kyle Ketelsen"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Paweł Horodyski"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-17": {
+   "zeit": "17:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "David Hermann",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Der Komtur",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Vera-Lotte Boecker"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Giovanni Sala"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Samantha Hankey"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Kyle Ketelsen"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Paweł Horodyski"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-20": {
+   "zeit": "19:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "David Hermann",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Der Komtur",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Vera-Lotte Boecker"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Giovanni Sala"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Samantha Hankey"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Kyle Ketelsen"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Paweł Horodyski"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-23": {
+   "zeit": "18:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "David Hermann",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Der Komtur",
+     "name": "Franz-Josef Selig"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Vera-Lotte Boecker"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Giovanni Sala"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Samantha Hankey"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Kyle Ketelsen"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Paweł Horodyski"
+    }
+   ]
+  },
+  "katja-kabanova|2027-01-27": {
+   "zeit": "19:00",
+   "dirigent": "Dmitry Matvienko",
+   "regie": "Krzysztof Warlikowski",
+   "besetzung": [
+    {
+     "rolle": "Dikoj",
+     "name": "Milan Siljanov"
+    },
+    {
+     "rolle": "Boris",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Kabanicha",
+     "name": "Violeta Urmana"
+    },
+    {
+     "rolle": "Tichon",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Káťa",
+     "name": "Hanna-Elisabeth Müller"
+    },
+    {
+     "rolle": "Kudrjáš",
+     "name": "James Ley"
+    },
+    {
+     "rolle": "Varvara",
+     "name": "Emily Sierra"
+    },
+    {
+     "rolle": "Kuligin",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Glaša",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Fekluša",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Eine Frau",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "katja-kabanova|2027-01-30": {
+   "zeit": "19:00",
+   "dirigent": "Dmitry Matvienko",
+   "regie": "Krzysztof Warlikowski",
+   "besetzung": [
+    {
+     "rolle": "Dikoj",
+     "name": "Milan Siljanov"
+    },
+    {
+     "rolle": "Boris",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Kabanicha",
+     "name": "Violeta Urmana"
+    },
+    {
+     "rolle": "Tichon",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Káťa",
+     "name": "Hanna-Elisabeth Müller"
+    },
+    {
+     "rolle": "Kudrjáš",
+     "name": "James Ley"
+    },
+    {
+     "rolle": "Varvara",
+     "name": "Emily Sierra"
+    },
+    {
+     "rolle": "Kuligin",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Glaša",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Fekluša",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Eine Frau",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "barbiere|2027-01-31": {
+   "zeit": "18:00",
+   "dirigent": "Riccardo Bisatti",
+   "regie": "Ferruccio Soleri",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Levy Sekgapane"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Marina Viotti"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Ildebrando D'Arcangelo"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Shawn Roth"
+    }
+   ]
+  },
+  "katja-kabanova|2027-02-02": {
+   "zeit": "19:00",
+   "dirigent": "Dmitry Matvienko",
+   "regie": "Krzysztof Warlikowski",
+   "besetzung": [
+    {
+     "rolle": "Dikoj",
+     "name": "Milan Siljanov"
+    },
+    {
+     "rolle": "Boris",
+     "name": "Pavol Breslik"
+    },
+    {
+     "rolle": "Kabanicha",
+     "name": "Violeta Urmana"
+    },
+    {
+     "rolle": "Tichon",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Káťa",
+     "name": "Hanna-Elisabeth Müller"
+    },
+    {
+     "rolle": "Kudrjáš",
+     "name": "James Ley"
+    },
+    {
+     "rolle": "Varvara",
+     "name": "Emily Sierra"
+    },
+    {
+     "rolle": "Kuligin",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Glaša",
+     "name": "Meg Brilleslyper"
+    },
+    {
+     "rolle": "Fekluša",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Eine Frau",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "barbiere|2027-02-03": {
+   "zeit": "19:00",
+   "dirigent": "Riccardo Bisatti",
+   "regie": "Ferruccio Soleri",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Levy Sekgapane"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Marina Viotti"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Ildebrando D'Arcangelo"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Shawn Roth"
+    }
+   ]
+  },
+  "barbiere|2027-02-05": {
+   "zeit": "19:00",
+   "dirigent": "Riccardo Bisatti",
+   "regie": "Ferruccio Soleri",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Levy Sekgapane"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Marina Viotti"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Ildebrando D'Arcangelo"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Shawn Roth"
+    }
+   ]
+  },
+  "barbiere|2027-02-07": {
+   "zeit": "17:00",
+   "dirigent": "Riccardo Bisatti",
+   "regie": "Ferruccio Soleri",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Levy Sekgapane"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Marina Viotti"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Mattia Olivieri"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Ildebrando D'Arcangelo"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Armand Rabot"
+    }
+   ]
+  },
+  "faust|2027-02-11": {
+   "zeit": "19:00",
+   "dirigent": "Patrick Lange",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Le docteur Faust",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Méphistophélès",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Valentin",
+     "name": "Thomas Mole"
+    },
+    {
+     "rolle": "Wagner",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Marguerite",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Siebel",
+     "name": "Emily D'Angelo"
+    },
+    {
+     "rolle": "Marthe",
+     "name": "Dshamilja Kaiser"
+    }
+   ]
+  },
+  "faust|2027-02-14": {
+   "zeit": "18:00",
+   "dirigent": "Patrick Lange",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Le docteur Faust",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Méphistophélès",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Valentin",
+     "name": "Thomas Mole"
+    },
+    {
+     "rolle": "Wagner",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Marguerite",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Siebel",
+     "name": "Emily D'Angelo"
+    },
+    {
+     "rolle": "Marthe",
+     "name": "Dshamilja Kaiser"
+    }
+   ]
+  },
+  "faust|2027-02-19": {
+   "zeit": "19:00",
+   "dirigent": "Patrick Lange",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Le docteur Faust",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Méphistophélès",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Valentin",
+     "name": "Thomas Mole"
+    },
+    {
+     "rolle": "Wagner",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Marguerite",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Siebel",
+     "name": "Emily D'Angelo"
+    },
+    {
+     "rolle": "Marthe",
+     "name": "Dshamilja Kaiser"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-22": {
+   "zeit": "19:00",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Daland",
+     "name": "Georg Zeppenfeld"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Vida Miknevičiūtė"
+    },
+    {
+     "rolle": "Erik",
+     "name": "Sergey Skorokhodov"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Shannon Keegan"
+    },
+    {
+     "rolle": "Der Steuermann",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Der Holländer",
+     "name": "Michael Volle"
+    }
+   ]
+  },
+  "faust|2027-02-23": {
+   "zeit": "19:00",
+   "dirigent": "Patrick Lange",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Le docteur Faust",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Méphistophélès",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Valentin",
+     "name": "Thomas Mole"
+    },
+    {
+     "rolle": "Wagner",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Marguerite",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Siebel",
+     "name": "Emily D'Angelo"
+    },
+    {
+     "rolle": "Marthe",
+     "name": "Dshamilja Kaiser"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-24": {
+   "zeit": "19:30",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Daland",
+     "name": "Georg Zeppenfeld"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Vida Miknevičiūtė"
+    },
+    {
+     "rolle": "Erik",
+     "name": "Sergey Skorokhodov"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Shannon Keegan"
+    },
+    {
+     "rolle": "Der Steuermann",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Der Holländer",
+     "name": "Michael Volle"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-27": {
+   "zeit": "18:00",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Daland",
+     "name": "Georg Zeppenfeld"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Vida Miknevičiūtė"
+    },
+    {
+     "rolle": "Erik",
+     "name": "Sergey Skorokhodov"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Shannon Keegan"
+    },
+    {
+     "rolle": "Der Steuermann",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Der Holländer",
+     "name": "Michael Volle"
+    }
+   ]
+  },
+  "rosenkavalier|2027-03-07": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Die Feldmarschallin",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Der Baron Ochs auf Lerchenau",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Christina Bock"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Jochen Schmeckenbecher"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Katharina Konradi"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Laura Aikin"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Ursula Hesse von den Steinen"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Lucy Altus"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "rosenkavalier|2027-03-10": {
+   "zeit": "17:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Die Feldmarschallin",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Der Baron Ochs auf Lerchenau",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Christina Bock"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Jochen Schmeckenbecher"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Katharina Konradi"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Laura Aikin"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Ursula Hesse von den Steinen"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Lucy Altus"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "rosenkavalier|2027-03-13": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Die Feldmarschallin",
+     "name": "Nicole Car"
+    },
+    {
+     "rolle": "Der Baron Ochs auf Lerchenau",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Christina Bock"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Jochen Schmeckenbecher"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Katharina Konradi"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Laura Aikin"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Ursula Hesse von den Steinen"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Ein Sänger",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Drei adelige Waisen",
+     "name": "Lucy Altus"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Tata Razmadze"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Kinder",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "rigoletto|2027-03-14": {
+   "zeit": "19:00",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Barbara Wysocka",
+   "besetzung": [
+    {
+     "rolle": "Il Duca di Mantova",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Luca Salsi"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Sara Blanch"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Riccardo Fassi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Nadezhda Karyazina"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Freya Apffelstaedt"
+    },
+    {
+     "rolle": "Il Conte di Monterone",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Matteo Borsa",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Il Conte di Ceprano",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "La Contessa di Ceprano",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Gerichtsdiener",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Page der Herzogin",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "rigoletto|2027-03-19": {
+   "zeit": "19:00",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Barbara Wysocka",
+   "besetzung": [
+    {
+     "rolle": "Il Duca di Mantova",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Luca Salsi"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Sara Blanch"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Riccardo Fassi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Nadezhda Karyazina"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Freya Apffelstaedt"
+    },
+    {
+     "rolle": "Il Conte di Monterone",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Matteo Borsa",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Il Conte di Ceprano",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "La Contessa di Ceprano",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Gerichtsdiener",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Page der Herzogin",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "rigoletto|2027-03-23": {
+   "zeit": "19:00",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Barbara Wysocka",
+   "besetzung": [
+    {
+     "rolle": "Il Duca di Mantova",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Luca Salsi"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Sara Blanch"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Riccardo Fassi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Nadezhda Karyazina"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Freya Apffelstaedt"
+    },
+    {
+     "rolle": "Il Conte di Monterone",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Matteo Borsa",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Il Conte di Ceprano",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "La Contessa di Ceprano",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Gerichtsdiener",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Page der Herzogin",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "parsifal|2027-03-25": {
+   "zeit": "17:00",
+   "dirigent": "Pablo Heras-Casado",
+   "regie": "Pierre Audi",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Christian Gerhaher"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Tareq Nazmi"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Clay Hilley"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Wolfgang Koch"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Elīna Garanča"
+    },
+    {
+     "rolle": "Erster Gralsritter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Zweiter Gralsritter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Erster Knappe",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweiter Knappe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritter Knappe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Vierter Knappe",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Lucy Altus"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Meg Brilleslyper"
+    }
+   ]
+  },
+  "parsifal|2027-03-28": {
+   "zeit": "16:00",
+   "dirigent": "Pablo Heras-Casado",
+   "regie": "Pierre Audi",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Christian Gerhaher"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Tareq Nazmi"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Clay Hilley"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Wolfgang Koch"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Elīna Garanča"
+    },
+    {
+     "rolle": "Erster Gralsritter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Zweiter Gralsritter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Erster Knappe",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Zweiter Knappe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritter Knappe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Vierter Knappe",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Lucy Altus"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Meg Brilleslyper"
+    }
+   ]
+  },
+  "elisir|2027-04-02": {
+   "zeit": "19:00",
+   "dirigent": "Emmanuel Villaume",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Serena Sáenz"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Xabier Anduaga"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Nikolai Zemlianskikh"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Bryn Terfel"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Tata Razmadze"
+    }
+   ]
+  },
+  "parsifal|2027-04-03": {
+   "zeit": "16:00",
+   "dirigent": "Pablo Heras-Casado",
+   "regie": "Pierre Audi",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Christian Gerhaher"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Tareq Nazmi"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Clay Hilley"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Wolfgang Koch"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Erster Gralsritter",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Zweiter Gralsritter",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Zweiter Knappe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Dritter Knappe",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Vierter Knappe",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Antonia Cáceres"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Lucy Altus"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Mirjam Mesak"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Meg Brilleslyper"
+    }
+   ]
+  },
+  "elisir|2027-04-04": {
+   "zeit": "17:00",
+   "dirigent": "Emmanuel Villaume",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Serena Sáenz"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Xabier Anduaga"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Nikolai Zemlianskikh"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Bryn Terfel"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Tata Razmadze"
+    }
+   ]
+  },
+  "elisir|2027-04-06": {
+   "zeit": "19:00",
+   "dirigent": "Emmanuel Villaume",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Serena Sáenz"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Xabier Anduaga"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Nikolai Zemlianskikh"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Bryn Terfel"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Tata Razmadze"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-10": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-11": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-12": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-13": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-14": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-15": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "orfeo-euridice|2027-04-16": {
+   "zeit": "19:30",
+   "dirigent": "Christopher Moulds",
+   "besetzung": [
+    {
+     "rolle": "Orpheus (Sängerin)",
+     "name": "Avery Amereau"
+    },
+    {
+     "rolle": "Eurydike (Sängerin)",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Amor (Sängerin)",
+     "name": "Carine Tinney"
+    }
+   ]
+  },
+  "carmen|2027-04-21": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "besetzung": [
+    {
+     "rolle": "Zuniga",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Don José",
+     "name": "Benjamin Bernheim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Andrei Zhilikhovsky"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Lilit Davtyan"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Ekaterine Buachidze"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Mané Galoyan"
+    }
+   ]
+  },
+  "carmen|2027-04-24": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "besetzung": [
+    {
+     "rolle": "Zuniga",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Don José",
+     "name": "Benjamin Bernheim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Andrei Zhilikhovsky"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Lilit Davtyan"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Ekaterine Buachidze"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Mané Galoyan"
+    }
+   ]
+  },
+  "tannhaeuser|2027-04-25": {
+   "zeit": "17:00",
+   "dirigent": "Nathalie Stutzmann",
+   "regie": "Romeo Castellucci",
+   "besetzung": [
+    {
+     "rolle": "Hermann, Landgraf von Thüringen",
+     "name": "John Relyea"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Wolfram von Eschenbach",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Christopher Sokolowski"
+    },
+    {
+     "rolle": "Biterolf",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "Robert Lewis"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Elisabeth, Nichte des Landgrafen",
+     "name": "Elisabeth Teige"
+    },
+    {
+     "rolle": "Venus",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Elene Gvritishvili"
+    }
+   ]
+  },
+  "carmen|2027-04-28": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "besetzung": [
+    {
+     "rolle": "Zuniga",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Don José",
+     "name": "Benjamin Bernheim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Andrei Zhilikhovsky"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Lilit Davtyan"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Ekaterine Buachidze"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Mané Galoyan"
+    }
+   ]
+  },
+  "tannhaeuser|2027-04-29": {
+   "zeit": "17:00",
+   "dirigent": "Nathalie Stutzmann",
+   "regie": "Romeo Castellucci",
+   "besetzung": [
+    {
+     "rolle": "Hermann, Landgraf von Thüringen",
+     "name": "John Relyea"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Wolfram von Eschenbach",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Christopher Sokolowski"
+    },
+    {
+     "rolle": "Biterolf",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "Robert Lewis"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Elisabeth, Nichte des Landgrafen",
+     "name": "Elisabeth Teige"
+    },
+    {
+     "rolle": "Venus",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Elene Gvritishvili"
+    }
+   ]
+  },
+  "tannhaeuser|2027-05-02": {
+   "zeit": "17:00",
+   "dirigent": "Nathalie Stutzmann",
+   "regie": "Romeo Castellucci",
+   "besetzung": [
+    {
+     "rolle": "Hermann, Landgraf von Thüringen",
+     "name": "John Relyea"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Wolfram von Eschenbach",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Christopher Sokolowski"
+    },
+    {
+     "rolle": "Biterolf",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "Robert Lewis"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Elisabeth, Nichte des Landgrafen",
+     "name": "Elisabeth Teige"
+    },
+    {
+     "rolle": "Venus",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Elene Gvritishvili"
+    }
+   ]
+  },
+  "tannhaeuser|2027-05-09": {
+   "zeit": "17:00",
+   "dirigent": "Nathalie Stutzmann",
+   "regie": "Romeo Castellucci",
+   "besetzung": [
+    {
+     "rolle": "Hermann, Landgraf von Thüringen",
+     "name": "John Relyea"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Jonas Kaufmann"
+    },
+    {
+     "rolle": "Wolfram von Eschenbach",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Christopher Sokolowski"
+    },
+    {
+     "rolle": "Biterolf",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "Robert Lewis"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Elisabeth, Nichte des Landgrafen",
+     "name": "Elisabeth Teige"
+    },
+    {
+     "rolle": "Venus",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Elene Gvritishvili"
+    }
+   ]
+  },
+  "werther|2027-05-15": {
+   "zeit": "18:00",
+   "dirigent": "Karina Canellakis",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Andrzej Filończyk"
+    },
+    {
+     "rolle": "Der Amtmann",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Brühlmann",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Julie Roset"
+    },
+    {
+     "rolle": "Käthchen",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "tosca|2027-05-17": {
+   "zeit": "18:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Kornél Mundruczó",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Eleonora Buratto"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Gerald Finley"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Der Mesner",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Ein Gefängniswärter",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "werther|2027-05-18": {
+   "zeit": "19:00",
+   "dirigent": "Karina Canellakis",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Andrzej Filończyk"
+    },
+    {
+     "rolle": "Der Amtmann",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Brühlmann",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Julie Roset"
+    },
+    {
+     "rolle": "Käthchen",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "tosca|2027-05-21": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Kornél Mundruczó",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Eleonora Buratto"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Gerald Finley"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Der Mesner",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Ein Gefängniswärter",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "werther|2027-05-22": {
+   "zeit": "18:00",
+   "dirigent": "Karina Canellakis",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Andrzej Filończyk"
+    },
+    {
+     "rolle": "Der Amtmann",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Brühlmann",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Julie Roset"
+    },
+    {
+     "rolle": "Käthchen",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "tosca|2027-05-23": {
+   "zeit": "18:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Kornél Mundruczó",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Eleonora Buratto"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Gerald Finley"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Der Mesner",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Ein Gefängniswärter",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "werther|2027-05-26": {
+   "zeit": "19:00",
+   "dirigent": "Karina Canellakis",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Andrzej Filończyk"
+    },
+    {
+     "rolle": "Der Amtmann",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Brühlmann",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Julie Roset"
+    },
+    {
+     "rolle": "Käthchen",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "tosca|2027-05-27": {
+   "zeit": "18:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "regie": "Kornél Mundruczó",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Eleonora Buratto"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Joshua Guerrero"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Gerald Finley"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Der Mesner",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Ein Gefängniswärter",
+     "name": "Daniel Vening"
+    }
+   ]
+  },
+  "werther|2027-05-29": {
+   "zeit": "18:00",
+   "dirigent": "Karina Canellakis",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Andrzej Filończyk"
+    },
+    {
+     "rolle": "Der Amtmann",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Brühlmann",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Maria Barakova"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Julie Roset"
+    },
+    {
+     "rolle": "Käthchen",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "idomeneo|2027-06-02": {
+   "zeit": "19:00",
+   "dirigent": "Christopher Moulds",
+   "regie": "Antú Romero Nunes",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Spyres"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Kate Lindsey"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Ying Fang"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Jacquelyn Wagner"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Oberpriester Poseidons",
+     "name": "Shawn Roth"
+    }
+   ]
+  },
+  "manon-lescaut|2027-06-03": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Battistoni",
+   "regie": "Hans Neuenfels",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Ariunbaatar Ganbaatar"
+    },
+    {
+     "rolle": "Il cavaliere Renato Des Grieux",
+     "name": "Vittorio Grigolo"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Der Wirt",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Der Tanzmeister",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Ein Musiker",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Ein Sergeant",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Ein Laternenanzünder",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Ein Kapitän",
+     "name": "Armand Rabot"
+    }
+   ]
+  },
+  "idomeneo|2027-06-05": {
+   "zeit": "19:00",
+   "dirigent": "Christopher Moulds",
+   "regie": "Antú Romero Nunes",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Spyres"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Kate Lindsey"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Ying Fang"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Jacquelyn Wagner"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Oberpriester Poseidons",
+     "name": "Shawn Roth"
+    }
+   ]
+  },
+  "manon-lescaut|2027-06-06": {
+   "zeit": "18:00",
+   "dirigent": "Andrea Battistoni",
+   "regie": "Hans Neuenfels",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Ariunbaatar Ganbaatar"
+    },
+    {
+     "rolle": "Il cavaliere Renato Des Grieux",
+     "name": "Vittorio Grigolo"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Der Wirt",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Der Tanzmeister",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Ein Musiker",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Ein Sergeant",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Ein Laternenanzünder",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Ein Kapitän",
+     "name": "Armand Rabot"
+    }
+   ]
+  },
+  "idomeneo|2027-06-08": {
+   "zeit": "19:00",
+   "dirigent": "Christopher Moulds",
+   "regie": "Antú Romero Nunes",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Spyres"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Kate Lindsey"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Ying Fang"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Jacquelyn Wagner"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Oberpriester Poseidons",
+     "name": "Shawn Roth"
+    }
+   ]
+  },
+  "manon-lescaut|2027-06-09": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Battistoni",
+   "regie": "Hans Neuenfels",
+   "besetzung": [
+    {
+     "rolle": "Manon Lescaut",
+     "name": "Sonya Yoncheva"
+    },
+    {
+     "rolle": "Lescaut",
+     "name": "Ariunbaatar Ganbaatar"
+    },
+    {
+     "rolle": "Il cavaliere Renato Des Grieux",
+     "name": "Vittorio Grigolo"
+    },
+    {
+     "rolle": "Geronte di Ravoir",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Edmondo",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Der Wirt",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Der Tanzmeister",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Ein Musiker",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Ein Sergeant",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Ein Laternenanzünder",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Ein Kapitän",
+     "name": "Armand Rabot"
+    }
+   ]
+  },
+  "idomeneo|2027-06-12": {
+   "zeit": "18:00",
+   "dirigent": "Christopher Moulds",
+   "regie": "Antú Romero Nunes",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Spyres"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Kate Lindsey"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Ying Fang"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Jacquelyn Wagner"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Anthony León"
+    },
+    {
+     "rolle": "Oberpriester Poseidons",
+     "name": "Shawn Roth"
+    }
+   ]
+  },
+  "cenerentola|2027-06-13": {
+   "zeit": "18:00",
+   "dirigent": "Stefano Montanari",
+   "regie": "Jean-Pierre Ponnelle",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Eirin Rognerud"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Angelina (Cenerentola)",
+     "name": "Cecilia Molinari"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Roberto Tagliavini"
+    }
+   ]
+  },
+  "cenerentola|2027-06-18": {
+   "zeit": "19:00",
+   "dirigent": "Stefano Montanari",
+   "regie": "Jean-Pierre Ponnelle",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Eirin Rognerud"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Angelina (Cenerentola)",
+     "name": "Cecilia Molinari"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Roberto Tagliavini"
+    }
+   ]
+  },
+  "cenerentola|2027-06-20": {
+   "zeit": "18:00",
+   "dirigent": "Stefano Montanari",
+   "regie": "Jean-Pierre Ponnelle",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Dave Monaco"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Konstantin Krimmel"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Misha Kiria"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Eirin Rognerud"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Angelina (Cenerentola)",
+     "name": "Cecilia Molinari"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Roberto Tagliavini"
+    }
+   ]
+  },
+  "ring-goetterdaemmerung|2027-06-27": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Gunther",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Hagen",
+     "name": "Sam Carl"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Gutrune",
+     "name": "Magdalena Hinterdobler"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Sarah Brady"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Verity Wingate"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Yajie Zhang"
+    },
+    {
+     "rolle": "1. Norn",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "2. Norn",
+     "name": "Szilvia Vörös"
+    },
+    {
+     "rolle": "3. Norn",
+     "name": "Lauren Fagan"
+    }
+   ]
+  },
+  "macbeth|2027-06-28": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Martin Kušej",
+   "besetzung": [
+    {
+     "rolle": "Macbeth",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Banco",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Lady Macbeth",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Dame der Lady Macbeth",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Macduff",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Malcolm",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Arzt",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Diener",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Mörder",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Erscheinung 1",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Erscheinung 2",
+     "name": "Tata Razmadze"
+    }
+   ]
+  },
+  "werther|2027-06-29": {
+   "zeit": "19:00",
+   "dirigent": "Karina Canellakis",
+   "regie": "Marie-Ève Signeyrole",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Jonathan Tetelman"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Joshua Hopkins"
+    },
+    {
+     "rolle": "Der Amtmann",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Kevin Conners"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "Brühlmann",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Aigul Akhmetshina"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Julie Roset"
+    },
+    {
+     "rolle": "Käthchen",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "ring-goetterdaemmerung|2027-07-01": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Gunther",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Hagen",
+     "name": "Sam Carl"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Gutrune",
+     "name": "Magdalena Hinterdobler"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Sarah Brady"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Verity Wingate"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Yajie Zhang"
+    },
+    {
+     "rolle": "1. Norn",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "2. Norn",
+     "name": "Szilvia Vörös"
+    },
+    {
+     "rolle": "3. Norn",
+     "name": "Lauren Fagan"
+    }
+   ]
+  },
+  "macbeth|2027-07-02": {
+   "zeit": "19:00",
+   "dirigent": "Marco Armiliato",
+   "regie": "Martin Kušej",
+   "besetzung": [
+    {
+     "rolle": "Macbeth",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Banco",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Lady Macbeth",
+     "name": "Anastasia Bartoli"
+    },
+    {
+     "rolle": "Dame der Lady Macbeth",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Macduff",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Malcolm",
+     "name": "Michael Butler"
+    },
+    {
+     "rolle": "Arzt",
+     "name": "Martin Snell"
+    },
+    {
+     "rolle": "Diener",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Mörder",
+     "name": "Christian Rieger"
+    },
+    {
+     "rolle": "Erscheinung 1",
+     "name": "Hector Bloggs"
+    },
+    {
+     "rolle": "Erscheinung 2",
+     "name": "Tata Razmadze"
+    }
+   ]
+  },
+  "pique-dame|2027-07-03": {
+   "zeit": "19:00",
+   "dirigent": "Dima Slobodeniouk",
+   "regie": "Benedict Andrews",
+   "besetzung": [
+    {
+     "rolle": "Hermann",
+     "name": "Ivan Gyngazov"
+    },
+    {
+     "rolle": "Tomski",
+     "name": "Vladislav Sulimsky"
+    },
+    {
+     "rolle": "Fürst Jelezki",
+     "name": "Andrei Zhilikhovsky"
+    },
+    {
+     "rolle": "Tschekalinski",
+     "name": "Alexander Fedorov"
+    },
+    {
+     "rolle": "Surin",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Tschaplizki",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Narumow",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Festordner",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Die Gräfin",
+     "name": "Elena Zaremba"
+    },
+    {
+     "rolle": "Lisa",
+     "name": "Asmik Grigorian"
+    },
+    {
+     "rolle": "Polina",
+     "name": "Victoria Karkacheva"
+    },
+    {
+     "rolle": "Die Gouvernante",
+     "name": "Freya Apffelstaedt"
+    },
+    {
+     "rolle": "Mascha",
+     "name": "Martina Myskohlid"
+    }
+   ]
+  },
+  "ring-goetterdaemmerung|2027-07-04": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Gunther",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Hagen",
+     "name": "Sam Carl"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Gutrune",
+     "name": "Magdalena Hinterdobler"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Sarah Brady"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Verity Wingate"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Yajie Zhang"
+    },
+    {
+     "rolle": "1. Norn",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "2. Norn",
+     "name": "Szilvia Vörös"
+    },
+    {
+     "rolle": "3. Norn",
+     "name": "Lauren Fagan"
+    }
+   ]
+  },
+  "pique-dame|2027-07-06": {
+   "zeit": "19:00",
+   "dirigent": "Dima Slobodeniouk",
+   "regie": "Benedict Andrews",
+   "besetzung": [
+    {
+     "rolle": "Hermann",
+     "name": "Ivan Gyngazov"
+    },
+    {
+     "rolle": "Tomski",
+     "name": "Vladislav Sulimsky"
+    },
+    {
+     "rolle": "Fürst Jelezki",
+     "name": "Andrei Zhilikhovsky"
+    },
+    {
+     "rolle": "Tschekalinski",
+     "name": "Alexander Fedorov"
+    },
+    {
+     "rolle": "Surin",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Tschaplizki",
+     "name": "Tansel Akzeybek"
+    },
+    {
+     "rolle": "Narumow",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Festordner",
+     "name": "Shawn Roth"
+    },
+    {
+     "rolle": "Die Gräfin",
+     "name": "Elena Zaremba"
+    },
+    {
+     "rolle": "Lisa",
+     "name": "Asmik Grigorian"
+    },
+    {
+     "rolle": "Polina",
+     "name": "Victoria Karkacheva"
+    },
+    {
+     "rolle": "Die Gouvernante",
+     "name": "Freya Apffelstaedt"
+    },
+    {
+     "rolle": "Mascha",
+     "name": "Martina Myskohlid"
+    }
+   ]
+  },
+  "carmen|2027-07-09": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "besetzung": [
+    {
+     "rolle": "Zuniga",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Don José",
+     "name": "Piotr Beczała"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Ekaterine Buachidze"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aigul Akhmetshina"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Nicole Car"
+    }
+   ]
+  },
+  "carmen|2027-07-12": {
+   "zeit": "19:00",
+   "dirigent": "Francesco Ivan Ciampa",
+   "besetzung": [
+    {
+     "rolle": "Zuniga",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Don José",
+     "name": "Piotr Beczała"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Christian Van Horn"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Zhe Liu"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Zipei Zheng"
+    },
+    {
+     "rolle": "Frasquita",
+     "name": "Sarah Dufresne"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Ekaterine Buachidze"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Aigul Akhmetshina"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Nicole Car"
+    }
+   ]
+  },
+  "ring-rheingold|2027-07-17": {
+   "zeit": "19:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Donner",
+     "name": "Liam James Karai"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Christopher Sokolowski"
+    },
+    {
+     "rolle": "Loge",
+     "name": "Sean Panikkar"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Fasolt",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Freia",
+     "name": "Matilda Sterby"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Sarah Brady"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Verity Wingate"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Yajie Zhang"
+    }
+   ]
+  },
+  "ring-walkuere|2027-07-18": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegmund",
+     "name": "Joachim Bäckström"
+    },
+    {
+     "rolle": "Hunding",
+     "name": "Ain Anger"
+    },
+    {
+     "rolle": "Wotan",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Sieglinde",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Helmwige",
+     "name": "Dorothea Herbert"
+    },
+    {
+     "rolle": "Gerhilde",
+     "name": "Julie Adams"
+    },
+    {
+     "rolle": "Ortlinde",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Siegrune",
+     "name": "Niina Keitel"
+    },
+    {
+     "rolle": "Rossweiße",
+     "name": "Christina Bock"
+    },
+    {
+     "rolle": "Grimgerde",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Schwertleite",
+     "name": "Noa Beinart"
+    }
+   ]
+  },
+  "rigoletto|2027-07-21": {
+   "zeit": "19:00",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Barbara Wysocka",
+   "besetzung": [
+    {
+     "rolle": "Il Duca di Mantova",
+     "name": "Xabier Anduaga"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Rosa Feola"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Alexander Köpeczi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Rachael Wilson"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Freya Apffelstaedt"
+    },
+    {
+     "rolle": "Il Conte di Monterone",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Matteo Borsa",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Il Conte di Ceprano",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "La Contessa di Ceprano",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Gerichtsdiener",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Page der Herzogin",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "ring-siegfried|2027-07-22": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Siegfried (Kind)",
+     "name": "Quentin Becker"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    }
+   ]
+  },
+  "ring-goetterdaemmerung|2027-07-24": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Gunther",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Hagen",
+     "name": "Sam Carl"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Gutrune",
+     "name": "Magdalena Hinterdobler"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Sarah Brady"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Verity Wingate"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Yajie Zhang"
+    },
+    {
+     "rolle": "1. Norn",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "2. Norn",
+     "name": "Szilvia Vörös"
+    },
+    {
+     "rolle": "3. Norn",
+     "name": "Lauren Fagan"
+    }
+   ]
+  },
+  "rigoletto|2027-07-25": {
+   "zeit": "19:00",
+   "dirigent": "Daniele Rustioni",
+   "regie": "Barbara Wysocka",
+   "besetzung": [
+    {
+     "rolle": "Il Duca di Mantova",
+     "name": "Xabier Anduaga"
+    },
+    {
+     "rolle": "Rigoletto",
+     "name": "Ludovic Tézier"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Rosa Feola"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Alexander Köpeczi"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Rachael Wilson"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Freya Apffelstaedt"
+    },
+    {
+     "rolle": "Il Conte di Monterone",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Matteo Borsa",
+     "name": "Granit Musliu"
+    },
+    {
+     "rolle": "Il Conte di Ceprano",
+     "name": "Bálint Szabó"
+    },
+    {
+     "rolle": "La Contessa di Ceprano",
+     "name": "Nontobeko Bhengu"
+    },
+    {
+     "rolle": "Gerichtsdiener",
+     "name": "Armand Rabot"
+    },
+    {
+     "rolle": "Page der Herzogin",
+     "name": "Lucy Altus"
+    }
+   ]
+  },
+  "ring-rheingold|2027-07-26": {
+   "zeit": "19:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Donner",
+     "name": "Liam James Karai"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Christopher Sokolowski"
+    },
+    {
+     "rolle": "Loge",
+     "name": "Sean Panikkar"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Fasolt",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Freia",
+     "name": "Matilda Sterby"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Sarah Brady"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Verity Wingate"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Yajie Zhang"
+    }
+   ]
+  },
+  "ring-walkuere|2027-07-27": {
+   "zeit": "17:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegmund",
+     "name": "Joachim Bäckström"
+    },
+    {
+     "rolle": "Hunding",
+     "name": "Ain Anger"
+    },
+    {
+     "rolle": "Wotan",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Sieglinde",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Ekaterina Gubanova"
+    },
+    {
+     "rolle": "Helmwige",
+     "name": "Dorothea Herbert"
+    },
+    {
+     "rolle": "Gerhilde",
+     "name": "Julie Adams"
+    },
+    {
+     "rolle": "Ortlinde",
+     "name": "Elene Gvritishvili"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Siegrune",
+     "name": "Niina Keitel"
+    },
+    {
+     "rolle": "Rossweiße",
+     "name": "Christina Bock"
+    },
+    {
+     "rolle": "Grimgerde",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "Schwertleite",
+     "name": "Noa Beinart"
+    }
+   ]
+  },
+  "madama-butterfly|2027-07-28": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Battistoni",
+   "regie": "Wolf Busse",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Ermonela Jaho"
+    },
+    {
+     "rolle": "Suzuki",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Kate Pinkerton",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Sharpless",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Ya-Chung Huang"
+    },
+    {
+     "rolle": "Der Fürst Yamadori",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Onkel Bonzo",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Der Kaiserliche Kommissär",
+     "name": "Zhe Liu"
+    }
+   ]
+  },
+  "ring-siegfried|2027-07-29": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Siegfried (Kind)",
+     "name": "Quentin Becker"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Matthias Klink"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Nicholas Brownlee"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Timo Riihonen"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Wiebke Lehmkuhl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    }
+   ]
+  },
+  "madama-butterfly|2027-07-30": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Battistoni",
+   "regie": "Wolf Busse",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Ermonela Jaho"
+    },
+    {
+     "rolle": "Suzuki",
+     "name": "Natalie Lewis"
+    },
+    {
+     "rolle": "B. F. Pinkerton",
+     "name": "Charles Castronovo"
+    },
+    {
+     "rolle": "Kate Pinkerton",
+     "name": "Martina Myskohlid"
+    },
+    {
+     "rolle": "Sharpless",
+     "name": "Boris Pinkhasovich"
+    },
+    {
+     "rolle": "Goro Nakodo",
+     "name": "Ya-Chung Huang"
+    },
+    {
+     "rolle": "Der Fürst Yamadori",
+     "name": "Vitor Bispo"
+    },
+    {
+     "rolle": "Onkel Bonzo",
+     "name": "Roman Chabaranok"
+    },
+    {
+     "rolle": "Yakusidé",
+     "name": "Paweł Horodyski"
+    },
+    {
+     "rolle": "Der Kaiserliche Kommissär",
+     "name": "Zhe Liu"
+    }
+   ]
+  },
+  "ring-goetterdaemmerung|2027-07-31": {
+   "zeit": "16:00",
+   "dirigent": "Vladimir Jurowski",
+   "regie": "Tobias Kratzer",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Benjamin Bruns"
+    },
+    {
+     "rolle": "Gunther",
+     "name": "Alexander Grassauer"
+    },
+    {
+     "rolle": "Hagen",
+     "name": "Sam Carl"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Georg Nigl"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Miina-Liisa Värelä"
+    },
+    {
+     "rolle": "Gutrune",
+     "name": "Magdalena Hinterdobler"
+    },
+    {
+     "rolle": "Waltraute",
+     "name": "Claudia Mahnke"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Sarah Brady"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Verity Wingate"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Yajie Zhang"
+    },
+    {
+     "rolle": "1. Norn",
+     "name": "Noa Beinart"
+    },
+    {
+     "rolle": "2. Norn",
+     "name": "Szilvia Vörös"
+    },
+    {
+     "rolle": "3. Norn",
+     "name": "Lauren Fagan"
+    }
+   ]
+  }
+ }
+}
