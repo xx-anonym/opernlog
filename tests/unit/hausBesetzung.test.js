@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -674,4 +674,46 @@ test('Theater Bielefeld: Kacheln mit kleinen Rollen, "Heute als" je Termin, mehr
     assert.deepEqual(abende[2].abend.besetzung, [{ rolle: 'Königin der Nacht', name: 'Veronika Lee' }]);
     const zweiPulte = html.replace(kachel('Robin Davis', 'musikalische leitung'), kachel('Gregor Rot', 'dirigat') + kachel('Anne Hinrichsen', 'dirigat'));
     assert.equal(bielefeldAbende(zweiPulte, ['2026-12-12'])[0].abend.dirigent, undefined);
+});
+
+test('Bühnen Bern: Termine aus der Auswahl, Doppelabend je Werk, Matinee ist keine Vorstellung', () => {
+    assert.deepEqual(bernStuecke('<a href="/spielplan/programm/la-traviata/" class="link-box"></a><a href="/spielplan/programm/la-traviata/"></a><a href="/besuch/"></a>'),
+        ['/spielplan/programm/la-traviata/']);
+    const abschnitt = (id, titel, inhalt) => `<div id="${id}" class="cp-mob-only-acc-item ${id} arrow"><h2> ${titel} </h2>${inhalt}</div>`;
+    const teil = (titel, inhalt) => `<div class="cp-accordion-item-inner arrow" id="uid_"><h3>${titel}</h3>${inhalt}</div>`;
+    const person = (name, rolle) => `<div class="el-ensemble-item"><h3 class="name"> ${name} </h3> <p class="function"> ${rolle} </p></div>`;
+    const team = (funktion, name) => `<div class="el-prod-team-item"><h3 class="function"> ${funktion} </h3> <a href="/x/" class="h3 name"> ${name} </a></div>`;
+    const html = `<h1>Cavalleria rusticana | Pagliacci</h1>`
+        + abschnitt('ensemble', 'Ensemble', `<select name="cast-inner" id="id1"><option value="51234">Vorstellung, 03. Januar 2027</option><option value="51235">Vorstellung, 16. Januar 2027</option></select>`
+            + teil('CAVALLERIA RUSTICANA', person('Claude Eichenberger', 'Santuzza') + person('Chor und Extrachor der Bühnen Bern', '') + person('Mael Stähler (Kinderchor der Bühnen Bern)', 'Commissionario'))
+            + teil('PAGLIACCI', person('Ragaa Eldin', 'Canio') + person('Kinderchor der Bühnen Bern', 'Kinderchor')))
+        // Das Produktionsteam heißt hier ebenfalls id="ensemble".
+        + abschnitt('ensemble', 'Produktionsteam', teil('CAVALLERIA RUSTICANA', team('Musikalische Leitung', 'Alevtina Ioffe') + team('Regie', 'Anna Bergmann') + team('Bühne', 'Leonardo Devito'))
+            + teil('PAGLIACCI', team('Musikalische Leitung', 'Alevtina Ioffe') + team('Regie &amp; Bühne', 'Anna Bergmann')))
+        + abschnitt('calendar', 'Spieldaten', '<div>So</div><div>03.01.2027</div><div>11:00</div><div>Stadttheater</div><div>Matinee zu «Cavalleria Rusticana I Pagliacci»</div><div>Sa</div><div>16.01.2027</div><div>19:30</div><div>Cavalleria rusticana | Pagliacci</div>');
+    const seite = bernSeite(html);
+    assert.deepEqual(seite.termine, [{ id: '51235', datum: '2027-01-16' }]);
+    assert.deepEqual(seite.zeiten, { '2027-01-16': '19:30' });
+    assert.deepEqual(seite.teile.map(t => t.titel), ['CAVALLERIA RUSTICANA', 'PAGLIACCI']);
+    assert.deepEqual(bernAbend(seite.teile[0], '19:30'), { zeit: '19:30', dirigent: 'Alevtina Ioffe', regie: 'Anna Bergmann', besetzung: [{ name: 'Claude Eichenberger', rolle: 'Santuzza' }] });
+    assert.deepEqual(seite.teile[1].besetzung, [{ name: 'Ragaa Eldin', rolle: 'Canio' }]);
+    assert.equal(bernAbend({ titel: 'x', dirigent: null, regie: 'R', besetzung: [] }), null);
+});
+
+test('Theater Krefeld und Mönchengladbach: Werk aus der Adresse, Leitung von der Stückseite, Tagesbesetzung', () => {
+    assert.deepEqual(krefeldStuecke('<a href="https://theater-kr-mg.de/spielplan/la-boheme/">x</a><a href="https://theater-kr-mg.de/spielplan/">y</a>'), ['/spielplan/la-boheme/']);
+    const v = werkVerzeichnis();
+    const kandidaten = new Map([['pagliacci', 1], ['turn-of-screw', 1], ['la-boheme', 1]]);
+    assert.equal(krefeldWerk('/spielplan/der-bajazzo/', kandidaten, v), 'pagliacci');
+    assert.equal(krefeldWerk('/spielplan/das-geheimnis-von-bly-the-turn-of-the-screw/', kandidaten, v), 'turn-of-screw');
+    assert.equal(krefeldWerk('/spielplan/la-traviata/', kandidaten, v), null);
+    const leitung = (name, funktion) => `<article class="member-teaser member-teaser--simple"><h3 class="member-teaser__title t-text t-strong"><a href="x"> ${name} <svg></svg></a></h3><p class="member-teaser__subtitle t-text"> ${funktion} </p></article>`;
+    const html = `<section class="members__division"><header><h2 class="members__division-title t-label-s">Leitung</h2></header>${leitung('Mihkel Kütson', 'Musikalische Leitung')}${leitung('Dennis Krauß', 'Inszenierung und Bühne')}${leitung('Raphaela Rose', 'Kostüme')}</section>
+<button class="performance__cast-button" data-modal-action="get_performance_cast" data-modal-args='{"id":40513}'><time class="date" datetime="2026-12-13 16:00"></time></button>`;
+    assert.deepEqual(krefeldSeite(html), { dirigent: 'Mihkel Kütson', regie: 'Dennis Krauß', termine: [{ id: '40513', datum: '2026-12-13', zeit: '16:00' }] });
+    const tag = (name, rolle) => `<a href="x"><strong class="t-strong">${name}</strong> <span class="member-teaser__subtitle t-dimmed"> ${rolle} </span></a>`;
+    assert.deepEqual(krefeldTagesbesetzung(tag('Woongyi Lee', 'Rodolfo') + tag('Der Opernchor', 'Chor')), [{ name: 'Woongyi Lee', rolle: 'Rodolfo' }]);
+    // Noch nicht festgelegt: alle Zweitbesetzungen; strittige Rollen fallen weg.
+    assert.deepEqual(krefeldTagesbesetzung(tag('Jeconiah Retulla', 'Schaunard') + tag('Johannes Eder', 'Schaunard') + tag('Hayk Deinyan', 'Benoit / Alcindor') + tag('Thomas Peter', 'Alcindor') + tag('Sofia Poulopoulou', 'Mimi')),
+        [{ name: 'Sofia Poulopoulou', rolle: 'Mimi' }]);
 });

@@ -269,6 +269,22 @@
         "2026-12-04"
       ],
       "grund": "„Schönheit vergeht nicht“ in der TheaterFABRIK – Begleitveranstaltung auf der Traviata-Seite, keine Vorstellung"
+    },
+    {
+      "haus": "buehnen-bern",
+      "werk": "cavalleria-rusticana",
+      "termine": [
+        "2027-01-03"
+      ],
+      "grund": "Matinee zu Cavalleria/Pagliacci, keine Vorstellung (Jonas, 2.12.2026)"
+    },
+    {
+      "haus": "buehnen-bern",
+      "werk": "pagliacci",
+      "termine": [
+        "2027-01-03"
+      ],
+      "grund": "Matinee zu Cavalleria/Pagliacci, keine Vorstellung (Jonas, 2.12.2026)"
     }
   ],
   "adressen": [

@@ -2122,6 +2122,210 @@ async function bielefeldLesen() {
     return { abende, seiten: seiten.length };
 }
 
+// ── Bühnen Bern ─────────────────────────────────────────────────────────
+
+const BERN = 'https://www.buehnenbern.ch';
+const BERN_DIRIGAT = /^(musikalische leitung|dirigat|dirigent)/i;
+
+/** Die Stückseiten aus der Übersicht der Sparte Oper (/buhnen-bern/oper/). */
+export function bernStuecke(html) {
+    return [...new Set([...String(html ?? '').matchAll(/href="(\/spielplan\/programm\/[a-z0-9-]+\/)"/g)].map(m => m[1]))];
+}
+
+/**
+ * Ein Abschnitt der Stückseite nach seiner Überschrift ("Ensemble",
+ * "Produktionsteam", "Spieldaten"). Nicht nach der id: bei Cavalleria/Pagliacci
+ * heißt auch das Produktionsteam id="ensemble".
+ */
+function bernAbschnitt(seite, ueberschrift) {
+    return seite.split(/<div id="[a-z]+" class="cp-mob-only-acc-item/).slice(1)
+        .find(teil => reinerText(teil.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1]) === ueberschrift) || '';
+}
+
+/** Bei Doppelabenden (Cavalleria/Pagliacci) je Werk ein Teil mit Überschrift, sonst einer ohne. */
+function bernTeile(abschnitt) {
+    const teile = abschnitt.split(/<div class="cp-accordion-item-inner[^"]*"[^>]*>/).slice(1);
+    if (!teile.length) return [{ titel: null, html: abschnitt }];
+    return teile.map(t => ({ titel: reinerText(t.match(/<h3>([\s\S]*?)<\/h3>/)?.[1]), html: t }));
+}
+
+/**
+ * Eine Stückseite der Bühnen Bern: Ensemble (Name, darunter die Rolle) und
+ * Produktionsteam, bei Doppelabenden je Werk. Die Auswahl "Vorstellung,
+ * 10. Dezember 2026" trägt je Termin eine Nummer; mit ?activityId=<Nummer>
+ * liefert das Haus die Seite mit der Besetzung dieses Abends.
+ */
+export function bernSeite(html) {
+    const seite = String(html ?? '');
+    const titel = reinerText(seite.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]);
+    const termine = [];
+    for (const [, id, text] of seite.matchAll(/<option value="(\d+)"[^>]*>\s*Vorstellung,\s*([^<]+?)\s*<\/option>/g)) {
+        const m = text.match(/^(\d{1,2})\.\s*(\p{L}+)\s+(\d{4})$/u);
+        const monat = m && MONATE_LANG[m[2].toLowerCase()];
+        if (monat && !termine.some(t => t.id === id)) termine.push({ id, datum: `${m[3]}-${monat}-${m[1].padStart(2, '0')}` });
+    }
+    // Spieldaten: "So 03.01.2027 11:00 Stadttheater Oper Matinee zu …". Eine
+    // Matinee steht auch in der Auswahl als "Vorstellung" – sie ist keine.
+    const zeiten = {};
+    const matinee = new Set();
+    const kalender = reinerText(bernAbschnitt(seite, 'Spieldaten'));
+    const daten = [...kalender.matchAll(/(\d{2})\.(\d{2})\.(\d{4}) (\d{1,2}:\d{2})/g)];
+    daten.forEach((m, k) => {
+        const [, t, mo, j, zeit] = m;
+        const datum = `${j}-${mo}-${t}`;
+        const eintrag = kalender.slice(m.index + m[0].length, daten[k + 1]?.index);
+        if (/\b(Matinee|Einführungsmatinee|Werkstatt)\b/i.test(eintrag)) { matinee.add(datum); return; }
+        zeiten[datum] ??= zeit.padStart(5, '0');
+    });
+    for (const datum of Object.keys(zeiten)) matinee.delete(datum);
+    const team = bernTeile(bernAbschnitt(seite, 'Produktionsteam'));
+    const teile = bernTeile(bernAbschnitt(seite, 'Ensemble')).map((teil, i) => {
+        const besetzung = [...teil.html.matchAll(/<h3 class="name">([\s\S]*?)<\/h3>\s*<p class="function">([\s\S]*?)<\/p>/g)]
+            .map(([, name, rolle]) => ({ name: reinerText(name), rolle: reinerText(rolle) }))
+            // Kinder aus dem Kinderchor in kleinen Rollen ("Mael S. (Kinderchor der
+            // Bühnen Bern)") bekommen keine Personenseite.
+            .filter(b => b.name && b.rolle && !GRUPPE.test(b.rolle) && !/\([^)]*kinder/i.test(b.name));
+        const leute = [...((team.find(t => t.titel && t.titel === teil.titel) || team[i] || team[0])?.html || '')
+            .matchAll(/<h3 class="function">([\s\S]*?)<\/h3>\s*<a [^>]*class="h3 name"[^>]*>([\s\S]*?)<\/a>/g)]
+            .map(([, funktion, name]) => ({ funktion: reinerText(funktion), name: reinerText(name) }));
+        const pult = [...new Set(leute.filter(l => BERN_DIRIGAT.test(l.funktion)).map(l => l.name))];
+        const regie = [...new Set(leute.filter(l => REGIE.test(l.funktion)).map(l => l.name))];
+        return { titel: teil.titel || titel, dirigent: pult.length === 1 ? pult[0] : null, regie: regie.join(', ') || null, besetzung };
+    });
+    return { titel, termine: termine.filter(t => !matinee.has(t.datum)), zeiten, teile };
+}
+
+/** Ein Teil der Seite als Abend der App. */
+export function bernAbend(teil, zeit) {
+    const abend = {};
+    if (zeit) abend.zeit = zeit;
+    if (teil.dirigent) abend.dirigent = teil.dirigent;
+    if (teil.regie) abend.regie = teil.regie;
+    if (teil.besetzung.length) abend.besetzung = teil.besetzung;
+    return abend.dirigent || abend.besetzung ? abend : null;
+}
+
+async function bernLesen() {
+    const verzeichnis = werkVerzeichnis();
+    const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(new Date());
+    const holen = async (pfad) => {
+        const r = await fetch(BERN + pfad, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        await pause(1500);
+        if (!r.ok) throw new Error(`${pfad}: HTTP ${r.status}`);
+        return r.text();
+    };
+    const imSpielplan = new Map(spielplan.filter(e => e.haus === 'buehnen-bern').map(e => [e.werk, new Set(e.termine)]));
+    const stuecke = bernStuecke(await holen('/buhnen-bern/oper/'));
+    const abende = {};
+    for (const pfad of stuecke) {
+        const seite = bernSeite(await holen(pfad));
+        // Welche Teile sind Werke, die die App in Bern führt?
+        const werke = seite.teile.map(t => verzeichnis.get(titelSchluessel(t.titel))?.id);
+        if (!werke.some(w => imSpielplan.has(w))) continue;
+        for (const { id, datum } of seite.termine) {
+            if (datum < heute || !werke.some(w => imSpielplan.get(w)?.has(datum))) continue;
+            const tag = bernSeite(await holen(`${pfad}?activityId=${id}`));
+            tag.teile.forEach((teil, i) => {
+                const werk = werke[i];
+                const abend = imSpielplan.get(werk)?.has(datum) && bernAbend(teil, seite.zeiten[datum]);
+                if (abend) abende[`${werk}|${datum}`] = abend;
+            });
+        }
+    }
+    return { abende, seiten: stuecke.length };
+}
+
+// ── Theater Krefeld und Mönchengladbach ─────────────────────────────────
+
+const KREFELD = 'https://theater-kr-mg.de';
+const KREFELD_DIRIGAT = /^(musikalische leitung|dirigat|dirigent)/i;
+
+/** Die Stückseiten aus dem Spielplan: /spielplan/<stück>/. */
+export function krefeldStuecke(html) {
+    return [...new Set([...String(html ?? '').matchAll(/href="https?:\/\/(?:www\.)?theater-kr-mg\.de(\/spielplan\/[a-z0-9-]+\/)"/g)].map(m => m[1]))];
+}
+
+/** Welches Werk eine Stückseite ist, aus der Adresse: der längste bekannte Titel darin. */
+export function krefeldWerk(pfad, kandidaten, verzeichnis) {
+    const s = ` ${titelSchluessel(pfad.split('/').filter(Boolean).pop().replace(/-/g, ' '))} `;
+    let treffer = null;
+    for (const [schluessel, werk] of verzeichnis) {
+        if (kandidaten.has(werk.id) && s.includes(` ${schluessel} `) && (!treffer || schluessel.length > treffer.schluessel.length)) treffer = { schluessel, werk };
+    }
+    return treffer?.werk.id || null;
+}
+
+/**
+ * Eine Stückseite in Krefeld/Mönchengladbach: "Leitung" (Name, darunter die
+ * Aufgabe) und je Termin ein Knopf "Tagesbesetzung anzeigen" mit einer
+ * Nummer; die Tagesbesetzung selbst kommt von admin-ajax.php.
+ */
+export function krefeldSeite(html) {
+    const seite = String(html ?? '');
+    const leitung = [];
+    const i = seite.search(/members__division-title[^>]*>\s*Leitung\s*</);
+    if (i >= 0) {
+        const abschnitt = seite.slice(i).split('</section>')[0];
+        for (const [, art] of abschnitt.matchAll(/<article class="member-teaser[\s\S]*?>([\s\S]*?)<\/article>/g)) {
+            const name = reinerText(art.match(/member-teaser__title[^>]*>([\s\S]*?)<\/h3>/)?.[1]);
+            const funktion = reinerText(art.match(/member-teaser__subtitle[^>]*>([\s\S]*?)<\/p>/)?.[1]);
+            if (name && funktion) leitung.push({ name, funktion });
+        }
+    }
+    const pult = [...new Set(leitung.filter(l => KREFELD_DIRIGAT.test(l.funktion)).map(l => l.name))];
+    const regie = [...new Set(leitung.filter(l => REGIE.test(l.funktion)).map(l => l.name))];
+    const termine = [...seite.matchAll(/data-modal-action="get_performance_cast" data-modal-args='\{"id":(\d+)\}'[\s\S]*?<time[^>]*datetime="(\d{4}-\d{2}-\d{2}) (\d{1,2}:\d{2})"/g)]
+        .map(([, id, datum, zeit]) => ({ id, datum, zeit: zeit.padStart(5, '0') }));
+    return { dirigent: pult.length === 1 ? pult[0] : null, regie: regie.join(', ') || null, termine };
+}
+
+/**
+ * Die Tagesbesetzung (Antwort von get_performance_cast): Name und Rolle. Steht
+ * der Abend noch nicht fest, kommt die ganze Besetzung mit allen Zweitbesetzungen
+ * ("Schaunard" zweimal) – solche Rollen bleiben weg, bis das Haus entscheidet.
+ */
+export function krefeldTagesbesetzung(html) {
+    const alle = [...String(html ?? '').matchAll(/<strong class="t-strong">([\s\S]*?)<\/strong>\s*<span class="member-teaser__subtitle[^"]*">([\s\S]*?)<\/span>/g)]
+        .map(([, name, rolle]) => ({ name: reinerText(name), rolle: reinerText(rolle) }))
+        .filter(b => b.name && b.rolle && !GRUPPE.test(b.rolle));
+    // "Benoit / Alcindor" und "Alcindor" mit zwei Namen widersprechen sich ebenso.
+    const teile = (rolle) => rolle.toLowerCase().split(/\s*\/\s*/);
+    const strittig = (b) => alle.some(x => x.name !== b.name && teile(x.rolle).some(t => teile(b.rolle).includes(t)));
+    return alle.filter((b, i) => !strittig(b) && alle.findIndex(x => x.rolle === b.rolle) === i);
+}
+
+async function krefeldLesen() {
+    const verzeichnis = werkVerzeichnis();
+    const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+    const holen = async (adresse) => {
+        const r = await fetch(adresse, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        await pause(1500);
+        if (!r.ok) throw new Error(`${adresse}: HTTP ${r.status}`);
+        return r.text();
+    };
+    const imSpielplan = new Map(spielplan.filter(e => e.haus === 'theater-krefeld-mg').map(e => [e.werk, new Set(e.termine)]));
+    const stuecke = krefeldStuecke(await holen(`${KREFELD}/spielplan/`));
+    const abende = {};
+    let seiten = 0;
+    for (const pfad of stuecke) {
+        const werk = krefeldWerk(pfad, imSpielplan, verzeichnis);
+        if (!werk) continue;
+        seiten++;
+        const seite = krefeldSeite(await holen(KREFELD + pfad));
+        for (const { id, datum, zeit } of seite.termine) {
+            if (datum < heute || !imSpielplan.get(werk).has(datum)) continue;
+            const frage = new URLSearchParams({ action: 'get_performance_cast', args: JSON.stringify({ id: Number(id) }) });
+            const besetzung = krefeldTagesbesetzung(await holen(`${KREFELD}/wp-admin/admin-ajax.php?${frage}`));
+            const abend = { zeit };
+            if (seite.dirigent) abend.dirigent = seite.dirigent;
+            if (seite.regie) abend.regie = seite.regie;
+            if (besetzung.length) abend.besetzung = besetzung;
+            if (abend.dirigent || abend.besetzung) abende[`${werk}|${datum}`] = abend;
+        }
+    }
+    return { abende, seiten };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -2149,6 +2353,8 @@ export const LESER = {
     'grand-theatre-geneve': { lesen: genfLesen, quelle: 'https://www.gtg.ch/saison-26-27/' },
     'theater-essen': { lesen: essenLesen, quelle: 'https://www.theater-essen.de/spielplan/' },
     'staatstheater-braunschweig': { lesen: braunschweigLesen, quelle: 'https://staatstheater-braunschweig.de/programm/spielplan' },
+    'buehnen-bern': { lesen: bernLesen, quelle: 'https://www.buehnenbern.ch/buhnen-bern/oper/' },
+    'theater-krefeld-mg': { lesen: krefeldLesen, quelle: 'https://theater-kr-mg.de/spielplan/' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

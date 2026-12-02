@@ -1,0 +1,333 @@
+{
+ "haus": "theater-krefeld-mg",
+ "stand": "2026-12-02",
+ "quelle": "https://theater-kr-mg.de/spielplan/",
+ "abende": {
+  "la-boheme|2026-12-13": {
+   "zeit": "16:00",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Johannes Eder",
+     "rolle": "Schaunard"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Hayk Deinyan",
+     "rolle": "Benoit / Alcindor"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Sophie Witte",
+     "rolle": "Musetta"
+    },
+    {
+     "name": "Markus Heinrich",
+     "rolle": "Parpignol"
+    },
+    {
+     "name": "Yasuyuki Toki",
+     "rolle": "Sergeant"
+    }
+   ]
+  },
+  "otello|2026-12-20": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Roman Hovenbitzer",
+   "besetzung": [
+    {
+     "name": "Mickael Spadaccini",
+     "rolle": "Otello"
+    },
+    {
+     "name": "Luka Brajnik",
+     "rolle": "Jago"
+    },
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Cassio"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Desdemona"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Rodrigo"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Lodovico"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Montàno"
+    },
+    {
+     "name": "Alina Berit Göke",
+     "rolle": "Emilia"
+    }
+   ]
+  },
+  "la-boheme|2026-12-27": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Johannes Eder",
+     "rolle": "Schaunard"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Hayk Deinyan",
+     "rolle": "Benoit"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Jeanne Océane Jansen",
+     "rolle": "Musetta"
+    },
+    {
+     "name": "Markus Heinrich",
+     "rolle": "Parpignol"
+    },
+    {
+     "name": "Thomas Peter",
+     "rolle": "Alcindor"
+    },
+    {
+     "name": "Bondo Gogia",
+     "rolle": "Sergeant"
+    }
+   ]
+  },
+  "otello|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Roman Hovenbitzer",
+   "besetzung": [
+    {
+     "name": "Mickael Spadaccini",
+     "rolle": "Otello"
+    },
+    {
+     "name": "Luka Brajnik",
+     "rolle": "Jago"
+    },
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Cassio"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Desdemona"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Rodrigo"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Lodovico"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Montàno"
+    }
+   ]
+  },
+  "la-boheme|2027-01-10": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Yasuyuki Toki",
+     "rolle": "Sergeant"
+    }
+   ]
+  },
+  "la-boheme|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Yasuyuki Toki",
+     "rolle": "Sergeant"
+    }
+   ]
+  },
+  "la-boheme|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Yasuyuki Toki",
+     "rolle": "Sergeant"
+    }
+   ]
+  },
+  "la-boheme|2027-02-25": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Yasuyuki Toki",
+     "rolle": "Sergeant"
+    }
+   ]
+  },
+  "la-boheme|2027-05-05": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Yasuyuki Toki",
+     "rolle": "Sergeant"
+    }
+   ]
+  },
+  "la-boheme|2027-05-16": {
+   "zeit": "18:00",
+   "dirigent": "Mihkel Kütson",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "name": "Woongyi Lee",
+     "rolle": "Rodolfo"
+    },
+    {
+     "name": "Rafael Bruck",
+     "rolle": "Marcello"
+    },
+    {
+     "name": "Matthias Wippich",
+     "rolle": "Colline"
+    },
+    {
+     "name": "Sofia Poulopoulou",
+     "rolle": "Mimi"
+    },
+    {
+     "name": "Yasuyuki Toki",
+     "rolle": "Sergeant"
+    }
+   ]
+  }
+ }
+}

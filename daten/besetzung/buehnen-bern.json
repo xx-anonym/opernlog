@@ -1,0 +1,1046 @@
+{
+ "haus": "buehnen-bern",
+ "stand": "2026-12-02",
+ "quelle": "https://www.buehnenbern.ch/buhnen-bern/oper/",
+ "abende": {
+  "la-traviata|2026-12-10": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Raimund Orfeo Voigt",
+   "besetzung": [
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Violetta Valery"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Flora Bervoix"
+    },
+    {
+     "name": "Barbara Martig-Tüller",
+     "rolle": "Annina"
+    },
+    {
+     "name": "Davide Tuscano",
+     "rolle": "Alfredo Germont"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Giorgio Germont"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Gastone"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Barone Douphol"
+    },
+    {
+     "name": "Dario Lupi",
+     "rolle": "Marchese d’Obigny"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Dottor Grenvil"
+    },
+    {
+     "name": "Roberto Santos Luy",
+     "rolle": "Giuseppe"
+    }
+   ]
+  },
+  "la-traviata|2026-12-13": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Raimund Orfeo Voigt",
+   "besetzung": [
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Violetta Valery"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Flora Bervoix"
+    },
+    {
+     "name": "Barbara Martig-Tüller",
+     "rolle": "Annina"
+    },
+    {
+     "name": "Davide Tuscano",
+     "rolle": "Alfredo Germont"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Giorgio Germont"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Gastone"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Barone Douphol"
+    },
+    {
+     "name": "Dario Lupi",
+     "rolle": "Marchese d’Obigny"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Dottor Grenvil"
+    },
+    {
+     "name": "Roberto Santos Luy",
+     "rolle": "Giuseppe"
+    }
+   ]
+  },
+  "la-traviata|2026-12-16": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Raimund Orfeo Voigt",
+   "besetzung": [
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Violetta Valery"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Flora Bervoix"
+    },
+    {
+     "name": "Barbara Martig-Tüller",
+     "rolle": "Annina"
+    },
+    {
+     "name": "Davide Tuscano",
+     "rolle": "Alfredo Germont"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Giorgio Germont"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Gastone"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Barone Douphol"
+    },
+    {
+     "name": "Dario Lupi",
+     "rolle": "Marchese d’Obigny"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Dottor Grenvil"
+    },
+    {
+     "name": "Roberto Santos Luy",
+     "rolle": "Giuseppe"
+    }
+   ]
+  },
+  "la-traviata|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Clément Lonca",
+   "regie": "Raimund Orfeo Voigt",
+   "besetzung": [
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Violetta Valery"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Flora Bervoix"
+    },
+    {
+     "name": "Barbara Martig-Tüller",
+     "rolle": "Annina"
+    },
+    {
+     "name": "Davide Tuscano",
+     "rolle": "Alfredo Germont"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Giorgio Germont"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Gastone"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Barone Douphol"
+    },
+    {
+     "name": "Dario Lupi",
+     "rolle": "Marchese d’Obigny"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Dottor Grenvil"
+    },
+    {
+     "name": "Roberto Santos Luy",
+     "rolle": "Giuseppe"
+    }
+   ]
+  },
+  "don-giovanni|2026-12-20": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Árpád Schilling",
+   "besetzung": [
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Don Giovanni"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Donna Anna"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Don Ottavio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Donna Elvira"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Leporello"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Komtur / Masetto"
+    },
+    {
+     "name": "Patricia Westley",
+     "rolle": "Zerlina"
+    }
+   ]
+  },
+  "la-traviata|2026-12-27": {
+   "zeit": "16:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Raimund Orfeo Voigt",
+   "besetzung": [
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Violetta Valery"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Flora Bervoix"
+    },
+    {
+     "name": "Barbara Martig-Tüller",
+     "rolle": "Annina"
+    },
+    {
+     "name": "Davide Tuscano",
+     "rolle": "Alfredo Germont"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Giorgio Germont"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Gastone"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Barone Douphol"
+    },
+    {
+     "name": "Dario Lupi",
+     "rolle": "Marchese d’Obigny"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Dottor Grenvil"
+    },
+    {
+     "name": "Roberto Santos Luy",
+     "rolle": "Giuseppe"
+    }
+   ]
+  },
+  "la-traviata|2026-12-31": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Raimund Orfeo Voigt",
+   "besetzung": [
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Violetta Valery"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Flora Bervoix"
+    },
+    {
+     "name": "Barbara Martig-Tüller",
+     "rolle": "Annina"
+    },
+    {
+     "name": "Davide Tuscano",
+     "rolle": "Alfredo Germont"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Giorgio Germont"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Gastone"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Barone Douphol"
+    },
+    {
+     "name": "Dario Lupi",
+     "rolle": "Marchese d’Obigny"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Dottor Grenvil"
+    },
+    {
+     "name": "Roberto Santos Luy",
+     "rolle": "Giuseppe"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-16": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-01-16": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "la-traviata|2027-01-19": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Raimund Orfeo Voigt",
+   "besetzung": [
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Violetta Valery"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Flora Bervoix"
+    },
+    {
+     "name": "Barbara Martig-Tüller",
+     "rolle": "Annina"
+    },
+    {
+     "name": "Davide Tuscano",
+     "rolle": "Alfredo Germont"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Giorgio Germont"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Gastone"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Barone Douphol"
+    },
+    {
+     "name": "Dario Lupi",
+     "rolle": "Marchese d’Obigny"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Dottor Grenvil"
+    },
+    {
+     "name": "Roberto Santos Luy",
+     "rolle": "Giuseppe"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-24": {
+   "zeit": "16:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-01-24": {
+   "zeit": "16:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-27": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Árpád Schilling",
+   "besetzung": [
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Don Giovanni"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Donna Anna"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Don Ottavio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Donna Elvira"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Leporello"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Komtur / Masetto"
+    },
+    {
+     "name": "Patricia Westley",
+     "rolle": "Zerlina"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-02-16": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-02-16": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-02-21": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-02-21": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "don-giovanni|2027-02-28": {
+   "zeit": "16:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Árpád Schilling",
+   "besetzung": [
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Don Giovanni"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Donna Anna"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Don Ottavio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Donna Elvira"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Leporello"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Komtur / Masetto"
+    },
+    {
+     "name": "Patricia Westley",
+     "rolle": "Zerlina"
+    }
+   ]
+  },
+  "don-giovanni|2027-03-10": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Árpád Schilling",
+   "besetzung": [
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Don Giovanni"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Donna Anna"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Don Ottavio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Donna Elvira"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Leporello"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Komtur / Masetto"
+    },
+    {
+     "name": "Patricia Westley",
+     "rolle": "Zerlina"
+    }
+   ]
+  },
+  "don-giovanni|2027-03-12": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Árpád Schilling",
+   "besetzung": [
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Don Giovanni"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Donna Anna"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Don Ottavio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Donna Elvira"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Leporello"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Komtur / Masetto"
+    },
+    {
+     "name": "Patricia Westley",
+     "rolle": "Zerlina"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-03-14": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-03-14": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-13": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Árpád Schilling",
+   "besetzung": [
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Don Giovanni"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Donna Anna"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Don Ottavio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Donna Elvira"
+    },
+    {
+     "name": "Christian Valle",
+     "rolle": "Leporello"
+    },
+    {
+     "name": "William Meinert",
+     "rolle": "Komtur / Masetto"
+    },
+    {
+     "name": "Patricia Westley",
+     "rolle": "Zerlina"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-04-29": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-04-29": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-05-05": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-05-05": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-05-14": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-05-14": {
+   "zeit": "19:30",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-05-23": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Claude Eichenberger",
+     "rolle": "Santuzza"
+    },
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Turiddu"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Alfio"
+    },
+    {
+     "name": "Sophie Kidwell",
+     "rolle": "Lola"
+    }
+   ]
+  },
+  "pagliacci|2027-05-23": {
+   "zeit": "18:00",
+   "dirigent": "Alevtina Ioffe",
+   "regie": "Anna Bergmann",
+   "besetzung": [
+    {
+     "name": "Ragaa Eldin",
+     "rolle": "Canio"
+    },
+    {
+     "name": "Lina Tsiklauri",
+     "rolle": "Nedda"
+    },
+    {
+     "name": "Gustavo Castillo",
+     "rolle": "Tonio"
+    },
+    {
+     "name": "Fabio Dorizzi",
+     "rolle": "Beppo"
+    },
+    {
+     "name": "Jonathan McGovern",
+     "rolle": "Silvio"
+    }
+   ]
+  }
+ }
+}
