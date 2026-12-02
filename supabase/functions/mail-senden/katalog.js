@@ -136,6 +136,7 @@ export const KATALOG = {
   "deutsche-oper-berlin": "Deutsche Oper Berlin",
   "dnt-weimar": "Deutsches Nationaltheater Weimar",
   "felsenreitschule": "Felsenreitschule",
+  "festspielhaus-baden-baden": "Festspielhaus Baden-Baden",
   "festspielhaus-bayreuth": "Bayreuther Festspielhaus",
   "festspielhaus-bregenz": "Festspielhaus Bregenz",
   "festspielhaus-erl": "Festspielhaus Erl",

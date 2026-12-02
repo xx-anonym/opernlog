@@ -449,5 +449,10 @@
       "https://www.luzernertheater.ch/spielplan/kalender"
     ]
   },
+  "festspielhaus-baden-baden": {
+    "start": [
+      "https://www.festspielhaus.de/de/programm?genre=2"
+    ]
+  },
   "_gesperrt": "theater-basel antwortet Programmen mit 403 – das wird respektiert; die Termine kommen aus dem Spielzeitheft (ergaenzen in spielplan-korrekturen.json). Karlsruhe sperrt nur die alte Adresse staatstheater.karlsruhe.de, nicht staatstheater-karlsruhe.de. salzburger-landestheater antwortet dem Browser des Werkzeugs nicht (curl geht); Termine ebenfalls über ergaenzen."
 }

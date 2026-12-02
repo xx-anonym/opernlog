@@ -519,6 +519,18 @@
         "2027-06-25": "19:30"
       },
       "quelle": "Premiere (Opernschule der Hochschule für Musik Detmold im Landestheater) – steht auf der Seite nur im Kopf, nicht in der Terminliste; geprüft 04.11.2026"
+    },
+    {
+      "haus": "festspielhaus-baden-baden",
+      "werk": "fidelio",
+      "url": "https://www.festspielhaus.de/de/programm/beethoven-fidelio/91",
+      "termine": [
+        "2027-03-28"
+      ],
+      "quelle": "Festspielhaus Baden-Baden, Opernübersicht (programm?genre=2) und Seite des Abends; der Lauf fand nur die ersten beiden Fidelio-Seiten (2.12.2026)",
+      "zeiten": {
+        "2027-03-28": "18:00"
+      }
     }
   ]
 }
