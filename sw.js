@@ -46,6 +46,7 @@ const IMAGE_CACHE_LIMIT = 320;
 const APP_SHELL = [
     './',
     './index.html',
+    './analytik.js',
     './style.css',
     './fonts/schriften.css',
     // Die Schriften gehören in den Cache, sonst bleibt die App offline bei der
@@ -307,6 +308,9 @@ self.addEventListener('fetch', (event) => {
     }
 
     if (url.hostname !== self.location.hostname) return;
+
+    // Die Besucherzählung von Vercel (analytik.js) läuft am Worker vorbei.
+    if (url.pathname.startsWith('/_vercel/')) return;
 
     event.respondWith(
         fetch(event.request)

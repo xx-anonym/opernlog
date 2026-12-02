@@ -185,6 +185,7 @@ ${inhalt}
       document.querySelectorAll('[data-termine]').forEach(function (el) { if (!el.querySelector('[data-datum]')) el.remove(); });
     })();
   </script>
+  <script defer src="/analytik.js"></script>
 </body>
 </html>
 `;

@@ -156,6 +156,7 @@ ${liste.map(x => `        <li><time>${wochentag(x.datum)}, ${kurz(x.datum)}${x.z
       <p class="klein">"Neu" heißt: die erste Vorstellung dieser Produktion in der Spielzeit, die OpernLog kennt. Maßgeblich sind die Seiten der Häuser.</p>
     </article>
   </main>
+  <script defer src="/analytik.js"></script>
 </body>
 </html>
 `;

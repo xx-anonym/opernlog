@@ -17,7 +17,7 @@ import { SUPPORT_ADRESSE } from '../config.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 
 export const KONTAKT = SUPPORT_ADRESSE;
-export const STAND = '25. November 2026';
+export const STAND = '2. Dezember 2026';
 
 export function DatenschutzPage() {
     const page = document.createElement('div');
@@ -62,7 +62,7 @@ export function DatenschutzPage() {
       du es nicht abschaltest, eine Mail, wenn dir jemand eine Freundschaftsanfrage schickt. Ist dein Konto
       eine Woche nach der Registrierung noch leer, kommt einmal eine Erinnerung, danach nie wieder. Und am
       31. Juli, wenn dein Saisonrückblick fertig ist, eine Mail mit den Zahlen deiner Spielzeit.
-      Abschalten kannst du das jederzeit unter „Profil bearbeiten“ → <em>E-Mails</em>. Werbung oder
+      Abschalten kannst du das jederzeit unter <em>Einstellungen</em> → <em>E-Mails</em>. Werbung oder
       Newsletter verschickt OpernLog nicht.</p>
 
       <h2>Wer was sehen kann</h2>
@@ -85,7 +85,11 @@ export function DatenschutzPage() {
       <h2>Dienste, die dabei mitarbeiten</h2>
       <ul>
         <li><strong>Vercel</strong> (Vercel Inc., USA) liefert die App aus. Dabei fallen technisch notwendige
-          Daten wie deine IP-Adresse an, die nur kurz in Protokollen stehen.</li>
+          Daten wie deine IP-Adresse an, die nur kurz in Protokollen stehen. Außerdem zählt Vercel Web
+          Analytics die Besuche, ohne Cookies und ohne dich über Tage hinweg wiederzuerkennen: welche Seite,
+          von welcher Seite du kamst, Land, Gerätetyp und Browser. Von der Adresse geht nur der Pfad mit,
+          nichts hinter „#“ – also weder Profile noch Abende noch Einladungscodes (Art. 6 Abs. 1 lit. f
+          DSGVO: wissen, wie OpernLog gefunden wird).</li>
         <li><strong>Supabase</strong> (Supabase Inc., USA; Server in Irland) speichert Konto und Inhalte,
           übernimmt die Anmeldung und verschickt Mitteilungen.</li>
         <li><strong>GitHub</strong> (GitHub Inc., USA) verwahrt eine wöchentliche Sicherung der Datenbank,
@@ -122,7 +126,7 @@ export function DatenschutzPage() {
       <h2>Deine Rechte</h2>
       <p>Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen und der
       Verarbeitung widersprechen (Art. 15–21 DSGVO). Vieles geht direkt in der App: Einträge bearbeiten und
-      löschen, unter „Profil bearbeiten“ <em>Meine Daten herunterladen</em> und <em>Konto löschen</em>.
+      löschen, unter <em>Einstellungen</em> <em>Meine Daten herunterladen</em> und <em>Konto löschen</em>.
       Für alles andere genügt eine E-Mail. Außerdem kannst du dich bei einer
       Datenschutz-Aufsichtsbehörde beschweren.</p>
     `;
