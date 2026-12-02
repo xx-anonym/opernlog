@@ -1882,7 +1882,7 @@
   "cosi-fan-tutte|2027-02-28": {
    "zeit": "17:00",
    "dirigent": "Riccardo Minasi",
-   "regie": "FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)",
+   "regie": "FC Bergman",
    "besetzung": [
     {
      "rolle": "Fiordiligi",
@@ -1913,7 +1913,7 @@
   "cosi-fan-tutte|2027-03-03": {
    "zeit": "19:00",
    "dirigent": "Riccardo Minasi",
-   "regie": "FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)",
+   "regie": "FC Bergman",
    "besetzung": [
     {
      "rolle": "Fiordiligi",
@@ -1991,7 +1991,7 @@
   "cosi-fan-tutte|2027-03-05": {
    "zeit": "19:00",
    "dirigent": "Riccardo Minasi",
-   "regie": "FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)",
+   "regie": "FC Bergman",
    "besetzung": [
     {
      "rolle": "Fiordiligi",
@@ -2116,7 +2116,7 @@
   "cosi-fan-tutte|2027-03-08": {
    "zeit": "16:00",
    "dirigent": "Riccardo Minasi",
-   "regie": "FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)",
+   "regie": "FC Bergman",
    "besetzung": [
     {
      "rolle": "Fiordiligi",
@@ -2194,7 +2194,7 @@
   "cosi-fan-tutte|2027-03-13": {
    "zeit": "19:00",
    "dirigent": "Riccardo Minasi",
-   "regie": "FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)",
+   "regie": "FC Bergman",
    "besetzung": [
     {
      "rolle": "Fiordiligi",
@@ -2264,7 +2264,7 @@
   "cosi-fan-tutte|2027-03-15": {
    "zeit": "19:00",
    "dirigent": "Riccardo Minasi",
-   "regie": "FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)",
+   "regie": "FC Bergman",
    "besetzung": [
     {
      "rolle": "Fiordiligi",
@@ -2641,10 +2641,6 @@
     {
      "rolle": "Ein Sklave",
      "name": "Thomas Cilluffo"
-    },
-    {
-     "rolle": "Ballett",
-     "name": "Opernballett der Deutschen Oper Berlin"
     }
    ]
   },
@@ -2845,10 +2841,6 @@
     {
      "rolle": "Ein Sklave",
      "name": "Thomas Cilluffo"
-    },
-    {
-     "rolle": "Ballett",
-     "name": "Opernballett der Deutschen Oper Berlin"
     }
    ]
   },
@@ -3092,10 +3084,6 @@
     {
      "rolle": "Ein Sklave",
      "name": "Thomas Cilluffo"
-    },
-    {
-     "rolle": "Ballett",
-     "name": "Opernballett der Deutschen Oper Berlin"
     }
    ]
   },

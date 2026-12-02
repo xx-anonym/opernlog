@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -618,4 +618,19 @@ test('Grand Théâtre de Genève: französische Termine, Zweitbesetzung mit ihre
         [{ rolle: 'Figaro', name: 'Jared Mac Werlein' }, { rolle: 'Antonio', name: 'Joshua Morris' }, { rolle: 'Suzanne', name: 'Lauranne Oliva' }],
     ]);
     assert.deepEqual({ ...abende[0].abend, besetzung: undefined }, { zeit: '17:00', dirigent: 'Marta Gardolińska', regie: 'Jetske Mijnssen', besetzung: undefined });
+});
+
+test('Namen ohne Titel, Klammerzusatz und Leerraum; Chöre, Ballett und Tanzschulen sind keine Personen', () => {
+    assert.equal(echterName('KS Miljenko Turk'), 'Miljenko Turk');
+    assert.equal(echterName('Prof. Dr. Michael Hampe'), 'Michael Hampe');
+    assert.equal(echterName('GMD Georg Fritzsch'), 'Georg Fritzsch');
+    assert.equal(echterName('Chen Li '), 'Chen Li');
+    assert.equal(echterName('FC Bergman (Stef Aerts'), 'FC Bergman');
+    for (const gruppe of ['Wiener Sängerknaben', 'Dresdner Kreuzchor', 'Solisten des Kinderchors der Staatsoper', 'Bewegungschor des Nationaltheaters', 'Kapellknabe', 'Opernballett der Deutschen Oper Berlin', 'Tanzschülerinnen der TanzZwiEt – Schule – Company', 'Statisterie', 'N. N.']) {
+        assert.equal(echterName(gruppe), '', gruppe);
+    }
+    for (const mensch of ['Melchor Lopez', 'Philipp Kapeller', 'Dietrich W. Hilsdorf', 'JARNOTH']) assert.equal(echterName(mensch), mensch);
+    assert.deepEqual(ohnePlatzhalter({ regie: 'FC Bergman (Stef Aerts, Thomas Verstraeten, Marie Vinck)', besetzung: [{ rolle: 'Drei Knaben', name: 'Tölzer Knabenchor' }, { rolle: 'Annina', name: 'KS Dalia Schaechter' }] }),
+        { regie: 'FC Bergman', besetzung: [{ rolle: 'Annina', name: 'Dalia Schaechter' }] });
+    assert.equal(ohnePlatzhalter({ besetzung: [{ rolle: 'Spielleitung', name: 'Anna Muster' }, { rolle: 'Ausstattung', name: 'Bert Muster' }] }), null);
 });

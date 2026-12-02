@@ -52,6 +52,9 @@ export function idVorschlag(text) {
     return String(text ?? '')
         .toLowerCase()
         .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        // Buchstaben ohne Zerlegung in Grundbuchstabe + Akzent fielen sonst
+        // ganz weg ("Ewa Płonka" wurde ewa-p-onka, 2.12.2026).
+        .replace(/[łøđıæœþð]/g, z => ({ ł: 'l', ø: 'o', đ: 'd', ı: 'i', æ: 'ae', œ: 'oe', þ: 'th', ð: 'd' })[z])
         // Alles Übrige entkleiden: é wird e, à wird a.
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, '-')

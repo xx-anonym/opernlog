@@ -40,6 +40,7 @@ import { BILDNACHWEISE } from '../../src/data/bildnachweise.js';
 import { dateinameAus, nachweisZeile } from '../../src/data/bildnachweisRegeln.js';
 import { WERKTEXT_ORDNER, werkTextFehler, eigenerWerkText, stelleZitat } from '../../src/data/werkTexte.js';
 import { idVorschlag } from '../../src/data/katalogRegeln.js';
+import { personSchluessel } from '../../src/data/besetzung.js';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const SEITE = 'https://opernlog.de';
@@ -664,18 +665,30 @@ export function besetzungsAbende(besetzung, plan = spielplan) {
 
 /**
  * Alle Mitwirkenden: Map id → { name, abende: [{ t, als }] }.
- * Derselbe Name ist dieselbe Person; zwei Namen mit derselben Adresse (selten)
- * teilen sich keine Seite – der zweite bekommt "-2".
+ * Derselbe Name ist dieselbe Person – wie in der App ohne Unterschied in
+ * Groß- und Kleinschreibung und Leerraum (personSchluessel), gezeigt in der
+ * häufigsten Schreibweise ("Sung min Song" / "Sung Min Song", 2.12.2026).
+ * Zwei Namen mit derselben Adresse (selten) teilen sich keine Seite – der
+ * zweite bekommt "-2".
  */
 export function personenAus(termine) {
     const nachName = new Map();
     for (const t of termine) {
         for (const m of mitwirkende(t.besetzung)) {
-            const p = nachName.get(m.name) || { name: m.name, abende: [] };
+            const schluessel = personSchluessel(m.name);
+            // Chöre und Orchester als Name einer Rolle bekommen keine Seite.
+            if (!schluessel || ENSEMBLE.test(m.name)) continue;
+            const p = nachName.get(schluessel) || { name: '', schreibweisen: new Map(), abende: [] };
+            const name = m.name.replace(/\s+/g, ' ').trim();
+            p.schreibweisen.set(name, (p.schreibweisen.get(name) || 0) + 1);
             const schon = p.abende.find(a => a.t === t);
             if (schon) { if (!schon.als.includes(m.als)) schon.als.push(m.als); } else p.abende.push({ t, als: [m.als] });
-            nachName.set(m.name, p);
+            nachName.set(schluessel, p);
         }
+    }
+    for (const p of nachName.values()) {
+        p.name = [...p.schreibweisen].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'de'))[0][0];
+        delete p.schreibweisen;
     }
     const personen = new Map();
     for (const p of [...nachName.values()].sort((a, b) => a.name.localeCompare(b.name, 'de'))) {
@@ -867,7 +880,8 @@ ${adressen.map(a => `  <url>\n    <loc>${maske(a)}</loc>\n    <lastmod>${stand}<
 }
 
 /** Name eines Chors oder Orchesters statt eines Menschen. */
-export const ENSEMBLE = /(knaben|kinder|kreuz|extra)?chor(e?s)?\b|orchester|philharmoni|statisterie/i;
+// Nicht "Melchor": ein Vorname.
+export const ENSEMBLE = /(?<!mel)chor(e?s)?\b|s[äa]ngerknaben|singknaben|orchester|philharmoni|statisterie|opernballett|tanzsch[üu]ler/i;
 
 /** Schreibt alles; vorher werden die alten Seiten entfernt (ein Werk kann verschwinden). */
 export function seitenSchreiben({ seiten, sitemap, personenIndex }, wurzel = WURZEL) {

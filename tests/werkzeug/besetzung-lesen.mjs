@@ -233,22 +233,42 @@ export function leipzigAbend(e, verzeichnis) {
 // Person in der App gelandet (1.12.2026).
 const PLATZHALTER = /^(n\.?\s*n\.?|nn|tba|tbd|tbc)$/i;
 
+// Durchsicht aller Personenseiten (2.12.2026): Titel standen mit im Namen
+// ("KS Miljenko Turk", "Prof. Dr. Michael Hampe", "GMD Georg Fritzsch"),
+// Leerzeichen am Ende machten aus einem Menschen zwei ("Chen Li "), eine
+// Klammer zerfiel am Komma ("FC Bergman (Stef Aerts" / "Marie Vinck)"), und
+// Knabenchöre, Ballett und Tanzschulen bekamen eine Personenseite.
+const TITEL = /^(kammers[äa]nger(in)?|ks\.?|ksin\.?|prof\.|dr\.|gmd)\s+/i;
+const ohneTitel = (name) => { let n = String(name ?? '').trim(); while (TITEL.test(n)) n = n.replace(TITEL, ''); return n.trim(); };
+const KEINE_PERSON = /s[äa]ngerknaben|singknaben|kapellknabe|(?<!mel)chor(e?s)?\b|opernballett|tanzsch[üu]ler|company|ensemble|orchest|philharmoni|statisterie|komparserie/i;
+
+// Leitungsteam, das ein Leser als Rolle durchließ ("Spielleitung" an der
+// Komischen Oper, "Ausstattung" in Halle) – auf der Personenseite stünde es
+// wie eine Gesangspartie.
+const TEAM_ROLLE = /^(abend)?spielleitung|^ausstattung|^bühne|^kostüm|^licht|^dramaturgie|^choreograf|^choreograph|^video|^einstudierung|^regieassistenz|^inspizienz|^soufflage/i;
+
+/** Ein Name ohne Titel, Klammerzusatz und doppelten Leerraum – oder '', wenn er keine Person ist. */
+export function echterName(name) {
+    const n = ohneTitel(String(name ?? '').replace(/\s*\([^)]*\)?/g, '').replace(/[()]/g, '').replace(/\s+/g, ' ').trim());
+    return n && !PLATZHALTER.test(n) && !KEINE_PERSON.test(n) ? n : '';
+}
+
 /** Ein Abend ohne Platzhalter-Namen – oder null, wenn dann nichts mehr übrig ist. */
 export function ohnePlatzhalter(abend) {
     if (!abend) return null;
-    const echt = (name) => name && !PLATZHALTER.test(String(name).trim());
     const neu = { ...abend };
     for (const feld of ['dirigent', 'regie']) {
         if (!neu[feld]) continue;
-        const namen = String(neu[feld]).split(/\s*,\s*/).filter(echt);
+        // Klammern zuerst weg: in ihnen stehen Kommas ("FC Bergman (Stef Aerts, Marie Vinck)").
+        const namen = String(neu[feld]).replace(/\s*\([^)]*\)/g, '').split(/\s*,\s*/).map(echterName).filter(Boolean);
         if (namen.length) neu[feld] = namen.join(', '); else delete neu[feld];
     }
     if (neu.besetzung) {
         // Auch Rollen wie "Extrachor", die ein Leser noch nicht kannte.
         // Seit 2.12.2026 auch Zerlegungsreste: Ziffern im Namen oder eine
         // Rolle ohne Buchstaben ("18" / "30 Einführung" aus einer Uhrzeit).
-        neu.besetzung = neu.besetzung.filter(b => echt(b.name) && !/\d/.test(b.name)
-            && !GRUPPE.test(String(b.rolle || '')) && (!b.rolle || /\p{L}/u.test(b.rolle)));
+        neu.besetzung = neu.besetzung.map(b => ({ ...b, name: echterName(b.name) })).filter(b => b.name && !/\d/.test(b.name)
+            && !GRUPPE.test(String(b.rolle || '')) && !TEAM_ROLLE.test(String(b.rolle || '')) && (!b.rolle || /\p{L}/u.test(b.rolle)));
         if (!neu.besetzung.length) delete neu.besetzung;
     }
     return neu.dirigent || neu.regie || neu.besetzung ? neu : null;
@@ -1378,8 +1398,6 @@ async function volksoperLesen() {
 
 // ── Badisches Staatstheater Karlsruhe ───────────────────────────────────
 
-const TITEL = /^(kammers[äa]nger(in)?|ks\.?|ksin\.?|prof\.|dr\.)\s+/i;
-const ohneTitel = (name) => { let n = String(name ?? '').trim(); while (TITEL.test(n)) n = n.replace(TITEL, ''); return n.trim(); };
 
 /**
  * Die Besetzungsliste der Produktion: Rolle → volle Namen. Zweitbesetzungen

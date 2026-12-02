@@ -251,3 +251,16 @@ test('Personenseiten: vergangene Abende bleiben, die Seite verschwindet nicht', 
     assert.match(kommt, /<h2>Termine<\/h2>/);
     assert.match(kommt, /data-datum="2027-01-14"/);
 });
+
+test('Personenseiten: Schreibweisen mit anderer Groß- und Kleinschreibung oder Leerraum sind eine Person, Chöre keine', async () => {
+    const { personenAus } = await import('../werkzeug/seiten-erzeugen.mjs');
+    const t = (datum, besetzung) => ({ werk: 'la-traviata', haus: 'oper-leipzig', datum, besetzung: { besetzung } });
+    const personen = personenAus([
+        t('2027-01-17', [{ rolle: 'Alfredo', name: 'Sung Min Song' }]),
+        t('2027-01-22', [{ rolle: 'Alfredo', name: 'Sung Min Song' }, { rolle: 'Drei Knaben', name: 'Dresdner Kreuzchor' }]),
+        t('2027-01-30', [{ rolle: 'Alfredo', name: 'Sung min  Song ' }]),
+    ]);
+    assert.deepEqual([...personen.keys()], ['sung-min-song']);
+    assert.equal(personen.get('sung-min-song').name, 'Sung Min Song');
+    assert.equal(personen.get('sung-min-song').abende.length, 3);
+});

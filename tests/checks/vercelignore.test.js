@@ -76,14 +76,34 @@ test('vercel.json setzt die Sicherheits-Header, leitet auf die Funktionen und so
     // ein framework stünde, behandelte Vercel das Projekt nicht mehr als die
     // statische Seite, die es ist. Seit 18.11.2026 kommen Weiterleitungen auf
     // die beiden Funktionen in api/ dazu (geteilte Abende und Rückblicke) –
-    // nur dorthin.
+    // nur dorthin. Seit 2.12.2026 außerdem dauerhafte Weiterleitungen alter
+    // Personenseiten auf ihre neue Adresse (Titel oder ł/ø im Namen) – nur
+    // von /person/ nach /person/.
     const config = JSON.parse(lies('vercel.json'));
-    assert.deepEqual(Object.keys(config).filter(k => k !== '$schema'), ['headers', 'rewrites']);
+    assert.deepEqual(Object.keys(config).filter(k => k !== '$schema'), ['redirects', 'headers', 'rewrites']);
     for (const r of config.rewrites) assert.match(r.destination, /^\/api\/[a-z]+\?/, r.destination);
+    for (const r of config.redirects) {
+        assert.match(r.source, /^\/person\/[a-z0-9-]+\/?$/, r.source);
+        assert.match(r.destination, /^\/person\/[a-z0-9-]+\/$/, r.destination);
+    }
 
     const gesetzt = config.headers[0].headers.map(h => h.key);
     for (const kopf of ['X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options']) {
         assert.ok(gesetzt.includes(kopf), `${kopf} fehlt`);
     }
     assert.equal(config.headers[0].source, '/(.*)', 'die Header gelten nicht für alle Pfade');
+});
+
+test('umbenannte Personenseiten leiten auf die neue Adresse weiter, und die gibt es', () => {
+    // Hier und nicht in seiten.test.js: der Wochenlauf prüft jene Datei, und
+    // eine zurückkehrende Adresse soll ihn nicht anhalten, nur den nächsten Push.
+    const v = JSON.parse(lies('vercel.json'));
+    const umzuege = (v.redirects || []).filter(r => r.source.startsWith('/person/'));
+    assert.ok(umzuege.length);
+    for (const r of umzuege) {
+        assert.equal(r.permanent, true);
+        assert.match(r.destination, /^\/person\/[a-z0-9-]+\/$/);
+        assert.ok(fs.existsSync(path.join(WURZEL, r.destination, 'index.html')), r.destination);
+        assert.ok(!fs.existsSync(path.join(WURZEL, r.source, 'index.html')), r.source);
+    }
 });

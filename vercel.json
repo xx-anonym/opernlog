@@ -1,5 +1,317 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/person/alvaro-diana-2",
+      "destination": "/person/alvaro-diana/",
+      "permanent": true
+    },
+    {
+      "source": "/person/alvaro-diana-2/",
+      "destination": "/person/alvaro-diana/",
+      "permanent": true
+    },
+    {
+      "source": "/person/andres-moreno-garcia-2",
+      "destination": "/person/andres-moreno-garcia/",
+      "permanent": true
+    },
+    {
+      "source": "/person/andres-moreno-garcia-2/",
+      "destination": "/person/andres-moreno-garcia/",
+      "permanent": true
+    },
+    {
+      "source": "/person/chen-li-2",
+      "destination": "/person/chen-li/",
+      "permanent": true
+    },
+    {
+      "source": "/person/chen-li-2/",
+      "destination": "/person/chen-li/",
+      "permanent": true
+    },
+    {
+      "source": "/person/david-ostrek-2",
+      "destination": "/person/david-ostrek/",
+      "permanent": true
+    },
+    {
+      "source": "/person/david-ostrek-2/",
+      "destination": "/person/david-ostrek/",
+      "permanent": true
+    },
+    {
+      "source": "/person/defne-celik-2",
+      "destination": "/person/defne-celik/",
+      "permanent": true
+    },
+    {
+      "source": "/person/defne-celik-2/",
+      "destination": "/person/defne-celik/",
+      "permanent": true
+    },
+    {
+      "source": "/person/etina-emilija-saulite-2",
+      "destination": "/person/etina-emilija-saulite/",
+      "permanent": true
+    },
+    {
+      "source": "/person/etina-emilija-saulite-2/",
+      "destination": "/person/etina-emilija-saulite/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ewa-p-onka",
+      "destination": "/person/ewa-plonka/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ewa-p-onka/",
+      "destination": "/person/ewa-plonka/",
+      "permanent": true
+    },
+    {
+      "source": "/person/fc-bergman-stef-aerts",
+      "destination": "/person/fc-bergman/",
+      "permanent": true
+    },
+    {
+      "source": "/person/fc-bergman-stef-aerts/",
+      "destination": "/person/fc-bergman/",
+      "permanent": true
+    },
+    {
+      "source": "/person/friedrich-hamel-2",
+      "destination": "/person/friedrich-hamel/",
+      "permanent": true
+    },
+    {
+      "source": "/person/friedrich-hamel-2/",
+      "destination": "/person/friedrich-hamel/",
+      "permanent": true
+    },
+    {
+      "source": "/person/gmd-georg-fritzsch",
+      "destination": "/person/georg-fritzsch/",
+      "permanent": true
+    },
+    {
+      "source": "/person/gmd-georg-fritzsch/",
+      "destination": "/person/georg-fritzsch/",
+      "permanent": true
+    },
+    {
+      "source": "/person/jingjing-xu-2",
+      "destination": "/person/jingjing-xu/",
+      "permanent": true
+    },
+    {
+      "source": "/person/jingjing-xu-2/",
+      "destination": "/person/jingjing-xu/",
+      "permanent": true
+    },
+    {
+      "source": "/person/junho-hwang-2",
+      "destination": "/person/junho-hwang/",
+      "permanent": true
+    },
+    {
+      "source": "/person/junho-hwang-2/",
+      "destination": "/person/junho-hwang/",
+      "permanent": true
+    },
+    {
+      "source": "/person/karl-michael-ebner-2",
+      "destination": "/person/karl-michael-ebner/",
+      "permanent": true
+    },
+    {
+      "source": "/person/karl-michael-ebner-2/",
+      "destination": "/person/karl-michael-ebner/",
+      "permanent": true
+    },
+    {
+      "source": "/person/karolina-maku-a",
+      "destination": "/person/karolina-makula/",
+      "permanent": true
+    },
+    {
+      "source": "/person/karolina-maku-a/",
+      "destination": "/person/karolina-makula/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ks-dalia-schaechter",
+      "destination": "/person/dalia-schaechter/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ks-dalia-schaechter/",
+      "destination": "/person/dalia-schaechter/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ks-miljenko-turk",
+      "destination": "/person/miljenko-turk/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ks-miljenko-turk/",
+      "destination": "/person/miljenko-turk/",
+      "permanent": true
+    },
+    {
+      "source": "/person/micha-proszynski",
+      "destination": "/person/michal-proszynski/",
+      "permanent": true
+    },
+    {
+      "source": "/person/micha-proszynski/",
+      "destination": "/person/michal-proszynski/",
+      "permanent": true
+    },
+    {
+      "source": "/person/miko-aj-trabka",
+      "destination": "/person/mikolaj-trabka/",
+      "permanent": true
+    },
+    {
+      "source": "/person/miko-aj-trabka/",
+      "destination": "/person/mikolaj-trabka/",
+      "permanent": true
+    },
+    {
+      "source": "/person/natalia-skrycka-2",
+      "destination": "/person/natalia-skrycka/",
+      "permanent": true
+    },
+    {
+      "source": "/person/natalia-skrycka-2/",
+      "destination": "/person/natalia-skrycka/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ogulcan-y-lmaz",
+      "destination": "/person/ogulcan-yilmaz/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ogulcan-y-lmaz/",
+      "destination": "/person/ogulcan-yilmaz/",
+      "permanent": true
+    },
+    {
+      "source": "/person/olafur-sigur-arson",
+      "destination": "/person/olafur-sigurdarson/",
+      "permanent": true
+    },
+    {
+      "source": "/person/olafur-sigur-arson/",
+      "destination": "/person/olafur-sigurdarson/",
+      "permanent": true
+    },
+    {
+      "source": "/person/pawe-brozek",
+      "destination": "/person/pawel-brozek/",
+      "permanent": true
+    },
+    {
+      "source": "/person/pawe-brozek/",
+      "destination": "/person/pawel-brozek/",
+      "permanent": true
+    },
+    {
+      "source": "/person/pawe-konik",
+      "destination": "/person/pawel-konik/",
+      "permanent": true
+    },
+    {
+      "source": "/person/pawe-konik/",
+      "destination": "/person/pawel-konik/",
+      "permanent": true
+    },
+    {
+      "source": "/person/piotr-becza-a",
+      "destination": "/person/piotr-beczala/",
+      "permanent": true
+    },
+    {
+      "source": "/person/piotr-becza-a/",
+      "destination": "/person/piotr-beczala/",
+      "permanent": true
+    },
+    {
+      "source": "/person/prof-dr-michael-hampe",
+      "destination": "/person/michael-hampe/",
+      "permanent": true
+    },
+    {
+      "source": "/person/prof-dr-michael-hampe/",
+      "destination": "/person/michael-hampe/",
+      "permanent": true
+    },
+    {
+      "source": "/person/rachel-willis-s-rensen",
+      "destination": "/person/rachel-willis-sorensen/",
+      "permanent": true
+    },
+    {
+      "source": "/person/rachel-willis-s-rensen/",
+      "destination": "/person/rachel-willis-sorensen/",
+      "permanent": true
+    },
+    {
+      "source": "/person/rebecka-wallroth-2",
+      "destination": "/person/rebecka-wallroth/",
+      "permanent": true
+    },
+    {
+      "source": "/person/rebecka-wallroth-2/",
+      "destination": "/person/rebecka-wallroth/",
+      "permanent": true
+    },
+    {
+      "source": "/person/stanis-aw-napiera-a",
+      "destination": "/person/stanislaw-napierala/",
+      "permanent": true
+    },
+    {
+      "source": "/person/stanis-aw-napiera-a/",
+      "destination": "/person/stanislaw-napierala/",
+      "permanent": true
+    },
+    {
+      "source": "/person/sung-min-song-2",
+      "destination": "/person/sung-min-song/",
+      "permanent": true
+    },
+    {
+      "source": "/person/sung-min-song-2/",
+      "destination": "/person/sung-min-song/",
+      "permanent": true
+    },
+    {
+      "source": "/person/trine-m-ller",
+      "destination": "/person/trine-moller/",
+      "permanent": true
+    },
+    {
+      "source": "/person/trine-m-ller/",
+      "destination": "/person/trine-moller/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ukasz-golinski",
+      "destination": "/person/lukasz-golinski/",
+      "permanent": true
+    },
+    {
+      "source": "/person/ukasz-golinski/",
+      "destination": "/person/lukasz-golinski/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -190,6 +190,11 @@ test('der Id-Vorschlag macht aus einem Titel eine brauchbare Adresse', () => {
     // Umlaute als ue/oe/ae, nicht weggeworfen: "Groetterdaemmerung" liest
     // sich, "Gtterdmmerung" nicht.
     assert.equal(idVorschlag('Götterdämmerung'), 'goetterdaemmerung');
+    // Buchstaben, die NFD nicht zerlegt, fielen ganz weg ("piotr-becza-a").
+    assert.equal(idVorschlag('Piotr Beczała'), 'piotr-beczala');
+    assert.equal(idVorschlag('Rachel Willis-Sørensen'), 'rachel-willis-sorensen');
+    assert.equal(idVorschlag('Oğulcan Yılmaz'), 'ogulcan-yilmaz');
+    assert.equal(idVorschlag('Ólafur Sigurðarson'), 'olafur-sigurdarson');
     assert.equal(idVorschlag('  Führende Leerzeichen  '), 'fuehrende-leerzeichen');
     assert.equal(idVorschlag(''), '');
 });
