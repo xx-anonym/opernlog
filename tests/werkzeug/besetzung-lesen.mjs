@@ -106,6 +106,13 @@
 // Namen kommen aus der Besetzungsliste der Stückseite. Wer dort fehlt und
 // nur mit Nachnamen dasteht, bleibt weg.
 //
+// Deutsches Nationaltheater Weimar (seit 2.12.2026): je Termin ein Block
+// data-ter-pid, die Termine in einer Auswahl, die Regie im Abschnitt "Team".
+//
+// Bühnen Halle (seit 2.12.2026): Besetzung je Produktion; wer nur an
+// einzelnen Abenden singt, hat seine Termine dabei ("30.10."). Die Jahre
+// kommen aus dem Spielplan der App.
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -1438,6 +1445,129 @@ async function karlsruheLesen() {
     return { abende, seiten: seiten.length };
 }
 
+// ── Deutsches Nationaltheater Weimar ────────────────────────────────────
+
+/** Zeilen "Rolle: Name, Name<br>" eines Besetzungsblocks; Zeilen ohne Doppelpunkt sind Chor und Orchester. */
+function weimarZeilen(html) {
+    return String(html ?? '').split(/<br\s*\/?>/).map(zeile => {
+        const text = reinerText(zeile);
+        const i = text.indexOf(':');
+        if (i < 1) return null;
+        return { rolle: text.slice(0, i).trim(), namen: text.slice(i + 1).split(/\s*[,/]\s*/).map(n => n.trim()).filter(Boolean) };
+    }).filter(z => z && z.namen.length);
+}
+
+/**
+ * Die Abende einer Stückseite: eine Auswahl der Termine (<option value="Kennung">8.01.2027</option>)
+ * und je Kennung ein Block data-ter-pid mit der Besetzung dieses Abends. Die
+ * Regie steht im Abschnitt "Team", nicht in den Blöcken der Abende.
+ */
+export function weimarAbende(html) {
+    const seite = String(html ?? '');
+    const daten = new Map([...seite.matchAll(/<option value="(\d+)">\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*<\/option>/g)]
+        .map(([, id, t, m, j]) => [id, `${j}-${m.padStart(2, '0')}-${t.padStart(2, '0')}`]));
+    const bloecke = new Map([...seite.matchAll(/<div data-ter-pid="(\d+)" class="castList"[^>]*>([\s\S]*?)<\/div>/g)].map(([, id, inhalt]) => [id, weimarZeilen(inhalt)]));
+    // Die Regie steht im Abschnitt "Team" (id="accTeam"), nicht in den Blöcken der Abende.
+    const team = weimarZeilen(seite.split('id="accTeam"')[1]?.split('</p>')[0] || '');
+    const alleZeilen = [...bloecke.values()].flat().concat(team);
+    const regie = [...new Set(alleZeilen.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen))];
+    const abende = [];
+    for (const [id, datum] of daten) {
+        const zeilen = bloecke.get(id);
+        if (!zeilen?.length) continue;
+        const dirigent = zeilen.filter(z => /^musikalische leitung$|^dirigent/i.test(z.rolle)).flatMap(z => z.namen);
+        const besetzung = zeilen
+            .filter(z => !/^musikalische leitung$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle))
+            .flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
+        const abend = {};
+        if (dirigent.length) abend.dirigent = dirigent.join(', ');
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        if (abend.dirigent || abend.besetzung) abende.push({ datum, abend });
+    }
+    return abende;
+}
+
+async function weimarLesen() {
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'dnt-weimar' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    for (const [url, werk] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        const zeiten = spielplan.find(e => e.haus === 'dnt-weimar' && e.werk === werk)?.zeiten || {};
+        for (const { datum, abend } of weimarAbende(await r.text())) {
+            const zeit = String(zeiten[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];
+            abende[`${werk}|${datum}`] = zeit ? { zeit: zeit.padStart(5, '0'), ...abend } : abend;
+        }
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
+// ── Bühnen Halle (Oper Halle) ───────────────────────────────────────────
+
+/**
+ * Die Besetzungsliste der Produktion: je Rolle die Personen, und bei denen,
+ * die nur an einzelnen Abenden dabei sind, diese Abende ("30.10.", ohne Jahr).
+ */
+export function halleListe(html) {
+    return String(html ?? '').split('class="grid-x grid-margin-x cast-item"').slice(1).map(teil => {
+        const rolle = reinerText(teil.match(/<span class="cell medium-6 role">([\s\S]*?)<\/span>/)?.[1]);
+        const personen = teil.split('class="name-set__person"').slice(1).map(p => ({
+            name: reinerText(p.match(/class="name"[^>]*>([\s\S]*?)<\/(?:a|span)>/)?.[1]),
+            tage: [...(p.split('class="dates"')[1] || '').matchAll(/<li>\s*(\d{1,2})\.(\d{1,2})\.\s*<\/li>/g)].map(([, t, m]) => `${m.padStart(2, '0')}-${t.padStart(2, '0')}`),
+        })).filter(p => p.name);
+        return { rolle, personen };
+    }).filter(z => z.rolle && z.personen.length);
+}
+
+/**
+ * Die Abende einer Produktion: termine aus dem Spielplan der App (mit Jahr),
+ * die Besetzung aus der Liste. Wer Termine hat, singt nur an diesen; wer
+ * keine hat, an allen. Stehen für eine Rolle mehrere ohne Termine da, ist
+ * offen, wer singt – die Rolle bleibt weg.
+ */
+export function halleAbende(html, termine = [], zeiten = {}) {
+    const liste = halleListe(html);
+    const fuer = (personen, datum) => {
+        const tag = datum.slice(5);
+        const mitTag = personen.filter(p => p.tage.includes(tag));
+        if (mitTag.length) return mitTag.map(p => p.name);
+        const ohne = personen.filter(p => !p.tage.length);
+        return ohne.length === 1 ? [ohne[0].name] : [];
+    };
+    return termine.map(datum => {
+        const wer = (muster) => liste.filter(z => muster.test(z.rolle)).flatMap(z => fuer(z.personen, datum));
+        const dirigent = wer(/^musikalische leitung$|^dirigent/i);
+        const regie = wer(REGIE);
+        const besetzung = liste
+            .filter(z => !/^musikalische leitung$|^dirigent/i.test(z.rolle) && !REGIE.test(z.rolle) && !GRUPPE.test(z.rolle) && !HALLE_TEAM.test(z.rolle))
+            .flatMap(z => fuer(z.personen, datum).map(name => ({ rolle: z.rolle, name })));
+        const abend = {};
+        const zeit = String(zeiten[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];
+        if (zeit) abend.zeit = zeit.padStart(5, '0');
+        if (dirigent.length) abend.dirigent = dirigent.join(', ');
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        return abend.dirigent || abend.besetzung ? { datum, abend } : null;
+    }).filter(Boolean);
+}
+
+// Das Leitungsteam steht in Halle in derselben Liste wie die Rollen.
+const HALLE_TEAM = /^(co-)?(bühne|bühnenbild|kostüm|kostümbild|kostüme|video|licht|dramaturgie|choreografie|choreographie|studienleitung|einstudierung|choreinstudierung|chorleitung|szenische|regieassistenz|abendspielleitung|inspizienz|soufflage)/i;
+
+async function halleLesen() {
+    const seiten = spielplan.filter(e => e.haus === 'oper-halle' && e.url);
+    const abende = {};
+    for (const e of seiten) {
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        for (const { datum, abend } of halleAbende(await r.text(), e.termine, e.zeiten || {})) abende[`${e.werk}|${datum}`] = abend;
+        await pause(1500);
+    }
+    return { abende, seiten: seiten.length };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -1456,6 +1586,8 @@ export const LESER = {
     'nationaltheater-mannheim': { lesen: mannheimLesen, quelle: 'https://www.nationaltheater-mannheim.de/spielplan/' },
     'volksoper-wien': { lesen: volksoperLesen, quelle: 'https://www.volksoper.at/spielplan/' },
     'badisches-staatstheater': { lesen: karlsruheLesen, quelle: 'https://staatstheater-karlsruhe.de/programm/' },
+    'dnt-weimar': { lesen: weimarLesen, quelle: 'https://www.dnt-weimar.de/de/programm/' },
+    'oper-halle': { lesen: halleLesen, quelle: 'https://www.buehnen-halle.de/de/program' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

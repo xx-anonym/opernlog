@@ -1,0 +1,1562 @@
+{
+ "haus": "dnt-weimar",
+ "stand": "2026-12-02",
+ "quelle": "https://www.dnt-weimar.de/de/programm/",
+ "abende": {
+  "haensel-gretel|2026-12-03": {
+   "zeit": "10:00",
+   "dirigent": "Johannes Bettac",
+   "regie": "Hasko Weber",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Sayaka Shigeshima"
+    },
+    {
+     "rolle": "Rosina Leckermaul, die Knusperhexe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Maya Gomez"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Johanna Junghans"
+    },
+    {
+     "rolle": "ein dunkler Engel",
+     "name": "Johanna Junghans"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-06": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Bettac",
+   "regie": "Hasko Weber",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Sayaka Shigeshima"
+    },
+    {
+     "rolle": "Rosina Leckermaul, die Knusperhexe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Maya Gomez"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Johanna Junghans"
+    },
+    {
+     "rolle": "ein dunkler Engel",
+     "name": "Johanna Junghans"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-07": {
+   "zeit": "10:00",
+   "dirigent": "Johannes Bettac",
+   "regie": "Hasko Weber",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lavinia Dames"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Rosina Leckermaul, die Knusperhexe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Maya Gomez"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Johanna Junghans"
+    },
+    {
+     "rolle": "ein dunkler Engel",
+     "name": "Johanna Junghans"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-16": {
+   "zeit": "10:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Hasko Weber",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Rosina Leckermaul, die Knusperhexe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Maya Gomez"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Johanna Junghans"
+    },
+    {
+     "rolle": "ein dunkler Engel",
+     "name": "Johanna Junghans"
+    }
+   ]
+  },
+  "la-boheme|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Michael Kraus"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-23": {
+   "zeit": "18:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Hasko Weber",
+   "besetzung": [
+    {
+     "rolle": "Peter Besenbinder",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Emma Moore"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Rosina Leckermaul, die Knusperhexe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Maya Gomez"
+    },
+    {
+     "rolle": "zwei dunkle Engel",
+     "name": "Johanna Junghans"
+    },
+    {
+     "rolle": "ein dunkler Engel",
+     "name": "Johanna Junghans"
+    }
+   ]
+  },
+  "la-boheme|2026-12-29": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Günes Gürle"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "la-boheme|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Günes Gürle"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "la-boheme|2027-01-17": {
+   "zeit": "16:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Günes Gürle"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Adèle Clermont"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-07": {
+   "zeit": "16:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Adèle Clermont"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-19": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Adèle Clermont"
+    }
+   ]
+  },
+  "la-boheme|2027-02-26": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Günes Gürle"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-28": {
+   "zeit": "16:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Adèle Clermont"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-03-13": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Bettac",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Adèle Clermont"
+    }
+   ]
+  },
+  "parsifal|2027-03-20": {
+   "zeit": "16:00",
+   "dirigent": "Daniel Carter",
+   "regie": "Valentin Schwarz",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Jussi Myllys"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Michael Kraus"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Sarah Ferede"
+    },
+    {
+     "rolle": "2. Gralsritter",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "1. Knappe",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "2. Knappe",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "3. Knappe",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "4. Knappe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Charlotte Langner"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Sarah Mehnert"
+    }
+   ]
+  },
+  "parsifal|2027-03-26": {
+   "zeit": "16:00",
+   "dirigent": "Daniel Carter",
+   "regie": "Valentin Schwarz",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Jussi Myllys"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Michael Kraus"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Sarah Ferede"
+    },
+    {
+     "rolle": "2. Gralsritter",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "1. Knappe",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "2. Knappe",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "3. Knappe",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "4. Knappe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Charlotte Langner"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Sarah Mehnert"
+    }
+   ]
+  },
+  "la-boheme|2027-03-29": {
+   "zeit": "18:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Günes Gürle"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-04-02": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Adèle Clermont"
+    }
+   ]
+  },
+  "la-boheme|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "parsifal|2027-04-11": {
+   "zeit": "16:00",
+   "dirigent": "Daniel Carter",
+   "regie": "Valentin Schwarz",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Jussi Myllys"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Michael Kraus"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Sarah Ferede"
+    },
+    {
+     "rolle": "2. Gralsritter",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "1. Knappe",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "2. Knappe",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "3. Knappe",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "4. Knappe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Charlotte Langner"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Sarah Mehnert"
+    }
+   ]
+  },
+  "barbiere|2027-04-30": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Ilaria Lanzino",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Juan de Dios Mateos"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Sayaka Shigeshima"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Vahè Hakhverdian"
+    }
+   ]
+  },
+  "parsifal|2027-05-06": {
+   "zeit": "16:00",
+   "dirigent": "Daniel Carter",
+   "regie": "Valentin Schwarz",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Jussi Myllys"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Michael Kraus"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Sarah Ferede"
+    },
+    {
+     "rolle": "2. Gralsritter",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "1. Knappe",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "2. Knappe",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "3. Knappe",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "4. Knappe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Charlotte Langner"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Sarah Mehnert"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-14": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Bettac",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Andreas Koch"
+    }
+   ]
+  },
+  "barbiere|2027-05-16": {
+   "zeit": "18:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Ilaria Lanzino",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Juan de Dios Mateos"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Sayaka Shigeshima"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Vahè Hakhverdian"
+    }
+   ]
+  },
+  "la-boheme|2027-05-23": {
+   "zeit": "16:00",
+   "dirigent": "Marco Alibrando",
+   "regie": "Dorian Dreher",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Joel Andreasson"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Benoît",
+     "name": "Günes Gürle"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Alcindoro",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Xiaoyu Wei"
+    },
+    {
+     "rolle": "Sergeant bei der Zollwache",
+     "name": "Nathaniel Kondrat"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Taehwan Kim"
+    }
+   ]
+  },
+  "barbiere|2027-06-05": {
+   "zeit": "19:30",
+   "dirigent": "Marco Alibrando",
+   "regie": "Ilaria Lanzino",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Juan de Dios Mateos"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Sayaka Shigeshima"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Vahè Hakhverdian"
+    }
+   ]
+  },
+  "parsifal|2027-06-13": {
+   "zeit": "16:00",
+   "dirigent": "Daniel Carter",
+   "regie": "Valentin Schwarz",
+   "besetzung": [
+    {
+     "rolle": "Amfortas",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Titurel",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Gurnemanz",
+     "name": "Shavleg Armasi"
+    },
+    {
+     "rolle": "Parsifal",
+     "name": "Jussi Myllys"
+    },
+    {
+     "rolle": "Klingsor",
+     "name": "Michael Kraus"
+    },
+    {
+     "rolle": "Kundry",
+     "name": "Sarah Ferede"
+    },
+    {
+     "rolle": "2. Gralsritter",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "1. Knappe",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "2. Knappe",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "3. Knappe",
+     "name": "Sangmin Jeon"
+    },
+    {
+     "rolle": "4. Knappe",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Maria Zherebiateva"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Verena Kronbichler"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Hannah-Theres Weigl"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Karin Blom"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Sarah Mehnert"
+    },
+    {
+     "rolle": "Klingsors Zaubermädchen",
+     "name": "Charlotte Langner"
+    },
+    {
+     "rolle": "Stimme aus der Höhe",
+     "name": "Sarah Mehnert"
+    }
+   ]
+  },
+  "barbiere|2027-07-02": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Bettac",
+   "regie": "Ilaria Lanzino",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Juan de Dios Mateos"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Uwe Schenker-Primus"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Sayaka Shigeshima"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Ilya Silchuk"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Jacob Harrison"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Heike Porstein"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Alexander Günther"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Vahè Hakhverdian"
+    }
+   ]
+  }
+ }
+}

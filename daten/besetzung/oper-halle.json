@@ -1,0 +1,2607 @@
+{
+ "haus": "oper-halle",
+ "stand": "2026-12-02",
+ "quelle": "https://www.buehnen-halle.de/de/program",
+ "abende": {
+  "carmen|2026-09-26": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Frasquita / Eine Verkäuferin",
+     "name": "Linda van Coppenhagen"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "zauberflote|2026-09-29": {
+   "zeit": "10:00",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Kristian Giesecke"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-10-02": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Rachel Ridout"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "clemenza-di-tito|2026-10-03": {
+   "zeit": "15:00",
+   "regie": "Ralf Meyer",
+   "besetzung": [
+    {
+     "rolle": "Annius",
+     "name": "Nils Dreschke"
+    },
+    {
+     "rolle": "Sextus/ Publius",
+     "name": "Sebastian Fortak"
+    },
+    {
+     "rolle": "Servilia/ Publius",
+     "name": "Luise Friederike Hennig"
+    },
+    {
+     "rolle": "Solisten",
+     "name": "Aco Bišćević"
+    }
+   ]
+  },
+  "clemenza-di-tito|2026-10-04": {
+   "zeit": "15:00",
+   "regie": "Ralf Meyer",
+   "besetzung": [
+    {
+     "rolle": "Annius",
+     "name": "Nils Dreschke"
+    },
+    {
+     "rolle": "Sextus/ Publius",
+     "name": "Sebastian Fortak"
+    },
+    {
+     "rolle": "Servilia/ Publius",
+     "name": "Luise Friederike Hennig"
+    },
+    {
+     "rolle": "Solisten",
+     "name": "Aco Bišćević"
+    }
+   ]
+  },
+  "rigoletto|2026-10-09": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Louisa Proske",
+   "besetzung": [
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Gräfin Ceprano | Ein Page",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Robert Sellier"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-10-11": {
+   "zeit": "18:00",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Rachel Ridout"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "carmen|2026-10-16": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Frasquita / Eine Verkäuferin",
+     "name": "Linda van Coppenhagen"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "rigoletto|2026-10-18": {
+   "zeit": "16:00",
+   "dirigent": "Claudio Novati",
+   "regie": "Louisa Proske",
+   "besetzung": [
+    {
+     "rolle": "Gilda",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Gräfin Ceprano | Ein Page",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Robert Sellier"
+    }
+   ]
+  },
+  "rigoletto|2026-10-25": {
+   "zeit": "18:00",
+   "dirigent": "Claudio Novati",
+   "regie": "Louisa Proske",
+   "besetzung": [
+    {
+     "rolle": "Gilda",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Gräfin Ceprano | Ein Page",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Robert Sellier"
+    }
+   ]
+  },
+  "carmen|2026-10-30": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Frasquita / Eine Verkäuferin",
+     "name": "Linda van Coppenhagen"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-11-01": {
+   "zeit": "16:00",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Rachel Ridout"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-11-08": {
+   "zeit": "18:00",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Rachel Ridout"
+    }
+   ]
+  },
+  "zauberflote|2026-11-09": {
+   "zeit": "10:00",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Kristian Giesecke"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "zauberflote|2026-11-13": {
+   "zeit": "10:00",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Kristian Giesecke"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "rigoletto|2026-11-14": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Louisa Proske",
+   "besetzung": [
+    {
+     "rolle": "Gilda",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gräfin Ceprano | Ein Page",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Robert Sellier"
+    }
+   ]
+  },
+  "haensel-gretel|2026-11-27": {
+   "zeit": "11:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Matthias Hüstebeck",
+   "besetzung": [
+    {
+     "rolle": "Ausstattung",
+     "name": "Juan León"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Carmen Seibel"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Katharina von Hassel"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Clara Steuerwald"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Ralph Ertel"
+    }
+   ]
+  },
+  "zauberflote|2026-11-28": {
+   "zeit": "11:00",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Kristian Giesecke"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "nozze-di-figaro|2026-12-05": {
+   "zeit": "16:00",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Rachel Ridout"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-08": {
+   "zeit": "11:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Matthias Hüstebeck",
+   "besetzung": [
+    {
+     "rolle": "Ausstattung",
+     "name": "Juan León"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Katharina von Hassel"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Clara Steuerwald"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Ralph Ertel"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-09": {
+   "zeit": "10:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Matthias Hüstebeck",
+   "besetzung": [
+    {
+     "rolle": "Ausstattung",
+     "name": "Juan León"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Katharina von Hassel"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Clara Steuerwald"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Ralph Ertel"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-13": {
+   "zeit": "16:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Matthias Hüstebeck",
+   "besetzung": [
+    {
+     "rolle": "Ausstattung",
+     "name": "Juan León"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Katharina von Hassel"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Clara Steuerwald"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Ralph Ertel"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-14": {
+   "zeit": "11:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Matthias Hüstebeck",
+   "besetzung": [
+    {
+     "rolle": "Ausstattung",
+     "name": "Juan León"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Katharina von Hassel"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Clara Steuerwald"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Ralph Ertel"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-16": {
+   "zeit": "11:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Matthias Hüstebeck",
+   "besetzung": [
+    {
+     "rolle": "Ausstattung",
+     "name": "Juan León"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Katharina von Hassel"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Clara Steuerwald"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Ralph Ertel"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-26": {
+   "zeit": "16:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Matthias Hüstebeck",
+   "besetzung": [
+    {
+     "rolle": "Ausstattung",
+     "name": "Juan León"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Katharina von Hassel"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Clara Steuerwald"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Ralph Ertel"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-01-02": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Rachel Ridout"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "carmen|2027-01-03": {
+   "zeit": "16:00",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Frasquita / Eine Verkäuferin",
+     "name": "Linda van Coppenhagen"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Jonathan Michie"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Cherubino",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Bartolo",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Basilio",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Don Curzio",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Barbarina",
+     "name": "Rachel Ridout"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "carmen|2027-01-23": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Frasquita / Eine Verkäuferin",
+     "name": "Linda van Coppenhagen"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "la-traviata|2027-01-26": {
+   "zeit": "17:30",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "la-traviata|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "zauberflote|2027-02-19": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Rainer Stoß"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "la-traviata|2027-02-21": {
+   "zeit": "16:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "rinaldo|2027-02-26": {
+   "zeit": "19:30",
+   "dirigent": "Michael Hofstetter",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Goffredo",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Rinaldo",
+     "name": "Christopher Lowrey"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Constantin Zimmermann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Armida, Zauberin",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ein christlicher Magier | Herold",
+     "name": "Aco Bišćević"
+    },
+    {
+     "rolle": "Eine Frau | Erste Sirene",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Zweite Sirene",
+     "name": "Rebecca Suta"
+    }
+   ]
+  },
+  "carmen|2027-02-28": {
+   "zeit": "18:00",
+   "dirigent": "Andreas Wolf",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Escamillo",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Dancaïro",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Micaëla",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Frasquita / Eine Verkäuferin",
+     "name": "Linda van Coppenhagen"
+    },
+    {
+     "rolle": "Ein Mann",
+     "name": "Maik Gruchenberg"
+    }
+   ]
+  },
+  "la-traviata|2027-03-07": {
+   "zeit": "18:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "zauberflote|2027-03-14": {
+   "zeit": "18:00",
+   "dirigent": "Claudio Novati",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Rainer Stoß"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-03-19": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Ben Baur",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Boni",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Anastasia",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Feri",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Eugen Rohnsdorff",
+     "name": "Maximilian Wölfer"
+    },
+    {
+     "rolle": "Fürst",
+     "name": "Matthias Brenner"
+    }
+   ]
+  },
+  "la-traviata|2027-03-27": {
+   "zeit": "19:30",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "rinaldo|2027-03-29": {
+   "zeit": "18:00",
+   "dirigent": "Michael Hofstetter",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Goffredo",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Rinaldo",
+     "name": "Christopher Lowrey"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Constantin Zimmermann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Armida, Zauberin",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ein christlicher Magier | Herold",
+     "name": "Aco Bišćević"
+    },
+    {
+     "rolle": "Eine Frau | Erste Sirene",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Zweite Sirene",
+     "name": "Rebecca Suta"
+    }
+   ]
+  },
+  "rinaldo|2027-04-04": {
+   "zeit": "16:00",
+   "dirigent": "Michael Hofstetter",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Goffredo",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Rinaldo",
+     "name": "Christopher Lowrey"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Constantin Zimmermann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Armida, Zauberin",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ein christlicher Magier | Herold",
+     "name": "Aco Bišćević"
+    },
+    {
+     "rolle": "Eine Frau | Erste Sirene",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Zweite Sirene",
+     "name": "Rebecca Suta"
+    }
+   ]
+  },
+  "la-traviata|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-04-11": {
+   "zeit": "16:00",
+   "dirigent": "Claudio Novati",
+   "regie": "Ben Baur",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Boni",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Anastasia",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Feri",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Eugen Rohnsdorff",
+     "name": "Maximilian Wölfer"
+    },
+    {
+     "rolle": "Fürst",
+     "name": "Matthias Brenner"
+    }
+   ]
+  },
+  "la-traviata|2027-04-17": {
+   "zeit": "19:30",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "poppea|2027-04-22": {
+   "zeit": "17:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Poppea | Fortuna",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Drusilla | Amore",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ottavia | Virtù",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Ottone",
+     "name": "Leandro Marziotte"
+    },
+    {
+     "rolle": "Nerone",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Seneca",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Nutrice",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Soldato 1 | Lucano | Famigliare 2",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Soldato 2 | Liberto",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Famigliare 3 | Littore",
+     "name": "Francisco Henriques"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Ben Baur",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Boni",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Anastasia",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Feri",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Eugen Rohnsdorff",
+     "name": "Maximilian Wölfer"
+    },
+    {
+     "rolle": "Fürst",
+     "name": "Matthias Brenner"
+    }
+   ]
+  },
+  "la-traviata|2027-04-25": {
+   "zeit": "18:00",
+   "dirigent": "Fabrice Bollon",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Gaston",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Joseph, Diener",
+     "name": "Sebastian Byzdra"
+    }
+   ]
+  },
+  "poppea|2027-04-30": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Poppea | Fortuna",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Drusilla | Amore",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ottavia | Virtù",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Ottone",
+     "name": "Leandro Marziotte"
+    },
+    {
+     "rolle": "Nerone",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Seneca",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Nutrice",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Soldato 1 | Lucano | Famigliare 2",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Soldato 2 | Liberto",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Famigliare 3 | Littore",
+     "name": "Francisco Henriques"
+    }
+   ]
+  },
+  "zauberflote|2027-05-01": {
+   "zeit": "19:30",
+   "dirigent": "Felix Lemke",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Rainer Stoß"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "poppea|2027-05-08": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Poppea | Fortuna",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Drusilla | Amore",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ottavia | Virtù",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Ottone",
+     "name": "Leandro Marziotte"
+    },
+    {
+     "rolle": "Nerone",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Seneca",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Nutrice",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Soldato 1 | Lucano | Famigliare 2",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Soldato 2 | Liberto",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Famigliare 3 | Littore",
+     "name": "Francisco Henriques"
+    }
+   ]
+  },
+  "zauberflote|2027-05-09": {
+   "zeit": "16:00",
+   "dirigent": "Felix Lemke",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Rainer Stoß"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-05-22": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Ben Baur",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Boni",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Anastasia",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Feri",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Eugen Rohnsdorff",
+     "name": "Maximilian Wölfer"
+    },
+    {
+     "rolle": "Fürst",
+     "name": "Matthias Brenner"
+    }
+   ]
+  },
+  "poppea|2027-05-28": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Poppea | Fortuna",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Drusilla | Amore",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ottavia | Virtù",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Ottone",
+     "name": "Leandro Marziotte"
+    },
+    {
+     "rolle": "Nerone",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Seneca",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Nutrice",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Soldato 1 | Lucano | Famigliare 2",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Soldato 2 | Liberto",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Famigliare 3 | Littore",
+     "name": "Francisco Henriques"
+    }
+   ]
+  },
+  "zauberflote|2027-05-29": {
+   "zeit": "19:30",
+   "dirigent": "Felix Lemke",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Sprecher | Erster Priester",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Zweiter Priester | Erster geharnischter Mann",
+     "name": "Rainer Stoß"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Lena Herrmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Rebecca Ibe"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Lars Conrad"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Erster Knabe",
+     "name": "Philine Götz"
+    },
+    {
+     "rolle": "Dritter Knabe",
+     "name": "Victoria Meißner"
+    },
+    {
+     "rolle": "Zweiter geharnischter Mann",
+     "name": "Till Voß"
+    }
+   ]
+  },
+  "rinaldo|2027-06-09": {
+   "zeit": "19:30",
+   "dirigent": "Michael Hofstetter",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Goffredo",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Rinaldo",
+     "name": "Christopher Lowrey"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Constantin Zimmermann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Armida, Zauberin",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ein christlicher Magier | Herold",
+     "name": "Aco Bišćević"
+    },
+    {
+     "rolle": "Eine Frau | Erste Sirene",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Zweite Sirene",
+     "name": "Rebecca Suta"
+    }
+   ]
+  },
+  "rinaldo|2027-06-12": {
+   "zeit": "19:30",
+   "dirigent": "Michael Hofstetter",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Goffredo",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Almirena",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Rinaldo",
+     "name": "Christopher Lowrey"
+    },
+    {
+     "rolle": "Eustazio",
+     "name": "Constantin Zimmermann"
+    },
+    {
+     "rolle": "Argante",
+     "name": "Ki-Hyun Park"
+    },
+    {
+     "rolle": "Armida, Zauberin",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ein christlicher Magier | Herold",
+     "name": "Aco Bišćević"
+    },
+    {
+     "rolle": "Eine Frau | Erste Sirene",
+     "name": "Isabelle Serafin"
+    },
+    {
+     "rolle": "Zweite Sirene",
+     "name": "Rebecca Suta"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-06-19": {
+   "zeit": "19:30",
+   "dirigent": "Claudio Novati",
+   "regie": "Ben Baur",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Boni",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Anastasia",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Feri",
+     "name": "Gerd Vogel"
+    },
+    {
+     "rolle": "Eugen Rohnsdorff",
+     "name": "Maximilian Wölfer"
+    },
+    {
+     "rolle": "Fürst",
+     "name": "Matthias Brenner"
+    }
+   ]
+  },
+  "poppea|2027-06-20": {
+   "zeit": "16:00",
+   "dirigent": "Claudio Novati",
+   "regie": "Walter Sutcliffe",
+   "besetzung": [
+    {
+     "rolle": "Poppea | Fortuna",
+     "name": "Franziska Krötenheerdt"
+    },
+    {
+     "rolle": "Drusilla | Amore",
+     "name": "Vanessa Waldhart"
+    },
+    {
+     "rolle": "Ottavia | Virtù",
+     "name": "Yulia Sokolik"
+    },
+    {
+     "rolle": "Ottone",
+     "name": "Leandro Marziotte"
+    },
+    {
+     "rolle": "Nerone",
+     "name": "Robert Sellier"
+    },
+    {
+     "rolle": "Seneca",
+     "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Nutrice",
+     "name": "Anke Berndt"
+    },
+    {
+     "rolle": "Soldato 1 | Lucano | Famigliare 2",
+     "name": "Chulhyun Kim"
+    },
+    {
+     "rolle": "Soldato 2 | Liberto",
+     "name": "Sebastian Byzdra"
+    },
+    {
+     "rolle": "Famigliare 3 | Littore",
+     "name": "Francisco Henriques"
+    }
+   ]
+  }
+ }
+}

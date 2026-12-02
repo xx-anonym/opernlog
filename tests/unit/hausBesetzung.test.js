@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, weimarAbende, halleAbende, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -501,4 +501,26 @@ test('Badisches Staatstheater: Nachnamen werden zu vollen Namen, Rollen mit Komm
     ] });
     assert.equal(abende[1].abend.dirigent, 'Ulrich Wagner');
     assert.deepEqual(abende[1].abend.besetzung, [{ rolle: 'Prinz Orlofsky', name: 'Melanie Lang' }]);
+});
+
+test('DNT Weimar: Termine aus der Auswahl, Besetzung je Block, Regie aus dem Team', () => {
+    const seite = `<select><option value="11">18.12.2026</option><option value="12">8.01.2027</option><option value="0">Überblick</option></select>
+<div data-ter-pid="11" class="castList"><p> Musikalische Leitung: <a href="x">Marco Alibrando</a><br> Benoît: <a href="x">Michael Kraus</a><br> Mimì: <a href="x">Maria Zherebiateva</a><br> Opernchor des DNT<br> </p></div>
+<div data-ter-pid="12" class="castList"><p> Musikalische Leitung: <a href="x">Marco Alibrando</a><br> Benoît: <a href="x">Günes Gürle</a><br> </p></div>
+<div id="accTeam"><div class="accordion-body"><p> Musikalische Leitung: <a href="x">Marco Alibrando</a><br>Inszenierung: <a href="x">Dorian Dreher</a><br>Bühne und Kostüme: Mara Lena Schönborn<br></p></div></div>`;
+    assert.deepEqual(weimarAbende(seite), [
+        { datum: '2026-12-18', abend: { dirigent: 'Marco Alibrando', regie: 'Dorian Dreher', besetzung: [{ rolle: 'Benoît', name: 'Michael Kraus' }, { rolle: 'Mimì', name: 'Maria Zherebiateva' }] } },
+        { datum: '2027-01-08', abend: { dirigent: 'Marco Alibrando', regie: 'Dorian Dreher', besetzung: [{ rolle: 'Benoît', name: 'Günes Gürle' }] } },
+    ]);
+});
+
+test('Bühnen Halle: wer Termine hat, singt nur an diesen; zwei ohne Termine für eine Rolle bleiben offen', () => {
+    const person = (name, tage = []) => `<div class="name-set__person"> <a href="x" class="name">${name}</a>${tage.length ? ` <div class="name-set__dates"><div class="dates"><ul>${tage.map(t => `<li>${t}</li>`).join('')}</ul></div></div>` : ''} </div>`;
+    const zeile = (rolle, ...personen) => `<li class="grid-x grid-margin-x cast-item"> <span class="cell medium-6 role">${rolle}</span> <span class="cell medium-6 names"> <span class="name-set">${personen.join('')}</span></span></li>`;
+    const seite = `<ul class="cast-list">${zeile('Musikalische Leitung', person('Andreas Wolf'))}${zeile('Regie', person('Walter Sutcliffe'))}${zeile('Co-Kostüm', person('Anna Kleid'))}
+${zeile('Carmen', person('Yulia Sokolik', ['26.09.']), person('Anna Zweit', ['16.10.']))}${zeile('Zuniga', person('Michael Zehe'))}${zeile('Frasquita', person('A Eins'), person('B Zwei'))}${zeile('Chor', person('Chor der Oper Halle'))}</ul>`;
+    const abende = halleAbende(seite, ['2026-09-26', '2026-10-16'], { '2026-09-26': '19:30' });
+    assert.deepEqual(abende[0], { datum: '2026-09-26', abend: { zeit: '19:30', dirigent: 'Andreas Wolf', regie: 'Walter Sutcliffe',
+        besetzung: [{ rolle: 'Carmen', name: 'Yulia Sokolik' }, { rolle: 'Zuniga', name: 'Michael Zehe' }] } });
+    assert.equal(abende[1].abend.besetzung[0].name, 'Anna Zweit');
 });

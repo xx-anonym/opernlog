@@ -81,11 +81,17 @@ test('die Suche findet eigene und fremde Namen und führt auf die Personenseite'
         await p.waitForSelector('#personenTreffer:not([hidden]) .personen-zeile');
         assert.deepEqual(await namen(p, '#personenTreffer .personen-zeile__name'), ['Olena Tokar']);
         assert.equal(await p.isHidden('#personenAbschnitte'), true);
+        // Die Suche wartet seit 2.12.2026 kurz aufs Weitertippen: erst auf
+        // die neuen Treffer warten, dann lesen.
+        const trefferNamen = async (erwartet) => p.waitForFunction(n =>
+            [...document.querySelectorAll('#personenTreffer .personen-zeile__name')].map(e => e.textContent.trim()).join('|') === n, erwartet);
         await p.fill('#personenSuche', 'kaufmann');
+        await trefferNamen('Jonas Kaufmann');
         assert.match(await p.textContent('#personenTreffer .personen-zeile__unter'), /1 Abend mit dir/);
         await p.fill('#personenSuche', 'niemandda');
-        assert.match(await p.textContent('#personenTreffer'), /Niemand gefunden/);
+        await p.waitForFunction(() => /Niemand gefunden/.test(document.querySelector('#personenTreffer').textContent));
         await p.fill('#personenSuche', 'tokar');
+        await trefferNamen('Olena Tokar');
         await p.click('#personenTreffer .personen-zeile');
         await p.waitForFunction(() => location.hash === '#/person/Olena%20Tokar');
         // Auf der Personenseite: die kommenden Abende.
