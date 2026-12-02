@@ -119,6 +119,11 @@
 // Rollen. Stehen bei einer Rolle mehrere Namen, ist sie für den Abend noch
 // offen und bleibt weg.
 //
+// Aalto-Theater Essen (seit 2.12.2026): dasselbe System wie Wiesbaden – je
+// Termin auf der Stückseite data-production und data-performance, die
+// Besetzung des Abends aus /api/production/<Stück>/cast/<Abend>/; nur das
+// HTML darin ist anders aufgebaut (Spalten "Besetzung" und "Team").
+//
 // Bayerische Staatsoper: nicht dabei – sie sperrt Abrufe aus Rechenzentren
 // (der Spielplan-Lauf auf GitHub bekam keine Werke), und dieser Lauf läuft
 // wöchentlich auf GitHub. Deutsche Oper am Rhein: die Besetzung je Abend
@@ -1661,6 +1666,68 @@ async function braunschweigLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Aalto-Theater Essen ─────────────────────────────────────────────────
+
+/** Die Termine der Stückseite: [{ produktion, id, datum, zeit }]. */
+export function essenTermine(html) {
+    return String(html ?? '').split(/<div class="nextperformance nextperformance--/).slice(1).map(teil => {
+        const beginn = teil.match(/itemprop="startDate" content="(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+        const produktion = teil.match(/js-marker-cast-loader" data-production="(\d+)"/)?.[1];
+        const id = teil.match(/data-performance="(\d+)">\s*Besetzung einblenden/)?.[1];
+        if (!beginn || !produktion || !id) return null;
+        return { produktion, id, datum: beginn[1], zeit: beginn[2] };
+    }).filter(Boolean);
+}
+
+/** Leitung und Rollen aus dem HTML der Schnittstelle: Spalte "Team" und Spalte "Besetzung". */
+export function essenBesetzung(html) {
+    const spalten = String(html ?? '').split('<div class="productioncastandcrew__col">').slice(1);
+    const zeilen = (teil) => [...teil.matchAll(/productioncastandcrew__role">([\s\S]*?)<\/div>\s*<div class="productioncastandcrew__names">([\s\S]*?)<\/div>/g)]
+        .map(([, rolle, namen]) => ({
+            rolle: ohneTrennung(reinerText(rolle)),
+            namen: [...namen.matchAll(/>([^<>]+)<\/(?:a|span)>/g)].map(n => ohneTitel(ohneTrennung(reinerText(n[1])))).filter(Boolean),
+        }))
+        .filter(z => z.rolle && z.namen.length);
+    const kopf = (teil) => reinerText(teil.match(/productioncastandcrew__colheadline">([\s\S]*?)<\/h5>/)?.[1]);
+    return {
+        team: spalten.filter(t => /^team$/i.test(kopf(t))).flatMap(zeilen),
+        // Mehrere Namen bei einer Rolle (Silvio in Cav/Pag): am Abend noch offen.
+        rollen: spalten.filter(t => /^besetzung$/i.test(kopf(t))).flatMap(zeilen).filter(z => z.namen.length === 1),
+    };
+}
+
+async function essenLesen() {
+    const basis = 'https://www.theater-essen.de';
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'theater-essen' && e.url).map(e => [e.url, e.werk])).entries()];
+    const abende = {};
+    let abrufe = 0;
+    // Cavalleria und Pagliacci teilen sich eine Seite: beide Werke bekommen den Abend.
+    const werkeJeSeite = new Map();
+    for (const e of spielplan.filter(e => e.haus === 'theater-essen' && e.url)) werkeJeSeite.set(e.url, [...(werkeJeSeite.get(e.url) || []), e.werk]);
+    for (const [url] of seiten) {
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        abrufe++;
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        const baseLink = new URL(url).pathname;
+        const besetzungen = [];
+        for (const t of essenTermine(await r.text())) {
+            await pause(1000);
+            const adresse = `${basis}/api/production/${t.produktion}/cast/${t.id}/?baseLink=${encodeURIComponent(baseLink)}`;
+            const c = await fetch(adresse, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+            abrufe++;
+            if (!c.ok) continue;
+            const d = await c.json().catch(() => null);
+            if (typeof d?.castAndCrew !== 'string') continue;
+            besetzungen.push({ datum: t.datum, zeit: t.zeit, ...essenBesetzung(d.castAndCrew) });
+        }
+        for (const { datum, abend } of komischeAbende(besetzungen)) {
+            for (const werk of werkeJeSeite.get(url) || []) abende[`${werk}|${datum}`] = abend;
+        }
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
     'semperoper': { lesen: semperLesen, quelle: 'https://www.semperoper.de/spielplan.html' },
@@ -1681,6 +1748,7 @@ export const LESER = {
     'badisches-staatstheater': { lesen: karlsruheLesen, quelle: 'https://staatstheater-karlsruhe.de/programm/' },
     'dnt-weimar': { lesen: weimarLesen, quelle: 'https://www.dnt-weimar.de/de/programm/' },
     'oper-halle': { lesen: halleLesen, quelle: 'https://www.buehnen-halle.de/de/program' },
+    'theater-essen': { lesen: essenLesen, quelle: 'https://www.theater-essen.de/spielplan/' },
     'staatstheater-braunschweig': { lesen: braunschweigLesen, quelle: 'https://staatstheater-braunschweig.de/programm/spielplan' },
 };
 

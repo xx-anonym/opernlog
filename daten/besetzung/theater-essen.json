@@ -1,0 +1,1753 @@
+{
+ "haus": "theater-essen",
+ "stand": "2026-12-02",
+ "quelle": "https://www.theater-essen.de/spielplan/",
+ "abende": {
+  "cenerentola|2026-12-11": {
+   "zeit": "19:30",
+   "dirigent": "Rubén Dubrovsky",
+   "regie": "Bruno Klimek",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Alec Avedissian"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Vincenzo Nizzardo"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Christina Clark"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Laura Kriese"
+    },
+    {
+     "rolle": "Angelina (Cenerentola)",
+     "name": "Loriana Castellano"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Wirbelwind",
+     "name": "Johannes Walter"
+    }
+   ]
+  },
+  "cenerentola|2026-12-20": {
+   "zeit": "18:00",
+   "dirigent": "Pablo Varela",
+   "regie": "Bruno Klimek",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Alec Avedissian"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Vincenzo Nizzardo"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Christina Clark"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Laura Kriese"
+    },
+    {
+     "rolle": "Angelina (Cenerentola)",
+     "name": "Loriana Castellano"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Wirbelwind",
+     "name": "Johannes Walter"
+    }
+   ]
+  },
+  "la-boheme|2026-12-26": {
+   "zeit": "18:00",
+   "dirigent": "Alexander Joel",
+   "regie": "Silviu Purcarete",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Poet",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Statisterie"
+    }
+   ]
+  },
+  "la-boheme|2027-01-02": {
+   "zeit": "19:00",
+   "dirigent": "Alexander Joel",
+   "regie": "Silviu Purcarete",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Poet",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Statisterie"
+    }
+   ]
+  },
+  "la-boheme|2027-01-17": {
+   "zeit": "18:00",
+   "dirigent": "Alexander Joel",
+   "regie": "Silviu Purcarete",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Poet",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Statisterie"
+    }
+   ]
+  },
+  "la-boheme|2027-01-23": {
+   "zeit": "19:00",
+   "dirigent": "Alexander Joel",
+   "regie": "Silviu Purcarete",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Poet",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Sono Yu"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "Tambourmajor",
+     "name": "Statisterie"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-02-06": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-02-06": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-02-13": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-02-13": {
+   "zeit": "19:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-02-17": {
+   "zeit": "19:30",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-02-17": {
+   "zeit": "19:30",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "cenerentola|2027-02-28": {
+   "zeit": "18:00",
+   "dirigent": "Rubén Dubrovsky",
+   "regie": "Bruno Klimek",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Alec Avedissian"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Vincenzo Nizzardo"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Christina Clark"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Laura Kriese"
+    },
+    {
+     "rolle": "Angelina (Cenerentola)",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Wirbelwind",
+     "name": "Francesco Matejcek"
+    }
+   ]
+  },
+  "cenerentola|2027-03-07": {
+   "zeit": "16:30",
+   "dirigent": "Pablo Varela",
+   "regie": "Bruno Klimek",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Alec Avedissian"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Vincenzo Nizzardo"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Christina Clark"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Laura Kriese"
+    },
+    {
+     "rolle": "Angelina (Cenerentola)",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Wirbelwind",
+     "name": "Francesco Matejcek"
+    }
+   ]
+  },
+  "lohengrin|2027-03-14": {
+   "zeit": "17:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Tatjana Gürbaca",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Jonathan Stoughton"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Bettina Ranch"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Vier brabantische Edle I",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Vier brabantische Edle II",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Vier brabantische Edle IV",
+     "name": "Sono Yu"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-03-18": {
+   "zeit": "19:30",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-03-18": {
+   "zeit": "19:30",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "lohengrin|2027-03-27": {
+   "zeit": "18:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Tatjana Gürbaca",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Jonathan Stoughton"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Bettina Ranch"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Vier brabantische Edle I",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Vier brabantische Edle II",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Vier brabantische Edle IV",
+     "name": "Sono Yu"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-04-25": {
+   "zeit": "16:30",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-04-25": {
+   "zeit": "16:30",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "lohengrin|2027-05-02": {
+   "zeit": "16:30",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Tatjana Gürbaca",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Jonathan Stoughton"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Bettina Ranch"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Vier brabantische Edle I",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Vier brabantische Edle II",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Vier brabantische Edle IV",
+     "name": "Sono Yu"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Marie-Dominique Ryckmanns"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-05-17": {
+   "zeit": "18:00",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-05-22": {
+   "zeit": "19:00",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-05-30": {
+   "zeit": "16:30",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Marie-Dominique Ryckmanns"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-06-03": {
+   "zeit": "19:30",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "lohengrin|2027-06-05": {
+   "zeit": "18:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Tatjana Gürbaca",
+   "besetzung": [
+    {
+     "rolle": "Heinrich der Vogler",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lohengrin",
+     "name": "Jonathan Stoughton"
+    },
+    {
+     "rolle": "Elsa von Brabant",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Friedrich von Telramund",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Ortrud",
+     "name": "Bettina Ranch"
+    },
+    {
+     "rolle": "Der Heerrufer des Königs",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Vier brabantische Edle I",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Vier brabantische Edle II",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Vier brabantische Edle IV",
+     "name": "Sono Yu"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-06-11": {
+   "zeit": "19:30",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-06-11": {
+   "zeit": "19:30",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-06-19": {
+   "zeit": "19:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Jack Rance",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Antonello Palombi"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Rainer Maria Röhr"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Frank Dolphin Wong"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Zicong Han"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Andreas Elias Post"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Andreas Baronner"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Jihoon Kim"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Swen Westfeld"
+    },
+    {
+     "rolle": "Postillon",
+     "name": "Albrecht Kludszuweit"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-06-26": {
+   "zeit": "19:00",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Marie-Dominique Ryckmanns"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-06-27": {
+   "zeit": "18:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-06-27": {
+   "zeit": "18:00",
+   "dirigent": "Andrea Sanguineti",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-07-01": {
+   "zeit": "19:30",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-07-03": {
+   "zeit": "19:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Jack Rance",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Antonello Palombi"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Rainer Maria Röhr"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Frank Dolphin Wong"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Zicong Han"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Andreas Elias Post"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Andreas Baronner"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Jihoon Kim"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Swen Westfeld"
+    },
+    {
+     "rolle": "Postillon",
+     "name": "Albrecht Kludszuweit"
+    }
+   ]
+  },
+  "zar-zimmermann|2027-07-07": {
+   "zeit": "19:30",
+   "dirigent": "Wolfram-Maria Märtig",
+   "regie": "Michael Schulz",
+   "besetzung": [
+    {
+     "rolle": "Peter der Erste, Zar von Russland",
+     "name": "Heiko Trinsinger"
+    },
+    {
+     "rolle": "Peter Iwanow",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "van Bett",
+     "name": "Friedemann Röhlig"
+    },
+    {
+     "rolle": "Marie",
+     "name": "Mercy Malieloa"
+    },
+    {
+     "rolle": "General Lefort",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Marquis de Chateauneuf",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Witwe Browe",
+     "name": "Liliana de Sousa"
+    },
+    {
+     "rolle": "Europa",
+     "name": "Gudrun Schade"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-07-09": {
+   "zeit": "19:30",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "pagliacci|2027-07-09": {
+   "zeit": "19:30",
+   "regie": "Manuel Schmitt",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Astrik Khanamiryan"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Alejandro del Angel"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Eva Maria Summerer"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nataliia Kukhar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Won Whi Choi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Idil Kutay"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Mykhailo Kushlyk"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-07-11": {
+   "zeit": "18:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Jack Rance",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Antonello Palombi"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Rainer Maria Röhr"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Frank Dolphin Wong"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Zicong Han"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Andreas Elias Post"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Andreas Baronner"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Jihoon Kim"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Swen Westfeld"
+    },
+    {
+     "rolle": "Postillon",
+     "name": "Albrecht Kludszuweit"
+    }
+   ]
+  },
+  "fanciulla-del-west|2027-07-17": {
+   "zeit": "19:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Jack Rance",
+     "name": "Massimo Cavalletti"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Nick",
+     "name": "Aljoscha Lennert"
+    },
+    {
+     "rolle": "Ashby",
+     "name": "Almas Svilpa"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Karel Martin Ludvik"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Rainer Maria Röhr"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Frank Dolphin Wong"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Mykhailo Kushlyk"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Zicong Han"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Andreas Elias Post"
+    },
+    {
+     "rolle": "Happy",
+     "name": "Baurzhan Anderzhanov"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Andrei Nicoara"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Andreas Baronner"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Jihoon Kim"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Swen Westfeld"
+    },
+    {
+     "rolle": "Postillon",
+     "name": "Albrecht Kludszuweit"
+    }
+   ]
+  }
+ }
+}

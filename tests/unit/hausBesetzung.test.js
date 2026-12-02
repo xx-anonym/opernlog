@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -574,4 +574,23 @@ test('Staatstheater Braunschweig: Termine mit Link je Abend, Besetzung am Abend,
         ] } });
     // Die Stückseite ohne Datum ("Besetzung") ist kein Abend.
     assert.equal(braunschweigAbend(abend.replace(/Besetzung\s+am 21\.05\.2027/, 'Besetzung')), null);
+});
+
+test('Aalto-Theater Essen: Termine mit Stück und Abend, Besetzung aus der Schnittstelle, Titel weg', () => {
+    const stueck = `<div class="nextperformance nextperformance--styletype-none js-schedule-element" id="2026-12-11-p4000">
+<div class="nextperformance__time"><meta itemprop="startDate" content="2026-12-11T19:30:00">19:30 - 22:30</div>
+<div class="nextperformance__crewcastwrapper js-marker-cast-loader" data-production="1094"> <a href="" class="nextperformance__crewcasttoggle--show" data-performance="4000">Besetzung einblenden</a></div></div>
+<div class="nextperformance nextperformance--styletype-none js-schedule-element" id="2027-01-01-p9">ohne Besetzung</div>`;
+    assert.deepEqual(essenTermine(stueck), [{ produktion: '1094', id: '4000', datum: '2026-12-11', zeit: '19:30' }]);
+    const zeile = (rolle, name) => `<div class="productioncastandcrew__item"> <div class="productioncastandcrew__role">${rolle}</div> <div class="productioncastandcrew__names">${name}</div> </div>`;
+    const html = `<div class="productioncastandcrew__col"> <h5 class="productioncastandcrew__colheadline">Besetzung</h5>
+${zeile('Don Ramiro', '<a href="x" class="ci-1-0">Mykhailo Kushlyk</a>')}${zeile('Clorinda', '<a href="x" class="ci-2-0">KS. Christina Clark</a>')}${zeile('Silvio', '<a href="x">Aksel Daveyan</a><a href="x">Gagik Vardanyan</a>')}</div>
+<div class="productioncastandcrew__col"> <h5 class="productioncastandcrew__colheadline">Team</h5>
+${zeile('Musikalische Leitung', '<a href="x" class="ci-16-0">Rub&#233;n Dubrovsky</a>')}${zeile('Inszenierung', '<a href="x">Bruno Klimek</a>')}${zeile('Bühne', '<a href="x">Jens Kilian</a>')}</div>`;
+    const b = essenBesetzung(html);
+    assert.deepEqual(b.rollen, [{ rolle: 'Don Ramiro', namen: ['Mykhailo Kushlyk'] }, { rolle: 'Clorinda', namen: ['Christina Clark'] }]);
+    assert.deepEqual(komischeAbende([{ datum: '2026-12-11', zeit: '19:30', ...b }])[0].abend, {
+        zeit: '19:30', dirigent: 'Rubén Dubrovsky', regie: 'Bruno Klimek',
+        besetzung: [{ rolle: 'Don Ramiro', name: 'Mykhailo Kushlyk' }, { rolle: 'Clorinda', name: 'Christina Clark' }],
+    });
 });
