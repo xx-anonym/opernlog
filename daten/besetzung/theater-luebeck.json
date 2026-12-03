@@ -1,0 +1,1618 @@
+{
+ "haus": "theater-luebeck",
+ "stand": "2026-12-03",
+ "quelle": "https://www.theaterluebeck.de/spielplan.html",
+ "abende": {
+  "haensel-gretel|2026-12-05": {
+   "zeit": "18:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Herbert Adler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Gerard Quinn"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Julia Grote"
+    },
+    {
+     "rolle": "Hänsel, deren Sohn",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Gretel, deren Tochter",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Wolfgang Schwaninger"
+    },
+    {
+     "rolle": "Knusperhexen-Double",
+     "name": "Sebastian Lau"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-12": {
+   "zeit": "18:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Herbert Adler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Gerard Quinn"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Julia Grote"
+    },
+    {
+     "rolle": "Hänsel, deren Sohn",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Gretel, deren Tochter",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Wolfgang Schwaninger"
+    },
+    {
+     "rolle": "Knusperhexen-Double",
+     "name": "Sebastian Lau"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "idomeneo|2026-12-17": {
+   "zeit": "19:30",
+   "dirigent": "Takahiro Nagasaki",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Schade"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Oberpriester",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Die Stimme",
+     "name": "Changjun Lee"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-18": {
+   "zeit": "18:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Herbert Adler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Gerard Quinn"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Julia Grote"
+    },
+    {
+     "rolle": "Hänsel, deren Sohn",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Gretel, deren Tochter",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Wolfgang Schwaninger"
+    },
+    {
+     "rolle": "Knusperhexen-Double",
+     "name": "Sebastian Lau"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Janina Mae Dettenborn"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-20": {
+   "zeit": "16:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Herbert Adler",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Gerard Quinn"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Julia Grote"
+    },
+    {
+     "rolle": "Hänsel, deren Sohn",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Gretel, deren Tochter",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Wolfgang Schwaninger"
+    },
+    {
+     "rolle": "Knusperhexen-Double",
+     "name": "Sebastian Lau"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Janina Mae Dettenborn"
+    }
+   ]
+  },
+  "tosca|2026-12-26": {
+   "zeit": "19:30",
+   "dirigent": "Nathan Bas",
+   "regie": "Dietrich W. Hilsdorf",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca, Opernsängerin",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Mario Cavaradossi, Maler",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Vitello Baron Scarpia, Polizeichef",
+     "name": "Gerard Quinn"
+    },
+    {
+     "rolle": "Cesare Angelotti, Revolutionär",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Eusebio Barbagianni, Sakristan",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Giovanni Spoletta, Hauptmann der Carabinieri",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Gaetano Sciarrone, Polizeiagent",
+     "name": "Viktor Aksentijević"
+    }
+   ]
+  },
+  "idomeneo|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Takahiro Nagasaki",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Schade"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Oberpriester",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Die Stimme",
+     "name": "Changjun Lee"
+    }
+   ]
+  },
+  "tosca|2027-01-10": {
+   "zeit": "18:00",
+   "dirigent": "Nathan Bas",
+   "regie": "Dietrich W. Hilsdorf",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca, Opernsängerin",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Mario Cavaradossi, Maler",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Vitello Baron Scarpia, Polizeichef",
+     "name": "Gerard Quinn"
+    },
+    {
+     "rolle": "Cesare Angelotti, Revolutionär",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Eusebio Barbagianni, Sakristan",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Giovanni Spoletta, Hauptmann der Carabinieri",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Gaetano Sciarrone, Polizeiagent",
+     "name": "Viktor Aksentijević"
+    }
+   ]
+  },
+  "idomeneo|2027-01-17": {
+   "zeit": "16:00",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Schade"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Oberpriester",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Die Stimme",
+     "name": "Changjun Lee"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-01-29": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-02-06": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "tosca|2027-02-14": {
+   "zeit": "18:00",
+   "dirigent": "Nathan Bas",
+   "regie": "Dietrich W. Hilsdorf",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca, Opernsängerin",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Mario Cavaradossi, Maler",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Vitello Baron Scarpia, Polizeichef",
+     "name": "Gerard Quinn"
+    },
+    {
+     "rolle": "Cesare Angelotti, Revolutionär",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Eusebio Barbagianni, Sakristan",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Giovanni Spoletta, Hauptmann der Carabinieri",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Gaetano Sciarrone, Polizeiagent",
+     "name": "Viktor Aksentijević"
+    }
+   ]
+  },
+  "idomeneo|2027-02-19": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Idomeneo",
+     "name": "Michael Schade"
+    },
+    {
+     "rolle": "Idamante",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Ilia",
+     "name": "Andrea Stadel"
+    },
+    {
+     "rolle": "Elettra",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Arbace",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Oberpriester",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Die Stimme",
+     "name": "Changjun Lee"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-02-21": {
+   "zeit": "18:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-02-27": {
+   "zeit": "19:30",
+   "dirigent": "Takahiro Nagasaki",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-03-07": {
+   "zeit": "18:00",
+   "dirigent": "Takahiro Nagasaki",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-03-13": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-03-29": {
+   "zeit": "18:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-04-01": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-04-11": {
+   "zeit": "16:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-05-01": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-05-07": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-05-09": {
+   "zeit": "16:00",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-05-15": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-05-22": {
+   "zeit": "19:30",
+   "dirigent": "Takahiro Nagasaki",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "un-ballo-in-maschera|2027-05-27": {
+   "zeit": "19:30",
+   "dirigent": "Takahiro Nagasaki",
+   "regie": "Anna Drescher",
+   "besetzung": [
+    {
+     "rolle": "Riccardo",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Renato",
+     "name": "Önay Köse"
+    },
+    {
+     "rolle": "Amelia",
+     "name": "Flurina Stucki"
+    },
+    {
+     "rolle": "Ulrica",
+     "name": "Ieva Prudnikovaitė"
+    },
+    {
+     "rolle": "Oscar",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Silvano",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Samuel",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Tom",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Ein Richter",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Ein Diener Amelias",
+     "name": "Jorge Luis Martínez Zazueta"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-05-30": {
+   "zeit": "18:00",
+   "dirigent": "Takahiro Nagasaki",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-06-04": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-06-17": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-06-26": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  },
+  "ariadne-naxos|2027-07-01": {
+   "zeit": "19:30",
+   "dirigent": "Stefan Vladar",
+   "regie": "Philipp Himmelmann",
+   "besetzung": [
+    {
+     "rolle": "Primadonna / Ariadne",
+     "name": "Evmorfia Metaxaki"
+    },
+    {
+     "rolle": "Der Tenor / Bacchus",
+     "name": "Konstantinos Klironomos"
+    },
+    {
+     "rolle": "Ein Musiklehrer",
+     "name": "Steffen Kubach"
+    },
+    {
+     "rolle": "Zerbinetta",
+     "name": "Sophie Naubert"
+    },
+    {
+     "rolle": "Der Komponist",
+     "name": "Frederike Schulten"
+    },
+    {
+     "rolle": "Der Haushofmeister",
+     "name": "Caspar Sawade"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Tomasz Myśliwiec"
+    },
+    {
+     "rolle": "Ein Tanzmeister / Brighella",
+     "name": "Noah Schaul"
+    },
+    {
+     "rolle": "Ein Perückenmacher",
+     "name": "Mario Park"
+    },
+    {
+     "rolle": "Ein Lakai",
+     "name": "Jianbo He"
+    },
+    {
+     "rolle": "Harlekin",
+     "name": "Jacob Scharfman"
+    },
+    {
+     "rolle": "Scaramuccio",
+     "name": "Jorge Luis Martínez Zazueta"
+    },
+    {
+     "rolle": "Truffaldin",
+     "name": "Changjun Lee"
+    },
+    {
+     "rolle": "Najade",
+     "name": "Janina Mae Dettenborn"
+    },
+    {
+     "rolle": "Dryade",
+     "name": "Lotta Bagge"
+    },
+    {
+     "rolle": "Echo",
+     "name": "Natalie Beck"
+    }
+   ]
+  }
+ }
+}

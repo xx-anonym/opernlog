@@ -2575,6 +2575,69 @@ async function bonnLesen() {
     return { abende, seiten };
 }
 
+// ── Theater Lübeck ──────────────────────────────────────────────────────
+//
+// Die Stückseite listet alle Termine (<div class="termin …">, Datum als
+// "Fr 23/04/27 · 19.30 Uhr"), und unter jedem Termin klappt die
+// Tagesbesetzung auf (id="tagesbesetzung_N"): zuerst das Dirigat, dann die
+// Partien, je <span class="fw-bold">Partie</span><span>Name</span>. Die Regie
+// steht nur einmal, im Team der Produktion.
+
+/** Paare aus Aufgabe und Namen: [{ rolle, namen }]. */
+function luebeckPaare(html) {
+    return [...String(html ?? '').matchAll(/<span class="fw-bold">([\s\S]*?)<\/span>\s*<span>([\s\S]*?)<\/span>/g)].map(([, r, n]) => {
+        const verlinkt = [...n.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(m => reinerText(m[1])).filter(Boolean);
+        return { rolle: reinerText(r), namen: verlinkt.length ? verlinkt : reinerText(n).split(/\s*[,/]\s*/).filter(Boolean) };
+    }).filter(z => z.rolle && z.namen.length);
+}
+
+/** Die Abende einer Stückseite: [{ datum, zeit, abend }]. */
+export function luebeckAbende(html) {
+    // Die Abschnitte "Termine" und "Besetzung" (Team der ganzen Produktion)
+    // stehen je nach Stück in anderer Reihenfolge; jeder reicht bis zur
+    // nächsten <h2>.
+    const abschnitt = (name) => String(html ?? '').split(new RegExp(`<h2[^>]*>\\s*${name}\\s*</h2>`))[1]?.split(/<h2[\s>]/)[0] || '';
+    const teile = abschnitt('Termine').split(/<div class="termin\b/);
+    const team = luebeckPaare(abschnitt('Besetzung'));
+    const regie = [...new Set(team.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen))];
+    return teile.slice(1).map(teil => {
+        const d = teil.match(/class="fs-4">\s*[A-Za-z]{2}\s+(\d{2})\/(\d{2})\/(\d{2})(?:\s*(?:&middot;|·)\s*(\d{1,2})\.(\d{2}))?/);
+        const block = teil.split(/id="tagesbesetzung_\d+"[^>]*>/)[1];
+        if (!d || !block) return null;
+        const paare = luebeckPaare(block);
+        const dirigent = paare.filter(z => /^(dirigat|musikalische leitung)$/i.test(z.rolle)).flatMap(z => z.namen);
+        // Kinderrollen ("Floria, das Mädchen mit dem goldenen Ball" in Tosca,
+        // Knaben, Hirt) bekommen keine Personenseite.
+        const besetzung = paare
+            .filter(z => z.namen.length === 1 && !/^(dirigat|musikalische leitung)$/i.test(z.rolle) && !GRUPPE.test(z.rolle) && !TEAM_ROLLE.test(z.rolle) && !REGIE.test(z.rolle)
+                && !/\bmädchen\b|\bknabe\b|\bkind(er)?\b|^ein hirte?$/i.test(z.rolle))
+            .map(z => ({ rolle: z.rolle, name: z.namen[0] }));
+        const abend = {};
+        if (dirigent.length === 1) abend.dirigent = dirigent[0];
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        if (!abend.dirigent && !abend.besetzung) return null;
+        return { datum: `20${d[3]}-${d[2]}-${d[1]}`, zeit: d[4] ? `${d[4].padStart(2, '0')}:${d[5]}` : null, abend };
+    }).filter(Boolean);
+}
+
+async function luebeckLesen() {
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'theater-luebeck' && e.url).map(e => [e.url, e])).values()];
+    const abende = {};
+    let abrufe = 0;
+    for (const e of seiten) {
+        abrufe++;
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        // Nur Abende, die auch in der App stehen (also keine Einführungen).
+        for (const a of luebeckAbende(await r.text()).filter(a => e.termine.includes(a.datum))) {
+            abende[`${e.werk}|${a.datum}`] = a.zeit ? { zeit: a.zeit, ...a.abend } : a.abend;
+        }
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -2607,6 +2670,7 @@ export const LESER = {
     'theater-krefeld-mg': { lesen: krefeldLesen, quelle: 'https://theater-kr-mg.de/spielplan/' },
     'gaertnerplatztheater': { lesen: gaertnerplatzLesen, quelle: 'https://www.gaertnerplatztheater.de/de/spielplan/index.html' },
     'theater-bonn': { lesen: bonnLesen, quelle: 'https://theater-bonn.de/de_DE/kalender?category=oper' },
+    'theater-luebeck': { lesen: luebeckLesen, quelle: 'https://www.theaterluebeck.de/spielplan.html' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

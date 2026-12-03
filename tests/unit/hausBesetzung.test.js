@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -782,4 +782,22 @@ test('Theater Bonn: Abend aus event.json, Datum des Abends statt Beginn der Seri
         abend: { dirigent: 'Dirk Kaftan', regie: 'Leo Muscato', besetzung: [{ rolle: 'Rodolfo', name: 'Ioan Hotea' }, { rolle: 'Mimì', name: 'Monica Conesa' }] },
     });
     assert.equal(bonnAbend({ ...e, IsCancled: true }), null);
+});
+
+test('Theater Lübeck: Tagesbesetzung unter jedem Termin, Regie aus dem Team, Abschnitte in beliebiger Reihenfolge', () => {
+    const paar = (rolle, ...namen) => `<div><span class="fw-bold">${rolle}</span>
+        <span>${namen.map(n => `<a href="personen/x.html">${n}</a>`).join(', ')}</span></div>`;
+    const termin = (datum, id, ...paare) => `<div class="termin border-top px-4 py-2 "><div class="fs-4">${datum}</div>
+        <div class="collapse mt-3" id="tagesbesetzung_${id}" ><div class="mb-3">${paare[0]}</div><div class="">${paare.slice(1).join('')}</div></div></div>`;
+    // Hier steht "Besetzung" (das Team der Produktion) vor den Terminen – bei anderen Stücken danach.
+    const seite = `<h2>Besetzung</h2>${paar('Musikalische Leitung', 'Nathan Bas')}${paar('Inszenierung', 'Dietrich W. Hilsdorf')}${paar('Bühne', 'X')}
+        <h2 class="px-4 py-2">Termine</h2>
+        ${termin('Sa 26/12/26 &middot; 19.30 Uhr', 1, paar('Dirigat', 'Nathan Bas'), paar('Floria Tosca, Opernsängerin', 'Evmorfia Metaxaki'),
+            paar('Floria, das Mädchen mit dem goldenen Ball', 'Ein Kind'), paar('Spoletta', 'A', 'B'))}
+        ${termin('So 10/01/27 &middot; 18.00 Uhr', 2, paar('Dirigat', 'Takahiro Nagasaki'), paar('Floria Tosca, Opernsängerin', 'Flurina Stucki'))}
+        <h2>Pressestimmen</h2>${paar('Kritik', 'Jemand')}`;
+    assert.deepEqual(luebeckAbende(seite), [
+        { datum: '2026-12-26', zeit: '19:30', abend: { dirigent: 'Nathan Bas', regie: 'Dietrich W. Hilsdorf', besetzung: [{ rolle: 'Floria Tosca, Opernsängerin', name: 'Evmorfia Metaxaki' }] } },
+        { datum: '2027-01-10', zeit: '18:00', abend: { dirigent: 'Takahiro Nagasaki', regie: 'Dietrich W. Hilsdorf', besetzung: [{ rolle: 'Floria Tosca, Opernsängerin', name: 'Flurina Stucki' }] } },
+    ]);
 });
