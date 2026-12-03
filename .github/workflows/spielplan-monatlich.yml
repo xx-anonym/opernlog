@@ -26,9 +26,11 @@ name: Spielplan monatlich lesen
 
 on:
   schedule:
-    # Am 3. jedes Monats um 02:00 UTC – nachts sind die Seiten der Häuser am
-    # wenigsten belastet.
-    - cron: '0 2 3 * *'
+    # Am 3. jedes Monats um 02:17 UTC – nachts sind die Seiten der Häuser am
+    # wenigsten belastet. Nicht zur vollen Stunde: dann staut GitHub die
+    # Zeitpläne aller Repos, die Läufe kamen Stunden später (3.10. 07:43,
+    # 3.11. 09:07) oder am 3.12.2026 gar nicht.
+    - cron: '17 2 3 * *'
   workflow_dispatch:
 
 concurrency:
