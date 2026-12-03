@@ -1115,9 +1115,17 @@ const EINFUEHRUNG_ZUR_VORSTELLUNG = /^\s*(\d{1,2}[.:]\d{2}\s*(uhr\s*)?(werk)?ein
  * @param {{ort?: string|null}} [q]
  * @returns {string[]}
  */
+/**
+ * Spielstätten, die wie ein Werk heißen. Im Kalender der Bayerischen
+ * Staatsoper steht über jedem Eintrag der Ort, und der Link umfasst die ganze
+ * Karte: "09.30 Uhr | Rheingold bar-bistro / APOLLON TAGESBAR POP-UP" wurde
+ * im Dezember 2026 zu fünfzehn Rheingold-Vorstellungen.
+ */
+export const SPIELSTAETTEN = /rheingold[\s-]+bar(?:[\s-]+bistro)?/gi;
+
 export function werkeImEintrag(b, q = {}) {
     if (NEBENHER.test(b.block.replace(EINFUEHRUNG_ZUR_VORSTELLUNG, '')) || !enthaeltOrt(b.block, q.ort)) return [];
-    return werkeImLink(b.text, b.href).filter(id => !fremderKomponist(b.block, id)
+    return werkeImLink(b.text.replace(SPIELSTAETTEN, ' '), b.href).filter(id => !fremderKomponist(b.block, id)
         && !ballettFassung(norm(b.text), b.href, WERKE.find(w => w.id === id)?.slugs || []));
 }
 

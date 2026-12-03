@@ -809,3 +809,14 @@ test('jede Stadt im Katalog findet sich unter ihrem Namen wieder', () => {
     assert.ok(orte.length > 50);
     for (const o of orte) assert.equal(ortFinden(o.name, orte), o, o.name);
 });
+
+test('eine Spielstätte, die wie ein Werk heißt, macht keine Vorstellung (Bayerische Staatsoper, Rheingold bar-bistro)', async () => {
+    const { werkeImEintrag } = await import('../werkzeug/spielplaene-lesen.mjs');
+    const s = 'https://www.staatsoper.de/';
+    const karte = (ort, titel) => `3\nDonnerstag\n09.30 Uhr | ${ort}\n${titel}\nEXTRA`;
+    const tagesbar = karte('Rheingold bar-bistro', 'APOLLON TAGESBAR POP-UP');
+    assert.deepEqual(werkeImEintrag({ text: tagesbar, href: `${s}stuecke/apollon-tagesbar-pop-up/2026-12-03-0930-16500`, block: tagesbar }), []);
+    // Die Oper selbst bleibt.
+    const oper = karte('Nationaltheater', 'Das Rheingold\nRichard Wagner');
+    assert.deepEqual(werkeImEintrag({ text: oper, href: `${s}stuecke/das-rheingold/2027-07-17-1900-16349`, block: oper }), ['ring-rheingold']);
+});
