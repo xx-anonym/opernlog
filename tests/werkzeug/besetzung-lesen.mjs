@@ -150,8 +150,14 @@
 // drei Listen. Die Staatsoper sperrt Abrufe aus Rechenzentren; deshalb läuft
 // dieser Leser nur ausdrücklich auf dem eigenen Rechner, nie im wöchentlichen
 // GitHub-Lauf. Die Terminseiten kommen von den bereits übernommenen
-// Spielplan-Links. Deutsche Oper am Rhein: die Besetzung je Abend entsteht
-// erst im Browser.
+// Spielplan-Links.
+//
+// Deutsche Oper am Rhein (seit 3.12.2026): dasselbe System wie die Komische
+// Oper. Die Stückseite (?a=termine) listet die kommenden Vorstellungen mit
+// Kennung (aus dem iCal-Link); die Besetzung des Abends liefert
+// /callbacks/get-cast-and-crew.json, hier mit CastHtml und CrewHtml
+// (cast__item / crew__item). Sie wechselt von Abend zu Abend, auch in
+// kleinen Partien.
 //
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
@@ -2742,6 +2748,58 @@ async function chemnitzLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Deutsche Oper am Rhein ──────────────────────────────────────────────
+
+/** Die kommenden Termine der Stückseite: [{ id, datum, zeit }]. */
+export function rheinTermine(html) {
+    return String(html ?? '').split(/<div class="nextperformance[\s"]/).slice(1).map(teil => {
+        const ics = teil.match(/\/kalender-eintrag\/(\d+)\/ical-(\d{4}-\d{2}-\d{2})-\d+\.ics/);
+        if (!ics) return null;
+        const zeit = reinerText(teil.match(/class="nextperformance__time">([\s\S]*?)<\/div>/)?.[1]).match(/\d{1,2}:\d{2}/)?.[0];
+        return { id: ics[1], datum: ics[2], zeit: zeit ? zeit.padStart(5, '0') : null };
+    }).filter(Boolean);
+}
+
+/** Leitung und Rollen aus der Antwort von get-cast-and-crew: { team, rollen } als [{ rolle, namen }]. */
+export function rheinBesetzung({ CastHtml = '', CrewHtml = '' } = {}) {
+    const zeilen = (html, art) => String(html ?? '').split(new RegExp(`<div class="${art}__item">`)).slice(1).map(item => ({
+        rolle: ohneTrennung(reinerText(item.match(new RegExp(`class="${art}__role">([\\s\\S]*?)</div>`))?.[1])),
+        namen: [...item.matchAll(/class="ci-\d+-\d+">([\s\S]*?)<\/(?:a|span)>/g)].map(n => ohneTrennung(reinerText(n[1]))).filter(Boolean),
+    })).filter(z => z.rolle && z.namen.length);
+    // Kinder ("Ein Junge" in La Bohème, Knaben, Hirtenknabe) bekommen keine
+    // Personenseite, Tänzer keine Stimme.
+    const rollen = zeilen(CastHtml, 'cast').filter(z => !/\bjunge\b|knabe|\bkind(er)?\b|\bmädchen\b|tänzer/i.test(z.rolle));
+    return { team: zeilen(CrewHtml, 'crew'), rollen };
+}
+
+async function rheinLesen() {
+    const basis = 'https://www.operamrhein.de';
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'deutsche-oper-am-rhein' && e.url).map(e => [e.url, e])).values()];
+    const abende = {};
+    let abrufe = 0;
+    for (const e of seiten) {
+        if (abrufe) await pause(1500);
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        abrufe++;
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        const baselink = new URL(e.url).pathname;
+        const besetzungen = [];
+        // Nur Abende, die auch in der App stehen.
+        for (const t of rheinTermine(await r.text()).filter(t => e.termine.includes(t.datum))) {
+            await pause(1000);
+            const adresse = `${basis}/callbacks/get-cast-and-crew.json?performanceId=${encodeURIComponent(t.id)}&baselink=${encodeURIComponent(baselink)}`;
+            const c = await fetch(adresse, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+            abrufe++;
+            if (!c.ok) continue;
+            const d = await c.json().catch(() => null);
+            if (d?.ResultCode !== 'Ok') continue;
+            besetzungen.push({ datum: t.datum, zeit: t.zeit, ...rheinBesetzung(d) });
+        }
+        for (const { datum, abend } of komischeAbende(besetzungen)) abende[`${e.werk}|${datum}`] = abend;
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -2776,6 +2834,7 @@ export const LESER = {
     'theater-bonn': { lesen: bonnLesen, quelle: 'https://theater-bonn.de/de_DE/kalender?category=oper' },
     'theater-luebeck': { lesen: luebeckLesen, quelle: 'https://www.theaterluebeck.de/spielplan.html' },
     'oper-chemnitz': { lesen: chemnitzLesen, quelle: 'https://www.theater-chemnitz.de/spielplan' },
+    'deutsche-oper-am-rhein': { lesen: rheinLesen, quelle: 'https://www.operamrhein.de/spielplan/kalender/' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

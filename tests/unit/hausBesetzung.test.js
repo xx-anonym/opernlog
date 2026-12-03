@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -835,4 +835,33 @@ test('Oper Chemnitz: Klammern mit Daten entscheiden, wer an welchem Abend singt'
     ]);
     // Die 18-Uhr-Vorstellung am selben Tag hat eine andere Gretel.
     assert.equal(chemnitzAbende(seite, ['2026-12-06'], { '2026-12-06': '18:00' })[0].abend.besetzung[0].name, 'Tea Trifković');
+});
+
+test('Deutsche Oper am Rhein: Termine aus dem iCal-Link, Abendbesetzung aus der Schnittstelle, Kinder und Chor weg', () => {
+    const termin = (id, datum, zeit) => `<div class="nextperformance "><div class="nextperformance__date"><a href="/spielplan/kalender/la-boheme/${id}/">Fr 11.12.2026</a></div>
+        <div class="nextperformance__time">${zeit}</div>
+        <a href="/kalender-eintrag/${id}/ical-${datum}-${id}.ics" class="ticketbutton__ical">iCal herunterladen</a></div>`;
+    assert.deepEqual(rheinTermine(`<main>${termin(3597, '2026-12-11', '19:30 - 22:00')}${termin(3599, '2027-01-09', '9:30 - 12:00')}</main>`), [
+        { id: '3597', datum: '2026-12-11', zeit: '19:30' }, { id: '3599', datum: '2027-01-09', zeit: '09:30' },
+    ]);
+
+    const zeile = (art, rolle, name, n) => `<div class="${art}__item">
+        <div class="${art}__role">${rolle}</div>                <div class="${art}__name"><a href="/spielplan/produktionen/la-boheme/x/" class="ci-${n}-0">${name}</a></div>
+    </div>`;
+    const antwort = {
+        ResultCode: 'Ok',
+        CrewHtml: `<div data-performance="3597"><div class="crew"><div class="crew__items">
+            ${zeile('crew', 'Musikalische Leitung', 'Vitali Alekseenok', 1)}${zeile('crew', 'Inszenierung', 'Philipp Westerbarkei', 2)}${zeile('crew', 'Licht', 'Volker Weinhart', 3)}</div></div></div>`,
+        CastHtml: `<div data-performance="3597"><div class="cast__section"><div class="cast__items">
+            ${zeile('cast', 'Mimi', 'Luiza Fatyol', 4)}${zeile('cast', 'Benoit / Alcindoro / Dottore', 'G&#252;nes G&#252;rle', 5)}
+            ${zeile('cast', 'Ein Junge', 'Noah Szabo', 6)}${zeile('cast', 'Chor', 'Chor der Deutschen Oper am Rhein', 7)}
+            ${zeile('cast', 'Kinderchor', 'Kinderchor am Rhein', 8)}${zeile('cast', 'Orchester', 'Duisburger Philharmoniker', 9)}</div></div></div>`,
+    };
+    const b = rheinBesetzung(antwort);
+    assert.deepEqual(b.rollen.map(r => r.rolle), ['Mimi', 'Benoit / Alcindoro / Dottore', 'Chor', 'Kinderchor', 'Orchester']);
+    assert.deepEqual(komischeAbende([{ datum: '2026-12-11', zeit: '19:30', ...b }]), [
+        { datum: '2026-12-11', abend: { zeit: '19:30', dirigent: 'Vitali Alekseenok', regie: 'Philipp Westerbarkei', besetzung: [
+            { rolle: 'Mimi', name: 'Luiza Fatyol' }, { rolle: 'Benoit / Alcindoro / Dottore', name: 'Günes Gürle' }] } },
+    ]);
+    assert.ok(LESER['deutsche-oper-am-rhein'] && HAEUSER_MIT_BESETZUNG.includes('deutsche-oper-am-rhein'));
 });
