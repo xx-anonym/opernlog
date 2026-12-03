@@ -489,6 +489,14 @@ window.supabase = { createClient: () => ({
       window.__kontingentGefragt = (window.__kontingentGefragt || 0) + 1;
       return { data: { frei: window.__kontingent }, error: null };
     }
+    // Simulation (src/simulation.js): wie in der Datenbank nur für Admins.
+    // Protokolliert im sessionStorage, weil die Seite danach neu lädt.
+    if (name === 'simulation_beginnen' || name === 'simulation_beenden') {
+      if (!window.__istAdmin) return { data: null, error: { message: 'Nur für Admins', code: '42501' } };
+      const bisher = JSON.parse(sessionStorage.getItem('stub_simulation') || '[]');
+      sessionStorage.setItem('stub_simulation', JSON.stringify([...bisher, [name, args?.ziel]]));
+      return { data: null, error: null };
+    }
     if (name === 'katalog_verweise') {
       if (window.__verweiseFehler) return { data: null, error: { message: window.__verweiseFehler } };
       return { data: [{ ...window.__verweise }], error: null };

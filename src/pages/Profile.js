@@ -26,6 +26,7 @@ import { lastCompletedSeasonStartYear, seasonsWithVisits } from '../data/season.
 import { eigeneSammlungen, begonnen, sammlungKopf, teilChip } from '../components/SammlungBalken.js';
 import { fortschritt } from '../data/sammlungen.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
+import { simulationMerken, neuAufbauen } from '../simulation.js';
 
 /**
  * Die Kachel "Meistbesuchtes Haus". Ist das Haus bekannt, ist sie ein Link
@@ -197,6 +198,29 @@ function wireSeasonEasterEgg(page) {
   document.addEventListener('keydown', onKeydown);
 }
 
+/**
+ * Nur für Admins: die App aus Sicht dieses Nutzers ansehen (src/simulation.js).
+ * Die Datenbank prüft das Adminrecht noch einmal und schreibt ins Protokoll,
+ * bevor sie etwas Privates herausgibt.
+ */
+async function simulationsKnopf(stelle, user) {
+  if (!stelle || !(await sb.istAdmin().catch(() => false))) return;
+  stelle.innerHTML = '<button type="button" class="btn--simulation" id="simulationBtn">Simulation</button>';
+  const knopf = stelle.querySelector('button');
+  knopf.addEventListener('click', async () => {
+    knopf.disabled = true;
+    try {
+      await sb.simulationBeginnenCloud(user.id);
+    } catch (e) {
+      knopf.disabled = false;
+      showToast(e.userMessage || 'Simulation ließ sich nicht starten.', 'error');
+      return;
+    }
+    simulationMerken({ id: user.id, name: user.name });
+    neuAufbauen('#/');
+  });
+}
+
 async function renderCloudProfile(page, userId) {
   page.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> Lade Profil...</div>';
 
@@ -265,8 +289,11 @@ async function renderCloudProfile(page, userId) {
           <h1 class="profile-hero__name">${escapeHTML(user.name)}</h1>
           <p class="profile-hero__bio">${escapeHTML(user.bio)}</p>
           <span class="profile-hero__joined">Dabei seit ${formatJoinDate(user.joined)}</span>
-          <div id="relationshipArea">
-            ${getRelationshipButtonHTML(relationship, privacy)}
+          <div class="profil-aktionen">
+            <div id="relationshipArea">
+              ${getRelationshipButtonHTML(relationship, privacy)}
+            </div>
+            <span id="simulationArea"></span>
           </div>
         </div>
       </div>
@@ -462,6 +489,7 @@ async function renderCloudProfile(page, userId) {
     }
 
     attachRelationshipHandlers();
+    simulationsKnopf(page.querySelector('#simulationArea'), user);
     zahlenKlappen(page, `profil-${userId}`);
 
     // Render ratings histogram

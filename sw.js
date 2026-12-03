@@ -155,6 +155,8 @@ const APP_SHELL = [
     './src/components/SammlungBalken.js',
     './src/components/Andenken.js',
     './src/components/SpeicherHinweis.js',
+    './src/components/SimulationsLeiste.js',
+    './src/simulation.js',
     './src/components/Leer.js',
     './src/components/Bildnachweis.js',
     './src/haptik.js',

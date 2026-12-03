@@ -1,9 +1,11 @@
 // ── Supabase Client & Backend-Funktionen ─────────────────
 import { SUPABASE_URL, SUPABASE_ANON_KEY, isSupabaseConfigured } from '../config.js';
 import { passkeyVermerken } from '../passkey.js';
+import { simulation, simulationVergessen, simulierteSitzung, SIMULATION_NUR_LESEN } from '../simulation.js';
 
 let supabaseClient = null;
 let _sessionReady = null;
+let gesperrterClient = null;
 
 // ── Init ─────────────────────────────────────────────────
 export function getSupabase() {
@@ -32,7 +34,128 @@ export function getSupabase() {
             }
         });
     }
+    // In einer Simulation (src/simulation.js) geht alles durch die
+    // Schreibsperre – auch Aufrufe, die getSupabase() selbst holen.
+    if (supabaseClient && simulation()) return gesperrterClient ??= mitSchreibsperre(supabaseClient);
     return supabaseClient;
+}
+
+// ── Schreibsperre für die Simulation ─────────────────────
+//
+// Ein Admin, der die App aus Sicht eines Nutzers sieht, soll nichts in dessen
+// Namen tun können – und auch nichts in seinem eigenen, denn das Token ist ja
+// seins. Gesperrt wird an der einen Stelle, durch die alle Anfragen gehen,
+// statt an jedem Knopf: Tabellen schreiben, Funktionen aufrufen (außer den
+// lesenden unten), Dateien hochladen oder löschen, Edge Functions.
+
+const SCHREIBEND = new Set(['insert', 'upsert', 'update', 'delete']);
+// Ausnahme: das Fehlerprotokoll. Es hat keinen Personenbezug, und gerade
+// Fehler, die nur ein Konto hat, sind der Anlass für eine Simulation.
+const SCHREIBEN_ERLAUBT = new Set(['fehlerprotokoll']);
+const DATEI_SCHREIBEND = new Set(['upload', 'update', 'remove', 'move', 'copy', 'uploadToSignedUrl', 'createSignedUploadUrl']);
+// Funktionen, die nur lesen. Alles andere, was über rpc() geht, schreibt.
+const LESENDE_FUNKTIONEN = new Set(['andenken_kontingent', 'pending_suggestion_counts']);
+
+function simulationSperre(was) {
+    return new SupabaseError(was, { message: SIMULATION_NUR_LESEN, code: 'SIMULATION' });
+}
+
+function gebunden(ziel, name) {
+    const wert = ziel[name];
+    return typeof wert === 'function' ? wert.bind(ziel) : wert;
+}
+
+/** Exportiert nur für tests/unit/simulation.test.js. */
+export function mitSchreibsperre(client) {
+    return new Proxy(client, {
+        get(ziel, name) {
+            if (name === 'from') {
+                return (tabelle) => SCHREIBEN_ERLAUBT.has(tabelle) ? ziel.from(tabelle) : new Proxy(ziel.from(tabelle), {
+                    get(abfrage, methode) {
+                        if (SCHREIBEND.has(methode)) return () => { throw simulationSperre(`${tabelle} ändern`); };
+                        return gebunden(abfrage, methode);
+                    },
+                });
+            }
+            if (name === 'rpc') {
+                return (funktion, ...rest) => {
+                    if (!LESENDE_FUNKTIONEN.has(funktion)) throw simulationSperre(funktion);
+                    return ziel.rpc(funktion, ...rest);
+                };
+            }
+            if (name === 'storage') {
+                return new Proxy(ziel.storage, {
+                    get(speicher, art) {
+                        if (art !== 'from') return gebunden(speicher, art);
+                        return (eimer) => new Proxy(speicher.from(eimer), {
+                            get(dateien, methode) {
+                                if (DATEI_SCHREIBEND.has(methode)) return () => { throw simulationSperre('Dateien ändern'); };
+                                return gebunden(dateien, methode);
+                            },
+                        });
+                    },
+                });
+            }
+            if (name === 'functions') {
+                return { invoke: () => { throw simulationSperre('Serverfunktion'); } };
+            }
+            return gebunden(ziel, name);
+        },
+    });
+}
+
+// ── Simulation: wer darf ─────────────────────────────────
+//
+// Der Eintrag im sessionStorage allein beweist nichts – den kann jeder selbst
+// setzen. Beim ersten Blick auf die Sitzung wird deshalb nachgesehen, ob das
+// echte Konto Admin ist (dieselbe Abfrage wie istAdmin(), aber am Client
+// vorbei und mit der echten Kennung). Wenn nicht, ist die Simulation vorbei.
+// Die Datenbank prüft ohnehin selbst: ohne offenen Protokolleintrag gibt sie
+// nichts Privates heraus.
+
+let echterAdminAntwort = null; // { nutzer, antwort: Promise<boolean> }
+
+function echterAdmin(echt) {
+    if (echterAdminAntwort?.nutzer === echt.user.id) return echterAdminAntwort.antwort;
+    const eintrag = { nutzer: echt.user.id };
+    eintrag.antwort = (async () => {
+        const { data, error } = await supabaseClient.from('admins').select('user_id').maybeSingle();
+        if (error) {
+            console.error('[Supabase] Adminrecht für die Simulation prüfen', error);
+            if (echterAdminAntwort === eintrag) echterAdminAntwort = null;
+            return false;
+        }
+        return !!data;
+    })();
+    echterAdminAntwort = eintrag;
+    return eintrag.antwort;
+}
+
+async function mitSimulation(echt) {
+    const ziel = simulation();
+    if (!ziel || !echt || !supabaseClient) return echt;
+    if (!(await echterAdmin(echt))) {
+        simulationVergessen();
+        gesperrterClient = null;
+        return echt;
+    }
+    return simulierteSitzung(echt, ziel);
+}
+
+/**
+ * Eine Simulation beginnen: die Datenbank prüft das Adminrecht, schreibt ins
+ * Protokoll und gibt ab dann die privaten Tabellen des Nutzers zum Lesen frei.
+ */
+export async function simulationBeginnenCloud(nutzerId) {
+    const sb = getSupabase();
+    unwrap(await sb.rpc('simulation_beginnen', { ziel: nutzerId }), 'Simulation beginnen');
+}
+
+/** Das Ende ins Protokoll schreiben. Scheitert das, endet sie trotzdem – spätestens nach zwölf Stunden auch in der Datenbank. */
+export async function simulationBeendenCloud(nutzerId) {
+    if (!supabaseClient) return;
+    const { error } = await supabaseClient.rpc('simulation_beenden', { ziel: nutzerId });
+    if (error) console.warn('[Supabase] Simulation beenden', error);
 }
 
 // ── Fehlerbehandlung ─────────────────────────────────────
@@ -73,6 +196,8 @@ function userMessage(cause) {
         return 'Deine Sitzung ist abgelaufen. Bitte melde dich neu an.';
     if (code === '42501' || /row-level security/i.test(msg))
         return 'Dafür fehlt die Berechtigung.';
+    if (code === 'SIMULATION')
+        return SIMULATION_NUR_LESEN;
     if (code === 'NO_ROWS_AFFECTED')
         return 'Der Eintrag wurde nicht gefunden oder darf nicht geändert werden.';
     if (/Momentaufnahmen im Jahr/i.test(msg))
@@ -199,7 +324,7 @@ export function waitForInitialSession() {
             console.error('[Auth] Sitzung lesen fehlgeschlagen', e);
             return null;
         }
-    })();
+    })().then(mitSimulation);
 
     return _sessionReady;
 }
@@ -396,7 +521,7 @@ export async function getSession() {
     // Zustand. Ein echter Fehler soll aber sichtbar sein und nicht als
     // stiller Logout durchgehen.
     if (error) console.error('[Supabase] Sitzung lesen', error);
-    return data?.session || null;
+    return mitSimulation(data?.session || null);
 }
 
 export async function getProfile(userId) {
@@ -1684,6 +1809,9 @@ export async function getSpeicherBelegtCloud() {
 export async function istAdmin() {
     const session = await getSession();
     if (!session) return false;
+    // In der Simulation sieht der Admin die App wie der Nutzer – ohne
+    // Admin-Knöpfe. Die Abfrage unten liefe mit seinem Token und sagte ja.
+    if (session.simuliert) return false;
     const sb = getSupabase();
     if (!sb) return false;
     if (adminAntwort?.nutzer === session.user.id) return adminAntwort.antwort;

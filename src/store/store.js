@@ -8,6 +8,8 @@ import { pushBeimAbmelden } from '../push.js';
 import { heuteIso } from '../utils.js';
 import { vergessen as feedVergessen } from '../feedVorrat.js';
 
+import { simulation, simulationVergessen, neuAufbauen } from '../simulation.js';
+
 const STORAGE_KEY = 'opernlog_data';
 const STORE_VERSION = 3;
 
@@ -402,6 +404,9 @@ class Store {
 
     // ── localStorage ─────────────────────────────────────
     load() {
+        // In der Simulation (src/simulation.js) gehört der lokale Stand dem
+        // Admin. Er bleibt unangetastet; die App lädt alles aus der Cloud.
+        if (simulation()) return getDefaultData();
         try {
             const stored = localStorage.getItem(STORAGE_KEY);
             if (stored) {
@@ -421,6 +426,7 @@ class Store {
     }
 
     save() {
+        if (simulation()) { this.notify(); return; }
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
         } catch (e) {
@@ -1094,7 +1100,8 @@ class Store {
     // Gerätespeicher der App. Siehe src/components/Andenken.js.
 
     async getAndenken(visitId) {
-        if (!this.isCloud) return [];
+        // Momentaufnahmen bleiben in der Simulation draußen (Jonas, 3.12.2026).
+        if (!this.isCloud || simulation()) return [];
         return sb.getAndenkenCloud(visitId);
     }
 
@@ -1106,7 +1113,7 @@ class Store {
      */
     async getFreigegebeneAndenken(visitIds) {
         const ids = visitIds.map(String).filter(id => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id));
-        if (!this.isCloud || this.isOffline || !ids.length) return new Map();
+        if (!this.isCloud || this.isOffline || !ids.length || simulation()) return new Map();
         return sb.getFreigegebeneAndenkenCloud(ids);
     }
 
@@ -1240,13 +1247,22 @@ class Store {
 
     // ── Reset ────────────────────────────────────────────
     reset() {
-        localStorage.removeItem(STORAGE_KEY);
+        if (!simulation()) localStorage.removeItem(STORAGE_KEY);
         this.data = getDefaultData();
         this.save();
     }
 
     // ── Auth helpers ─────────────────────────────────────
     async logout() {
+        // In der Simulation hieße Abmelden, den Admin abzumelden. Gemeint
+        // ist dann das Ende der Simulation.
+        if (simulation()) {
+            const id = simulation().id;
+            await sb.simulationBeendenCloud(id);
+            simulationVergessen();
+            neuAufbauen(`#/profile/${id}`);
+            return;
+        }
         if (this.isCloud) {
             // Vor dem Abmelden, solange die Sitzung noch gilt: dieses Gerät
             // soll dem abgemeldeten Konto keine Mitteilungen mehr zeigen.

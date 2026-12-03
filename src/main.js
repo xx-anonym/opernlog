@@ -30,6 +30,8 @@ import { mailLinkEinloesen, mailAnmeldungText } from './mailAnmeldung.js';
 import * as feedVorrat from './feedVorrat.js';
 import { istInstalliert } from './installHinweis.js';
 import { LandingPage, landingZeigen } from './components/Landing.js';
+import { simulation } from './simulation.js';
+import { simulationsLeiste } from './components/SimulationsLeiste.js';
 
 // Seiten, die erst beim Aufruf geladen werden (20.11.2026). Statisch geladen
 // zog der Start 112 Module mit 1,4 MB nach sich, und Googles Abruf brach dabei
@@ -304,7 +306,9 @@ class App {
         const schritt = umzugSchritt({
             alteAdresse: istAlteAdresse(), installiert: istInstalliert(), angemeldet: !!session,
         });
-        if (schritt === 'nichts') return false;
+        // Kein Umzug mitten in einer Simulation: er nähme das Konto des
+        // Admins mit, und die Simulation (nur dieser Tab) bliebe zurück.
+        if (schritt === 'nichts' || simulation()) return false;
         if (schritt === 'hinweis') {
             this._umzugHinweis = true;
             return false;
@@ -460,6 +464,17 @@ class App {
     buildLayout() {
         this._layoutGebaut = true;
         this.root.innerHTML = '';
+
+        // Ganz oben, über der Navigation: wessen Sicht gerade zu sehen ist.
+        // Erst nachdem getSession() die Simulation bestätigt hat – den
+        // Eintrag im sessionStorage kann jeder selbst setzen.
+        if (simulation()) {
+            getSession().then((sitzung) => {
+                if (sitzung?.simuliert && simulation() && !this.root.querySelector('.simulations-leiste')) {
+                    this.root.prepend(simulationsLeiste(simulation()));
+                }
+            }).catch(() => {});
+        }
 
         const nav = Navigation();
         this.root.appendChild(nav);
@@ -870,6 +885,9 @@ class App {
      * Seitenaufruf und Konto; ohne Netz beim nächsten Start.
      */
     vielleichtEinladungEinloesen(path) {
+        // In der Simulation (src/simulation.js) nichts annehmen, nichts fragen,
+        // nichts vorstellen – das alles gehört zum Konto des Nutzers.
+        if (simulation()) return;
         if (!store.isCloud || store.isOffline || ['auth', 'invite'].includes(path)) return;
         const profil = store._profile;
         if (!profil?.id || this._einladungGeprueft === profil.id) return;
@@ -900,6 +918,7 @@ class App {
      * die Seite neu gezeichnet: auf der Startseite steht dann, was noch fehlt.
      */
     vielleichtWillkommenZeigen(path) {
+        if (simulation()) return;
         if (!store.isCloud || ['auth', 'invite'].includes(path)) return;
         const profil = store._profile;
         // Erst wenn die Abende aus der Cloud da sind: bis dahin sieht jedes
@@ -936,6 +955,7 @@ class App {
      * anderes, gefragt wird auf der nächsten Seite.
      */
     vielleichtNachMitteilungenFragen(path) {
+        if (simulation()) return;
         if (!store.isCloud || ['auth', 'invite'].includes(path)) return;
         const profil = store._profile;
         if (!profil?.id || this._mitteilungenGeprueft === profil.id) return;
@@ -968,6 +988,7 @@ class App {
      * wieder, wenn init() nach dem Abgleich neu zeichnet.
      */
     vielleichtNeuigkeitZeigen(path) {
+        if (simulation()) return;
         if (!store.isCloud || ['auth', 'invite'].includes(path)) return;
         const profil = store._profile;
         if (!profil?.id || this._neuigkeitGeprueft === profil.id) return;

@@ -1647,6 +1647,90 @@ h3 {
     color: #f0aa3c;
 }
 
+/* Simulation: ein Admin sieht die App aus Sicht eines Nutzers
+   (src/simulation.js, src/components/SimulationsLeiste.js). Die Leiste
+   steht fest über allem; Navigation und Inhalt rücken um ihre Höhe nach
+   unten. margin-top statt top/padding, damit die vorhandenen Regeln für
+   Handy, Installhinweis und Vollbild-App unverändert gelten. */
+.in-simulation {
+    --simulation-hoehe: calc(38px + env(safe-area-inset-top, 0px));
+}
+
+.simulations-leiste {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--simulation-hoehe);
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #f0aa3c;
+    color: #14181c;
+    font-size: 14px;
+}
+
+.simulations-leiste__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.simulations-leiste__knopf {
+    flex: none;
+    padding: 4px 12px;
+    border: 1px solid rgba(20, 24, 28, 0.4);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.in-simulation .main-nav {
+    top: var(--simulation-hoehe);
+}
+
+.in-simulation .main-content {
+    margin-top: var(--simulation-hoehe);
+}
+
+/* Auf dem Handy liegen Menüknopf und aufgeklapptes Menü selbst fest oben. */
+@media (max-width: 768px) {
+    .in-simulation .nav-mobile-toggle,
+    .in-simulation .nav-links {
+        margin-top: var(--simulation-hoehe);
+    }
+}
+
+/* Der Knopf "Simulation" neben der Freundschaftsanfrage, nur für Admins. */
+.profil-aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn--simulation {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn--simulation:hover {
+    color: var(--text-primary);
+}
+
 /* #/bildnachweise: schlichte Liste, je Eintrag Name und eine graue Zeile. */
 .nachweise {
     margin-bottom: 28px;

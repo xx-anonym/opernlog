@@ -13,6 +13,7 @@ import { tippen } from '../haptik.js';
 import { geradeGeloggtMerken } from '../einladenHinweis.js';
 import { hausMitwirkende } from '../data/hausBesetzung.js';
 import { fortschritt } from '../data/sammlungen.js';
+import { simulation } from '../simulation.js';
 
 export function LogVisitPage(params = {}) {
   const page = document.createElement('div');
@@ -614,7 +615,7 @@ export function LogVisitPage(params = {}) {
   // ohne Netz bleibt der Abend zunächst auf dem Gerät, und an ihm kann noch
   // kein Foto hängen. Beim Bearbeiten stehen die Fotos auf der Seite des
   // Abends.
-  const auswahl = !editVisit && store.isCloud && !store.isOffline ? andenkenAuswahl() : null;
+  const auswahl = !editVisit && store.isCloud && !store.isOffline && !simulation() ? andenkenAuswahl() : null;
   if (auswahl) form.querySelector('.form-actions').before(auswahl.element);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

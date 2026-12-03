@@ -23,6 +23,7 @@ import { showToast, runWithFeedback } from './Toast.js';
 import { store } from '../store/store.js';
 import { escapeHTML } from '../utils.js';
 import { fotoVorbereiten } from '../bild.js';
+import { simulation } from '../simulation.js';
 
 export const HOECHSTENS_JE_ABEND = 6;
 
@@ -197,6 +198,8 @@ export function andenkenBereich(visit) {
     const bereich = document.createElement('section');
     bereich.className = 'andenken';
     bereich.hidden = true;
+    // Momentaufnahmen bleiben in der Simulation draußen (src/simulation.js).
+    if (simulation()) return bereich;
 
     // Eigen und schon in der Cloud: ein Abend, der noch auf die Übertragung
     // wartet, hat dort noch keine Zeile, an die ein Foto hängen könnte.

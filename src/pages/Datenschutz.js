@@ -75,7 +75,10 @@ export function DatenschutzPage() {
       Fotos, die du für Freunde freigibst, sehen nur deine Freunde – wer dir folgt und dem du folgst –,
       niemand sonst. Alle anderen Fotos sind privat.
       Nicht öffentlich sind deine E-Mail-Adresse, vorgemerkte Abende, private Listen,
-      Einladungslinks, Vorschläge und Mitteilungseinstellungen.</p>
+      Einladungslinks, Vorschläge und Mitteilungseinstellungen.
+      Bei einem Problem mit deinem Konto kann ein Administrator OpernLog vorübergehend so ansehen, wie du es siehst,
+      um den Fehler nachzuvollziehen – nur lesend, ohne deine privaten Fotos und ohne deine E-Mail-Adresse.
+      Jede solche Ansicht wird mit Zeitpunkt protokolliert.</p>
 
       <h2>Auf deinem Gerät</h2>
       <p>Die App legt deine Anmeldung und eine Kopie deiner Daten im Speicher des Browsers ab, damit sie
