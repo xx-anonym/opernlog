@@ -26,12 +26,17 @@ export function besetzungZeichen(werk, haus, datum) {
  * Abende ein, für die das Haus etwas angibt. Knöpfe ohne Angaben fallen weg.
  */
 export function besetzungZeichenZeigen(bereich, { laden = ladeHausBesetzung } = {}) {
+    // Schon sichtbare Knöpfe (Datei war geladen): offene Tafeln gleich wieder auf.
+    for (const k of bereich.querySelectorAll('.naehe-abend__besetzung:not([hidden])')) {
+        if (offeneTafeln.has(tafelSchluessel(k))) tafelOeffnen(k);
+    }
     const knoepfe = [...bereich.querySelectorAll('.naehe-abend__besetzung[hidden]')];
     for (const hausId of new Set(knoepfe.map(k => k.dataset.haus))) {
         laden(hausId).then(() => {
             for (const k of knoepfe.filter(k => k.dataset.haus === hausId && k.isConnected)) {
-                if (bekannterAbend(hausId, k.dataset.werk, k.dataset.datum)) k.hidden = false;
-                else k.remove();
+                if (!bekannterAbend(hausId, k.dataset.werk, k.dataset.datum)) { k.remove(); continue; }
+                k.hidden = false;
+                if (offeneTafeln.has(tafelSchluessel(k))) tafelOeffnen(k);
             }
         });
     }
@@ -52,22 +57,36 @@ export function besetzungTafel(abend) {
       <p class="abend-besetzung__quelle">Laut Haus, Änderungen möglich.</p>`;
 }
 
-/** Klick auf den Knopf: Tafel unter der Zeile auf- oder zuklappen. true, wenn es dieser Knopf war. */
-export function besetzungUmschalten(knopf) {
-    if (!knopf?.classList.contains('naehe-abend__besetzung')) return false;
+// Aufgeklappte Tafeln merken: Wer einen Namen antippt und zurückkommt, findet
+// die Seite neu gezeichnet – die Tafel soll dann offen bleiben, wie die
+// Besetzung im Tagebuch (ReviewCard.js, #33). Gilt für diese Sitzung.
+const offeneTafeln = new Set();
+const tafelSchluessel = (knopf) => `${knopf.dataset.haus}|${knopf.dataset.werk}|${knopf.dataset.datum}`;
+const offeneTafel = (zeile) => (zeile?.nextElementSibling?.classList.contains('abend-besetzung') ? zeile.nextElementSibling : null);
+
+function tafelOeffnen(knopf) {
     const zeile = knopf.closest('.naehe-abend, .kalender-wahl__zeile');
-    const offen = zeile.nextElementSibling?.classList.contains('abend-besetzung') ? zeile.nextElementSibling : null;
-    if (offen) {
-        offen.remove();
-        knopf.setAttribute('aria-expanded', 'false');
-        return true;
-    }
+    if (!zeile || offeneTafel(zeile)) return;
     const abend = bekannterAbend(knopf.dataset.haus, knopf.dataset.werk, knopf.dataset.datum);
-    if (!abend) return true;
+    if (!abend) return;
     const tafel = document.createElement('div');
     tafel.className = 'abend-besetzung';
     tafel.innerHTML = besetzungTafel(abend);
     zeile.after(tafel);
     knopf.setAttribute('aria-expanded', 'true');
+}
+
+/** Klick auf den Knopf: Tafel unter der Zeile auf- oder zuklappen. true, wenn es dieser Knopf war. */
+export function besetzungUmschalten(knopf) {
+    if (!knopf?.classList.contains('naehe-abend__besetzung')) return false;
+    const offen = offeneTafel(knopf.closest('.naehe-abend, .kalender-wahl__zeile'));
+    if (offen) {
+        offen.remove();
+        knopf.setAttribute('aria-expanded', 'false');
+        offeneTafeln.delete(tafelSchluessel(knopf));
+        return true;
+    }
+    tafelOeffnen(knopf);
+    if (knopf.getAttribute('aria-expanded') === 'true') offeneTafeln.add(tafelSchluessel(knopf));
     return true;
 }

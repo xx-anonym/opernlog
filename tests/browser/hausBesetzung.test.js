@@ -91,7 +91,7 @@ test('ein anderer Termin bringt seine eigene Besetzung, ein Tag ohne Vorstellung
 });
 
 test('andere Häuser fragen gar nicht erst nach einer Datei', { skip: fehltPlaywright, timeout: 60000 }, async () => {
-    const { ctx, p, abrufe } = await formular('#/log?house=bayerische-staatsoper&opera=tosca');
+    const { ctx, p, abrufe } = await formular('#/log?house=deutsche-oper-am-rhein&opera=tosca');
     try {
         await datumSetzen(p, '2026-10-10');
         await p.waitForTimeout(500);
@@ -134,6 +134,43 @@ test('Demnächst hier: der Besetzungs-Knopf klappt unter dem Abend auf, wer diri
         await knopf.click();
         assert.equal(await tafel.count(), 0);
         assert.equal(await knopf.getAttribute('aria-expanded'), 'false');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Demnächst hier: die aufgeklappte Besetzung ist nach Name antippen und "Zurück" noch offen', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block' });
+    const p = await ctx.newPage();
+    const fehler = [];
+    p.on('pageerror', e => fehler.push(e.message));
+    try {
+        await p.clock.setFixedTime(new Date('2026-11-27T10:00:00Z'));
+        await ersetzeSupabase(p);
+        await p.route('**/daten/besetzung/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(DATEI) }));
+        await p.goto(`${server.url}/index.html`);
+        await p.waitForSelector('.main-content', { timeout: 15000 });
+        await p.evaluate(() => { location.hash = '#/house/oper-leipzig'; });
+        const knopf = p.locator('#hausSpielplan .naehe-abend__besetzung');
+        await knopf.first().waitFor({ state: 'visible' });
+        await knopf.click();
+        await p.locator('#hausSpielplan .abend-besetzung a', { hasText: 'Olesya Golovneva' }).click();
+        await p.waitForFunction(() => location.hash.startsWith('#/person/'));
+        await p.goBack();
+        await p.waitForFunction(() => location.hash === '#/house/oper-leipzig');
+        const tafel = p.locator('#hausSpielplan .abend-besetzung');
+        await tafel.waitFor();
+        assert.match(await tafel.innerText(), /Tatjana\s+Olesya Golovneva/);
+        assert.equal(await tafel.count(), 1);
+        assert.equal(await knopf.getAttribute('aria-expanded'), 'true');
+        // Zugeklappt bleibt auch zugeklappt.
+        await knopf.click();
+        await p.evaluate(() => { location.hash = '#/operas'; });
+        await p.waitForSelector('#operaSearch');
+        await p.goBack();
+        await p.waitForFunction(() => location.hash === '#/house/oper-leipzig');
+        await knopf.first().waitFor({ state: 'visible' });
+        await p.waitForTimeout(300);
+        assert.equal(await tafel.count(), 0);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
