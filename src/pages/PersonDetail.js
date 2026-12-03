@@ -22,6 +22,9 @@ import { personBildImKopf } from '../components/PersonBild.js';
 import { ladePersonenIndex, kommendeAbende, lockererSchluessel } from '../data/personenIndex.js';
 import { heuteIso } from '../data/spielplanAbfrage.js';
 import { spielplan } from '../data/spielplan.js';
+import { folgenMerken } from '../data/folgen.js';
+import { runWithFeedback, showToast } from '../components/Toast.js';
+import { tippen } from '../haptik.js';
 
 /** "als Rigoletto und Macbeth", "am Pult", "Regie" – was jemand an einem Abend war. */
 export function alsText(als) {
@@ -89,6 +92,7 @@ export function PersonDetailPage(param) {
             ${regie ? plakette(`${mal(regie)} Regie`) : ''}
             ${zeitraum && abende.length > 1 ? plakette(escapeHTML(zeitraum)) : ''}
           </div>
+          ${anzeigeName ? folgenKnopf(store.folgtPerson(anzeigeName)) : ''}
         </div>
         <p class="person-hero__quelle" hidden></p>
       </section>
@@ -126,6 +130,7 @@ export function PersonDetailPage(param) {
       </div>
     `;
     termineZeigen(page.querySelector('#personTermine'), anzeigeName);
+    page.querySelector('.person-folgen')?.addEventListener('click', (e) => folgenUmschalten(e.currentTarget, anzeigeName));
     // Bild und Kurzbeschreibung von Wikipedia in den Kopf, wenn es ein Bild
     // gibt und der Artikel zu dem passt, was sie an diesen Abenden war. Ohne
     // eigene Abende – etwa über die Review eines Freundes hierher gekommen –
@@ -134,6 +139,34 @@ export function PersonDetailPage(param) {
     const als = abende.length ? abende.flatMap(a => a.als.length ? a.als : ['']) : ['Regie', 'Dirigat', ''];
     personBildImKopf(page.querySelector('.person-hero'), anzeigeName, als);
     return page;
+}
+
+/** "Folgen" / "✓ Du folgst" – unter dem Namen (seit 4.12.2026, src/data/folgen.js). */
+function folgenKnopf(an) {
+    return `<button type="button" class="btn btn--sm person-folgen${an ? ' person-folgen--an' : ''}" data-haptik aria-pressed="${an}">${an ? '✓ Du folgst' : 'Folgen'}</button>`;
+}
+
+async function folgenUmschalten(knopf, name) {
+    tippen();
+    // Ohne Konto: merken und anmelden; main.js folgt danach von selbst.
+    if (!store.hatKonto) {
+        folgenMerken(name);
+        showToast(`Melde dich an oder registriere dich – danach folgst du ${name}.`);
+        window.location.hash = '#/auth';
+        return;
+    }
+    const an = store.folgtPerson(name);
+    knopf.disabled = true;
+    const ok = await runWithFeedback(
+        () => an ? store.personEntfolgen(name) : store.personFolgen(name),
+        { failure: an ? 'Entfolgen hat nicht geklappt' : 'Folgen hat nicht geklappt' },
+    );
+    knopf.disabled = false;
+    if (!ok) return;
+    knopf.classList.toggle('person-folgen--an', !an);
+    knopf.setAttribute('aria-pressed', String(!an));
+    knopf.textContent = an ? 'Folgen' : '✓ Du folgst';
+    showToast(an ? `Du folgst ${name} nicht mehr` : `Du folgst ${name} – die nächsten Abende stehen unter „Personen“`);
 }
 
 const SICHTBAR = 6;

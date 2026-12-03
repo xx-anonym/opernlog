@@ -45,7 +45,7 @@ export function DatenschutzPage() {
         <li><strong>Profil:</strong> Benutzername, Kürzel, Profilbild-Symbol, Beschreibung und wer dir
           Freundschaftsanfragen schicken darf.</li>
         <li><strong>Inhalte:</strong> deine Abende (Werk, Haus, Datum, Bewertung, Review, Dirigent, Regie,
-          Besetzung), Fotos zu deinen Abenden, vorgemerkte Abende, Listen und Wunschliste, Markierungen
+          Besetzung), Fotos zu deinen Abenden, vorgemerkte Abende, Personen, denen du folgst, Listen und Wunschliste, Markierungen
           „schon gesehen“, Kommentare, Likes, Freundschaften und Anfragen, Einladungslinks und Vorschläge für
           den Katalog. Fotos verkleinert die App vor dem Hochladen und entfernt dabei Aufnahmeort, Uhrzeit
           und andere Angaben der Kamera.</li>
@@ -74,7 +74,7 @@ export function DatenschutzPage() {
       die Mitwirkenden vor, die du eingetragen hast – Dirigent, Regie, Besetzung –, ohne deinen Namen.
       Fotos, die du für Freunde freigibst, sehen nur deine Freunde – wer dir folgt und dem du folgst –,
       niemand sonst. Alle anderen Fotos sind privat.
-      Nicht öffentlich sind deine E-Mail-Adresse, vorgemerkte Abende, private Listen,
+      Nicht öffentlich sind deine E-Mail-Adresse, vorgemerkte Abende, wem du folgst, private Listen,
       Einladungslinks, Vorschläge und Mitteilungseinstellungen.
       Bei einem Problem mit deinem Konto kann ein Administrator OpernLog vorübergehend so ansehen, wie du es siehst,
       um den Fehler nachzuvollziehen – nur lesend und ohne deine E-Mail-Adresse.

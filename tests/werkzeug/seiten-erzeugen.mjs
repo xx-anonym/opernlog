@@ -126,7 +126,10 @@ function brotkrumen(art, name = null, url = null) {
     };
 }
 
-function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen = null, kanonisch = url }) {
+// knopf: was der Knopf unter dem Inhalt sagt. Personenseiten laden seit
+// 4.12.2026 zum Folgen ein – dafür braucht es ein Konto, und genau dort ist
+// der Knopf in der App.
+function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen = null, kanonisch = url, knopf = 'In OpernLog öffnen' }) {
     if (krumen) daten = [krumen, ...daten];
     const ld = daten.length
         ? `\n  <script type="application/ld+json">${JSON.stringify(daten.length === 1 ? daten[0] : daten).replace(/</g, '\\u003c')}</script>`
@@ -161,7 +164,7 @@ function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
 ${inhalt}
-    <p class="weiter"><a class="knopf" href="${maske(app)}">In OpernLog öffnen</a></p>
+    <p class="weiter"><a class="knopf" href="${maske(app)}">${maske(knopf)}</a></p>
     <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
@@ -734,6 +737,7 @@ export function personSeite(p, { werke, haeuser, stand, heute = stand }) {
         beschreibung: `${p.name} ${rollen.length ? `als ${liste(rollen.slice(0, 3))}` : funktion}: ${abende.length} ${abende.length === 1 ? 'Abend' : 'Abende'} in ${liste(werkTitel.slice(0, 3))} – ${liste(hausNamen.slice(0, 3))}. Alle Termine laut den Spielplänen der Häuser, mit Links zu den Karten.`.replace(/\s+/g, ' ').slice(0, 300),
         url,
         app: appAdresse.person(p.name),
+        knopf: `${p.name} in OpernLog folgen`,
         krumen: brotkrumen('person', p.name, url),
         daten: [
             { '@context': 'https://schema.org', '@type': 'Person', name: p.name, url },
@@ -755,7 +759,7 @@ ${kommend.map(a => personZeile(a, werke, haeuser, true)).join('\n')}
 ${vergangen.map(a => personZeile(a, werke, haeuser, false)).join('\n')}
         </ul>
       </section>` : ''}
-      <p class="klein">Angaben der Häuser, Umbesetzungen vorbehalten. Wer ${maske(p.name)} schon erlebt hat, kann den Abend in OpernLog festhalten und bewerten.</p>
+      <p class="klein">Angaben der Häuser, Umbesetzungen vorbehalten. Wer ${maske(p.name)} in OpernLog folgt, sieht dort die nächsten Abende; wer schon einen erlebt hat, kann ihn festhalten und bewerten.</p>
     </article>`,
     });
 }

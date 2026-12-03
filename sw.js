@@ -151,6 +151,7 @@ const APP_SHELL = [
     './src/data/besetzung.js',
     './src/data/hausBesetzung.js',
     './src/data/geplant.js',
+    './src/data/folgen.js',
     './src/components/DatenExport.js',
     './src/components/SammlungBalken.js',
     './src/components/Andenken.js',

@@ -27,7 +27,10 @@ import { fotosAnKarten } from '../components/Andenken.js';
 import { speicherHinweis } from '../components/SpeicherHinweis.js';
 import { store } from '../store/store.js';
 import { operas } from '../data/operas.js';
-import { operaHouses } from '../data/operaHouses.js';
+import { operaHouses, distanceKm } from '../data/operaHouses.js';
+import { gefolgteInDerNaehe, alsKurz } from '../data/folgen.js';
+import { ladePersonenIndex } from '../data/personenIndex.js';
+import { personAdresse } from '../data/besetzung.js';
 import { kommendePlaene, offenePlaene, wannText } from '../data/geplant.js';
 import { heuteIso, terminMitWochentag, zeitText, abendeInDerNaehe, tagePlus } from '../data/spielplanAbfrage.js';
 import { spielplan } from '../data/spielplan.js';
@@ -59,6 +62,7 @@ export function HomePage() {
 
   page.appendChild(kopf(eigene));
   geplanteAbende(page, eigene);
+  gefolgteBald(page, eigene);
   if (!eigene.length) {
     // Wer neu ist, hat meist noch keine Freunde hier – der leere Feed ganz
     // oben sagte ihm als Erstes, was fehlt. Stattdessen zuerst, was es für
@@ -258,6 +262,47 @@ function geplanteAbende(page, eigene) {
   });
   page.appendChild(liste);
   auffrischen();
+}
+
+/**
+ * Wem man folgt (src/data/folgen.js), wenn er in den nächsten 30 Tagen in
+ * der Nähe auftritt: höchstens zwei knappe Zeilen. "Nähe" heißt im Umkreis
+ * des zuletzt bekannten Standorts oder an einem Haus, an dem man schon war –
+ * gefragt wird hier nach nichts. Ohne Treffer bleibt die Seite, wie sie ist.
+ * Die Termine (person/personen.json) lädt sie nur, wenn man jemandem folgt.
+ */
+function gefolgteBald(page, eigene) {
+  const gefolgt = store.getGefolgt();
+  if (!gefolgt.length) return;
+  const ziel = document.createElement('section');
+  ziel.className = 'folge-bald';
+  ziel.hidden = true;
+  page.appendChild(ziel);
+  const heute = heuteIso();
+  const position = getCachedPosition();
+  const besucht = new Set(eigene.map(v => v.houseId));
+  const hausNah = (id) => {
+    if (besucht.has(id)) return true;
+    const h = operaHouses.find(x => x.id === id);
+    return !!(position && h && Number.isFinite(h.lat) && distanceKm(position.lat, position.lon, h.lat, h.lon) <= NAEHE_KM);
+  };
+  ladePersonenIndex().then((index) => {
+    if (!index || !ziel.isConnected) return;
+    const treffer = gefolgteInDerNaehe(index, gefolgt, heute, { bis: tagePlus(heute, FOLGE_TAGE), hausNah });
+    if (!treffer.length) { ziel.remove(); return; }
+    ziel.innerHTML = treffer.map(({ name, abend }) => {
+      const werk = operas.find(o => o.id === abend.werk);
+      const haus = operaHouses.find(h => h.id === abend.haus);
+      const was = [werk?.title || abend.werk, haus?.name || abend.haus].join(' · ');
+      return `
+      <a class="folge-bald__zeile fade-in" href="${escapeHTML(personAdresse(name))}">
+        <span class="folge-bald__wann">${escapeHTML(terminMitWochentag(abend.datum, heute))}</span>
+        <span class="folge-bald__text"><strong>${escapeHTML(name)}</strong>${alsKurz(abend.als) ? ` ${escapeHTML(alsKurz(abend.als))}` : ''}</span>
+        <span class="folge-bald__wo">${escapeHTML(was)}</span>
+      </a>`;
+    }).join('');
+    ziel.hidden = false;
+  });
 }
 
 /**
@@ -534,6 +579,7 @@ function empfehlungen(page, eigene) {
 const NAEHE_KM = 100;
 const NAEHE_TAGE = 21;
 const NAEHE_ABENDE = 3;
+const FOLGE_TAGE = 30;
 
 /** Die nächsten Abende um einen Standort – für die Startseite und ihre Tests. */
 export function naechsteAbende(position, { heute = heuteIso(), daten } = {}) {

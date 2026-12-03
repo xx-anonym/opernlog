@@ -99,6 +99,9 @@ window.__fehlerMeldungen = [];  // was ins Fehlerprotokoll geschrieben wurde
 // Geplante Besuche: Zeilen wie in der Datenbank. __geplantVorgabe per
 // addInitScript setzen, wenn beim Start schon welche da sein sollen.
 window.__geplant = window.__geplantVorgabe || [];
+// Personen folgen: Zeilen { user_id, schluessel, name } (__gefolgtVorgabe).
+window.__gefolgt = window.__gefolgtVorgabe || [];
+window.__gefolgtFehler = null;   // gesetzt: jedes Folgen scheitert damit
 // Mail bei Freundschaftsanfragen: null heißt keine Zeile (= eingeschaltet).
 window.__mailEinstellung = window.__mailEinstellungVorgabe || null;
 window.__mailSchreiben = [];
@@ -232,6 +235,19 @@ function builder(table) {
       if (table === 'invites' && op === 'insert') {
         window.__einladungen = [...(window.__einladungen || []), nutzlast];
         return Promise.resolve({ data: [nutzlast], error: null }).then(res, rej);
+      }
+      if (table === 'personen_folgen') {
+        if (op === 'upsert' || op === 'insert') {
+          if (window.__gefolgtFehler) return Promise.resolve({ data: null, error: { message: window.__gefolgtFehler } }).then(res, rej);
+          const zeile = { ...nutzlast };
+          if (!window.__gefolgt.some(z => z.schluessel === zeile.schluessel)) window.__gefolgt.push(zeile);
+          return Promise.resolve({ data: [zeile], error: null }).then(res, rej);
+        }
+        if (op === 'delete') {
+          window.__gefolgt = window.__gefolgt.filter(z => z.schluessel !== filter.schluessel);
+          return Promise.resolve({ data: null, error: null }).then(res, rej);
+        }
+        return Promise.resolve({ data: window.__gefolgt.filter(z => !filter.user_id || !z.user_id || z.user_id === filter.user_id), error: null }).then(res, rej);
       }
       if (table === 'geplante_besuche') {
         if (op === 'insert') {

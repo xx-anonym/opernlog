@@ -1451,7 +1451,7 @@ export async function meineDatenCloud() {
 
     const [profil, abende, listen, gesehen, kommentare, likes, ichFolge, folgenMir, anfragen,
         einladungen, vorschlaege, pushAbos, admin, werke, haeuser, komponisten, bildausschnitte, geplant,
-        mailEinstellung] = await Promise.all([
+        mailEinstellung, gefolgt] = await Promise.all([
         lesen('profiles', q => q.select('*').eq('id', ich).maybeSingle()),
         lesen('visits', q => q.select('*').eq('user_id', ich).order('date')),
         lesen('lists', q => q.select('*').eq('user_id', ich).order('created_at')),
@@ -1472,6 +1472,7 @@ export async function meineDatenCloud() {
         lesen('bild_ausschnitte', q => q.select('*').eq('geaendert_von', ich)),
         lesen('geplante_besuche', q => q.select('*').eq('user_id', ich).order('datum')),
         lesen('mail_einstellungen', q => q.select('bei_anfrage, geaendert_am').eq('user_id', ich).maybeSingle()),
+        lesen('personen_folgen', q => q.select('name, created_at').eq('user_id', ich).order('created_at')),
     ]);
 
     // Namen der anderen Seite von Freundschaften und Anfragen. profiles ist
@@ -1504,7 +1505,7 @@ export async function meineDatenCloud() {
             admin: !!admin,
         },
         profil, abende, listen, gesehen, kommentare, likes, ichFolge, folgenMir, anfragen,
-        einladungen, vorschlaege, pushAbos, passkeys, personen, geplant, andenken, mailEinstellung,
+        einladungen, vorschlaege, pushAbos, passkeys, personen, geplant, andenken, mailEinstellung, gefolgt,
         katalog: { werke, haeuser, komponisten, bildausschnitte },
     };
 }
@@ -1541,6 +1542,40 @@ export async function deleteGeplantCloud(id) {
     const sb = getSupabase();
     const { error } = await sb.from('geplante_besuche').delete().eq('id', id).eq('user_id', session.user.id);
     if (error) throw new SupabaseError('Vormerkung entfernen', error);
+    return true;
+}
+
+// ── Personen folgen ──────────────────────────────────────
+// Privat: nur die eigenen Zeilen (supabase/migrations/personen_folgen_migration.sql).
+
+export async function getPersonenFolgenCloud() {
+    const session = await getSession();
+    if (!session) return [];
+    const sb = getSupabase();
+    const data = await retryRead(
+        () => sb.from('personen_folgen').select('schluessel, name').eq('user_id', session.user.id).order('created_at'),
+        'Gefolgte Personen laden'
+    );
+    return (data || []).map(z => ({ schluessel: z.schluessel, name: z.name }));
+}
+
+export async function addPersonFolgenCloud({ schluessel, name }) {
+    const session = await getSession();
+    if (!session) throw new SupabaseError('Folgen', { message: 'Nicht eingeloggt' });
+    const sb = getSupabase();
+    const result = await sb.from('personen_folgen')
+        .upsert({ user_id: session.user.id, schluessel, name }, { onConflict: 'user_id,schluessel', ignoreDuplicates: true })
+        .select('schluessel, name');
+    if (result.error) throw new SupabaseError('Folgen', result.error);
+    return { schluessel, name };
+}
+
+export async function deletePersonFolgenCloud(schluessel) {
+    const session = await getSession();
+    if (!session) throw new SupabaseError('Nicht mehr folgen', { message: 'Nicht eingeloggt' });
+    const sb = getSupabase();
+    const { error } = await sb.from('personen_folgen').delete().eq('user_id', session.user.id).eq('schluessel', schluessel);
+    if (error) throw new SupabaseError('Nicht mehr folgen', error);
     return true;
 }
 

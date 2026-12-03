@@ -11,6 +11,7 @@ import { neuigkeitFaellig } from './neuigkeiten.js';
 import { willkommenFenster } from './components/Willkommen.js';
 import { willkommenFaellig } from './willkommen.js';
 import { offeneEinladung, einladungVergessen, endgueltigGescheitert } from './einladung.js';
+import { offenesFolgen, folgenVergessen } from './data/folgen.js';
 import { zurueckGesteEinrichten } from './zurueckGeste.js';
 import { entdeckenEinrichten } from './entdecken.js';
 import { haptikEinrichten } from './haptik.js';
@@ -871,11 +872,32 @@ class App {
         // Die Werbeseite hat ihren eigenen Kopf; Leiste und Menü treten zurück.
         document.body.classList.toggle('mit-landing', page.classList.contains('landing'));
         this.vielleichtEinladungEinloesen(path);
+        this.vielleichtFolgenNachholen(path);
         this.vielleichtWillkommenZeigen(path);
         this.vielleichtNachMitteilungenFragen(path);
         this.vielleichtNeuigkeitZeigen(path);
 
         this.stellePositionWiederher(zielPosition);
+    }
+
+    /**
+     * Wer ohne Konto auf "Folgen" tippte, folgt nach der Anmeldung
+     * (src/data/folgen.js) – egal, wo er danach ankommt. Wie bei Einladungen
+     * einmal je Seitenaufruf und Konto, nie in der Simulation.
+     */
+    vielleichtFolgenNachholen(path) {
+        if (simulation()) return;
+        if (!store.isCloud || store.isOffline || path === 'auth') return;
+        const profil = store._profile;
+        if (!profil?.id || this._folgenGeprueft === profil.id) return;
+        const name = offenesFolgen();
+        if (!name) return;
+        this._folgenGeprueft = profil.id;
+        store.personFolgen(name).then(() => {
+            folgenVergessen();
+            showToast(`Du folgst jetzt ${name}.`);
+            if (['person', 'personen'].includes(this.currentPath()) && !ungesicherteEingabe()) this.route();
+        }).catch((e) => console.warn('[Folgen] nicht nachgeholt', e));
     }
 
     /**

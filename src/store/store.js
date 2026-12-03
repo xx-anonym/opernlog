@@ -1,6 +1,7 @@
 // Store – Hybrid: Supabase (Cloud) + localStorage (Offline-Fallback)
 import { seenOperaList } from '../data/seenOperas.js';
 import { planZuBesuch } from '../data/geplant.js';
+import { folgenEintrag } from '../data/folgen.js';
 import { topComposer, topHouse } from '../data/favorites.js';
 import { isSupabaseConfigured } from '../config.js';
 import * as sb from './supabase.js';
@@ -59,6 +60,8 @@ function getDefaultData() {
         seenOperas: [],
         // Vorgemerkte Abende aus dem Spielplan (src/data/geplant.js), privat.
         geplant: [],
+        // Personen, denen man folgt (src/data/folgen.js), privat: [{ schluessel, name }].
+        gefolgt: [],
     };
 }
 
@@ -314,6 +317,7 @@ class Store {
                 // den Rest.
                 const gesehenAktuell = this._nochAktuell('gesehen');
                 const geplantAktuell = this._nochAktuell('geplant');
+                const gefolgtAktuell = this._nochAktuell('gefolgt');
                 const bereiche = await Promise.all([
                     this._listenAbgleichen(this._nochAktuell('listen')).then(() => null, (e) => {
                         console.error('[Store] Listen-Abgleich fehlgeschlagen', e);
@@ -330,6 +334,10 @@ class Store {
                     sb.getGeplanteBesucheCloud().then((plaene) => { if (geplantAktuell()) this.data.geplant = plaene; return null; }, (e) => {
                         console.error('[Store] Abgleich der geplanten Besuche fehlgeschlagen', e);
                         return 'Geplante Besuche';
+                    }),
+                    sb.getPersonenFolgenCloud().then((liste) => { if (gefolgtAktuell()) this.data.gefolgt = liste; return null; }, (e) => {
+                        console.error('[Store] Abgleich der gefolgten Personen fehlgeschlagen', e);
+                        return 'Gefolgte Personen';
                     }),
                     Promise.all([sb.hasPendingSuggestionCloud('opera'), sb.hasPendingSuggestionCloud('house')])
                         .then(([opera, house]) => { this.pendingSuggestions.opera = opera; this.pendingSuggestions.house = house; return null; }, (e) => {
@@ -384,10 +392,11 @@ class Store {
             // Nie angemeldet gewesen: was hier an Listen und Markierungen
             // liegt, stammt aus der Zeit, als das abgemeldet noch ging, und
             // gehört zu keinem Konto.
-            if (this.data.currentUser?.id === 'user-me' && (this.data.myLists?.length || this.data.seenOperas?.length || this.data.geplant?.length)) {
+            if (this.data.currentUser?.id === 'user-me' && (this.data.myLists?.length || this.data.seenOperas?.length || this.data.geplant?.length || this.data.gefolgt?.length)) {
                 this.data.myLists = [];
                 this.data.seenOperas = [];
                 this.data.geplant = [];
+                this.data.gefolgt = [];
                 this.save();
             }
         }
@@ -1088,6 +1097,52 @@ class Store {
                 await this._schreiben('geplant', () => sb.deleteGeplantCloud(id));
             } catch (e) {
                 this.data.geplant = vorher;
+                this.save();
+                throw e;
+            }
+        }
+    }
+
+    // ── Personen folgen ──────────────────────────────────
+    // Privat und nur mit Konto (src/data/folgen.js).
+    getGefolgt() {
+        if (!this.hatKonto) return [];
+        return this.data.gefolgt || [];
+    }
+
+    folgtPerson(name) {
+        const { schluessel } = folgenEintrag(name);
+        return !!schluessel && this.getGefolgt().some(g => g.schluessel === schluessel);
+    }
+
+    async personFolgen(name) {
+        this._kontoNoetig();
+        const eintrag = folgenEintrag(name);
+        if (!eintrag.schluessel || this.folgtPerson(name)) return;
+        this.data.gefolgt = [...this.getGefolgt(), eintrag];
+        this.save();
+        if (this.isCloud) {
+            try {
+                await this._schreiben('gefolgt', () => sb.addPersonFolgenCloud(eintrag));
+            } catch (e) {
+                this.data.gefolgt = this.getGefolgt().filter(g => g.schluessel !== eintrag.schluessel);
+                this.save();
+                throw e;
+            }
+        }
+    }
+
+    async personEntfolgen(name) {
+        const { schluessel } = folgenEintrag(name);
+        const vorher = this.getGefolgt();
+        if (!vorher.some(g => g.schluessel === schluessel)) return;
+        this.data.gefolgt = vorher.filter(g => g.schluessel !== schluessel);
+        this.save();
+        if (this.isCloud) {
+            try {
+                await this._schreiben('gefolgt', () => sb.deletePersonFolgenCloud(schluessel));
+            } catch (e) {
+                this.data.gefolgt = vorher;
                 this.save();
                 throw e;
             }

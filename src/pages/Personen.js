@@ -1,9 +1,12 @@
 // Personen (#/personen, seit 1.12.2026): Sängerinnen, Sänger, Dirigenten und
 // Regie an einem Ort.
 //
-// Oben die Suche, darunter drei Abschnitte:
+// Oben die Suche, darunter vier Abschnitte:
+//   - "Du folgst": wem man folgt (seit 4.12.2026, src/data/folgen.js), mit
+//     dem nächsten Abend
 //   - "Deine Stimmen": wen man am häufigsten erlebt hat (eigenes Tagebuch)
-//   - "Demnächst wieder zu hören": wer davon bald wieder auftritt
+//   - "Demnächst wieder zu hören": wer davon bald wieder auftritt; wem man
+//     folgt, steht schon oben und nicht noch einmal
 //   - "Gerade viel auf der Bühne": wer in den nächsten 30 Tagen die meisten
 //     Abende hat – damit die Seite auch ohne eigene Abende etwas zeigt
 // Die Termine kommen aus person/personen.json (src/data/personenIndex.js).
@@ -18,8 +21,9 @@ import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { personen, personAdresse } from '../data/besetzung.js';
 import { heuteIso, terminKurz } from '../data/spielplanAbfrage.js';
-import { ladePersonenIndex, deineStimmen, wiederZuHoeren, vielAufDerBuehne, personSuchen, kommendeAbende, PERSONEN_ROLLEN } from '../data/personenIndex.js';
+import { ladePersonenIndex, deineStimmen, wiederZuHoeren, vielAufDerBuehne, personSuchen, kommendeAbende, lockererSchluessel, PERSONEN_ROLLEN } from '../data/personenIndex.js';
 import { initialen } from './PersonDetail.js';
+import { gefolgteMitTerminen } from '../data/folgen.js';
 
 const werkTitel = (id) => operas.find(o => o.id === id)?.title || id;
 const hausName = (id) => operaHouses.find(h => h.id === id)?.name || id;
@@ -134,9 +138,19 @@ export function PersonenPage() {
 
     function abschnitteZeichnen() {
         const stimmen = deineStimmen(eigene, { rollen: aktiveRollen });
-        const wieder = index ? wiederZuHoeren(index, eigene, heute, { rollen: aktiveRollen }) : [];
+        const gefolgt = store.getGefolgt();
+        const gefolgtSchluessel = new Set(gefolgt.map(g => g.schluessel));
+        // Der Rollenfilter gilt hier nicht: wem man folgt, hat man selbst gewählt.
+        const folge = gefolgt.length ? gefolgteMitTerminen(index, gefolgt, heute) : [];
+        const wieder = index ? wiederZuHoeren(index, eigene, heute, { rollen: aktiveRollen, n: 10 + gefolgt.length })
+            .filter(w => !gefolgtSchluessel.has(lockererSchluessel(w.name))).slice(0, 10) : [];
         const viel = index ? vielAufDerBuehne(index, heute, { rollen: aktiveRollen }) : [];
         abschnitte.innerHTML = [
+            abschnitt('duFolgst', 'Du folgst', folge.length
+                ? folge.map(f => zeile(f.name, f.naechster
+                    ? abendText(f.naechster, heute) + (f.weitere ? ` · und ${f.weitere} weitere` : '')
+                    : (index ? 'derzeit kein Abend bekannt' : ''))).join('')
+                : ''),
             abschnitt('deineStimmen', eigentitel(), stimmen.length ? `
               <div class="personen-reihe">
                 ${stimmen.map(s => `
