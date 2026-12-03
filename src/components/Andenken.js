@@ -198,30 +198,32 @@ export function andenkenBereich(visit) {
     const bereich = document.createElement('section');
     bereich.className = 'andenken';
     bereich.hidden = true;
-    // Momentaufnahmen bleiben in der Simulation draußen (src/simulation.js).
-    if (simulation()) return bereich;
 
     // Eigen und schon in der Cloud: ein Abend, der noch auf die Übertragung
     // wartet, hat dort noch keine Zeile, an die ein Foto hängen könnte.
     const eigen = !!store.isCloud && (store.getVisitsByUser('user-me') || [])
         .some(v => String(v.id) === String(visit.id) && !v.ausstehend);
+    // In der Simulation (src/simulation.js) sieht der Admin die Fotos wie
+    // der Nutzer, samt Freunde-Marke – aber ohne Hochladen, Freigeben und
+    // Löschen, und ohne Jahresgrenze: die zählte seine eigenen Fotos.
+    const bearbeiten = eigen && !simulation();
     let fotos = [];
     let laedt = false;
     let frei = null;   // im Jahr, null = keine Grenze
 
     function zeichnen() {
         const platz = freiePlaetze(fotos.length, frei);
-        bereich.hidden = !eigen && !fotos.length;
+        bereich.hidden = !bearbeiten && !fotos.length;
         bereich.innerHTML = `
           <div class="andenken__kopf">
             <h2 class="andenken__titel">${icon('camera')}Momentaufnahmen</h2>
-            ${eigen && platz > 0 ? `
+            ${bearbeiten && platz > 0 ? `
             <label class="btn btn--sm btn--outline andenken__neu${laedt ? ' andenken__neu--laedt' : ''}">
               <input type="file" accept="image/*" multiple${laedt ? ' disabled' : ''}>
               ${laedt ? 'Lädt …' : `${icon('plus')}Foto`}
             </label>` : ''}
           </div>
-          ${eigen && fotos.length < HOECHSTENS_JE_ABEND ? hinweisHTML(frei) : ''}
+          ${bearbeiten && fotos.length < HOECHSTENS_JE_ABEND ? hinweisHTML(frei) : ''}
           ${fotos.length ? mosaikHTML(fotos, { eigen }) : ''}`;
     }
 
@@ -230,7 +232,7 @@ export function andenkenBereich(visit) {
         zeichnen();
     };
 
-    const aktionen = eigen ? {
+    const aktionen = bearbeiten ? {
         async umschalten(f) {
             const neu = !f.oeffentlich;
             if (await runWithFeedback(() => store.andenkenSichtbarkeit(f.id, neu), { failure: 'Sichtbarkeit ließ sich nicht ändern' })) {
@@ -275,7 +277,7 @@ export function andenkenBereich(visit) {
         await kontingent();
     });
 
-    if (eigen) {
+    if (bearbeiten) {
         zeichnen();
         kontingent();
     }

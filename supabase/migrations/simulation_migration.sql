@@ -8,8 +8,9 @@
 -- genau dieses Admins für genau diesen Nutzer steht, höchstens zwölf Stunden.
 -- Außerhalb einer Simulation sieht ein Admin also nichts mehr als vorher.
 --
--- Momentaufnahmen sind absichtlich nicht dabei (Jonas, 3.12.2026), ebenso
--- Einladungscodes und Mitteilungs-Abos – die App braucht sie zum Ansehen nicht.
+-- Momentaufnahmen gehören dazu, Zeilen wie Dateien (Jonas, 3.12.2026: im
+-- Dashboard sähe er sie ohnehin). Nicht dabei sind Einladungscodes und
+-- Mitteilungs-Abos – die App braucht sie zum Ansehen nicht.
 --
 -- Schreiben bleibt, wie es ist: jede Regel fürs Schreiben verlangt weiter
 -- die eigene Kennung, und die App sperrt in der Simulation jedes Schreiben.
@@ -122,3 +123,20 @@ CREATE POLICY "Admins lesen in der Simulation" ON mail_einstellungen
 DROP POLICY IF EXISTS "Admins lesen in der Simulation" ON suggestions;
 CREATE POLICY "Admins lesen in der Simulation" ON suggestions
     FOR SELECT TO authenticated USING (public.simuliert(user_id));
+
+DROP POLICY IF EXISTS "Admins lesen in der Simulation" ON andenken;
+CREATE POLICY "Admins lesen in der Simulation" ON andenken
+    FOR SELECT TO authenticated USING (public.simuliert(user_id));
+
+-- Die Dateien liegen unter <user_id>/… im Eimer andenken. CASE statt AND,
+-- weil Postgres die Reihenfolge in AND nicht zusagt und ein Ordnername, der
+-- keine UUID ist, sonst die Umwandlung scheitern ließe.
+DROP POLICY IF EXISTS "Admins sehen Andenken in der Simulation" ON storage.objects;
+CREATE POLICY "Admins sehen Andenken in der Simulation" ON storage.objects
+    FOR SELECT TO authenticated USING (
+        bucket_id = 'andenken' AND CASE
+            WHEN (storage.foldername(name))[1] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+            THEN public.simuliert(((storage.foldername(name))[1])::uuid)
+            ELSE false
+        END
+    );

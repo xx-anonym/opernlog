@@ -12,7 +12,8 @@
 //
 // Nur lesen: In der Simulation sperrt src/store/supabase.js jedes Schreiben
 // (Tabellen, Funktionen, Dateien), und der Store legt nichts im localStorage
-// ab. Momentaufnahmen bleiben ausgeblendet.
+// ab. Momentaufnahmen sieht der Admin wie der Nutzer (Jonas, 3.12.2026: erst
+// ausgeblendet, dann doch dabei – im Dashboard sähe er sie ohnehin).
 //
 // sessionStorage und nicht localStorage: die Simulation gilt nur für diesen
 // Tab und endet spätestens, wenn er zugeht. Ein zweiter Tab bleibt der Admin.

@@ -1100,8 +1100,7 @@ class Store {
     // Gerätespeicher der App. Siehe src/components/Andenken.js.
 
     async getAndenken(visitId) {
-        // Momentaufnahmen bleiben in der Simulation draußen (Jonas, 3.12.2026).
-        if (!this.isCloud || simulation()) return [];
+        if (!this.isCloud) return [];
         return sb.getAndenkenCloud(visitId);
     }
 
@@ -1113,7 +1112,7 @@ class Store {
      */
     async getFreigegebeneAndenken(visitIds) {
         const ids = visitIds.map(String).filter(id => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id));
-        if (!this.isCloud || this.isOffline || !ids.length || simulation()) return new Map();
+        if (!this.isCloud || this.isOffline || !ids.length) return new Map();
         return sb.getFreigegebeneAndenkenCloud(ids);
     }
 

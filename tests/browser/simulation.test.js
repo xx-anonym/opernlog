@@ -32,16 +32,17 @@ const BESUCHE = [
         date: '2026-09-01', rating: 4, created_at: '2026-09-01T20:00:00Z' },
 ];
 
-async function oeffne(hash, { admin = true, vorher = null } = {}) {
+async function oeffne(hash, { admin = true, vorher = null, andenken = [] } = {}) {
     const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block' });
     const p = await ctx.newPage();
     const fehler = [];
     p.on('pageerror', e => fehler.push(e.message));
-    await p.addInitScript(([admin, besuche]) => {
+    await p.addInitScript(([admin, besuche, andenken]) => {
         window.__istAdminVorgabe = admin;
         window.__fremderNameVorgabe = 'Anna';
         window.__besucheVorgabe = besuche;
-    }, [admin, BESUCHE]);
+        window.__andenkenVorgabe = andenken;
+    }, [admin, BESUCHE, andenken]);
     if (vorher) await p.addInitScript(vorher);
     await ersetzeSupabase(p);
     await p.goto(`${server.url}/index.html${hash}`);
@@ -118,6 +119,29 @@ test('ein selbst gesetzter Eintrag ohne Adminrecht startet keine Simulation', { 
         await p.waitForFunction(() => document.querySelector('.profile-hero__name')?.textContent.trim() === 'Testnutzer', null, { timeout: 15000 });
         await p.waitForTimeout(300);
         assert.equal(await p.locator('.simulations-leiste').count(), 0);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Momentaufnahmen: der Admin sieht sie wie der Nutzer, aber ohne Hochladen, Freigeben, Löschen', { skip: fehltPlaywright }, async () => {
+    const abend = BESUCHE[1].id;
+    const privat = { id: 'f1', user_id: ANNA, visit_id: abend, pfad: `${ANNA}/${abend}/f1.jpg`, oeffentlich: false };
+    const { ctx, p, fehler } = await oeffne(`#/visit/${abend}`, {
+        andenken: [privat],
+        vorher: () => {
+            sessionStorage.setItem('opernlog_simulation', JSON.stringify({ id: '22222222-2222-2222-2222-222222222222', name: 'Anna' }));
+            sessionStorage.setItem('stub_simulation', JSON.stringify([['simulation_beginnen', '22222222-2222-2222-2222-222222222222']]));
+        },
+    });
+    try {
+        await p.waitForSelector('.simulations-leiste', { timeout: 15000 });
+        await p.waitForSelector('.andenken:not([hidden]) .andenken__foto img', { timeout: 15000 });
+        assert.equal(await p.locator('.andenken__neu').count(), 0, 'kein Knopf zum Hochladen');
+        assert.equal(await p.evaluate(() => window.__kontingentGefragt || 0), 0, 'die Jahresgrenze des Admins zählt hier nicht');
+        // Groß ansehen geht, Freigeben und Löschen gibt es dort nicht.
+        await p.click('.andenken__oeffnen');
+        await p.waitForSelector('.andenken-gross', { timeout: 5000 });
+        assert.equal(await p.locator('.andenken-gross__weg, .andenken-gross__sicht').count(), 0);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

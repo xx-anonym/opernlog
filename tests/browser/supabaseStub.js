@@ -272,8 +272,14 @@ function builder(table) {
           return Promise.resolve({ data: null, error: { code: '22P02', message: 'invalid input syntax for type uuid: "' + keineUuid + '"' } }).then(res, rej);
         }
         const folgt = (von, zu) => window.__follows.some(f => f.follower_id === von && f.following_id === zu);
+        // Wie die Regel aus simulation_migration.sql: in einer offenen
+        // Simulation sieht der Admin alle Fotos des Nutzers.
+        const simuliert = (nutzer) => {
+          const p = JSON.parse(sessionStorage.getItem('stub_simulation') || '[]').filter(([, z]) => z === nutzer);
+          return window.__istAdmin && p.length > 0 && p[p.length - 1][0] === 'simulation_beginnen';
+        };
         const sichtbar = window.__andenken
-          .filter(z => z.user_id === UID || (z.oeffentlich && folgt(UID, z.user_id) && folgt(z.user_id, UID)))
+          .filter(z => z.user_id === UID || simuliert(z.user_id) || (z.oeffentlich && folgt(UID, z.user_id) && folgt(z.user_id, UID)))
           .filter(z => Object.entries(filter).every(([spalte, wert]) => z[spalte] === wert))
           .filter(z => Object.entries(drin).every(([spalte, werte]) => werte.includes(z[spalte])));
         return Promise.resolve({ data: sichtbar, error: null }).then(res, rej);
