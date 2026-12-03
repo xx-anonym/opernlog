@@ -1,0 +1,56 @@
+name: Spielplan-Lauf nachholen
+
+# GitHub sagt Zeitpläne nicht zu. Am 3.12.2026 kam der Monatslauf
+# (spielplan-monatlich.yml) gar nicht; aufgefallen ist das erst, als die
+# Nachlese der Cloud am Morgen keinen Lauf fand und Jonas nachfragte.
+#
+# Dieser Wächter schaut am 3. zweimal nach, ob es diesen Monat schon einen Monatslauf
+# gibt – egal ob geplant, von Hand oder von ihm selbst gestartet, ob er noch
+# wartet, läuft oder fertig ist. Fehlt er, startet der Wächter ihn. Zwei
+# Zeiten, weil auch der Wächter selbst ausfallen kann; die zweite liegt noch
+# vor der Cloud-Nachlese um 06:41 Berliner Zeit, die auf den Lauf wartet.
+#
+# Mit dem Token des Laufs gestartete Workflows laufen sonst nicht an; für
+# workflow_dispatch macht GitHub eine Ausnahme, deshalb geht es ohne eigenes
+# Token. Scheitert das Starten, scheitert der Wächter – dann schickt GitHub
+# die übliche Mail über einen fehlgeschlagenen Lauf.
+
+on:
+  schedule:
+    # 02:17 UTC ist der Monatslauf. Krumme Minuten, siehe dort.
+    - cron: '43 3 3 * *'
+    - cron: '29 5 3 * *'
+  workflow_dispatch:
+
+jobs:
+  nachsehen:
+    # Fest statt ubuntu-latest, siehe tests.yml.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    # Läufe ansehen und starten, sonst nichts.
+    permissions:
+      actions: write
+      contents: read
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Gibt es diesen Monat schon einen Monatslauf?
+        run: |
+          # Ab dem 3. zählen, nicht nur heute: kommt der Wächter selbst
+          # Stunden zu spät, soll er keinen zweiten Lauf starten.
+          seit=$(date -u +%Y-%m-03)
+          if [ "$(date -u +%d)" -lt 3 ]; then
+            echo "Vor dem 3., kein Monatslauf fällig."
+            exit 0
+          fi
+          anzahl=$(gh run list -R "$GITHUB_REPOSITORY" --workflow spielplan-monatlich.yml \
+            --created ">=$seit" --json databaseId --jq length)
+          if [ "$anzahl" -gt 0 ]; then
+            echo "Monatslauf seit $seit ist da ($anzahl)."
+            exit 0
+          fi
+          echo "::warning::Der Monatslauf seit $seit fehlt – GitHub hat den Zeitplan ausgelassen. Er wird jetzt gestartet."
+          gh workflow run spielplan-monatlich.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
