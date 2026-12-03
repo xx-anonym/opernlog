@@ -285,6 +285,81 @@
         "2027-01-03"
       ],
       "grund": "Matinee zu Cavalleria/Pagliacci, keine Vorstellung (Jonas, 2.12.2026)"
+    },
+    {
+      "haus": "niedersaechsische-staatsoper",
+      "werk": "cenerentola",
+      "termine": [
+        "2027-01-14"
+      ],
+      "grund": "„La Cenerentola kennenlernen“: Einführung mit Bühnenprobe und Nachgespräch, keine Vorstellung (Monatslauf 3.12.2026)"
+    },
+    {
+      "haus": "theater-ulm",
+      "werk": "cosi-fan-tutte",
+      "termine": [
+        "2026-12-03"
+      ],
+      "grund": "Hinweis auf verkürzte Öffnungszeiten der Theaterkasse am 3.12., keine Vorstellung"
+    },
+    {
+      "haus": "theater-ulm",
+      "werk": "cosi-fan-tutte",
+      "termine": [
+        "2026-12-05",
+        "2026-12-12"
+      ],
+      "grund": "Workshop (Treffpunkt Bühnenpforte), keine Vorstellung"
+    },
+    {
+      "haus": "semperoper",
+      "werk": "rienzi",
+      "termine": [
+        "2027-06-21"
+      ],
+      "grund": "„Kostprobe“ (öffentliche Probe), keine Vorstellung"
+    },
+    {
+      "haus": "semperoper",
+      "werk": "rienzi",
+      "termine": [
+        "2027-06-28",
+        "2027-07-01"
+      ],
+      "grund": "„Aktenzeichen“, Gesprächsreihe zur Produktion, keine Vorstellung"
+    },
+    {
+      "haus": "semperoper",
+      "werk": "the-greek-passion",
+      "termine": [
+        "2027-03-08"
+      ],
+      "grund": "„Kostprobe“ (öffentliche Probe), keine Vorstellung"
+    },
+    {
+      "haus": "theater-luebeck",
+      "werk": "un-ballo-in-maschera",
+      "termine": [
+        "2027-01-18"
+      ],
+      "grund": "Einführungsabend vor der Premiere am 29.1., keine Vorstellung"
+    },
+    {
+      "haus": "opera-de-lausanne",
+      "werk": "turn-of-screw",
+      "termine": [
+        "2026-12-20"
+      ],
+      "grund": "Datum von Giuditta aus „Découvrez aussi“; Le Tour d'écrou lief nur im November 2026"
+    },
+    {
+      "haus": "theater-ulm",
+      "werk": "cosi-fan-tutte",
+      "termine": [
+        "2026-12-21",
+        "2026-12-31"
+      ],
+      "grund": "Der Spielplan nennt an diesen Tagen keine Così; die Daten kamen aus einem anderen Eintrag (Monatslauf 3.12.2026)"
     }
   ],
   "adressen": [

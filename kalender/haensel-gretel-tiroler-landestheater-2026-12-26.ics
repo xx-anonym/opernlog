@@ -22,9 +22,9 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:haensel-gretel-tiroler-landestheater-2026-12-26@opernlog.vercel.app
-DTSTAMP:20261114T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;TZID=Europe/Vienna:20261226T150000
-DTEND;TZID=Europe/Vienna:20261226T180000
+DTEND;TZID=Europe/Vienna:20261226T171000
 SUMMARY:Hänsel und Gretel – Tiroler Landestheater
 LOCATION:Tiroler Landestheater\, Innsbruck\, Österreich
 GEO:47.2703;11.3958
@@ -37,8 +37,7 @@ DESCRIPTION:Engelbert Humperdinck: Hänsel und Gretel\nMusikalische Leitung
  nGertrud: Vera Egorova\nHänsel: Bernarda Klinar\nGretel: Anastasia Lerman
  \nDie Knusperhexe: Paul Schweinester\nSandmännchen & Taumännchen: Annina
   Wachter\nBesetzung laut Haus\, Änderungen vorbehalten.\nTermine und Kart
- en: https://www.landestheater.at/produktionen/haensel-und-gretel\nDas Ende
-  ist geschätzt (3 Stunden).\nAus OpernLog – maßgeblich ist die Seite d
- es Hauses.
+ en: https://www.landestheater.at/produktionen/haensel-und-gretel\nAus Oper
+ nLog – maßgeblich ist die Seite des Hauses.
 END:VEVENT
 END:VCALENDAR

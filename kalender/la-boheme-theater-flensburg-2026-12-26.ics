@@ -22,9 +22,9 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:la-boheme-theater-flensburg-2026-12-26@opernlog.vercel.app
-DTSTAMP:20261114T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;TZID=Europe/Berlin:20261226T180000
-DTEND;TZID=Europe/Berlin:20261226T203000
+DTEND;TZID=Europe/Berlin:20261226T202000
 SUMMARY:La Bohème – Schleswig-Holsteinisches Landestheater
 LOCATION:Schleswig-Holsteinisches Landestheater\, Flensburg / Rendsburg\, D
  eutschland

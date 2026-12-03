@@ -23,7 +23,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:liebe-drei-orangen-musiktheater-im-revier-2027-06-27@opernlog.vercel.ap
  p
-DTSTAMP:20261114T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;TZID=Europe/Berlin:20270627T180000
 DTEND;TZID=Europe/Berlin:20270627T210000
 SUMMARY:Die Liebe zu den drei Orangen – Musiktheater im Revier
@@ -36,7 +36,6 @@ URL:https://mirgelsenkirchen.de/produktion/die-liebe-zu-den-drei-orangen-84
  4
 DESCRIPTION:Sergej Prokofjew: Die Liebe zu den drei Orangen\nTermine und Ka
  rten: https://mirgelsenkirchen.de/produktion/die-liebe-zu-den-drei-orangen
- -844\nDas Ende ist geschätzt (3 Stunden).\nAus OpernLog – maßgeblich i
- st die Seite des Hauses.
+ -844\nAus OpernLog – maßgeblich ist die Seite des Hauses.
 END:VEVENT
 END:VCALENDAR

@@ -23,7 +23,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:fliegender-hollaender-festspielhaus-baden-baden-2027-05-15@opernlog.ver
  cel.app
-DTSTAMP:20261114T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;TZID=Europe/Berlin:20270515T180000
 DTEND;TZID=Europe/Berlin:20270515T210000
 SUMMARY:Der fliegende Holländer – Festspielhaus Baden-Baden

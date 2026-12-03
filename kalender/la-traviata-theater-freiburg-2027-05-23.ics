@@ -22,9 +22,9 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:la-traviata-theater-freiburg-2027-05-23@opernlog.vercel.app
-DTSTAMP:20261114T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;TZID=Europe/Berlin:20270523T180000
-DTEND;TZID=Europe/Berlin:20270523T210000
+DTEND;TZID=Europe/Berlin:20270523T204500
 SUMMARY:La Traviata – Theater Freiburg
 LOCATION:Theater Freiburg\, Deutschland
 GEO:47.997;7.848
@@ -32,7 +32,7 @@ X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=70;X-APPLE-REFERENCEFR
  AME=1;X-TITLE="Theater Freiburg, Deutschland":geo:47.997,7.848
 URL:https://theater.freiburg.de/de_DE/programm/la-traviata.1398891
 DESCRIPTION:Giuseppe Verdi: La Traviata\nTermine und Karten: https://theate
- r.freiburg.de/de_DE/programm/la-traviata.1398891\nDas Ende ist geschätzt 
- (3 Stunden).\nAus OpernLog – maßgeblich ist die Seite des Hauses.
+ r.freiburg.de/de_DE/programm/la-traviata.1398891\nAus OpernLog – maßgeb
+ lich ist die Seite des Hauses.
 END:VEVENT
 END:VCALENDAR
