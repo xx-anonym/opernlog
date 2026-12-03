@@ -2638,6 +2638,110 @@ async function luebeckLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Oper Chemnitz ───────────────────────────────────────────────────────
+//
+// Die Stückseite hat die Besetzung der ganzen Serie (section#content_besetzung):
+// links das Team (cc_sp_personal), rechts die Partien (cc_sp_actors), je
+// <div class="cc_role"> und <div class="cc_name">. Stehen mehrere Namen in
+// einer Zeile, sagt eine Klammer, an welchen Abenden wer singt:
+// "Menna Cazel (29.12.2026 / 16.01. / 28.02.2027)". Das Jahr steht nur am
+// letzten Datum einer Gruppe; zwei Vorstellungen an einem Tag tragen die
+// Uhrzeit dazu ("06.12., 14:00"). Mehrere Namen ohne Klammer heißt: im
+// Wechsel, ohne dass man weiß wann – dann bleibt die Partie leer.
+// robots.txt verlangt 5 Sekunden zwischen zwei Abrufen.
+
+const CHEMNITZ_DIRIGAT = /^(musikalische leitung|nachdirigat|dirigat)$/i;
+
+/**
+ * "(29.12.2026 / 16.01. / 06.12., 14:00 / 28.02.2027" -> [{ datum, zeit }].
+ * Das Jahr kommt vom nächsten Datum mit Jahr. Fehlt es ganz – "(06.12.,
+ * 14:00)" –, steht statt des Jahres "????" und es zählen Tag und Monat.
+ */
+export function chemnitzDaten(klammer) {
+    const teile = [...String(klammer ?? '').matchAll(/(\d{1,2})\.(\d{1,2})\.(\d{4})?(?:,\s*(\d{1,2})[:.](\d{2}))?/g)];
+    // Rückwärts: jedes Datum ohne Jahr gehört zum Jahr des nächsten – außer
+    // über einen Jahreswechsel ("06.12. / 10.01.2027": der 6.12. ist 2026).
+    let jahr = null;
+    let monatDanach = 13;
+    const daten = [];
+    for (let i = teile.length - 1; i >= 0; i--) {
+        const [, t, m, j, h, min] = teile[i];
+        if (j) jahr = Number(j);
+        else if (jahr && Number(m) > monatDanach) jahr--;
+        monatDanach = Number(m);
+        daten.unshift({ datum: `${jahr || '????'}-${m.padStart(2, '0')}-${t.padStart(2, '0')}`, zeit: h ? `${h.padStart(2, '0')}:${min}` : null });
+    }
+    return daten;
+}
+
+/** Zeilen eines Abschnitts: [{ rolle, namen: [{ name, daten: null | [{ datum, zeit }] }] }]. */
+function chemnitzZeilen(html) {
+    return [...String(html ?? '').matchAll(/<div class="cc_role">([\s\S]*?)<\/div>\s*<div class="cc_name">([\s\S]*?)<\/div>/g)].map(([, r, n]) => ({
+        rolle: reinerText(r),
+        namen: n.split(/<br\s*\/?>/i).map((stueck) => {
+            const klammer = stueck.match(/\(([^)]*)\)?/);
+            const name = echterName(reinerText(stueck.replace(/\([^)]*\)?/, '')));
+            return name && !/^n\.\s*n\.?$/i.test(name) ? { name, daten: klammer ? chemnitzDaten(klammer[1]) : null } : null;
+        }).filter(Boolean),
+    })).filter(z => z.rolle && z.namen.length);
+}
+
+/** Steht der Name an diesem Abend auf der Bühne? Ohne Klammer: immer. */
+const chemnitzDabei = (n, datum, zeit) => !n.daten || n.daten.some(d =>
+    (d.datum === datum || (d.datum.startsWith('????') && d.datum.slice(4) === datum.slice(4))) && (!d.zeit || d.zeit === zeit));
+
+/** Wer an diesem Abend auftritt; nur wenn es genau einer ist. */
+function chemnitzWer(namen, datum, zeit) {
+    const passt = namen.filter(n => chemnitzDabei(n, datum, zeit));
+    return passt.length === 1 ? passt[0].name : null;
+}
+
+/**
+ * Die Abende einer Stückseite für die Termine der App: [{ datum, abend }].
+ * @param {string[]} termine  ISO-Daten aus dem Spielplan
+ * @param {Object<string,string>} zeiten  Beginn je Datum, für Tage mit zwei Vorstellungen
+ */
+export function chemnitzAbende(html, termine, zeiten = {}) {
+    const bereich = String(html ?? '').split('id="content_besetzung"')[1]?.split('</section>')[0] || '';
+    const [teamHtml, rollenHtml] = bereich.split(/class="cc_partright"/);
+    const team = chemnitzZeilen(teamHtml);
+    const rollen = chemnitzZeilen(rollenHtml);
+    const regie = [...new Set(team.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen.map(n => n.name)))];
+    return termine.map((datum) => {
+        const zeit = zeiten[datum]?.slice(0, 5) || null;
+        const dirigent = [...new Set(team.filter(z => CHEMNITZ_DIRIGAT.test(z.rolle)).flatMap(z => z.namen)
+            .filter(n => chemnitzDabei(n, datum, zeit)).map(n => n.name))];
+        // Kinder (Edelknaben, Knaben) bekommen keine Personenseite, und
+        // Tänzer ("Ein Tänzer" im Figaro) keine Stimme.
+        const besetzung = rollen
+            .filter(z => !GRUPPE.test(z.rolle) && !/knabe|\bkind(er)?\b|\bmädchen\b|tänzer/i.test(z.rolle))
+            .map(z => ({ rolle: z.rolle, name: chemnitzWer(z.namen, datum, zeit) }))
+            .filter(z => z.name && !/\b(chor|mitglieder|ensemble|statisterie|philharmonie)\b/i.test(z.name));
+        const abend = {};
+        if (dirigent.length === 1) abend.dirigent = dirigent[0];
+        if (regie.length) abend.regie = regie.join(', ');
+        if (besetzung.length) abend.besetzung = besetzung;
+        return abend.dirigent || abend.besetzung ? { datum, abend } : null;
+    }).filter(Boolean);
+}
+
+async function chemnitzLesen() {
+    const heute = new Date().toISOString().slice(0, 10);
+    const seiten = [...new Map(spielplan.filter(e => e.haus === 'oper-chemnitz' && e.url).map(e => [e.url, e])).values()];
+    const abende = {};
+    let abrufe = 0;
+    for (const e of seiten) {
+        const termine = e.termine.filter(t => t >= heute);
+        if (!termine.length) continue;
+        if (abrufe) await pause(5000);
+        abrufe++;
+        const r = await fetch(e.url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${e.url}: HTTP ${r.status}`); continue; }
+        for (const a of chemnitzAbende(await r.text(), termine, e.zeiten || {})) abende[`${e.werk}|${a.datum}`] = a.abend;
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -2671,6 +2775,7 @@ export const LESER = {
     'gaertnerplatztheater': { lesen: gaertnerplatzLesen, quelle: 'https://www.gaertnerplatztheater.de/de/spielplan/index.html' },
     'theater-bonn': { lesen: bonnLesen, quelle: 'https://theater-bonn.de/de_DE/kalender?category=oper' },
     'theater-luebeck': { lesen: luebeckLesen, quelle: 'https://www.theaterluebeck.de/spielplan.html' },
+    'oper-chemnitz': { lesen: chemnitzLesen, quelle: 'https://www.theater-chemnitz.de/spielplan' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

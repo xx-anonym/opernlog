@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -800,4 +800,39 @@ test('Theater Lübeck: Tagesbesetzung unter jedem Termin, Regie aus dem Team, Ab
         { datum: '2026-12-26', zeit: '19:30', abend: { dirigent: 'Nathan Bas', regie: 'Dietrich W. Hilsdorf', besetzung: [{ rolle: 'Floria Tosca, Opernsängerin', name: 'Evmorfia Metaxaki' }] } },
         { datum: '2027-01-10', zeit: '18:00', abend: { dirigent: 'Takahiro Nagasaki', regie: 'Dietrich W. Hilsdorf', besetzung: [{ rolle: 'Floria Tosca, Opernsängerin', name: 'Flurina Stucki' }] } },
     ]);
+});
+
+test('Oper Chemnitz: Klammern mit Daten entscheiden, wer an welchem Abend singt', () => {
+    // Das Jahr nur am letzten Datum einer Gruppe, auch über den Jahreswechsel;
+    // Uhrzeit bei zwei Vorstellungen am Tag.
+    assert.deepEqual(chemnitzDaten('23.08. / 19.09.2026 / 06.12., 14:00 / 10.01. / 01.07.2027'), [
+        { datum: '2026-08-23', zeit: null }, { datum: '2026-09-19', zeit: null },
+        { datum: '2026-12-06', zeit: '14:00' }, { datum: '2027-01-10', zeit: null }, { datum: '2027-07-01', zeit: null },
+    ]);
+    assert.deepEqual(chemnitzDaten('06.12., 14:00'), [{ datum: '????-12-06', zeit: '14:00' }]);
+
+    const zeile = (rolle, name) => `<div class="cc_item"><div class="cc_role"> ${rolle} </div><div class="cc_name">${name}</div></div>`;
+    const a = (id, n) => `<a href="/spielplan/kuenstlerdetails/${id}">${n}</a>`;
+    const seite = `<section class="cc_sp_humans" id="content_besetzung"><div class="cc_partleft"><div class="cc_sp_personal">
+        ${zeile('Musikalische Leitung', `${a(1, 'Kens Lui')} (03.12. / 06.12. / 22.12.2026) <br>${a(2, 'Maximilian Otto')} (16.12.2026) <br>`)}
+        ${zeile('Inszenierung', `${a(3, 'Steffen Piontek')}<br>`)}
+        ${zeile('Bühne und Kostüme', `${a(4, 'Ralf Winkler')}<br>`)}
+      </div></div><div class="cc_partright"><div class="cc_sp_actors"><div class="cc_datapart" data-index="1">
+        ${zeile('Gretel', `${a(5, 'Tea Trifković')} (06.12., 18:00 / 22.12.2026) <br>${a(6, 'Akiho Tsujii')} (16.12.2026) <br>${a(7, 'Rosha Fitzhowle')} (06.12., 14:00) <br>`)}
+        ${zeile('Gertrud, sein Weib', `${a(8, 'Maraike Schröter')}<br>`)}
+        ${zeile('Graf Almaviva', `${a(9, 'Thomas Essl')}<br>${a(10, 'Bernhard Hansky')}<br>`)}
+        ${zeile('Il Commendatore', ' N. N. (16.12.2026) <br>')}
+        ${zeile('Vier Edelknaben', ' Mitglieder des Kinder- und Jugendchores <br>')}
+        ${zeile('Ein Tänzer', `${a(11, 'David Pallant')}<br>`)}
+        ${zeile('', ' Opernchor der Theater Chemnitz <br>')}
+      </div></div></div></section>`;
+    assert.deepEqual(chemnitzAbende(seite, ['2026-12-06', '2026-12-16'], { '2026-12-06': '14:00', '2026-12-16': '10:00' }), [
+        { datum: '2026-12-06', abend: { dirigent: 'Kens Lui', regie: 'Steffen Piontek', besetzung: [
+            { rolle: 'Gretel', name: 'Rosha Fitzhowle' }, { rolle: 'Gertrud, sein Weib', name: 'Maraike Schröter' }] } },
+        // Im Wechsel ohne Daten (Graf Almaviva), N. N., Kinder, Tänzer und Chor: nichts.
+        { datum: '2026-12-16', abend: { dirigent: 'Maximilian Otto', regie: 'Steffen Piontek', besetzung: [
+            { rolle: 'Gretel', name: 'Akiho Tsujii' }, { rolle: 'Gertrud, sein Weib', name: 'Maraike Schröter' }] } },
+    ]);
+    // Die 18-Uhr-Vorstellung am selben Tag hat eine andere Gretel.
+    assert.equal(chemnitzAbende(seite, ['2026-12-06'], { '2026-12-06': '18:00' })[0].abend.besetzung[0].name, 'Tea Trifković');
 });

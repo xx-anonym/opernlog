@@ -1,0 +1,1117 @@
+{
+ "haus": "oper-chemnitz",
+ "stand": "2026-12-03",
+ "quelle": "https://www.theater-chemnitz.de/spielplan",
+ "abende": {
+  "il-trovatore|2026-12-05": {
+   "dirigent": "Kens Lui",
+   "regie": "Jacopo Spirei",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Graf Luna",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Ferrando, Anhänger Graf Lunas",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Ines, Vertraute Leonoras",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ruiz, Unterstützer Manricos",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Ein Revolutionär",
+     "name": "Jonathan Koch"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "SangGyun Ha"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-06": {
+   "dirigent": "Kens Lui",
+   "regie": "Steffen Piontek",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Johanna Thomsen"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Rosha Fitzhowle"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Timothy Oliver"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Laurenzia Kampa"
+    }
+   ]
+  },
+  "fliegender-hollaender|2026-12-12": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Juana Inés Cano Restrepo",
+   "besetzung": [
+    {
+     "rolle": "Der Holländer",
+     "name": "Birger Radde"
+    },
+    {
+     "rolle": "Senta",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Daland",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Mary",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Der Steuermann",
+     "name": "Jongwoo Hong"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-15": {
+   "dirigent": "Kens Lui",
+   "regie": "Steffen Piontek",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Johanna Thomsen"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Timothy Oliver"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Laurenzia Kampa"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-16": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Steffen Piontek",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Akiho Tsujii"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "il-trovatore|2026-12-20": {
+   "dirigent": "Kens Lui",
+   "regie": "Jacopo Spirei",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Graf Luna",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Fernanda Allande"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Ferrando, Anhänger Graf Lunas",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ines, Vertraute Leonoras",
+     "name": "Akiho Tsujii"
+    },
+    {
+     "rolle": "Ruiz, Unterstützer Manricos",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Ein Revolutionär",
+     "name": "Daniel Pastewski"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tommaso Randazzo"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-22": {
+   "dirigent": "Kens Lui",
+   "regie": "Steffen Piontek",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Johanna Thomsen"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-26": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Steffen Piontek",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Akiho Tsujii"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Timothy Oliver"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "fledermaus|2026-12-29": {
+   "dirigent": "Benjamin Reiners",
+   "regie": "Johannes Pölzgutter",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Alfred, Gesangslehrer",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Tommaso Randazzo"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Laurenzia Kampa"
+    },
+    {
+     "rolle": "Frosch, Gefängniswärter",
+     "name": "Daniel Pastewski"
+    }
+   ]
+  },
+  "fledermaus|2027-01-03": {
+   "dirigent": "Benjamin Reiners",
+   "regie": "Johannes Pölzgutter",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Johanna Thomsen"
+    },
+    {
+     "rolle": "Alfred, Gesangslehrer",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Jakob Ewert"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Tommaso Randazzo"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Laurenzia Kampa"
+    },
+    {
+     "rolle": "Frosch, Gefängniswärter",
+     "name": "Daniel Pastewski"
+    }
+   ]
+  },
+  "il-trovatore|2027-01-07": {
+   "dirigent": "Kens Lui",
+   "regie": "Jacopo Spirei",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Graf Luna",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Fernanda Allande"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Ferrando, Anhänger Graf Lunas",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Ines, Vertraute Leonoras",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ruiz, Unterstützer Manricos",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Ein Revolutionär",
+     "name": "Jonathan Koch"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "SangGyun Ha"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-10": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Steffen Piontek",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Timothy Oliver"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "fledermaus|2027-01-16": {
+   "dirigent": "Kens Lui",
+   "regie": "Johannes Pölzgutter",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Alfred, Gesangslehrer",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Tommaso Randazzo"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Laurenzia Kampa"
+    },
+    {
+     "rolle": "Frosch, Gefängniswärter",
+     "name": "Daniel Pastewski"
+    }
+   ]
+  },
+  "il-trovatore|2027-02-14": {
+   "dirigent": "Kens Lui",
+   "regie": "Jacopo Spirei",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Graf Luna",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Ferrando, Anhänger Graf Lunas",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ines, Vertraute Leonoras",
+     "name": "Akiho Tsujii"
+    },
+    {
+     "rolle": "Ruiz, Unterstützer Manricos",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Ein Revolutionär",
+     "name": "Daniel Pastewski"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tommaso Randazzo"
+    }
+   ]
+  },
+  "fledermaus|2027-02-28": {
+   "dirigent": "Kens Lui",
+   "regie": "Johannes Pölzgutter",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Johanna Thomsen"
+    },
+    {
+     "rolle": "Alfred, Gesangslehrer",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Jakob Ewert"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Tommaso Randazzo"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Laurenzia Kampa"
+    },
+    {
+     "rolle": "Frosch, Gefängniswärter",
+     "name": "Daniel Pastewski"
+    }
+   ]
+  },
+  "il-trovatore|2027-03-28": {
+   "dirigent": "Kens Lui",
+   "regie": "Jacopo Spirei",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Graf Luna",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Fernanda Allande"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Ferrando, Anhänger Graf Lunas",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Ines, Vertraute Leonoras",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ruiz, Unterstützer Manricos",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Ein Revolutionär",
+     "name": "Jonathan Koch"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "SangGyun Ha"
+    }
+   ]
+  },
+  "il-trovatore|2027-04-17": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Jacopo Spirei",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Graf Luna",
+     "name": "Thomas Essl"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Menna Cazel"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Ferrando, Anhänger Graf Lunas",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ines, Vertraute Leonoras",
+     "name": "Akiho Tsujii"
+    },
+    {
+     "rolle": "Ruiz, Unterstützer Manricos",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Ein Revolutionär",
+     "name": "Daniel Pastewski"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tommaso Randazzo"
+    }
+   ]
+  },
+  "tannhaeuser|2027-04-24": {
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Herrmann Landgraf von Thüringen",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Tea Trifković"
+    }
+   ]
+  },
+  "tannhaeuser|2027-05-01": {
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Herrmann Landgraf von Thüringen",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Tea Trifković"
+    }
+   ]
+  },
+  "tannhaeuser|2027-05-17": {
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Herrmann Landgraf von Thüringen",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Tea Trifković"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-05-23": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Nilufar K. Münzing",
+   "besetzung": [
+    {
+     "rolle": "Susanna, Kammerzofe der Gräfin, Figaros Verlobte",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Figaro, Kammerdiener",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Marcellina, Beschließerin im gräflichen Schloss",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Bartolo, Arzt aus Sevilla",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Basilio, Musiklehrer der Gräfin",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "il-trovatore|2027-05-28": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Jacopo Spirei",
+   "besetzung": [
+    {
+     "rolle": "Manrico",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Graf Luna",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Leonora",
+     "name": "Fernanda Allande"
+    },
+    {
+     "rolle": "Azucena",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Ferrando, Anhänger Graf Lunas",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Ines, Vertraute Leonoras",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Ruiz, Unterstützer Manricos",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Ein Revolutionär",
+     "name": "Jonathan Koch"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "SangGyun Ha"
+    }
+   ]
+  },
+  "tannhaeuser|2027-05-30": {
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Herrmann Landgraf von Thüringen",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Tea Trifković"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-06-05": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Nilufar K. Münzing",
+   "besetzung": [
+    {
+     "rolle": "Susanna, Kammerzofe der Gräfin, Figaros Verlobte",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Figaro, Kammerdiener",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Marcellina, Beschließerin im gräflichen Schloss",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Bartolo, Arzt aus Sevilla",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Basilio, Musiklehrer der Gräfin",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "don-giovanni|2027-06-12": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Jonathan Koch"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-06-13": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Nilufar K. Münzing",
+   "besetzung": [
+    {
+     "rolle": "Susanna, Kammerzofe der Gräfin, Figaros Verlobte",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Figaro, Kammerdiener",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Marcellina, Beschließerin im gräflichen Schloss",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Bartolo, Arzt aus Sevilla",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Basilio, Musiklehrer der Gräfin",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-06-17": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Nilufar K. Münzing",
+   "besetzung": [
+    {
+     "rolle": "Susanna, Kammerzofe der Gräfin, Figaros Verlobte",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Figaro, Kammerdiener",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Marcellina, Beschließerin im gräflichen Schloss",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Bartolo, Arzt aus Sevilla",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Basilio, Musiklehrer der Gräfin",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "tannhaeuser|2027-06-19": {
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Herrmann Landgraf von Thüringen",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Tea Trifković"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-06-25": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Nilufar K. Münzing",
+   "besetzung": [
+    {
+     "rolle": "Susanna, Kammerzofe der Gräfin, Figaros Verlobte",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Figaro, Kammerdiener",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Marcellina, Beschließerin im gräflichen Schloss",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Bartolo, Arzt aus Sevilla",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Basilio, Musiklehrer der Gräfin",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "tannhaeuser|2027-06-27": {
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Herrmann Landgraf von Thüringen",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Tannhäuser",
+     "name": "Daniel Pataky"
+    },
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "David Sitka"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Ein junger Hirt",
+     "name": "Tea Trifković"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-06-30": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Nilufar K. Münzing",
+   "besetzung": [
+    {
+     "rolle": "Susanna, Kammerzofe der Gräfin, Figaros Verlobte",
+     "name": "Tea Trifković"
+    },
+    {
+     "rolle": "Figaro, Kammerdiener",
+     "name": "Johann Kalvelage"
+    },
+    {
+     "rolle": "Marcellina, Beschließerin im gräflichen Schloss",
+     "name": "Maraike Schröter"
+    },
+    {
+     "rolle": "Bartolo, Arzt aus Sevilla",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Basilio, Musiklehrer der Gräfin",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Fernanda Allande"
+    }
+   ]
+  },
+  "don-giovanni|2027-07-01": {
+   "dirigent": "Maximilian Otto",
+   "regie": "Dennis Krauß",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Bernhard Hansky"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Akiho Tsujii"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Jongwoo Hong"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Paula Meisinger"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Felix Rohleder"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Jakob Ewert"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Fernanda Allande"
+    }
+   ]
+  }
+ }
+}

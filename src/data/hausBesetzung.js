@@ -11,7 +11,7 @@
 
 import { besetzungsZeile } from './besetzung.js';
 
-export const HAEUSER_MIT_BESETZUNG = ['bayerische-staatsoper', 'oper-leipzig', 'semperoper', 'komische-oper-berlin', 'staatsoper-berlin', 'deutsche-oper-berlin', 'oper-frankfurt', 'hamburgische-staatsoper', 'staatstheater-mainz', 'wiener-staatsoper', 'opernhaus-zuerich', 'oper-koeln', 'staatstheater-stuttgart', 'niedersaechsische-staatsoper', 'wuerttembergische-staatstheater', 'nationaltheater-mannheim', 'volksoper-wien', 'badisches-staatstheater', 'dnt-weimar', 'oper-halle', 'staatstheater-braunschweig', 'theater-essen', 'festspielhaus-baden-baden', 'grand-theatre-geneve', 'oper-graz', 'tiroler-landestheater', 'theater-bielefeld', 'buehnen-bern', 'theater-krefeld-mg', 'gaertnerplatztheater', 'theater-bonn', 'theater-luebeck'];
+export const HAEUSER_MIT_BESETZUNG = ['bayerische-staatsoper', 'oper-leipzig', 'semperoper', 'komische-oper-berlin', 'staatsoper-berlin', 'deutsche-oper-berlin', 'oper-frankfurt', 'hamburgische-staatsoper', 'staatstheater-mainz', 'wiener-staatsoper', 'opernhaus-zuerich', 'oper-koeln', 'staatstheater-stuttgart', 'niedersaechsische-staatsoper', 'wuerttembergische-staatstheater', 'nationaltheater-mannheim', 'volksoper-wien', 'badisches-staatstheater', 'dnt-weimar', 'oper-halle', 'staatstheater-braunschweig', 'theater-essen', 'festspielhaus-baden-baden', 'grand-theatre-geneve', 'oper-graz', 'tiroler-landestheater', 'theater-bielefeld', 'buehnen-bern', 'theater-krefeld-mg', 'gaertnerplatztheater', 'theater-bonn', 'theater-luebeck', 'oper-chemnitz'];
 export const BESETZUNG_ORDNER = 'daten/besetzung';
 
 const geladen = new Map();
