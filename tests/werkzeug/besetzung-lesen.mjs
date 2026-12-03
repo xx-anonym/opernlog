@@ -2420,6 +2420,161 @@ async function krefeldLesen() {
     return { abende, seiten };
 }
 
+// ── Staatstheater am Gärtnerplatz ───────────────────────────────────────
+//
+// Jede Vorstellung hat ihre eigene Adresse: die Stückseite mit
+// ?ID_Vorstellung=N. Dort steht "Besetzung am TT.MM.JJJJ", darunter Paare aus
+// <span class="function"> (Aufgabe oder Partie) und <span class="person">.
+// Das Leitungsteam kommt zuerst, nach einem <br /> folgen die Partien. Ohne
+// Vorstellungsnummer zeigt die Seite alle Sängerinnen und Sänger einer Partie
+// nebeneinander – daraus ließe sich kein Abend ablesen.
+
+const GTP = 'https://www.gaertnerplatztheater.de/de/';
+
+/** Die Vorstellungen einer Stückseite: [{ id, datum, zeit }], jede einmal. */
+export function gaertnerplatzTermine(html) {
+    const termine = new Map();
+    for (const m of String(html ?? '').matchAll(/\?ID_Vorstellung=(\d+)"[^>]*aria-label="[^"]*\bam (\d{2})\.(\d{2})\.(\d{2})(?: (\d{1,2}):(\d{2}))?/g)) {
+        const [, id, t, mo, j, h, min] = m;
+        if (!termine.has(id)) termine.set(id, { id, datum: `20${j}-${mo}-${t}`, zeit: h ? `${h.padStart(2, '0')}:${min}` : null });
+    }
+    return [...termine.values()];
+}
+
+/** Paare aus Aufgabe und Namen in einem Stück HTML: [{ rolle, namen }]. */
+function gaertnerplatzPaare(html) {
+    return String(html ?? '').split('class="function ').slice(1).map(teil => {
+        const rolle = reinerText(teil.match(/^[^>]*>([\s\S]*?)<\/span>/)?.[1]);
+        const person = teil.match(/class="person[^"]*">([\s\S]*?)<\/span>/)?.[1] ?? '';
+        const verlinkt = [...person.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(m => reinerText(m[1])).filter(Boolean);
+        const namen = verlinkt.length ? verlinkt : reinerText(person).split(/\s*[,/]\s*/).filter(Boolean);
+        return { rolle, namen };
+    }).filter(z => z.rolle && z.namen.length);
+}
+
+/** Die Besetzung auf der Seite einer Vorstellung: { datum, abend } – oder null ohne "Besetzung am …". */
+export function gaertnerplatzAbend(html) {
+    const text = String(html ?? '');
+    const d = text.match(/>\s*Besetzung\s*(?:<[^>]+>\s*)*am (\d{2})\.(\d{2})\.(\d{4})/);
+    if (!d) return null;
+    const block = text.slice(d.index).split(/id="termineBox"/)[0];
+    const trenner = block.search(/<br\s*\/?>/);
+    const team = gaertnerplatzPaare(trenner > 0 ? block.slice(0, trenner) : '');
+    const rollen = gaertnerplatzPaare(trenner > 0 ? block.slice(trenner) : block);
+    const dirigent = team.filter(z => /^(dirigat|musikalische leitung)$/i.test(z.rolle)).flatMap(z => z.namen);
+    const regie = team.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen);
+    // Die drei Knaben der Zauberflöte singen hier Kinder (Solisten aus
+    // Knabenchören); Kinder bekommen keine Personenseite.
+    const besetzung = rollen
+        .filter(z => z.namen.length === 1 && !GRUPPE.test(z.rolle) && !/^(erster|zweiter|dritter) knabe$/i.test(z.rolle))
+        .map(z => ({ rolle: z.rolle, name: z.namen[0] }));
+    const abend = {};
+    if (dirigent.length === 1) abend.dirigent = dirigent[0];
+    if (regie.length) abend.regie = regie.join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    if (!abend.dirigent && !abend.besetzung) return null;
+    return { datum: `${d[3]}-${d[2]}-${d[1]}`, abend };
+}
+
+async function gaertnerplatzLesen() {
+    const heute = new Date().toISOString().slice(0, 10);
+    const eintraege = spielplan.filter(e => e.haus === 'gaertnerplatztheater' && e.url);
+    const abende = {};
+    let seiten = 0;
+    const holen = async (url) => {
+        seiten++;
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); return null; }
+        return r.text();
+    };
+    for (const e of eintraege) {
+        const stueck = await holen(e.url);
+        await pause(1200);
+        if (!stueck) continue;
+        // Nur Abende, die auch in der App stehen; vergangene fragt der Lauf nicht mehr ab.
+        for (const t of gaertnerplatzTermine(stueck).filter(t => t.datum >= heute && e.termine.includes(t.datum))) {
+            const seite = await holen(`${e.url}?ID_Vorstellung=${t.id}`);
+            await pause(1200);
+            const a = seite && gaertnerplatzAbend(seite);
+            // Nur wenn die Seite wirklich diesen Abend meint.
+            if (!a || a.datum !== t.datum) continue;
+            abende[`${e.werk}|${a.datum}`] = t.zeit ? { zeit: t.zeit, ...a.abend } : a.abend;
+        }
+    }
+    return { abende, seiten };
+}
+
+// ── Theater Bonn ────────────────────────────────────────────────────────
+//
+// Der Kalender lädt seine Abende als JSON nach (event.json, 20 je Seite).
+// Jeder Abend trägt im Feld Ensemble die Besetzung genau dieses Abends –
+// Gruppen "Performers" (Partien), "Ensembles" (Chor, Orchester) und
+// "Management_team_…" (Leitung). Hinweis von Jonas, 3.12.2026; die
+// Stückseiten selbst liefen vorher in eine Weiterleitungsschleife.
+// DateFrom ist der Beginn der ganzen Serie; das Datum des Abends steht in
+// EventDateYear/DateMonthNum/EventDateDay.
+
+const BONN = 'https://theater-bonn.de';
+// Musikerinnen und Musiker auf der Bühne (La Bohème: Trommel, Flöte, Trompete).
+const BONN_INSTRUMENT = /^(trommel|flöte|piccolo|trompete|posaune|horn|klarinette|oboe|fagott|harfe|gitarre|mandoline|violine|geige|bratsche|cello|kontrabass|schlagzeug|pauke|klavier|orgel|akkordeon|banda|bühnenmusik)/i;
+
+const bonnName = (html) => reinerText(String(html ?? '').replace(/<span class="person-suffix">[\s\S]*?<\/span>/g, ''));
+
+/** Ein Abend aus event.json: { titel, datum, zeit, abend } – oder null. */
+export function bonnAbend(e) {
+    if (!e || e.IsCancled) return null;
+    const datum = `${e.EventDateYear}-${String(e.DateMonthNum).padStart(2, '0')}-${String(e.EventDateDay).padStart(2, '0')}`;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) return null;
+    const z = String(e.DateTimeStart ?? '').trim().match(/^(\d{1,2})[.:](\d{2})$/);
+    const zeilen = (e.Ensemble || []).flatMap(g => (g.Persons || []).map(p => ({
+        gruppe: String(g.GroupName || ''),
+        rolle: reinerText(p.AssociatedRole),
+        name: bonnName(p.Name),
+    }))).filter(r => r.rolle && r.name);
+    const team = zeilen.filter(r => /^management/i.test(r.gruppe));
+    const dirigent = team.filter(r => /^(musikalische leitung|dirigent)/i.test(r.rolle)).map(r => r.name);
+    const regie = team.filter(r => REGIE.test(r.rolle)).map(r => r.name);
+    // Die Knaben der Zauberflöte und den Hirten in Tosca singen in Bonn
+    // Mitglieder des Kinder- und Jugendchors; Kinder bekommen keine Personenseite.
+    const partien = zeilen.filter(r => /^performers$/i.test(r.gruppe) && !GRUPPE.test(r.rolle) && !BONN_INSTRUMENT.test(r.rolle)
+        && !/^(\d\.|erster|zweiter|dritter) knabe$|^ein hirt$/i.test(r.rolle));
+    // Eine Partie mit mehreren Namen ist für diesen Abend nicht entschieden.
+    const anzahl = new Map();
+    for (const r of partien) anzahl.set(r.rolle, (anzahl.get(r.rolle) || 0) + 1);
+    const besetzung = partien.filter(r => anzahl.get(r.rolle) === 1).map(r => ({ rolle: r.rolle, name: r.name }));
+    const abend = {};
+    if (dirigent.length === 1) abend.dirigent = dirigent[0];
+    if (regie.length) abend.regie = [...new Set(regie)].join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    if (!abend.dirigent && !abend.besetzung) return null;
+    return { titel: reinerText(e.Title), datum, zeit: z ? `${z[1].padStart(2, '0')}:${z[2]}` : null, abend };
+}
+
+async function bonnLesen() {
+    const heute = new Date().toISOString().slice(0, 10);
+    const verzeichnis = werkVerzeichnis();
+    const inDerApp = spielplan.filter(e => e.haus === 'theater-bonn');
+    const abende = {};
+    let seiten = 0;
+    for (let p = 1; p <= 30; p++) {
+        const url = `${BONN}/de_DE/event.json?current_page=kalender&date_from=${heute}&location=alle&category=oper&status=alle&search=&p=${p}`;
+        seiten++;
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); break; }
+        const daten = await r.json();
+        for (const e of daten.EventOverview || []) {
+            const a = bonnAbend(e);
+            const werk = a && verzeichnis.get(titelSchluessel(a.titel))?.id;
+            // Nur Abende, die auch in der App stehen.
+            if (!werk || !inDerApp.some(z => z.werk === werk && z.termine.includes(a.datum))) continue;
+            abende[`${werk}|${a.datum}`] = a.zeit ? { zeit: a.zeit, ...a.abend } : a.abend;
+        }
+        if (daten.Pager?.IsLastPage || !(daten.EventOverview || []).length) break;
+        await pause(1200);
+    }
+    return { abende, seiten };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -2450,6 +2605,8 @@ export const LESER = {
     'staatstheater-braunschweig': { lesen: braunschweigLesen, quelle: 'https://staatstheater-braunschweig.de/programm/spielplan' },
     'buehnen-bern': { lesen: bernLesen, quelle: 'https://www.buehnenbern.ch/buhnen-bern/oper/' },
     'theater-krefeld-mg': { lesen: krefeldLesen, quelle: 'https://theater-kr-mg.de/spielplan/' },
+    'gaertnerplatztheater': { lesen: gaertnerplatzLesen, quelle: 'https://www.gaertnerplatztheater.de/de/spielplan/index.html' },
+    'theater-bonn': { lesen: bonnLesen, quelle: 'https://theater-bonn.de/de_DE/kalender?category=oper' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

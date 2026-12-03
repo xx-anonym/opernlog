@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -738,4 +738,48 @@ test('Theater Krefeld und Mönchengladbach: Werk aus der Adresse, Leitung von de
     // Noch nicht festgelegt: alle Zweitbesetzungen; strittige Rollen fallen weg.
     assert.deepEqual(krefeldTagesbesetzung(tag('Jeconiah Retulla', 'Schaunard') + tag('Johannes Eder', 'Schaunard') + tag('Hayk Deinyan', 'Benoit / Alcindor') + tag('Thomas Peter', 'Alcindor') + tag('Sofia Poulopoulou', 'Mimi')),
         [{ name: 'Sofia Poulopoulou', rolle: 'Mimi' }]);
+});
+
+test('Gärtnerplatztheater: Vorstellungen der Stückseite, Besetzung je Vorstellung', () => {
+    const link = (id, am) => `<a class="text-font-color" href="./produktionen/la-traviata.html?ID_Vorstellung=${id}" aria-label="Zur Vorstellung &quot;La traviata&quot; am ${am}">x</a>`;
+    // Jede Vorstellung steht zweimal auf der Seite (Liste und Tabelle).
+    assert.deepEqual(gaertnerplatzTermine(link(5399, '16.01.27 19:30') + link(5399, '16.01.27 19:30') + link(5401, '24.01.27 18:00')), [
+        { id: '5399', datum: '2027-01-16', zeit: '19:30' },
+        { id: '5401', datum: '2027-01-24', zeit: '18:00' },
+    ]);
+    const paar = (f, ...namen) => `<div class="function_person"><span class="function d-block d-xl-inline">${f}</span>
+        <span class="person d-block d-xl-inline fw-bold">${namen.map(n => `<a title="${n}" href="personen/x.html">${n}</a>`).join(' / ')}</span></div>`;
+    const seite = `<h2>Besetzung <span>am 16.01.2027</span></h2>${paar('Dirigat', 'Benjamin Reiners')}${paar('Regie', 'Isabel Ostermann')}${paar('Bühne', 'Stephan von Wedel')}<br />
+        ${paar('Violetta Valéry', 'Jennifer O’Loughlin')}${paar('Alfredo Germont', 'Lucian Krasznec')}${paar('Flora Bervoix', 'A', 'B')}${paar('Erster Knabe', 'Ein Kind')}${paar('Chor', 'Chor des Staatstheaters am Gärtnerplatz')}
+        <div id="termineBox">${paar('Violetta Valéry', 'Sophia Theodorides')}</div>`;
+    assert.deepEqual(gaertnerplatzAbend(seite), {
+        datum: '2027-01-16',
+        abend: {
+            dirigent: 'Benjamin Reiners',
+            regie: 'Isabel Ostermann',
+            // Bühne gehört zum Team; zwei Namen heißt unentschieden; Kinder und Chor fallen weg;
+            // was nach der Besetzung steht, zählt nicht.
+            besetzung: [{ rolle: 'Violetta Valéry', name: 'Jennifer O’Loughlin' }, { rolle: 'Alfredo Germont', name: 'Lucian Krasznec' }],
+        },
+    });
+    // Ohne Vorstellungsnummer nennt die Seite kein Datum – dann kein Abend.
+    assert.equal(gaertnerplatzAbend(`<h2>Besetzung</h2>${paar('Dirigat', 'A', 'B')}`), null);
+});
+
+test('Theater Bonn: Abend aus event.json, Datum des Abends statt Beginn der Serie', () => {
+    const person = (rolle, name) => ({ Name: `<span class="person_wrapper"><span class="person-suffix">${rolle}</span> <a href="/de_DE/ensemble/x.1" class="person-link">${name}</a></span> `, AssociatedRole: rolle });
+    const e = {
+        Title: 'La Bohème', DateFrom: '2026-11-22 11:00:00', EventDateYear: '2026', DateMonthNum: '12', EventDateDay: '06', DateTimeStart: '18.00 ', IsCancled: false,
+        Ensemble: [
+            { GroupName: 'Performers', Persons: [person('Rodolfo', 'Ioan Hotea'), person('Mimì', 'Monica Conesa'), person('Trommel', 'Taneli Rauhalammi'), person('1. Knabe', 'Ein Kind'), person('Colline', 'A'), person('Colline', 'B')] },
+            { DoLineBreak: true },
+            { GroupName: 'Ensembles', Persons: [person('Chor', 'Chor des Theater Bonn')] },
+            { GroupName: 'Management_team_1', Persons: [person('Musikalische Leitung', 'Dirk Kaftan'), person('Regie und Bühne', 'Leo Muscato'), person('Kostüme', 'X')] },
+        ],
+    };
+    assert.deepEqual(bonnAbend(e), {
+        titel: 'La Bohème', datum: '2026-12-06', zeit: '18:00',
+        abend: { dirigent: 'Dirk Kaftan', regie: 'Leo Muscato', besetzung: [{ rolle: 'Rodolfo', name: 'Ioan Hotea' }, { rolle: 'Mimì', name: 'Monica Conesa' }] },
+    });
+    assert.equal(bonnAbend({ ...e, IsCancled: true }), null);
 });

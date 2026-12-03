@@ -1,0 +1,1433 @@
+{
+ "haus": "theater-bonn",
+ "stand": "2026-12-03",
+ "quelle": "https://theater-bonn.de/de_DE/kalender?category=oper",
+ "abende": {
+  "fanciulla-del-west|2026-12-04": {
+   "zeit": "19:30",
+   "dirigent": "Avishay Shalom",
+   "regie": "Daniela Kerck",
+   "besetzung": [
+    {
+     "rolle": "Minnie",
+     "name": "Yannick-Muriel Noah"
+    },
+    {
+     "rolle": "Dick Johnson",
+     "name": "George Oniani"
+    },
+    {
+     "rolle": "Jack Rance",
+     "name": "Devid Cecconi"
+    },
+    {
+     "rolle": "Nick, Kellner des Saloons",
+     "name": "Gillen Munguia"
+    },
+    {
+     "rolle": "Ashby, Agent von Wells Fargo",
+     "name": "Mikhail Biryukov"
+    },
+    {
+     "rolle": "Sonora",
+     "name": "Tobias Greenhalgh"
+    },
+    {
+     "rolle": "Trin",
+     "name": "Paul Kaufmann"
+    },
+    {
+     "rolle": "Sid",
+     "name": "Jakob Mahase"
+    },
+    {
+     "rolle": "Harry",
+     "name": "Ján Rusko"
+    },
+    {
+     "rolle": "Bello",
+     "name": "Enrico Marabelli"
+    },
+    {
+     "rolle": "Joe",
+     "name": "Mathias Frey"
+    },
+    {
+     "rolle": "Happy",
+     "name": "James Cleverton"
+    },
+    {
+     "rolle": "Larkens",
+     "name": "Will Frost"
+    },
+    {
+     "rolle": "Billy Jackrabbit",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Wowkle",
+     "name": "Ji Young Mennekes"
+    },
+    {
+     "rolle": "Jake Wallace",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "José Castro",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Postillion",
+     "name": "Ralf Rachbauer"
+    }
+   ]
+  },
+  "la-boheme|2026-12-06": {
+   "zeit": "18:00",
+   "dirigent": "Dirk Kaftan",
+   "regie": "Leo Muscato",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Ioan Hotea"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Monica Conesa"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Michael Lafferty"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Ralf Rachbauer"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Jongmyung Lim"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Nicholas Probst"
+    }
+   ]
+  },
+  "la-boheme|2026-12-08": {
+   "zeit": "19:30",
+   "dirigent": "Dirk Kaftan",
+   "regie": "Leo Muscato",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Ioan Hotea"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Monica Conesa"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Michael Lafferty"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Justo Rodriguez"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Boris Beletskiy"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Seogjun Jang"
+    }
+   ]
+  },
+  "zauberflote|2026-12-17": {
+   "zeit": "19:30",
+   "dirigent": "Avishay Shalom",
+   "regie": "Julien Lubek, Cécile Roussat",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Tobias Schabel"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Mirko Roschkowski"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Kathryn Henry"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Erster Priester / 2. Geharnischter",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Zweiter Priester / 1. Geharnischter",
+     "name": "Lukas Schmidt"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Susanne Blattert"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Alicia Grünwald"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Johannes Mertes"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Ralf Rachbauer"
+    }
+   ]
+  },
+  "la-boheme|2026-12-19": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Johannes Mayr",
+   "regie": "Leo Muscato",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Ioan Hotea"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Monica Conesa"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Michael Lafferty"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Ralf Rachbauer"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Jongmyung Lim"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Nicholas Probst"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-20": {
+   "zeit": "16:00",
+   "dirigent": "Avishay Shalom",
+   "regie": "Momme Hinrichs",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Kathryn Henry"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Alicia Grünwald"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Susanne Blattert"
+    },
+    {
+     "rolle": "Super Mario",
+     "name": "Kristina Droste"
+    },
+    {
+     "rolle": "Schlumpf",
+     "name": "Galina Zubayrova"
+    },
+    {
+     "rolle": "Pippi Langstrumpf",
+     "name": "Marina Rosenstein"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-23": {
+   "zeit": "18:00",
+   "dirigent": "Avishay Shalom",
+   "regie": "Momme Hinrichs",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Kathryn Henry"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Alicia Grünwald"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Susanne Blattert"
+    },
+    {
+     "rolle": "Super Mario",
+     "name": "Kristina Droste"
+    },
+    {
+     "rolle": "Schlumpf",
+     "name": "Galina Zubayrova"
+    },
+    {
+     "rolle": "Pippi Langstrumpf",
+     "name": "Marina Rosenstein"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-25": {
+   "zeit": "18:00",
+   "dirigent": "Avishay Shalom",
+   "regie": "Momme Hinrichs",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Kathryn Henry"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Alicia Grünwald"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Sand- und Taumännchen",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Susanne Blattert"
+    },
+    {
+     "rolle": "Super Mario",
+     "name": "Kristina Droste"
+    },
+    {
+     "rolle": "Schlumpf",
+     "name": "Galina Zubayrova"
+    },
+    {
+     "rolle": "Pippi Langstrumpf",
+     "name": "Marina Rosenstein"
+    }
+   ]
+  },
+  "la-boheme|2026-12-26": {
+   "zeit": "16:00",
+   "dirigent": "Dirk Kaftan",
+   "regie": "Leo Muscato",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Ioan Hotea"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Monica Conesa"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Katerina von Bennigsen"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Michael Lafferty"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Ralf Rachbauer"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Boris Beletskiy"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Seogjun Jang"
+    }
+   ]
+  },
+  "barbiere|2026-12-27": {
+   "zeit": "18:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Matthew Wild",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Anton Rositskii"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Charlotte Quadt"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Grisha Martirosyan"
+    },
+    {
+     "rolle": "Dr. Bartolo",
+     "name": "Enrico Marabelli"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Volker Hoeschel"
+    }
+   ]
+  },
+  "barbiere|2026-12-29": {
+   "zeit": "19:30",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Matthew Wild",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Anton Rositskii"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Charlotte Quadt"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Grisha Martirosyan"
+    },
+    {
+     "rolle": "Dr. Bartolo",
+     "name": "Enrico Marabelli"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Volker Hoeschel"
+    }
+   ]
+  },
+  "zauberflote|2027-01-03": {
+   "zeit": "18:00",
+   "dirigent": "André Kellinghaus",
+   "regie": "Julien Lubek, Cécile Roussat",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Tobias Schabel"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Pavel Kolgatin"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Katerina von Bennigsen"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Erster Priester / 2. Geharnischter",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Zweiter Priester / 1. Geharnischter",
+     "name": "Lukas Schmidt"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Kathryn Henry"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Susanne Blattert"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Alicia Grünwald"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Johannes Mertes"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Ralf Rachbauer"
+    }
+   ]
+  },
+  "la-boheme|2027-01-10": {
+   "zeit": "18:00",
+   "dirigent": "Dirk Kaftan",
+   "regie": "Leo Muscato",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo",
+     "name": "Freddie De Tommaso"
+    },
+    {
+     "rolle": "Mimì",
+     "name": "Anna Netrebko"
+    },
+    {
+     "rolle": "Marcello",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Schaunard",
+     "name": "Michael Lafferty"
+    },
+    {
+     "rolle": "Colline",
+     "name": "Alexander Köpeczi"
+    },
+    {
+     "rolle": "Benoit/Alcindoro",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Ralf Rachbauer"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Boris Beletskiy"
+    },
+    {
+     "rolle": "Zöllner",
+     "name": "Seogjun Jang"
+    }
+   ]
+  },
+  "zauberflote|2027-01-17": {
+   "zeit": "16:00",
+   "dirigent": "André Kellinghaus",
+   "regie": "Cécile Roussat, Julien Lubek",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Tobias Schabel"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Pavel Kolgatin"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Katerina von Bennigsen"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Erster Priester / 2. Geharnischter",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Zweiter Priester / 1. Geharnischter",
+     "name": "Lukas Schmidt"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Kathryn Henry"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Susanne Blattert"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Alicia Grünwald"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Johannes Mertes"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Ralf Rachbauer"
+    }
+   ]
+  },
+  "barbiere|2027-01-23": {
+   "zeit": "19:30",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Matthew Wild",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Anton Rositskii"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Charlotte Quadt"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Grisha Martirosyan"
+    },
+    {
+     "rolle": "Dr. Bartolo",
+     "name": "Enrico Marabelli"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Volker Hoeschel"
+    }
+   ]
+  },
+  "barbiere|2027-01-27": {
+   "zeit": "19:30",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Matthew Wild",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Anton Rositskii"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Charlotte Quadt"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Grisha Martirosyan"
+    },
+    {
+     "rolle": "Dr. Bartolo",
+     "name": "Enrico Marabelli"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Volker Hoeschel"
+    }
+   ]
+  },
+  "zauberflote|2027-01-29": {
+   "zeit": "19:30",
+   "dirigent": "Avishay Shalom",
+   "regie": "Julien Lubek, Cécile Roussat",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Tobias Schabel"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Pavel Kolgatin"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Kathryn Henry"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Mark Morouse"
+    },
+    {
+     "rolle": "Erster Priester / 2. Geharnischter",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Zweiter Priester / 1. Geharnischter",
+     "name": "Ralf Rachbauer"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Susanne Blattert"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Alicia Grünwald"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Johannes Mertes"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Tae Hwan Yun"
+    }
+   ]
+  },
+  "barbiere|2027-01-31": {
+   "zeit": "16:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Matthew Wild",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Anton Rositskii"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Charlotte Quadt"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Grisha Martirosyan"
+    },
+    {
+     "rolle": "Dr. Bartolo",
+     "name": "Enrico Marabelli"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Nicole Wacker"
+    },
+    {
+     "rolle": "Fiorello",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ambrogio",
+     "name": "Volker Hoeschel"
+    }
+   ]
+  },
+  "aida|2027-02-21": {
+   "zeit": "18:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Aron Stiehl",
+   "besetzung": [
+    {
+     "rolle": "Aida",
+     "name": "Erika Grimaldi"
+    },
+    {
+     "rolle": "Radamès",
+     "name": "Stefano La Colla"
+    },
+    {
+     "rolle": "Amneris",
+     "name": "Ketevan Kemoklidze"
+    },
+    {
+     "rolle": "Amonasro",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Ramphis, Hohepriester",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "König von Ägypten",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Eine Priesterin",
+     "name": "Alicia Grünwald"
+    }
+   ]
+  },
+  "aida|2027-02-27": {
+   "zeit": "19:30",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Aron Stiehl",
+   "besetzung": [
+    {
+     "rolle": "Aida",
+     "name": "Erika Grimaldi"
+    },
+    {
+     "rolle": "Radamès",
+     "name": "Stefano La Colla"
+    },
+    {
+     "rolle": "Amneris",
+     "name": "Ketevan Kemoklidze"
+    },
+    {
+     "rolle": "Amonasro",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Ramphis, Hohepriester",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "König von Ägypten",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Eine Priesterin",
+     "name": "Alicia Grünwald"
+    }
+   ]
+  },
+  "iphigenie-tauride|2027-03-21": {
+   "zeit": "18:00",
+   "dirigent": "Andreas Spering",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Iphigenie, Oberpriesterin",
+     "name": "Anne-Fleur Werner"
+    },
+    {
+     "rolle": "Thoas, König der Skythen",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Orest, Iphigenies Bruder",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Diana",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Ein Skythe / Bote / Tempeldiener",
+     "name": "Martin Tzonev"
+    }
+   ]
+  },
+  "aida|2027-03-28": {
+   "zeit": "18:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Aron Stiehl",
+   "besetzung": [
+    {
+     "rolle": "Aida",
+     "name": "Erika Grimaldi"
+    },
+    {
+     "rolle": "Radamès",
+     "name": "Stefano La Colla"
+    },
+    {
+     "rolle": "Amneris",
+     "name": "Ketevan Kemoklidze"
+    },
+    {
+     "rolle": "Amonasro",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Ramphis, Hohepriester",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "König von Ägypten",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Eine Priesterin",
+     "name": "Alicia Grünwald"
+    }
+   ]
+  },
+  "aida|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Aron Stiehl",
+   "besetzung": [
+    {
+     "rolle": "Aida",
+     "name": "María José Siri"
+    },
+    {
+     "rolle": "Radamès",
+     "name": "George Oniani"
+    },
+    {
+     "rolle": "Amneris",
+     "name": "Ketevan Kemoklidze"
+    },
+    {
+     "rolle": "Amonasro",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Ramphis, Hohepriester",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "König von Ägypten",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Eine Priesterin",
+     "name": "Alicia Grünwald"
+    }
+   ]
+  },
+  "iphigenie-tauride|2027-04-10": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Spering",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Iphigenie, Oberpriesterin",
+     "name": "Anne-Fleur Werner"
+    },
+    {
+     "rolle": "Thoas, König der Skythen",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Orest, Iphigenies Bruder",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Diana",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Ein Skythe / Bote / Tempeldiener",
+     "name": "Martin Tzonev"
+    }
+   ]
+  },
+  "aida|2027-04-11": {
+   "zeit": "18:00",
+   "dirigent": "Matteo Beltrami",
+   "regie": "Aron Stiehl",
+   "besetzung": [
+    {
+     "rolle": "Aida",
+     "name": "Yannick-Muriel Noah"
+    },
+    {
+     "rolle": "Radamès",
+     "name": "George Oniani"
+    },
+    {
+     "rolle": "Amneris",
+     "name": "Ketevan Kemoklidze"
+    },
+    {
+     "rolle": "Amonasro",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Ramphis, Hohepriester",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "König von Ägypten",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Eine Priesterin",
+     "name": "Alicia Grünwald"
+    }
+   ]
+  },
+  "iphigenie-tauride|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Andreas Spering",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Iphigenie, Oberpriesterin",
+     "name": "Anne-Fleur Werner"
+    },
+    {
+     "rolle": "Thoas, König der Skythen",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Orest, Iphigenies Bruder",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Diana",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Ein Skythe / Bote / Tempeldiener",
+     "name": "Martin Tzonev"
+    }
+   ]
+  },
+  "iphigenie-tauride|2027-04-25": {
+   "zeit": "18:00",
+   "dirigent": "Andreas Spering",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Iphigenie, Oberpriesterin",
+     "name": "Anne-Fleur Werner"
+    },
+    {
+     "rolle": "Thoas, König der Skythen",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Orest, Iphigenies Bruder",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Diana",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Ein Skythe / Bote / Tempeldiener",
+     "name": "Martin Tzonev"
+    }
+   ]
+  },
+  "iphigenie-tauride|2027-05-02": {
+   "zeit": "18:00",
+   "dirigent": "Andreas Spering",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Iphigenie, Oberpriesterin",
+     "name": "Anne-Fleur Werner"
+    },
+    {
+     "rolle": "Thoas, König der Skythen",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Orest, Iphigenies Bruder",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Diana",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Ein Skythe / Bote / Tempeldiener",
+     "name": "Martin Tzonev"
+    }
+   ]
+  },
+  "iphigenie-tauride|2027-05-16": {
+   "zeit": "18:00",
+   "dirigent": "Andreas Spering",
+   "regie": "Peter Konwitschny",
+   "besetzung": [
+    {
+     "rolle": "Iphigenie, Oberpriesterin",
+     "name": "Anne-Fleur Werner"
+    },
+    {
+     "rolle": "Thoas, König der Skythen",
+     "name": "Pavel Kudinov"
+    },
+    {
+     "rolle": "Orest, Iphigenies Bruder",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Diana",
+     "name": "Valerie Haunz"
+    },
+    {
+     "rolle": "Ein Skythe / Bote / Tempeldiener",
+     "name": "Martin Tzonev"
+    }
+   ]
+  },
+  "tosca|2027-06-17": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Johannes Mayr",
+   "regie": "Silvia Gatto",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Yannick-Muriel Noah"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Fabio Sartori"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Der Meßner",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ein Schließer",
+     "name": "Jongmyung Lim"
+    }
+   ]
+  },
+  "tosca|2027-06-20": {
+   "zeit": "18:00",
+   "dirigent": "Daniel Johannes Mayr",
+   "regie": "Silvia Gatto",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Yannick-Muriel Noah"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Fabio Sartori"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Der Meßner",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ein Schließer",
+     "name": "Jongmyung Lim"
+    }
+   ]
+  },
+  "tosca|2027-06-30": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Johannes Mayr",
+   "regie": "Silvia Gatto",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Yannick-Muriel Noah"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Adam Smith"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Der Meßner",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ein Schließer",
+     "name": "Jongmyung Lim"
+    }
+   ]
+  },
+  "tosca|2027-07-07": {
+   "zeit": "19:30",
+   "dirigent": "Dirk Kaftan",
+   "regie": "Silvia Gatto",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Monica Conesa"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Freddie De Tommaso"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Der Meßner",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ein Schließer",
+     "name": "Jongmyung Lim"
+    }
+   ]
+  },
+  "tosca|2027-07-09": {
+   "zeit": "19:30",
+   "dirigent": "Dirk Kaftan",
+   "regie": "Silvia Gatto",
+   "besetzung": [
+    {
+     "rolle": "Floria Tosca",
+     "name": "Monica Conesa"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Freddie De Tommaso"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Aluda Todua"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Christopher Jähnig"
+    },
+    {
+     "rolle": "Der Meßner",
+     "name": "Martin Tzonev"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Tae Hwan Yun"
+    },
+    {
+     "rolle": "Sciarrone",
+     "name": "Miljan Milovic"
+    },
+    {
+     "rolle": "Ein Schließer",
+     "name": "Jongmyung Lim"
+    }
+   ]
+  }
+ }
+}

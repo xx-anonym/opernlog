@@ -1,0 +1,1843 @@
+{
+ "haus": "gaertnerplatztheater",
+ "stand": "2026-12-03",
+ "quelle": "https://www.gaertnerplatztheater.de/de/spielplan/index.html",
+ "abende": {
+  "il-viaggio-a-reims|2026-12-04": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Chiara Boccabella"
+    },
+    {
+     "rolle": "Marchesa Melibea",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Comtesse Folleville",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Chevalier Belfiore",
+     "name": "Paolo Antonio Nevi"
+    },
+    {
+     "rolle": "Graf Libenskof",
+     "name": "Pietro Adaini"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Baron Trombonok",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Don Álvaro",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Christopher Willoughby"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Zefirino-Gelsomino",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Juho Stén"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-09": {
+   "zeit": "10:30",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Peter Kertz",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Alexandra Reinprecht"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Mina Yu"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-10": {
+   "zeit": "10:30",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Peter Kertz",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Alexandra Reinprecht"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Mina Yu"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Mina Yu"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-16": {
+   "zeit": "18:00",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Peter Kertz",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Mathias Hausmann"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Alexandra Reinprecht"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Mina Yu"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-17": {
+   "zeit": "10:30",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Peter Kertz",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Alexandra Reinprecht"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Mina Yu"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Mina Yu"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Marchesa Melibea",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Comtesse Folleville",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Chevalier Belfiore",
+     "name": "Antonio Mandrillo"
+    },
+    {
+     "rolle": "Graf Libenskof",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Giacomo Nanni"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Baron Trombonok",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Don Álvaro",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Christopher Willoughby"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Zefirino-Gelsomino",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Juho Stén"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2026-12-21": {
+   "zeit": "19:30",
+   "dirigent": "Enrico Lombardi",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Marchesa Melibea",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Comtesse Folleville",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Chevalier Belfiore",
+     "name": "Andrés Agudelo"
+    },
+    {
+     "rolle": "Graf Libenskof",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Giacomo Nanni"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Baron Trombonok",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Don Álvaro",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Zefirino-Gelsomino",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Juho Stén"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-22": {
+   "zeit": "18:00",
+   "dirigent": "Michael Balke",
+   "regie": "Peter Kertz",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Mathias Hausmann"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Alexandra Reinprecht"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Mina Yu"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-23": {
+   "zeit": "10:30",
+   "dirigent": "Michael Balke",
+   "regie": "Peter Kertz",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Mathias Hausmann"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Alexandra Reinprecht"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Mina Yu"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-25": {
+   "zeit": "18:00",
+   "dirigent": "Michael Balke",
+   "regie": "Peter Kertz",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Alexandra Reinprecht"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Knusperhexe",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Mina Yu"
+    }
+   ]
+  },
+  "zauberflote|2026-12-26": {
+   "zeit": "18:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Tamino, ein Junge",
+     "name": "Max Joos"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Prinz Tamino",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Juho Stén"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Christopher Willoughby"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Priester",
+     "name": "Erwin Windegger"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Antonia Schuchardt"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Daniel Domarecki"
+    }
+   ]
+  },
+  "il-viaggio-a-reims|2026-12-28": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Corinna",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Marchesa Melibea",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Comtesse Folleville",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Madame Cortese",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Chevalier Belfiore",
+     "name": "Andrés Agudelo"
+    },
+    {
+     "rolle": "Graf Libenskof",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Lord Sidney",
+     "name": "Giacomo Nanni"
+    },
+    {
+     "rolle": "Don Profondo",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Baron Trombonok",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Don Álvaro",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Don Prudenzio",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Don Luigino",
+     "name": "Christopher Willoughby"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Modestina",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Zefirino-Gelsomino",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Antonio",
+     "name": "Juho Stén"
+    }
+   ]
+  },
+  "zauberflote|2026-12-29": {
+   "zeit": "19:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Tamino, ein Junge",
+     "name": "Demian Erofeev"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Prinz Tamino",
+     "name": "Lucian Krasznec"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Frances Lucey"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Priester",
+     "name": "Erwin Windegger"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Antonia Schuchardt"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Daniel Domarecki"
+    }
+   ]
+  },
+  "zauberflote|2027-01-03": {
+   "zeit": "18:00",
+   "dirigent": "Michael Balke",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Tamino, ein Junge",
+     "name": "Raphael Pallawiks"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Prinz Tamino",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Juho Stén"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Frances Lucey"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Priester",
+     "name": "Erwin Windegger"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Daniel Domarecki"
+    }
+   ]
+  },
+  "la-traviata|2027-01-14": {
+   "zeit": "19:30",
+   "dirigent": "Benjamin Reiners",
+   "regie": "Isabel Ostermann",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Andrés Agudelo"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Mathias Hausmann"
+    },
+    {
+     "rolle": "Vicomte Gastone de Létorières",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Thomas McGowan"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Diener bei Flora",
+     "name": "Aran Matsuda"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Robson Bueno Tavares"
+    }
+   ]
+  },
+  "la-traviata|2027-01-16": {
+   "zeit": "19:30",
+   "dirigent": "Benjamin Reiners",
+   "regie": "Isabel Ostermann",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Lucian Krasznec"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Mathias Hausmann"
+    },
+    {
+     "rolle": "Vicomte Gastone de Létorières",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Thomas McGowan"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Diener bei Flora",
+     "name": "Aran Matsuda"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Robson Bueno Tavares"
+    }
+   ]
+  },
+  "la-traviata|2027-01-22": {
+   "zeit": "19:30",
+   "dirigent": "Michael Balke",
+   "regie": "Isabel Ostermann",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Tamara Obermayr"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Andrés Agudelo"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Mathias Hausmann"
+    },
+    {
+     "rolle": "Vicomte Gastone de Létorières",
+     "name": "Christopher Willoughby"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Thomas McGowan"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Diener bei Flora",
+     "name": "Aran Matsuda"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Robson Bueno Tavares"
+    }
+   ]
+  },
+  "la-traviata|2027-01-24": {
+   "zeit": "18:00",
+   "dirigent": "Michael Balke",
+   "regie": "Isabel Ostermann",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valéry",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Anna Tetruashvili"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Lucian Krasznec"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Vicomte Gastone de Létorières",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Baron Douphol",
+     "name": "Thomas McGowan"
+    },
+    {
+     "rolle": "Marquis d'Obigny",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Doktor Grenvil",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Diener bei Flora",
+     "name": "Aran Matsuda"
+    },
+    {
+     "rolle": "Ein Bote",
+     "name": "Robson Bueno Tavares"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-04": {
+   "zeit": "19:00",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Cherubino, Page",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Don Bartolo, Arzt",
+     "name": "Reinhard Mayr"
+    },
+    {
+     "rolle": "Don Basilio, Musiklehrer",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Don Curzio, Richter",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Mina Yu"
+    },
+    {
+     "rolle": "Antonio, Gärtner",
+     "name": "Lukas Enoch Lemcke"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-06": {
+   "zeit": "19:00",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Cherubino, Page",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Frances Lucey"
+    },
+    {
+     "rolle": "Don Bartolo, Arzt",
+     "name": "Reinhard Mayr"
+    },
+    {
+     "rolle": "Don Basilio, Musiklehrer",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Don Curzio, Richter",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Mina Yu"
+    },
+    {
+     "rolle": "Antonio, Gärtner",
+     "name": "Juho Stén"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-08": {
+   "zeit": "19:00",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Cherubino, Page",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Frances Lucey"
+    },
+    {
+     "rolle": "Don Bartolo, Arzt",
+     "name": "Reinhard Mayr"
+    },
+    {
+     "rolle": "Don Basilio, Musiklehrer",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Don Curzio, Richter",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Mina Yu"
+    },
+    {
+     "rolle": "Antonio, Gärtner",
+     "name": "Lukas Enoch Lemcke"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-14": {
+   "zeit": "18:00",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Ludwig Mittelhammer"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Cherubino, Page",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Don Bartolo, Arzt",
+     "name": "Reinhard Mayr"
+    },
+    {
+     "rolle": "Don Basilio, Musiklehrer",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Don Curzio, Richter",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Mina Yu"
+    },
+    {
+     "rolle": "Antonio, Gärtner",
+     "name": "Juho Stén"
+    }
+   ]
+  },
+  "nozze-di-figaro|2027-02-19": {
+   "zeit": "19:00",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Gräfin Almaviva",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Susanna",
+     "name": "Annemarie Pfahler"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Cherubino, Page",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Marcellina",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Don Bartolo, Arzt",
+     "name": "Reinhard Mayr"
+    },
+    {
+     "rolle": "Don Basilio, Musiklehrer",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Don Curzio, Richter",
+     "name": "Algın Özcan"
+    },
+    {
+     "rolle": "Barbarina, Tochter Antonios",
+     "name": "Mina Yu"
+    },
+    {
+     "rolle": "Antonio, Gärtner",
+     "name": "Lukas Enoch Lemcke"
+    }
+   ]
+  },
+  "zauberflote|2027-02-27": {
+   "zeit": "19:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Tamino, ein Junge",
+     "name": "Demian Erofeev"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Lukas Enoch Lemcke"
+    },
+    {
+     "rolle": "Prinz Tamino",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Sophia Theodorides"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Sophie Mitterhuber"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Anna-Katharina Tonauer"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Anna Agathonos"
+    },
+    {
+     "rolle": "Priester",
+     "name": "Erwin Windegger"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Antonia Schuchardt"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Juan Carlos Falcón"
+    }
+   ]
+  },
+  "elisir|2027-03-11": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Yoojin Lee"
+    }
+   ]
+  },
+  "elisir|2027-03-13": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Gyula Rab"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Yoojin Lee"
+    }
+   ]
+  },
+  "lustige-witwe|2027-03-18": {
+   "zeit": "19:30",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Hans Gröning"
+    },
+    {
+     "rolle": "Valencienne, seine Frau",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Jeremy Boulton"
+    },
+    {
+     "rolle": "Raoul de St. Brioche",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Sylviane, seine Frau",
+     "name": "Ulrike Dostal"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Frank Berg"
+    },
+    {
+     "rolle": "Olga, seine Frau",
+     "name": "Ann-Katrin Naidu"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Praskowia, seine Frau",
+     "name": "Gisela Ehrensperger"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Der Tod",
+     "name": "Joel Distefano"
+    }
+   ]
+  },
+  "elisir|2027-03-20": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Levente Páll"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Yoojin Lee"
+    }
+   ]
+  },
+  "lustige-witwe|2027-03-21": {
+   "zeit": "18:00",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Hans Gröning"
+    },
+    {
+     "rolle": "Valencienne, seine Frau",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Jeremy Boulton"
+    },
+    {
+     "rolle": "Raoul de St. Brioche",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Sylviane, seine Frau",
+     "name": "Ulrike Dostal"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Frank Berg"
+    },
+    {
+     "rolle": "Olga, seine Frau",
+     "name": "Ann-Katrin Naidu"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Praskowia, seine Frau",
+     "name": "Gisela Ehrensperger"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Der Tod",
+     "name": "Joel Distefano"
+    }
+   ]
+  },
+  "lustige-witwe|2027-03-24": {
+   "zeit": "19:30",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Hans Gröning"
+    },
+    {
+     "rolle": "Valencienne, seine Frau",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Jeremy Boulton"
+    },
+    {
+     "rolle": "Raoul de St. Brioche",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Sylviane, seine Frau",
+     "name": "Ulrike Dostal"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Frank Berg"
+    },
+    {
+     "rolle": "Olga, seine Frau",
+     "name": "Ann-Katrin Naidu"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Praskowia, seine Frau",
+     "name": "Gisela Ehrensperger"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Der Tod",
+     "name": "Joel Distefano"
+    }
+   ]
+  },
+  "lustige-witwe|2027-03-28": {
+   "zeit": "18:00",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Baron Mirko Zeta",
+     "name": "Hans Gröning"
+    },
+    {
+     "rolle": "Valencienne, seine Frau",
+     "name": "Sophia Keiler"
+    },
+    {
+     "rolle": "Graf Danilo Danilowitsch",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Hanna Glawari",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Vicomte Cascada",
+     "name": "Jeremy Boulton"
+    },
+    {
+     "rolle": "Raoul de St. Brioche",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Bogdanowitsch",
+     "name": "Gregor Reinhold"
+    },
+    {
+     "rolle": "Sylviane, seine Frau",
+     "name": "Ulrike Dostal"
+    },
+    {
+     "rolle": "Kromow",
+     "name": "Frank Berg"
+    },
+    {
+     "rolle": "Olga, seine Frau",
+     "name": "Ann-Katrin Naidu"
+    },
+    {
+     "rolle": "Pritschitsch",
+     "name": "Holger Ohlmann"
+    },
+    {
+     "rolle": "Praskowia, seine Frau",
+     "name": "Gisela Ehrensperger"
+    },
+    {
+     "rolle": "Njegus",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Der Tod",
+     "name": "Joel Distefano"
+    }
+   ]
+  },
+  "elisir|2027-04-08": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Yoojin Lee"
+    }
+   ]
+  },
+  "elisir|2027-04-10": {
+   "zeit": "19:30",
+   "dirigent": "Eduardo Browne",
+   "regie": "Dirk Schmeding",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Matija Meić"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Timos Sirlantzis"
+    },
+    {
+     "rolle": "Giannetta",
+     "name": "Yoojin Lee"
+    }
+   ]
+  },
+  "fledermaus|2027-04-22": {
+   "zeit": "19:30",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Laura Schneiderhan"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lucian Krasznec"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Sophie Rennert"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Reinhard Mayr"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Michael Dangl"
+    },
+    {
+     "rolle": "Iwan, Orlofskys ständiger Begleiter",
+     "name": "Maximilian Potthoff"
+    }
+   ]
+  },
+  "fledermaus|2027-04-25": {
+   "zeit": "18:00",
+   "dirigent": "Michael Brandstätter",
+   "regie": "Josef E. Köpplinger",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Prohaska"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Jennifer O’Loughlin"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Andreja Zidaric"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Laura Schneiderhan"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lucian Krasznec"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Juan Carlos Falcón"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Sophie Rennert"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Reinhard Mayr"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Robert Meyer"
+    },
+    {
+     "rolle": "Iwan, Orlofskys ständiger Begleiter",
+     "name": "Maximilian Potthoff"
+    }
+   ]
+  },
+  "fuerst-igor|2027-04-30": {
+   "zeit": "19:00",
+   "dirigent": "Rubén Dubrovsky",
+   "regie": "Roland Schwab"
+  },
+  "fuerst-igor|2027-05-02": {
+   "zeit": "18:00",
+   "dirigent": "Rubén Dubrovsky",
+   "regie": "Roland Schwab"
+  },
+  "fuerst-igor|2027-05-05": {
+   "zeit": "19:00",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Roland Schwab"
+  },
+  "fuerst-igor|2027-05-07": {
+   "zeit": "19:00",
+   "dirigent": "Oleg Ptashnikov",
+   "regie": "Roland Schwab"
+  },
+  "ariadne-naxos|2027-06-18": {
+   "zeit": "19:30",
+   "dirigent": "Michael Balke",
+   "regie": "Josef E. Köpplinger"
+  },
+  "candide|2027-06-24": {
+   "zeit": "19:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Adam Cooper"
+  },
+  "ariadne-naxos|2027-06-25": {
+   "zeit": "19:30",
+   "dirigent": "Michael Balke",
+   "regie": "Josef E. Köpplinger"
+  },
+  "candide|2027-06-26": {
+   "zeit": "19:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Adam Cooper"
+  },
+  "candide|2027-06-27": {
+   "zeit": "18:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Adam Cooper"
+  },
+  "ariadne-naxos|2027-07-01": {
+   "zeit": "19:30",
+   "dirigent": "Michael Balke",
+   "regie": "Josef E. Köpplinger"
+  },
+  "ariadne-naxos|2027-07-04": {
+   "zeit": "18:00",
+   "dirigent": "Michael Balke",
+   "regie": "Josef E. Köpplinger"
+  },
+  "candide|2027-07-09": {
+   "zeit": "19:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Adam Cooper"
+  },
+  "candide|2027-07-10": {
+   "zeit": "19:00",
+   "dirigent": "Eduardo Browne",
+   "regie": "Adam Cooper"
+  },
+  "ariadne-naxos|2027-07-11": {
+   "zeit": "18:00",
+   "dirigent": "Michael Balke",
+   "regie": "Josef E. Köpplinger"
+  },
+  "ariadne-naxos|2027-07-14": {
+   "zeit": "19:30",
+   "dirigent": "Michael Balke",
+   "regie": "Josef E. Köpplinger"
+  }
+ }
+}
