@@ -165,12 +165,6 @@ async function folgenUmschalten(knopf, name) {
     knopf.innerHTML = folgenInhalt(!an);
     knopf.classList.toggle('person-folgen--neu', !an);
     showToast(an ? `Du folgst ${name} nicht mehr` : `Du folgst ${name} – die nächsten Abende stehen unter „Personen“`);
-    // Einmal fragen, ob die Monatsmail kommen soll (seit 4.12.2026).
-    if (!an && store.isCloud) {
-        import('../components/MailEinstellungen.js')
-            .then(m => m.monatsmailFragen(knopf))
-            .catch(() => { /* ohne Netz: dann fragt die App ein andermal */ });
-    }
 }
 
 const SICHTBAR = 6;

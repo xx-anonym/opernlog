@@ -1,6 +1,6 @@
-// Monatsmail (seit 4.12.2026): der Schalter unter Einstellungen, Stammhaus
-// und Lieblingskomponist in "Profil bearbeiten", das Abbestellen per Link
-// und die einmalige Frage nach dem Folgen. Was in der Mail steht, prüft
+// Monatsmail (seit 4.12.2026, für alle an seit demselben Abend): der Schalter
+// unter Einstellungen, Stammhaus und Lieblingskomponist in "Profil
+// bearbeiten" und das Abbestellen per Link. Was in der Mail steht, prüft
 // tests/unit/mailMonat.test.js.
 
 import { test, before, after } from 'node:test';
@@ -61,24 +61,31 @@ async function oeffne(hash, { mail = null, abgemeldet = false, vorher = null } =
     return { ctx, p, fehler };
 }
 
-test('Einstellungen: Monatsmail ist aus, bis man sie einschaltet; der Stand nennt das Stammhaus', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+test('Einstellungen: Monatsmail ist ohne eigene Einstellung an; Ausschalten schreibt nur sie', { skip: fehltPlaywright, timeout: 60000 }, async () => {
     const { ctx, p, fehler } = await oeffne('#/einstellungen');
     try {
         const knopf = p.locator('#monatsmailBtn');
         await knopf.waitFor();
-        assert.equal((await knopf.textContent()).trim(), 'Einschalten');
-        assert.match(await p.textContent('.monatsmail-einstellung__stand'), /Am Monatsanfang eine Mail/);
-        // Die Mails bei Anfragen bleiben, wie sie sind: eingeschaltet.
+        assert.equal((await knopf.textContent()).trim(), 'Ausschalten');
+        assert.match(await p.textContent('.monatsmail-einstellung__stand'), /mit dem Spielplan von Semperoper/);
         assert.equal((await p.textContent('#mailAnfrageBtn')).trim(), 'Ausschalten');
 
         await knopf.click();
-        await p.waitForFunction(() => document.querySelector('#monatsmailBtn')?.textContent.trim() === 'Ausschalten');
-        assert.match(await p.textContent('.monatsmail-einstellung__stand'), /mit dem Spielplan von Semperoper/);
+        await p.waitForFunction(() => document.querySelector('#monatsmailBtn')?.textContent.trim() === 'Einschalten');
+        assert.match(await p.textContent('.monatsmail-einstellung__stand'), /Am Monatsanfang eine Mail/);
         const geschrieben = await p.evaluate(() => window.__mailSchreiben);
         assert.equal(geschrieben.length, 1);
-        assert.equal(geschrieben[0].monatsmail, true);
+        assert.equal(geschrieben[0].monatsmail, false);
         assert.ok(!('bei_anfrage' in geschrieben[0]), 'die andere Einstellung bleibt unberührt');
         assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Einstellungen: ein ausdrückliches Aus bleibt aus', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p } = await oeffne('#/einstellungen', { mail: { user_id: UID, bei_anfrage: true, monatsmail: false } });
+    try {
+        await p.locator('#monatsmailBtn').waitFor();
+        assert.equal((await p.textContent('#monatsmailBtn')).trim(), 'Einschalten');
     } finally { await ctx.close(); }
 });
 
@@ -153,37 +160,5 @@ test('Abbestellen: ein Link, den es nicht gibt, oder ein kaputter, sagt das', { 
         await p.evaluate(() => { location.hash = '#/abbestellen?t=kaputt'; });
         await p.waitForFunction(() => /unvollständig/.test(document.querySelector('.abbestellen__stand')?.textContent || ''));
         assert.equal(await p.evaluate(() => window.__perLink.length), 1);
-    } finally { await ctx.close(); }
-});
-
-test('nach dem Folgen einmal fragen; "Ja, gern" schaltet ein, danach nie wieder', { skip: fehltPlaywright, timeout: 60000 }, async () => {
-    const { ctx, p, fehler } = await oeffne('#/person/Olena%20Tokar');
-    try {
-        await p.locator('.person-hero .person-folgen').click();
-        const frage = p.locator('.monatsmail-frage');
-        await frage.waitFor();
-        assert.match(await frage.textContent(), /Am Monatsanfang per Mail/);
-        await frage.locator('button[data-antwort="ja"]').click();
-        await p.waitForFunction(() => /Monatsmail ist an/.test(document.querySelector('.monatsmail-frage')?.textContent || ''));
-        assert.equal(await p.evaluate(() => window.__mailEinstellung?.monatsmail), true);
-
-        // Entfolgen und wieder folgen: keine zweite Frage.
-        await p.evaluate(() => { location.hash = '#/person/Anna%20Netrebko'; });
-        await p.locator('.person-hero .person-folgen').click();
-        await p.waitForFunction(() => window.__gefolgt.length === 2);
-        await p.waitForTimeout(300);
-        assert.equal(await p.locator('.monatsmail-frage').count(), 0);
-        assert.deepEqual(fehler, []);
-    } finally { await ctx.close(); }
-});
-
-test('nach dem Folgen nicht fragen, wenn die Monatsmail schon an ist', { skip: fehltPlaywright, timeout: 60000 }, async () => {
-    const { ctx, p } = await oeffne('#/person/Olena%20Tokar', { mail: { user_id: UID, bei_anfrage: true, monatsmail: true } });
-    try {
-        await p.locator('.person-hero .person-folgen').click();
-        await p.waitForFunction(() => window.__gefolgt.length === 1);
-        await p.waitForTimeout(300);
-        assert.equal(await p.locator('.monatsmail-frage').count(), 0);
-        assert.equal(await p.evaluate(() => localStorage.getItem('opernlog:monatsmail-gefragt')), null);
     } finally { await ctx.close(); }
 });

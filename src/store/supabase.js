@@ -504,8 +504,9 @@ export async function mailBeiAnfrageSetzen(an) {
 }
 
 // ── Monatsmail (seit 4.12.2026, monatsmail_migration.sql) ────────────────
-// In derselben Zeile wie bei_anfrage, aber Vorgabe aus: keine Zeile heißt
-// hier ausgeschaltet.
+// In derselben Zeile wie bei_anfrage. Seit dem Abend des 4.12.2026 für alle
+// an (Jonas: "Ab jetzt für alle an", monatsmail_vorgabe_an_migration.sql):
+// keine Zeile heißt eingeschaltet, nur ein ausdrückliches false ist aus.
 
 export async function monatsmailAn() {
     const session = await getSession();
@@ -514,7 +515,7 @@ export async function monatsmailAn() {
     const zeile = await retryRead(
         () => sb.from('mail_einstellungen').select('monatsmail').eq('user_id', session.user.id).maybeSingle(),
         'Monatsmail lesen');
-    return zeile?.monatsmail === true;
+    return zeile?.monatsmail !== false;
 }
 
 export async function monatsmailSetzen(an) {

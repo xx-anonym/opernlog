@@ -72,9 +72,9 @@ export function mailBereich(dienste = {}) {
 }
 
 // ── Monatsmail (seit 4.12.2026) ──────────────────────────────────────────
-// Eine eigene Zeile darunter: anders als die Mails oben ist sie aus, bis man
-// sie einschaltet (supabase/migrations/monatsmail_migration.sql). Der Stand
-// nennt das Stammhaus, nach dem sie sich richtet – ohne eins bliebe sie leer.
+// Eine eigene Zeile darunter, unabhängig von den Mails oben. Wie diese an,
+// bis man sie ausschaltet (seit dem Abend des 4.12.2026, monatsmail_vorgabe_an_
+// migration.sql). Der Stand nennt das Stammhaus, nach dem sie sich richtet.
 
 const MONAT_STANDARD = {
     istAn: () => sb.monatsmailAn(),
@@ -142,56 +142,4 @@ export function monatsmailBereich(dienste = {}) {
         });
 
     return bereich;
-}
-
-// ── Einmal fragen, nach dem Folgen ───────────────────────────────────────
-// Wer jemandem folgt, wird einmal gefragt, ob er die Monatsmail will – unter
-// dem Knopf "Du folgst", knapp, mit Ja und Nein (Konzept vom 4.12.2026).
-// Gefragt wird je Gerät nur einmal, auch wenn man nicht antwortet; wer sie
-// schon hat, wird gar nicht gefragt.
-
-export const MONATSMAIL_GEFRAGT = 'opernlog:monatsmail-gefragt';
-
-/**
- * @param {HTMLElement} nach  der Knopf, unter dem die Frage erscheint
- * @param {object} [dienste] für Tests austauschbar
- * @returns {Promise<HTMLElement|null>} die Frage, oder null, wenn nicht gefragt wird
- */
-export async function monatsmailFragen(nach, dienste = {}) {
-    const d = { ...MONAT_STANDARD, speicher: () => globalThis.localStorage, ...dienste };
-    try {
-        if (d.speicher()?.getItem(MONATSMAIL_GEFRAGT)) return null;
-    } catch {
-        return null;
-    }
-    let an;
-    try { an = await d.istAn(); } catch { return null; }
-    if (an || !nach?.isConnected || nach.parentElement?.querySelector('.monatsmail-frage')) return null;
-    try { d.speicher()?.setItem(MONATSMAIL_GEFRAGT, new Date().toISOString()); } catch { /* dann eben beim nächsten Mal noch einmal */ }
-
-    const frage = document.createElement('div');
-    frage.className = 'monatsmail-frage fade-in';
-    frage.innerHTML = `
-      <p class="monatsmail-frage__text">Am Monatsanfang per Mail erfahren, wann Personen, denen du folgst, in deiner Nähe auftreten?</p>
-      <div class="monatsmail-frage__knoepfe">
-        <button type="button" class="btn btn--outline btn--sm" data-antwort="ja">Ja, gern</button>
-        <button type="button" class="btn btn--ghost btn--sm" data-antwort="nein">Nein danke</button>
-      </div>`;
-    frage.addEventListener('click', async (e) => {
-        const knopf = e.target.closest('button[data-antwort]');
-        if (!knopf) return;
-        if (knopf.dataset.antwort === 'nein') { frage.remove(); return; }
-        frage.querySelectorAll('button').forEach(b => { b.disabled = true; });
-        const text = frage.querySelector('.monatsmail-frage__text');
-        try {
-            await d.setzen(true);
-            text.textContent = 'Monatsmail ist an. Abbestellen geht mit einem Klick in jeder Mail.';
-        } catch (err) {
-            console.error('Monatsmail einschalten', err);
-            text.textContent = 'Ließ sich gerade nicht einschalten – unter Profil → Einstellungen → E-Mails geht es auch.';
-        }
-        frage.querySelector('.monatsmail-frage__knoepfe').remove();
-    });
-    nach.insertAdjacentElement('afterend', frage);
-    return frage;
 }

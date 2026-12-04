@@ -10469,23 +10469,3 @@ body.mit-landing.mit-installhinweis { padding-top: 0; }
 .abbestellen__weiter {
     margin-top: 28px;
 }
-
-/* Die Frage nach der Monatsmail unter "Du folgst" (4.12.2026): knapp, ohne
- * Kasten – ein Satz, zwei kleine Knöpfe. */
-.monatsmail-frage {
-    margin-top: 12px;
-    max-width: 34rem;
-}
-
-.monatsmail-frage__text {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-}
-
-.monatsmail-frage__knoepfe {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-}

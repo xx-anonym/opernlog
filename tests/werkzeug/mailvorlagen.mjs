@@ -369,8 +369,9 @@ export const FUNKTIONS_MAILS = [
         ].join('\n'),
     },
     {
-        // Am Monatsanfang, nur wer sie eingeschaltet hat
-        // (supabase/migrations/monatsmail_migration.sql, seit 4.12.2026).
+        // Am Monatsanfang an alle, die sie nicht abbestellt haben
+        // (supabase/migrations/monatsmail_migration.sql, seit 4.12.2026;
+        // für alle an seit monatsmail_vorgabe_an_migration.sql).
         // Was darin steht, rechnet monat.js aus Spielplan und Besetzungen und
         // setzt es als fertiges HTML ein (%%INHALT_HTML%%). Der Knopf meldet
         // nicht an; abbestellen geht mit einem Klick, ohne Anmeldung.
@@ -384,7 +385,7 @@ export const FUNKTIONS_MAILS = [
         ...KNOPF,
         seite: DOMAIN,
         mehr: '',
-        fuss: `Du bekommst diese Mail einmal im Monat, weil du sie in OpernLog eingeschaltet hast. <a href="%%ABBESTELLEN%%" target="_blank" style="color:#c9a84c; text-decoration:underline;">Monatsmail abbestellen</a> – ein Klick genügt, ohne Anmeldung. Oder in der App unter <a href="${DOMAIN}/#/einstellungen" target="_blank" style="color:#8a96a3; text-decoration:underline;">Profil → Einstellungen → E-Mails</a>.`,
+        fuss: `Die Monatsmail kommt einmal im Monat zu allen mit einem OpernLog-Konto. <a href="%%ABBESTELLEN%%" target="_blank" style="color:#c9a84c; text-decoration:underline;">Monatsmail abbestellen</a> – ein Klick genügt, ohne Anmeldung. Oder in der App unter <a href="${DOMAIN}/#/einstellungen" target="_blank" style="color:#8a96a3; text-decoration:underline;">Profil → Einstellungen → E-Mails</a>.`,
         klartext: [
             'Hallo %%NAME%%,',
             '',
@@ -394,7 +395,7 @@ export const FUNKTIONS_MAILS = [
             '',
             'Zu OpernLog: %%LINK%%',
             '',
-            'Du bekommst diese Mail einmal im Monat, weil du sie in OpernLog eingeschaltet hast.',
+            'Die Monatsmail kommt einmal im Monat zu allen mit einem OpernLog-Konto.',
             'Monatsmail abbestellen (ein Klick, ohne Anmeldung): %%ABBESTELLEN%%',
             'Oder in der App unter Profil → Einstellungen → E-Mails.',
         ].join('\n'),

@@ -222,7 +222,7 @@ const MONAT = lies('supabase/migrations/monatsmail_migration.sql')
     .split('\n').map(z => z.replace(/--.*$/, '')).join('\n');
 
 test('Monatsmail: nur eingeschaltet, nur bestätigte Adresse, je Monat einmal, am 1. bis 3.', () => {
-    // Vorgabe aus: niemand bekommt sie, ohne sie einzuschalten.
+    // Zuerst Vorgabe aus; seit dem Abend für alle an (Test darunter).
     assert.match(MONAT, /ADD COLUMN IF NOT EXISTS monatsmail BOOLEAN NOT NULL DEFAULT false/);
     const daten = MONAT.match(/FUNCTION public\.mail_monat_daten[\s\S]*?\$\$;/)[0];
     assert.match(daten, /email_confirmed_at IS NOT NULL/);
@@ -245,6 +245,27 @@ test('Monatsmail: nur eingeschaltet, nur bestätigte Adresse, je Monat einmal, a
     }
     assert.match(MONAT, /GRANT EXECUTE ON FUNCTION public\.mail_monat_daten\(UUID\) TO service_role;/);
     assert.match(FUNKTION, /monat: 'mail_monat_daten'/);
+});
+
+const MONAT_AN = lies('supabase/migrations/monatsmail_vorgabe_an_migration.sql')
+    .split('\n').map(z => z.replace(/--.*$/, '')).join('\n');
+
+test('Monatsmail: seit dem 4.12.2026 abends für alle an, ein ausdrückliches Aus bleibt aus', () => {
+    assert.match(MONAT_AN, /ALTER COLUMN monatsmail SET DEFAULT true/);
+    assert.match(MONAT_AN, /UPDATE public\.mail_einstellungen SET monatsmail = true, geaendert_am = now\(\) WHERE NOT monatsmail;/);
+    const lauf = MONAT_AN.match(/FUNCTION public\.mail_monatsmails[\s\S]*?\$\$;/)[0];
+    // Konten ohne Zeile bekommen eine, damit die Mail einen Abbestell-Link hat.
+    assert.match(lauf, /INSERT INTO public\.mail_einstellungen \(user_id\)[\s\S]*?email_confirmed_at IS NOT NULL\s+ON CONFLICT \(user_id\) DO NOTHING;/);
+    assert.ok(lauf.indexOf('INSERT INTO') < lauf.indexOf('FOR nutzer IN'), 'erst anlegen, dann verschicken');
+    assert.ok(lauf.indexOf('RETURN 0;') < lauf.indexOf('INSERT INTO'), 'nach dem 3. legt der Lauf nichts an');
+    assert.match(lauf, /WHERE e\.monatsmail/);
+    assert.match(lauf, /LIMIT 50/);
+    assert.match(lauf, /push_einmal\('mail-monat', nutzer \|\| ':' \|\| monat, nutzer, interval '25 days'\)/);
+    assert.ok(MONAT_AN.includes('REVOKE ALL ON FUNCTION public.mail_monatsmails(DATE) FROM PUBLIC, anon, authenticated;'));
+    // Die Mail behauptet nicht mehr, man habe sie eingeschaltet.
+    const v = VORLAGEN.monat;
+    assert.ok(!/eingeschaltet hast/.test(v.html + v.text));
+    assert.match(v.text, /zu allen mit einem OpernLog-Konto/);
 });
 
 test('Monatsmail: abbestellen per Link schaltet nur die Monatsmail des Kontos mit dieser Kennung', () => {

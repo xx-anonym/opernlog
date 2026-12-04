@@ -64,7 +64,7 @@ export function DatenschutzPage() {
       eine Woche nach der Registrierung noch leer, kommt einmal eine Erinnerung, danach nie wieder. Und am
       31. Juli, wenn dein Saisonrückblick fertig ist, eine Mail mit den Zahlen deiner Spielzeit.
       Abschalten kannst du das jederzeit unter <em>Einstellungen</em> → <em>E-Mails</em>.</p>
-      <p>Nur wenn du sie einschaltest, kommt am Monatsanfang die <strong>Monatsmail</strong>: wann Personen,
+      <p>Am Monatsanfang kommt die <strong>Monatsmail</strong>, solange du sie nicht abbestellst: wann Personen,
       denen du folgst, in deiner Nähe auftreten, und was an deinem Stammhaus läuft. Dafür verwendet OpernLog
       dein Stammhaus (oder das Haus, in dem du am häufigsten warst), die Häuser deiner Abende, wem du folgst
       und welche Werke du schon gesehen hast – deinen Standort nicht. Die Termine stammen aus den
