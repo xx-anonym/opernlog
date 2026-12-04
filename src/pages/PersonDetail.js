@@ -141,9 +141,13 @@ export function PersonDetailPage(param) {
     return page;
 }
 
-/** "Folgen" / "✓ Du folgst" – unter dem Namen (seit 4.12.2026, src/data/folgen.js). */
+/** "Folgen" / "Du folgst" – unter dem Namen (seit 4.12.2026, src/data/folgen.js). */
 function folgenKnopf(an) {
-    return `<button type="button" class="btn btn--sm person-folgen${an ? ' person-folgen--an' : ''}" data-haptik aria-pressed="${an}">${an ? '✓ Du folgst' : 'Folgen'}</button>`;
+    return `<button type="button" class="btn person-folgen${an ? ' person-folgen--an' : ''}" data-haptik aria-pressed="${an}">${folgenInhalt(an)}</button>`;
+}
+
+function folgenInhalt(an) {
+    return an ? `${icon('check')}<span>Du folgst</span>` : `${icon('plus')}<span>Folgen</span>`;
 }
 
 async function folgenUmschalten(knopf, name) {
@@ -165,7 +169,8 @@ async function folgenUmschalten(knopf, name) {
     if (!ok) return;
     knopf.classList.toggle('person-folgen--an', !an);
     knopf.setAttribute('aria-pressed', String(!an));
-    knopf.textContent = an ? 'Folgen' : '✓ Du folgst';
+    knopf.innerHTML = folgenInhalt(!an);
+    knopf.classList.toggle('person-folgen--neu', !an);
     showToast(an ? `Du folgst ${name} nicht mehr` : `Du folgst ${name} – die nächsten Abende stehen unter „Personen“`);
 }
 

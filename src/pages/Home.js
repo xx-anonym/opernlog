@@ -267,8 +267,10 @@ function geplanteAbende(page, eigene) {
 /**
  * Wem man folgt (src/data/folgen.js), wenn er in den nächsten 30 Tagen in
  * der Nähe auftritt: höchstens zwei knappe Zeilen. "Nähe" heißt im Umkreis
- * des zuletzt bekannten Standorts oder an einem Haus, an dem man schon war –
- * gefragt wird hier nach nichts. Ohne Treffer bleibt die Seite, wie sie ist.
+ * des zuletzt bekannten Standorts oder an einem Haus, an dem man schon
+ * mindestens zweimal war. Ein einzelner Besuch zählt nicht (Jonas,
+ * 4.12.2026): sonst gilt ein Reiseziel wie Zürich für immer als nah und
+ * verdrängt den Abend in der Nachbarstadt. Gefragt wird hier nach nichts. Ohne Treffer bleibt die Seite, wie sie ist.
  * Die Termine (person/personen.json) lädt sie nur, wenn man jemandem folgt.
  */
 function gefolgteBald(page, eigene) {
@@ -280,9 +282,10 @@ function gefolgteBald(page, eigene) {
   page.appendChild(ziel);
   const heute = heuteIso();
   const position = getCachedPosition();
-  const besucht = new Set(eigene.map(v => v.houseId));
+  const besuche = new Map();
+  for (const v of eigene) besuche.set(v.houseId, (besuche.get(v.houseId) || 0) + 1);
   const hausNah = (id) => {
-    if (besucht.has(id)) return true;
+    if ((besuche.get(id) || 0) >= 2) return true;
     const h = operaHouses.find(x => x.id === id);
     return !!(position && h && Number.isFinite(h.lat) && distanceKm(position.lat, position.lon, h.lat, h.lon) <= NAEHE_KM);
   };

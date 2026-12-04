@@ -39,6 +39,9 @@ const UID = '11111111-1111-1111-1111-111111111111';
 const BESUCHE = [
     { id: 'aaaaaaaa-1111-4000-8000-000000000001', user_id: UID, opera_id: 'tosca', house_id: 'semperoper', date: '2026-03-01', rating: 5,
         cast_list: 'Anna Netrebko (Tosca)' },
+    { id: 'aaaaaaaa-1111-4000-8000-000000000002', user_id: UID, opera_id: 'aida', house_id: 'semperoper', date: '2026-05-01', rating: 4 },
+    // Nur einmal in Berlin: das macht die Komische Oper nicht "nah".
+    { id: 'aaaaaaaa-1111-4000-8000-000000000003', user_id: UID, opera_id: 'carmen', house_id: 'komische-oper-berlin', date: '2026-04-01', rating: 4 },
 ];
 
 async function oeffne(hash, { gefolgt = [], abgemeldet = false, vorher = null } = {}) {
@@ -103,8 +106,8 @@ test('Personen: wem man folgt, steht oben und nicht noch einmal unter "wieder zu
 });
 
 test('Startseite: eine Zeile, wenn eine gefolgte Person bald an einem bekannten Haus auftritt', { skip: fehltPlaywright, timeout: 60000 }, async () => {
-    // Anna singt an der Semperoper, wo man schon war; Kosky inszeniert in
-    // Berlin – ohne Standort ist das nicht "in der Nähe".
+    // Anna singt an der Semperoper, wo man zweimal war; Kosky inszeniert in
+    // Berlin, wo man nur einmal war – ohne Standort ist das nicht "nah".
     const { ctx, p, fehler } = await oeffne('#/', { gefolgt: [zeile('Anna Netrebko'), zeile('Barrie Kosky')] });
     try {
         await p.waitForSelector('.folge-bald:not([hidden]) .folge-bald__zeile');
