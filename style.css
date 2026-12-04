@@ -10448,3 +10448,44 @@ body.mit-landing.mit-installhinweis { padding-top: 0; }
 /* 404 in der App: der Scheinwerfer braucht eine Bühne. */
 .nicht-gefunden { position: relative; overflow: hidden; border-radius: 20px; }
 .nicht-gefunden > :not(.effekt-kegel) { position: relative; z-index: 1; }
+
+/* Stammhaus und Lieblingskomponist in "Profil bearbeiten" (4.12.2026).
+ * 16px: kleiner zoomt Safari auf dem iPhone beim Antippen hinein. */
+.profil-wahl {
+    font-size: 16px;
+    padding-right: 2.25rem;
+}
+
+/* Monatsmail abbestellen (#/abbestellen, 4.12.2026): schlicht wie die
+ * Rechtstexte, ein Satz und ein Knopf. */
+.abbestellen__knoepfe:empty {
+    display: none;
+}
+
+.abbestellen__knoepfe {
+    margin: 12px 0 20px;
+}
+
+.abbestellen__weiter {
+    margin-top: 28px;
+}
+
+/* Die Frage nach der Monatsmail unter "Du folgst" (4.12.2026): knapp, ohne
+ * Kasten – ein Satz, zwei kleine Knöpfe. */
+.monatsmail-frage {
+    margin-top: 12px;
+    max-width: 34rem;
+}
+
+.monatsmail-frage__text {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.monatsmail-frage__knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}

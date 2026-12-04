@@ -2,7 +2,7 @@
 import { seenOperaList } from '../data/seenOperas.js';
 import { planZuBesuch } from '../data/geplant.js';
 import { folgenEintrag } from '../data/folgen.js';
-import { topComposer, topHouse } from '../data/favorites.js';
+import { favoriten } from '../data/favorites.js';
 import { isSupabaseConfigured } from '../config.js';
 import * as sb from './supabase.js';
 import { pushBeimAbmelden } from '../push.js';
@@ -303,6 +303,8 @@ class Store {
                     avatarIcon: this._profile.avatar_icon || '',
                     bio: this._profile.bio || '',
                     joined: this._profile.created_at?.split('T')[0] || this.data.currentUser.joined,
+                    stammhaus: this._profile.stammhaus || '',
+                    lieblingskomponist: this._profile.lieblingskomponist || '',
                 };
 
                 // Listen, Abende, Markierungen und Vorschläge hängen nicht
@@ -465,6 +467,9 @@ class Store {
                 avatarIcon: this._profile.avatar_icon || '',
                 bio: this._profile.bio || '',
                 joined: this._profile.created_at?.split('T')[0] || '',
+                // Leer heißt: errechnet (src/data/favorites.js, favoriten()).
+                stammhaus: this._profile.stammhaus || '',
+                lieblingskomponist: this._profile.lieblingskomponist || '',
             };
         }
         return this.data.currentUser;
@@ -479,6 +484,9 @@ class Store {
             if (updates.bio !== undefined) cloudUpdates.bio = updates.bio;
             if (avatar) cloudUpdates.avatar_initials = avatar;
             if (updates.avatarIcon !== undefined) cloudUpdates.avatar_icon = updates.avatarIcon;
+            // Leer wird null: dann gilt wieder das Errechnete.
+            if (updates.stammhaus !== undefined) cloudUpdates.stammhaus = updates.stammhaus || null;
+            if (updates.lieblingskomponist !== undefined) cloudUpdates.lieblingskomponist = updates.lieblingskomponist || null;
 
             // Erst die Cloud – schlägt sie fehl, bleibt lokal nichts zurück,
             // was beim nächsten Laden wieder verschwinden würde.
@@ -490,6 +498,8 @@ class Store {
                 if (updates.bio !== undefined) this._profile.bio = updates.bio;
                 if (avatar) this._profile.avatar_initials = avatar;
                 if (updates.avatarIcon !== undefined) this._profile.avatar_icon = updates.avatarIcon;
+                if (updates.stammhaus !== undefined) this._profile.stammhaus = updates.stammhaus || null;
+                if (updates.lieblingskomponist !== undefined) this._profile.lieblingskomponist = updates.lieblingskomponist || null;
             }
         }
 
@@ -1254,30 +1264,34 @@ class Store {
         // könnte die Zahl acht sagen und die Liste sieben zeigen.
         const werkeGesehen = seenOperaList(visits, markiert).length;
 
+        // Beides kommt aus favorites.js – dieselbe Rechnung wie auf fremden
+        // Profilen, die sie vorher ein zweites Mal enthielten. Im eigenen
+        // Profil gilt, was unter "Profil bearbeiten" gewählt ist (4.12.2026).
+        const wahl = eigenesProfil ? this.getCurrentUser() : null;
+        const { haus, komponist } = favoriten(visits, wahl || {});
+        const lieblinge = {
+            topComposer: komponist ? komponist.composer : '-',
+            topHouse: haus ? haus.house.name : '-',
+            // Für den Link auf das Haus: der Name allein reicht dafür nicht.
+            topHouseId: haus ? haus.house.id : null,
+            stammhausGewaehlt: !!haus?.gewaehlt,
+        };
+
         if (visits.length === 0) {
             return {
                 totalVisits: 0, avgRating: 0, uniqueHouses: 0,
-                uniqueOperas: werkeGesehen, topComposer: '-', topHouse: '-',
-                topHouseId: null,
+                uniqueOperas: werkeGesehen, ...lieblinge,
             };
         }
 
         const houses = new Set(visits.map(v => v.houseId));
-
-        // Beides kommt aus favorites.js – dieselbe Rechnung wie auf fremden
-        // Profilen, die sie vorher ein zweites Mal enthielten.
-        const komponist = topComposer(visits);
-        const haus = topHouse(visits);
 
         return {
             totalVisits: visits.length,
             avgRating: (visits.reduce((s, v) => s + v.rating, 0) / visits.length).toFixed(1),
             uniqueHouses: houses.size,
             uniqueOperas: werkeGesehen,
-            topComposer: komponist ? komponist.composer : '-',
-            topHouse: haus ? haus.house.name : '-',
-            // Für den Link auf das Haus: der Name allein reicht dafür nicht.
-            topHouseId: haus ? haus.house.id : null,
+            ...lieblinge,
         };
     }
 

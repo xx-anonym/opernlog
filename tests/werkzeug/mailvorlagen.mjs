@@ -368,6 +368,37 @@ export const FUNKTIONS_MAILS = [
             'Der Knopf meldet dich direkt an – leite diese Mail deshalb nicht weiter.',
         ].join('\n'),
     },
+    {
+        // Am Monatsanfang, nur wer sie eingeschaltet hat
+        // (supabase/migrations/monatsmail_migration.sql, seit 4.12.2026).
+        // Was darin steht, rechnet monat.js aus Spielplan und Besetzungen und
+        // setzt es als fertiges HTML ein (%%INHALT_HTML%%). Der Knopf meldet
+        // nicht an; abbestellen geht mit einem Klick, ohne Anmeldung.
+        name: 'monat',
+        betreff: 'Dein Opernmonat %%MONAT%%',
+        vorschau: '%%VORSCHAU%%',
+        ueberschrift: 'Dein Opernmonat %%MONAT%%',
+        text: 'Hallo <strong style="color:#ffffff;">%%NAME%%</strong>, das bringt der %%MONAT%% für dich – ausgesucht aus den Spielplänen und Besetzungen der Häuser.',
+        oben: '%%INHALT_HTML%%',
+        knopf: 'Zu OpernLog',
+        ...KNOPF,
+        seite: DOMAIN,
+        mehr: '',
+        fuss: `Du bekommst diese Mail einmal im Monat, weil du sie in OpernLog eingeschaltet hast. <a href="%%ABBESTELLEN%%" target="_blank" style="color:#c9a84c; text-decoration:underline;">Monatsmail abbestellen</a> – ein Klick genügt, ohne Anmeldung. Oder in der App unter <a href="${DOMAIN}/#/einstellungen" target="_blank" style="color:#8a96a3; text-decoration:underline;">Profil → Einstellungen → E-Mails</a>.`,
+        klartext: [
+            'Hallo %%NAME%%,',
+            '',
+            'das bringt der %%MONAT%% für dich – ausgesucht aus den Spielplänen und Besetzungen der Häuser.',
+            '',
+            '%%INHALT_TEXT%%',
+            '',
+            'Zu OpernLog: %%LINK%%',
+            '',
+            'Du bekommst diese Mail einmal im Monat, weil du sie in OpernLog eingeschaltet hast.',
+            'Monatsmail abbestellen (ein Klick, ohne Anmeldung): %%ABBESTELLEN%%',
+            'Oder in der App unter Profil → Einstellungen → E-Mails.',
+        ].join('\n'),
+    },
 ];
 
 /** Das Modul mit den Funktions-Mails, so wie es unter supabase/functions/ liegt. */
@@ -398,10 +429,15 @@ export async function katalogModul() {
     const katalog = {
         werke: sortiert(operas.map(o => [o.id, o.title])),
         haeuser: sortiert(operaHouses.map(h => [h.id, h.name])),
+        // Für die Monatsmail (monat.js): wer ein Werk schrieb, und Stadt und
+        // Lage der Häuser, für "in deiner Nähe".
+        komponisten: sortiert(operas.map(o => [o.id, o.composer])),
+        orte: sortiert(operaHouses.filter(h => Number.isFinite(h.lat) && Number.isFinite(h.lon)).map(h => [h.id, [h.lat, h.lon, h.city || '']])),
     };
     return `// Erzeugt von tests/werkzeug/mailvorlagen.mjs aus src/data/operas.js und
 // src/data/operaHouses.js – NICHT von Hand bearbeiten, sondern neu erzeugen.
-// Für den Saisonrückblick (felder.js): die Datenbank kennt nur Kennungen.
+// Für Saisonrückblick und Monatsmail (felder.js, monat.js): die Datenbank
+// kennt nur Kennungen.
 
 export const KATALOG = ${JSON.stringify(katalog, null, 1)};
 `;

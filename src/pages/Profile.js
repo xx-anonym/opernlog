@@ -20,8 +20,8 @@ import { profileIcons, renderAvatarHTML, profilFoto } from '../data/profileIcons
 import { openListModal } from '../components/ListModal.js';
 import { seenOperaList } from '../data/seenOperas.js';
 import { visitedHouseList } from '../data/visitedHouses.js';
-import { topComposer, topHouse } from '../data/favorites.js';
-import { composerByName } from '../data/composers.js';
+import { favoriten } from '../data/favorites.js';
+import { composerByName, composers, kurzname } from '../data/composers.js';
 import { lastCompletedSeasonStartYear, seasonsWithVisits } from '../data/season.js';
 import { eigeneSammlungen, begonnen, sammlungKopf, teilChip } from '../components/SammlungBalken.js';
 import { fortschritt } from '../data/sammlungen.js';
@@ -30,18 +30,20 @@ import { simulationMerken, neuAufbauen } from '../simulation.js';
 
 /**
  * Die Kachel "Meistbesuchtes Haus". Ist das Haus bekannt, ist sie ein Link
- * dorthin – wer sein meistbesuchtes Haus sieht, will meist auch hin.
+ * dorthin – wer sein meistbesuchtes Haus sieht, will meist auch hin. Hat man
+ * unter "Profil bearbeiten" ein Stammhaus gewählt, heißt sie so (4.12.2026).
  *
  * Ein echter <a> und kein Knopf mit Klick-Zuhörer: so lässt er sich lange
  * antippen, in einem neuen Tab öffnen und vorlesen.
  *
- * @param {{house: {id: string, name: string}}|null} eintrag
+ * @param {{house: {id: string, name: string}, gewaehlt?: boolean}|null} eintrag
  */
 function favoritHausHTML(eintrag) {
+    const titel = eintrag?.gewaehlt ? 'Stammhaus' : 'Meistbesuchtes Haus';
     if (!eintrag?.house) {
         return `
       <div class="favorite-item">
-        <span class="favorite-item__label">Meistbesuchtes Haus</span>
+        <span class="favorite-item__label">${titel}</span>
         <span class="favorite-item__value">-</span>
       </div>`;
     }
@@ -50,7 +52,7 @@ function favoritHausHTML(eintrag) {
       <a class="favorite-item favorite-item--klickbar"
          href="#/house/${encodeURIComponent(eintrag.house.id)}"
          title="Zum Opernhaus">
-        <span class="favorite-item__label">Meistbesuchtes Haus</span>
+        <span class="favorite-item__label">${titel}</span>
         <span class="favorite-item__value">${escapeHTML(eintrag.house.name)}</span>
         <span class="favorite-item__hint">${icon('building')}</span>
       </a>`;
@@ -87,6 +89,51 @@ function favoritKomponistHTML(name) {
         <span class="favorite-item__value">${escapeHTML(k.name)}</span>
         <span class="favorite-item__hint">${icon('music')}</span>
       </a>`;
+}
+
+/** Die beiden Kacheln im eigenen Profil – ohne Komponisten keine. */
+function eigeneFavoritenHTML(stats) {
+    if (!stats?.topComposer || stats.topComposer === '-') return '';
+    return `
+    <div class="profile-favorites">
+      ${favoritKomponistHTML(stats.topComposer)}
+      ${favoritHausHTML(stats.topHouseId
+        ? { house: { id: stats.topHouseId, name: stats.topHouse }, gewaehlt: stats.stammhausGewaehlt }
+        : null)}
+    </div>`;
+}
+
+/**
+ * Stammhaus und Lieblingskomponist in "Profil bearbeiten" (seit 4.12.2026).
+ * Oben steht jeweils "Automatisch" mit dem, was die App sonst errechnet:
+ * wählt man nichts, bleibt es dabei. Das Stammhaus bestimmt auch, welcher
+ * Spielplan in der Monatsmail steht.
+ */
+function wahlFelderHTML(user, visits) {
+    const errechnet = favoriten(visits);
+    const autoHaus = errechnet.haus ? `Automatisch: ${errechnet.haus.house.name}` : 'Automatisch: meistbesuchtes Haus';
+    const autoKomponist = errechnet.komponist ? `Automatisch: ${errechnet.komponist.composer}` : 'Automatisch: nach deinen Abenden';
+    const option = (wert, text, gewaehlt) => `<option value="${escapeHTML(wert)}"${gewaehlt ? ' selected' : ''}>${escapeHTML(text)}</option>`;
+    const haeuser = [...operaHouses].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+    const komponisten = [...composers].sort((a, b) => kurzname(a.name).localeCompare(kurzname(b.name), 'de'));
+    // Ein gewählter Name, den der Katalog nicht mehr führt, bleibt wählbar.
+    const fremd = user.lieblingskomponist && !composers.some(c => c.name === user.lieblingskomponist);
+    return `
+        <div class="form-group">
+          <label class="form-label" for="editStammhaus">Stammhaus</label>
+          <select class="privacy-select profil-wahl" id="editStammhaus">
+            ${option('', autoHaus, !user.stammhaus)}
+            ${haeuser.map(h => option(h.id, h.name.includes(h.city) || !h.city ? h.name : `${h.name} (${h.city})`, h.id === user.stammhaus)).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editKomponist">Lieblingskomponist</label>
+          <select class="privacy-select profil-wahl" id="editKomponist">
+            ${option('', autoKomponist, !user.lieblingskomponist)}
+            ${fremd ? option(user.lieblingskomponist, user.lieblingskomponist, true) : ''}
+            ${komponisten.map(c => option(c.name, c.name, c.name === user.lieblingskomponist)).join('')}
+          </select>
+        </div>`;
 }
 
 function renderGroupedVisits(visitsArray, container) {
@@ -255,9 +302,8 @@ async function renderCloudProfile(page, userId) {
 
     // Lieblingskomponist und meistbesuchtes Haus – dieselbe Rechnung wie im
     // eigenen Profil, siehe src/data/favorites.js. Sie stand hier lange ein
-    // zweites Mal Zeile für Zeile.
-    const lieblingsKomponist = topComposer(visits);
-    const meistbesuchtesHaus = topHouse(visits);
+    // zweites Mal Zeile für Zeile. Gewähltes geht vor (seit 4.12.2026).
+    const { komponist: lieblingsKomponist, haus: meistbesuchtesHaus } = favoriten(visits, profile);
 
     // Build the relationship button HTML
     function getRelationshipButtonHTML(rel, priv) {
@@ -667,14 +713,7 @@ function renderLocalProfile(page, userId, isMe) {
     
     <div id="profileHistogram" class="profile-histogram"></div>
     
-    ${stats?.topComposer && stats.topComposer !== '-' ? `
-    <div class="profile-favorites">
-      ${favoritKomponistHTML(stats?.topComposer)}
-      ${favoritHausHTML(stats?.topHouseId
-        ? { house: { id: stats.topHouseId, name: stats.topHouse } }
-        : null)}
-    </div>
-    ` : ''}
+    <div id="profilFavoriten">${eigeneFavoritenHTML(stats)}</div>
 
     ${isMe ? sammlungenAbschnitt() : ''}
     
@@ -702,6 +741,7 @@ function renderLocalProfile(page, userId, isMe) {
           <label class="form-label">Initialen (Avatar)</label>
           <input type="text" class="input" id="editAvatar" value="${escapeHTML(user.avatar)}" maxlength="2" />
         </div>
+        ${wahlFelderHTML(user, visits)}
         <div class="form-group">
           <label class="form-label">Profilbild</label>
           <div class="icon-picker" id="iconPicker">
@@ -855,12 +895,14 @@ function renderLocalProfile(page, userId, isMe) {
       const avatar = page.querySelector('#editAvatar').value.trim().toUpperCase();
       const activeIconBtn = page.querySelector('.icon-picker__option--active');
       const avatarIcon = activeIconBtn ? activeIconBtn.dataset.icon : '';
+      const stammhaus = page.querySelector('#editStammhaus')?.value || '';
+      const lieblingskomponist = page.querySelector('#editKomponist')?.value || '';
       if (!name) return;
 
       const saveBtn = page.querySelector('#saveProfileBtn');
       saveBtn.disabled = true;
       const ok = await runWithFeedback(
-        () => store.updateProfile({ name, bio, avatar: avatar || name.substring(0, 2).toUpperCase(), avatarIcon }),
+        () => store.updateProfile({ name, bio, avatar: avatar || name.substring(0, 2).toUpperCase(), avatarIcon, stammhaus, lieblingskomponist }),
         { failure: 'Profil konnte nicht gespeichert werden', success: 'Profil gespeichert' });
       saveBtn.disabled = false;
 
@@ -872,6 +914,7 @@ function renderLocalProfile(page, userId, isMe) {
       page.querySelector('.profile-hero__bio').textContent = bio;
       const avatarEl = page.querySelector('.profile-hero__avatar');
       avatarEl.innerHTML = renderAvatarHTML(avatar || name.substring(0, 2).toUpperCase(), avatarIcon);
+      page.querySelector('#profilFavoriten').innerHTML = eigeneFavoritenHTML(store.getStats(userId));
     });
   }
 

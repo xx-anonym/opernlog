@@ -17,7 +17,7 @@ import { SUPPORT_ADRESSE } from '../config.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 
 export const KONTAKT = SUPPORT_ADRESSE;
-export const STAND = '2. Dezember 2026';
+export const STAND = '4. Dezember 2026';
 
 export function DatenschutzPage() {
     const page = document.createElement('div');
@@ -42,8 +42,8 @@ export function DatenschutzPage() {
           registriert hat: dessen verschlüsselter Hash ist noch gespeichert, wird aber nicht mehr benutzt.
           Wer sich mit Google anmeldet, dazu die Angaben, die Google dabei übermittelt. Angelegte Passkeys
           (öffentlicher Schlüssel, Name des Passwortmanagers, Datum der Nutzung).</li>
-        <li><strong>Profil:</strong> Benutzername, Kürzel, Profilbild-Symbol, Beschreibung und wer dir
-          Freundschaftsanfragen schicken darf.</li>
+        <li><strong>Profil:</strong> Benutzername, Kürzel, Profilbild-Symbol, Beschreibung, wenn du sie
+          wählst Stammhaus und Lieblingskomponist, und wer dir Freundschaftsanfragen schicken darf.</li>
         <li><strong>Inhalte:</strong> deine Abende (Werk, Haus, Datum, Bewertung, Review, Dirigent, Regie,
           Besetzung), Fotos zu deinen Abenden, vorgemerkte Abende, Personen, denen du folgst, Listen und Wunschliste, Markierungen
           „schon gesehen“, Kommentare, Likes, Freundschaften und Anfragen, Einladungslinks und Vorschläge für
@@ -52,7 +52,8 @@ export function DatenschutzPage() {
         <li><strong>Mitteilungen:</strong> wenn du sie einschaltest, die Push-Adresse deines Geräts und wann
           welche Mitteilung verschickt wurde.</li>
         <li><strong>E-Mails:</strong> ob du Mails von OpernLog bekommen möchtest (Freundschaftsanfragen,
-          Saisonrückblick) und wann eine verschickt wurde.</li>
+          Saisonrückblick, Monatsmail), eine zufällige Kennung für den Abbestell-Link der Monatsmail und
+          wann eine Mail verschickt wurde.</li>
       </ul>
       <p>Rechtsgrundlage ist die Nutzung der App, um die du bittest (Art. 6 Abs. 1 lit. b DSGVO);
       Mitteilungen und Standort nur mit deiner Erlaubnis (lit. a).</p>
@@ -62,8 +63,14 @@ export function DatenschutzPage() {
       du es nicht abschaltest, eine Mail, wenn dir jemand eine Freundschaftsanfrage schickt. Ist dein Konto
       eine Woche nach der Registrierung noch leer, kommt einmal eine Erinnerung, danach nie wieder. Und am
       31. Juli, wenn dein Saisonrückblick fertig ist, eine Mail mit den Zahlen deiner Spielzeit.
-      Abschalten kannst du das jederzeit unter <em>Einstellungen</em> → <em>E-Mails</em>. Werbung oder
-      Newsletter verschickt OpernLog nicht.</p>
+      Abschalten kannst du das jederzeit unter <em>Einstellungen</em> → <em>E-Mails</em>.</p>
+      <p>Nur wenn du sie einschaltest, kommt am Monatsanfang die <strong>Monatsmail</strong>: wann Personen,
+      denen du folgst, in deiner Nähe auftreten, und was an deinem Stammhaus läuft. Dafür verwendet OpernLog
+      dein Stammhaus (oder das Haus, in dem du am häufigsten warst), die Häuser deiner Abende, wem du folgst
+      und welche Werke du schon gesehen hast – deinen Standort nicht. Die Termine stammen aus den
+      Spielplänen und Besetzungen, die OpernLog ohnehin anzeigt. Steht für dich nichts darin, kommt keine
+      Mail. Abbestellen geht mit einem Klick über den Link in jeder Monatsmail, ohne Anmeldung, oder unter
+      <em>Einstellungen</em> → <em>E-Mails</em>. Werbung verschickt OpernLog nicht.</p>
 
       <h2>Wer was sehen kann</h2>
       <p>OpernLog ist ein offenes Tagebuch: dein Profil, deine Abende mit Bewertungen und Reviews,

@@ -43,20 +43,24 @@ function datumKopf(datum) {
  * @param {string} o.text       Klartext
  * @param {string} o.html
  * @param {string} o.id         Message-ID ohne spitze Klammern, z. B. uuid@opernlog.vercel.app
+ * @param {string} [o.abbestellen]  https-Link zum Abbestellen (List-Unsubscribe,
+ *                               RFC 2369); bisher nur bei der Monatsmail
  * @param {Date}   [o.datum]
  * @param {string} [o.grenze]   Trenner der MIME-Teile (für Tests festlegbar)
  */
-export function nachrichtBauen({ von, vonName = 'OpernLog', an, antwortAn, betreff, text, html, id, datum = new Date(), grenze }) {
+export function nachrichtBauen({ von, vonName = 'OpernLog', an, antwortAn, betreff, text, html, id, datum = new Date(), grenze, abbestellen }) {
     if (!adresseGueltig(von) || !adresseGueltig(an)) throw new Error('Ungültige Adresse');
     if (antwortAn !== undefined && !adresseGueltig(antwortAn)) throw new Error('Ungültige Antwortadresse');
     if (!/^[A-Za-z0-9 .-]+$/.test(vonName)) throw new Error('Absendername nur aus Buchstaben, Ziffern, Leerzeichen');
     if (!/^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+$/.test(id || '')) throw new Error('Ungültige Message-ID');
+    if (abbestellen !== undefined && !/^https:\/\/[A-Za-z0-9.-]+\/[A-Za-z0-9/#?=&._-]*$/.test(abbestellen)) throw new Error('Ungültiger Abbestell-Link');
     const trenner = grenze || `opernlog-${id.split('@')[0]}`;
 
     return [
         `From: ${vonName} <${von}>`,
         `To: <${an}>`,
         ...(antwortAn ? [`Reply-To: <${antwortAn}>`] : []),
+        ...(abbestellen ? [`List-Unsubscribe: <${abbestellen}>`] : []),
         `Subject: ${betreffKodiert(betreff)}`,
         `Date: ${datumKopf(datum)}`,
         `Message-ID: <${id}>`,

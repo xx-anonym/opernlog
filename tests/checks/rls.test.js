@@ -154,7 +154,10 @@ test('die Anwendung liest invites nirgends – sonst bräche die neue Regel etwa
 // deshalb jede Migration sagen, wer sie aufrufen darf – ein REVOKE nur von
 // anon wirkt nicht, anon erbt das Recht über PUBLIC. Ohne Anmeldung aufrufbar
 // bleiben nur die hier genannten; siehe funktionsrechte_migration.sql.
-const OHNE_ANMELDUNG_AUFRUFBAR = ['pending_suggestion_counts'];
+// monatsmail_per_link (4.12.2026): der Link zum Abbestellen in der
+// Monatsmail. Wirkt nur mit der zufälligen Kennung aus genau dieser Mail und
+// schaltet nur die Monatsmail dieses Kontos.
+const OHNE_ANMELDUNG_AUFRUFBAR = ['monatsmail_per_link', 'pending_suggestion_counts'];
 
 function definerFunktionen() {
     const namen = new Set();

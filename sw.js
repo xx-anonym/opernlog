@@ -85,6 +85,7 @@ const APP_SHELL = [
     './src/pages/Personen.js',
     './src/data/personenIndex.js',
     './src/pages/Datenschutz.js',
+    './src/pages/Abbestellen.js',
     './src/pages/Operas.js',
     './src/pages/Profile.js',
     './src/pages/Einstellungen.js',

@@ -1,6 +1,7 @@
 // Erzeugt von tests/werkzeug/mailvorlagen.mjs aus src/data/operas.js und
 // src/data/operaHouses.js – NICHT von Hand bearbeiten, sondern neu erzeugen.
-// Für den Saisonrückblick (felder.js): die Datenbank kennt nur Kennungen.
+// Für Saisonrückblick und Monatsmail (felder.js, monat.js): die Datenbank
+// kennt nur Kennungen.
 
 export const KATALOG = {
  "werke": {
@@ -220,5 +221,595 @@ export const KATALOG = {
   "wiener-kammeroper": "Wiener Kammeroper",
   "wiener-staatsoper": "Wiener Staatsoper",
   "wuerttembergische-staatstheater": "Staatstheater Wiesbaden"
+ },
+ "komponisten": {
+  "adriana-lecouvreur": "Francesco Cilea",
+  "aida": "Giuseppe Verdi",
+  "akhnaten": "Philip Glass",
+  "alcina": "Georg Friedrich Händel",
+  "andrea-chenier": "Umberto Giordano",
+  "arabella": "Richard Strauss",
+  "ariadne-naxos": "Richard Strauss",
+  "barbiere": "Gioachino Rossini",
+  "bassariden": "Hans Werner Henze",
+  "blaubart": "Béla Bartók",
+  "boris-godunow": "Modest Mussorgsky",
+  "capriccio": "Richard Strauss",
+  "carmen": "Georges Bizet",
+  "cavalleria-rusticana": "Pietro Mascagni",
+  "cenerentola": "Gioachino Rossini",
+  "clemenza-di-tito": "Wolfgang Amadeus Mozart",
+  "cosi-fan-tutte": "Wolfgang Amadeus Mozart",
+  "csardasfuerstin": "Emmerich Kálmán",
+  "daphne": "Richard Strauss",
+  "dialogues-carmelites": "Francis Poulenc",
+  "dido-aeneas": "Henry Purcell",
+  "don-carlos": "Giuseppe Verdi",
+  "don-giovanni": "Wolfgang Amadeus Mozart",
+  "don-pasquale": "Gaetano Donizetti",
+  "einstein-on-the-beach": "Philip Glass",
+  "elektra": "Richard Strauss",
+  "elisir": "Gaetano Donizetti",
+  "entfuehrung": "Wolfgang Amadeus Mozart",
+  "eugen-onegin": "Pjotr Iljitsch Tschaikowsky",
+  "falstaff": "Giuseppe Verdi",
+  "fanciulla-del-west": "Giacomo Puccini",
+  "faust": "Charles Gounod",
+  "fidelio": "Ludwig van Beethoven",
+  "fledermaus": "Johann Strauss II",
+  "fliegender-hollaender": "Richard Wagner",
+  "forza-del-destino": "Giuseppe Verdi",
+  "frau-ohne-schatten": "Richard Strauss",
+  "freischuetz": "Carl Maria von Weber",
+  "fuerst-igor": "Alexander Borodin",
+  "gianni-schicchi": "Giacomo Puccini",
+  "giulio-cesare": "Georg Friedrich Händel",
+  "guglielmo-tell": "Gioachino Rossini",
+  "haensel-gretel": "Engelbert Humperdinck",
+  "hoffmanns-erzaehlungen": "Jacques Offenbach",
+  "i-puritani": "Vincenzo Bellini",
+  "idomeneo": "Wolfgang Amadeus Mozart",
+  "il-tabarro": "Giacomo Puccini",
+  "il-trovatore": "Giuseppe Verdi",
+  "intermezzo": "Richard Strauss",
+  "iphigenie-tauride": "Christoph Willibald Gluck",
+  "jenufa": "Leoš Janáček",
+  "katja-kabanova": "Leoš Janáček",
+  "la-boheme": "Giacomo Puccini",
+  "la-gioconda": "Amilcare Ponchielli",
+  "la-sonnambula": "Vincenzo Bellini",
+  "la-traviata": "Giuseppe Verdi",
+  "lady-macbeth": "Dmitri Schostakowitsch",
+  "land-des-laechelns": "Franz Lehár",
+  "les-troyens": "Hector Berlioz",
+  "liebe-drei-orangen": "Sergej Prokofjew",
+  "lohengrin": "Richard Wagner",
+  "lucia": "Gaetano Donizetti",
+  "lulu": "Alban Berg",
+  "lustige-witwe": "Franz Lehár",
+  "macbeth": "Giuseppe Verdi",
+  "madama-butterfly": "Giacomo Puccini",
+  "mahagonny": "Kurt Weill",
+  "manon": "Jules Massenet",
+  "manon-lescaut": "Giacomo Puccini",
+  "marnie": "Nico Muhly",
+  "martha": "Friedrich von Flotow",
+  "mefistofele": "Arrigo Boito",
+  "meistersinger": "Richard Wagner",
+  "midsummer-nights-dream": "Benjamin Britten",
+  "nabucco": "Giuseppe Verdi",
+  "nixon-in-china": "John Adams",
+  "norma": "Vincenzo Bellini",
+  "nozze-di-figaro": "Wolfgang Amadeus Mozart",
+  "oberon": "Carl Maria von Weber",
+  "orfeo": "Claudio Monteverdi",
+  "orfeo-euridice": "Christoph Willibald Gluck",
+  "otello": "Giuseppe Verdi",
+  "pagliacci": "Ruggero Leoncavallo",
+  "parsifal": "Richard Wagner",
+  "pelleas": "Claude Debussy",
+  "perlenfischer": "Georges Bizet",
+  "peter-grimes": "Benjamin Britten",
+  "pique-dame": "Pjotr Iljitsch Tschaikowsky",
+  "poppea": "Claudio Monteverdi",
+  "porgy-bess": "George Gershwin",
+  "rake-progress": "Igor Strawinsky",
+  "rigoletto": "Giuseppe Verdi",
+  "rinaldo": "Georg Friedrich Händel",
+  "ring-goetterdaemmerung": "Richard Wagner",
+  "ring-rheingold": "Richard Wagner",
+  "ring-siegfried": "Richard Wagner",
+  "ring-walkuere": "Richard Wagner",
+  "rosenkavalier": "Richard Strauss",
+  "rusalka": "Antonín Dvořák",
+  "salome": "Richard Strauss",
+  "samson-dalila": "Camille Saint-Saëns",
+  "satyagraha": "Philip Glass",
+  "schlaue-fuechslein": "Leoš Janáček",
+  "simon-boccanegra": "Giuseppe Verdi",
+  "soldaten": "Bernd Alois Zimmermann",
+  "suor-angelica": "Giacomo Puccini",
+  "tannhaeuser": "Richard Wagner",
+  "tosca": "Giacomo Puccini",
+  "tote-stadt": "Erich Wolfgang Korngold",
+  "tristan": "Richard Wagner",
+  "turandot": "Giacomo Puccini",
+  "turn-of-screw": "Benjamin Britten",
+  "un-ballo-in-maschera": "Giuseppe Verdi",
+  "undine": "Albert Lortzing",
+  "verkaufte-braut": "Bedřich Smetana",
+  "werther": "Jules Massenet",
+  "wildschuetz": "Albert Lortzing",
+  "wozzeck": "Alban Berg",
+  "written-on-skin": "George Benjamin",
+  "zar-zimmermann": "Albert Lortzing",
+  "zauberflote": "Wolfgang Amadeus Mozart"
+ },
+ "orte": {
+  "anhaltisches-theater": [
+   51.836,
+   12.235,
+   "Dessau"
+  ],
+  "badisches-staatstheater": [
+   48.9975,
+   8.4045,
+   "Karlsruhe"
+  ],
+  "bayerische-staatsoper": [
+   48.1397,
+   11.5794,
+   "München"
+  ],
+  "buehne-baden": [
+   48.0073,
+   16.233,
+   "Baden bei Wien"
+  ],
+  "buehnen-bern": [
+   46.949,
+   7.447,
+   "Bern"
+  ],
+  "deutsche-oper-am-rhein": [
+   51.227,
+   6.776,
+   "Düsseldorf / Duisburg"
+  ],
+  "deutsche-oper-berlin": [
+   52.5121,
+   13.3092,
+   "Berlin"
+  ],
+  "dnt-weimar": [
+   50.98,
+   11.327,
+   "Weimar"
+  ],
+  "felsenreitschule": [
+   47.8006,
+   13.0424,
+   "Salzburg"
+  ],
+  "festspielhaus-baden-baden": [
+   48.7669,
+   8.2323,
+   "Baden-Baden"
+  ],
+  "festspielhaus-bayreuth": [
+   49.9578,
+   11.5803,
+   "Bayreuth"
+  ],
+  "festspielhaus-bregenz": [
+   47.5063,
+   9.7428,
+   "Bregenz"
+  ],
+  "festspielhaus-erl": [
+   47.6866,
+   12.1812,
+   "Erl"
+  ],
+  "gaertnerplatztheater": [
+   48.13,
+   11.5751,
+   "München"
+  ],
+  "grand-theatre-geneve": [
+   46.201,
+   6.143,
+   "Genf"
+  ],
+  "grosses-festspielhaus": [
+   47.8003,
+   13.0429,
+   "Salzburg"
+  ],
+  "hamburgische-staatsoper": [
+   53.5566,
+   9.9887,
+   "Hamburg"
+  ],
+  "haus-fuer-mozart": [
+   47.8,
+   13.0435,
+   "Salzburg"
+  ],
+  "komische-oper-berlin": [
+   52.5158,
+   13.3865,
+   "Berlin"
+  ],
+  "landesbuehnen-sachsen": [
+   51.105,
+   13.642,
+   "Radebeul"
+  ],
+  "landestheater-coburg": [
+   50.2588,
+   10.966,
+   "Coburg"
+  ],
+  "landestheater-detmold": [
+   51.937,
+   8.879,
+   "Detmold"
+  ],
+  "lehar-festival-bad-ischl": [
+   47.7124,
+   13.6232,
+   "Bad Ischl"
+  ],
+  "mecklenburgisches-staatstheater": [
+   53.627,
+   11.4152,
+   "Schwerin"
+  ],
+  "musiktheater-im-revier": [
+   51.51,
+   7.098,
+   "Gelsenkirchen"
+  ],
+  "musiktheater-linz": [
+   48.2965,
+   14.2931,
+   "Linz"
+  ],
+  "nationaltheater-mannheim": [
+   49.4894,
+   8.4795,
+   "Mannheim"
+  ],
+  "niedersaechsische-staatsoper": [
+   52.376,
+   9.7405,
+   "Hannover"
+  ],
+  "nordharzer-staedtebundtheater": [
+   51.896,
+   11.048,
+   "Halberstadt / Quedlinburg"
+  ],
+  "oldenburgisches-staatstheater": [
+   53.14,
+   8.213,
+   "Oldenburg"
+  ],
+  "oper-burg-gars": [
+   48.5985,
+   15.654,
+   "Gars am Kamp"
+  ],
+  "oper-chemnitz": [
+   50.836,
+   12.928,
+   "Chemnitz"
+  ],
+  "oper-dortmund": [
+   51.517,
+   7.46,
+   "Dortmund"
+  ],
+  "oper-frankfurt": [
+   50.1078,
+   8.6725,
+   "Frankfurt am Main"
+  ],
+  "oper-graz": [
+   47.0716,
+   15.4445,
+   "Graz"
+  ],
+  "oper-halle": [
+   51.483,
+   11.972,
+   "Halle (Saale)"
+  ],
+  "oper-im-steinbruch-st-margarethen": [
+   47.7767,
+   16.6197,
+   "St. Margarethen im Burgenland"
+  ],
+  "oper-klosterneuburg": [
+   48.3055,
+   16.3253,
+   "Klosterneuburg"
+  ],
+  "oper-koeln": [
+   50.9384,
+   6.9497,
+   "Köln"
+  ],
+  "oper-leipzig": [
+   51.339,
+   12.3805,
+   "Leipzig"
+  ],
+  "opera-de-lausanne": [
+   46.521,
+   6.634,
+   "Lausanne"
+  ],
+  "opernhaus-zuerich": [
+   47.365,
+   8.546,
+   "Zürich"
+  ],
+  "passionsspielhaus-erl": [
+   47.6873,
+   12.1826,
+   "Erl"
+  ],
+  "pfalztheater": [
+   49.443,
+   7.769,
+   "Kaiserslautern"
+  ],
+  "saarlaendisches-staatstheater": [
+   49.233,
+   6.997,
+   "Saarbrücken"
+  ],
+  "salzburger-landestheater": [
+   47.8046,
+   13.0448,
+   "Salzburg"
+  ],
+  "schlosstheater-schoenbrunn": [
+   48.1846,
+   16.3122,
+   "Wien"
+  ],
+  "seebuehne-bregenz": [
+   47.507,
+   9.7444,
+   "Bregenz"
+  ],
+  "seefestspiele-moerbisch": [
+   47.738,
+   16.6595,
+   "Mörbisch am See"
+  ],
+  "semperoper": [
+   51.0543,
+   13.7351,
+   "Dresden"
+  ],
+  "staatsoper-berlin": [
+   52.517,
+   13.3958,
+   "Berlin"
+  ],
+  "staatstheater-braunschweig": [
+   52.264,
+   10.531,
+   "Braunschweig"
+  ],
+  "staatstheater-cottbus": [
+   51.7565,
+   14.3268,
+   "Cottbus"
+  ],
+  "staatstheater-darmstadt": [
+   49.8697,
+   8.6435,
+   "Darmstadt"
+  ],
+  "staatstheater-kassel": [
+   51.3123,
+   9.4948,
+   "Kassel"
+  ],
+  "staatstheater-mainz": [
+   50,
+   8.272,
+   "Mainz"
+  ],
+  "staatstheater-nuernberg": [
+   49.4472,
+   11.0797,
+   "Nürnberg"
+  ],
+  "staatstheater-stuttgart": [
+   48.7808,
+   9.1837,
+   "Stuttgart"
+  ],
+  "stadttheater-klagenfurt": [
+   46.6262,
+   14.3115,
+   "Klagenfurt"
+  ],
+  "theater-aachen": [
+   50.774,
+   6.09,
+   "Aachen"
+  ],
+  "theater-an-der-wien": [
+   48.1983,
+   16.363,
+   "Wien"
+  ],
+  "theater-augsburg": [
+   48.3707,
+   10.8983,
+   "Augsburg"
+  ],
+  "theater-basel": [
+   47.554,
+   7.59,
+   "Basel"
+  ],
+  "theater-bonn": [
+   50.741,
+   7.103,
+   "Bonn"
+  ],
+  "theater-bremen": [
+   53.074,
+   8.814,
+   "Bremen"
+  ],
+  "theater-bremerhaven": [
+   53.544,
+   8.582,
+   "Bremerhaven"
+  ],
+  "theater-erfurt": [
+   50.98,
+   11.018,
+   "Erfurt"
+  ],
+  "theater-essen": [
+   51.452,
+   7.009,
+   "Essen"
+  ],
+  "theater-flensburg": [
+   54.783,
+   9.434,
+   "Flensburg / Rendsburg"
+  ],
+  "theater-freiburg": [
+   47.997,
+   7.848,
+   "Freiburg"
+  ],
+  "theater-gera-altenburg": [
+   50.879,
+   12.08,
+   "Gera / Altenburg"
+  ],
+  "theater-giessen": [
+   50.586,
+   8.679,
+   "Gießen"
+  ],
+  "theater-hagen": [
+   51.36,
+   7.47,
+   "Hagen"
+  ],
+  "theater-heidelberg": [
+   49.411,
+   8.705,
+   "Heidelberg"
+  ],
+  "theater-kiel": [
+   54.322,
+   10.135,
+   "Kiel"
+  ],
+  "theater-krefeld-mg": [
+   51.335,
+   6.567,
+   "Krefeld / Mönchengladbach"
+  ],
+  "theater-luebeck": [
+   53.869,
+   10.683,
+   "Lübeck"
+  ],
+  "theater-magdeburg": [
+   52.133,
+   11.628,
+   "Magdeburg"
+  ],
+  "theater-nordhausen": [
+   51.503,
+   10.793,
+   "Nordhausen"
+  ],
+  "theater-osnabrueck": [
+   52.279,
+   8.043,
+   "Osnabrück"
+  ],
+  "theater-passau": [
+   48.5745,
+   13.4655,
+   "Passau / Landshut"
+  ],
+  "theater-regensburg": [
+   49.0195,
+   12.0917,
+   "Regensburg"
+  ],
+  "theater-rostock": [
+   54.089,
+   12.123,
+   "Rostock"
+  ],
+  "theater-st-gallen": [
+   47.429,
+   9.381,
+   "St. Gallen"
+  ],
+  "theater-trier": [
+   49.756,
+   6.642,
+   "Trier"
+  ],
+  "theater-ulm": [
+   48.3966,
+   9.9925,
+   "Ulm"
+  ],
+  "theater-vorpommern": [
+   54.311,
+   13.087,
+   "Stralsund / Greifswald"
+  ],
+  "theater-wuppertal": [
+   51.27,
+   7.198,
+   "Wuppertal"
+  ],
+  "tiroler-landestheater": [
+   47.2703,
+   11.3958,
+   "Innsbruck"
+  ],
+  "volksoper-wien": [
+   48.2258,
+   16.3494,
+   "Wien"
+  ],
+  "wiener-kammeroper": [
+   48.2102,
+   16.3767,
+   "Wien"
+  ],
+  "wiener-staatsoper": [
+   48.2029,
+   16.369,
+   "Wien"
+  ],
+  "wuerttembergische-staatstheater": [
+   50.0857,
+   8.2478,
+   "Wiesbaden"
+  ]
  }
 };

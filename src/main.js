@@ -52,6 +52,7 @@ const SEITEN_MODULE = {
     profile: ['Profile'], lists: ['Lists'], list: ['ListDetail'], wishlist: ['ListDetail', 'Wishlist'],
     community: ['Community'], naehe: ['Naehe'], sammlungen: ['Sammlungen'], season: ['SeasonReview'],
     invite: ['Invite'], einstellungen: ['Einstellungen'], personen: ['Personen', 'PersonDetail'],
+    abbestellen: ['Abbestellen'],
 };
 const SEITEN_GELADEN = {};
 // Seiten nur mit Konto. Die Einladung (#/invite) ist bewusst nicht dabei:
@@ -797,6 +798,10 @@ class App {
                 break;
             case 'datenschutz':
                 page = SEITEN_GELADEN.DatenschutzPage();
+                break;
+            case 'abbestellen':
+                // Link aus der Monatsmail, ohne Anmeldung (seit 4.12.2026).
+                page = SEITEN_GELADEN.AbbestellenPage(params);
                 break;
             case 'bildnachweise':
                 page = SEITEN_GELADEN.BildnachweisePage();

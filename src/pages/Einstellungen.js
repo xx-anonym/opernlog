@@ -19,7 +19,7 @@ import { kontoLoeschModal } from '../components/KontoLoeschen.js';
 import { passkeyBereich } from '../components/Passkeys.js';
 import { datenExportBereich } from '../components/DatenExport.js';
 import { mitteilungenBereich } from '../components/Mitteilungen.js';
-import { mailBereich } from '../components/MailEinstellungen.js';
+import { mailBereich, monatsmailBereich } from '../components/MailEinstellungen.js';
 import { passkeysMoeglich } from '../passkey.js';
 import { seenOperaList } from '../data/seenOperas.js';
 
@@ -62,6 +62,9 @@ export function EinstellungenPage() {
         // Mails gelten fürs Konto, nicht fürs Gerät – deshalb gleich darunter,
         // aber auch dann, wenn der Browser keine Push-Mitteilungen kann.
         ziel.appendChild(mailBereich());
+        // Die Monatsmail gleich darunter (seit 4.12.2026): auch eine Mail,
+        // aber nur, wer sie einschaltet.
+        ziel.appendChild(monatsmailBereich());
 
         // Passkeys nur in Browsern, die WebAuthn können. Sonst stünde da ein
         // Knopf, der beim Drücken bloß "geht nicht" sagt.

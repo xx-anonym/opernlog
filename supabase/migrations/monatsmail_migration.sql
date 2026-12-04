@@ -159,3 +159,12 @@ $$;
 REVOKE ALL ON FUNCTION public.mail_monatsmails(DATE) FROM PUBLIC, anon, authenticated;
 
 SELECT cron.schedule('mail-monat', '*/15 6 1-3 * *', 'SELECT public.mail_monatsmails()');
+
+-- ── Einmalig: Dezember 2026 außer der Reihe ──────────────────────────────
+
+-- Jonas, 4.12.2026: "für dezember soll außerplanmäßig auch eine mail kommen,
+-- heute noch". Ein Lauf am selben Abend um 22 Uhr (21 Uhr UTC) für alle, die
+-- bis dahin eingeschaltet haben; Termine ab dem 4. Dezember. Der Auftrag
+-- löscht sich danach selbst, sonst liefe er jedes Jahr am 4. Dezember.
+SELECT cron.schedule('mail-monat-dezember-2026', '0 21 4 12 *',
+    $$SELECT public.mail_monatsmails('2026-12-01'); SELECT cron.unschedule('mail-monat-dezember-2026');$$);

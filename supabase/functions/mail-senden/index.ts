@@ -4,6 +4,12 @@
 //                 (seit 18.11.2026, mail_erinnerung_migration.sql)
 //   'saison'      der Saisonrückblick am 31. Juli, mit den Zahlen der
 //                 Spielzeit (seit 23.11.2026, mail_saison_migration.sql)
+//   'monat'       die Monatsmail am Monatsanfang, nur wer sie einschaltet:
+//                 gefolgte Personen in der Nähe und der Spielplan des
+//                 Stammhauses (seit 4.12.2026, monatsmail_migration.sql).
+//                 Die Termine liest die Funktion aus person/personen.json
+//                 und daten/spielplan.json auf opernlog.de und rechnet in
+//                 monat.js; steht nichts darin, geht keine Mail raus.
 //
 //   POST  { art, empfaenger: uuid, absender: uuid }
 //
@@ -56,6 +62,8 @@ import { smtpSenden } from './smtp.js';
 import { nachrichtBauen } from './nachricht.js';
 import { VORLAGEN } from './vorlage.js';
 import { felderFuer, einsetzen, MIT_ANMELDUNG } from './felder.js';
+import { monatsInhalt } from './monat.js';
+import { KATALOG } from './katalog.js';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const DIENST = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -67,7 +75,7 @@ const ANTWORT = (Deno.env.get('MAIL_ANTWORT') || '').trim() || 'support@opernlog
 
 // Je Art die Datenbankfunktion, die Adresse und Name liefert – nur wenn die
 // Mail wirklich fällig ist.
-const DATEN = { anfrage: 'mail_anfrage_daten', erinnerung: 'mail_erinnerung_daten', saison: 'mail_saison_daten' } as const;
+const DATEN = { anfrage: 'mail_anfrage_daten', erinnerung: 'mail_erinnerung_daten', saison: 'mail_saison_daten', monat: 'mail_monat_daten' } as const;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -109,6 +117,52 @@ async function einmalCode(adresse: string): Promise<string | null> {
         console.error('[mail-senden] kein Einmal-Code', (e as Error).message);
         return null;
     }
+}
+
+// Termine, Häuser und Werke für die Monatsmail. Am Monatsanfang ruft die
+// Datenbank die Funktion für viele Konten kurz hintereinander auf; eine warme
+// Funktion holt die Dateien deshalb nur alle zehn Minuten neu.
+const DATEIEN = 'https://opernlog.de';
+// deno-lint-ignore no-explicit-any
+let vorrat: any = null;
+
+async function monatsVorrat() {
+    if (vorrat && Date.now() - vorrat.stand < 10 * 60 * 1000) return vorrat;
+    const datei = async (pfad: string) => {
+        const antwort = await fetch(`${DATEIEN}${pfad}`);
+        if (!antwort.ok) throw new Error(`${pfad}: ${antwort.status}`);
+        return antwort.json();
+    };
+    const [personen, spielplan, dbHaeuser, dbWerke] = await Promise.all([
+        datei('/person/personen.json'),
+        datei('/daten/spielplan.json'),
+        rest('catalog_houses?select=id,name,city,lat,lon'),
+        rest('catalog_operas?select=id,title,composer'),
+    ]);
+    // Zuerst der Katalog im Repo, dann was ein Admin in der Datenbank
+    // angelegt hat, zuletzt der Name, wie der Spielplan ihn schreibt.
+    // deno-lint-ignore no-explicit-any
+    const haeuser: Record<string, any> = {};
+    for (const [id, name] of Object.entries(KATALOG.haeuser)) {
+        const ort = (KATALOG.orte as Record<string, [number, number, string]>)[id];
+        haeuser[id] = { name, stadt: ort?.[2] || '', lat: ort?.[0], lon: ort?.[1] };
+    }
+    for (const h of dbHaeuser || []) {
+        if (!haeuser[h.id]) haeuser[h.id] = { name: h.name, stadt: h.city || '', lat: h.lat ?? undefined, lon: h.lon ?? undefined };
+    }
+    for (const e of spielplan?.eintraege || []) {
+        if (e.haus && !haeuser[e.haus]) haeuser[e.haus] = { name: e.hausName || e.haus, stadt: e.stadt || '' };
+    }
+    const werke: Record<string, string> = {};
+    const komponisten: Record<string, string> = {};
+    for (const w of dbWerke || []) {
+        if (w.title) werke[w.id] = w.title;
+        if (w.composer) komponisten[w.id] = w.composer;
+    }
+    Object.assign(werke, KATALOG.werke);
+    Object.assign(komponisten, KATALOG.komponisten);
+    vorrat = { stand: Date.now(), personen, spielplan, haeuser, werke, komponisten };
+    return vorrat;
 }
 
 /** Eine Deno-TLS-Verbindung in der Form, die smtp.js erwartet. */
@@ -158,6 +212,17 @@ Deno.serve(async (req) => {
         // Adresse unbestätigt oder Mails abgeschaltet.
         if (!daten?.adresse) return json({ gesendet: false });
 
+        // Die Monatsmail nur mit Inhalt: keine leere Mail (Jonas, 4.12.2026).
+        if (art === 'monat') {
+            const v = await monatsVorrat();
+            const inhalt = monatsInhalt({
+                daten, personen: v.personen, spielplan: v.spielplan, haeuser: v.haeuser,
+                werke: v.werke, komponisten: v.komponisten, heute: new Date().toISOString().slice(0, 10),
+            });
+            if (!inhalt) return json({ gesendet: false, leer: true });
+            daten.inhalt = inhalt;
+        }
+
         const vorlage = VORLAGEN[art as keyof typeof VORLAGEN];
         const code = MIT_ANMELDUNG.has(art) ? await einmalCode(daten.adresse) : null;
         const felder = felderFuer(art, daten, { code });
@@ -168,6 +233,9 @@ Deno.serve(async (req) => {
             betreff: einsetzen(vorlage.betreff, felder),
             text: einsetzen(vorlage.text, felder),
             html: einsetzen(vorlage.html, felder, { html: true }),
+            // Abbestellen auch über den Knopf des Mailprogramms (Gmail,
+            // Apple Mail): derselbe Link wie im Fuß.
+            abbestellen: art === 'monat' ? felder.ABBESTELLEN : undefined,
             id: `${crypto.randomUUID()}@${ADRESSE.split('@')[1] || 'opernlog.de'}`,
         });
 

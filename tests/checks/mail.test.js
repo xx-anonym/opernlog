@@ -215,3 +215,64 @@ test('Saisonrückblick: die Vorlage führt in den Rückblick, die Titelliste ist
     assert.equal(lies('supabase/functions/mail-senden/katalog.js'), await katalogModul(),
         'katalog.js passt nicht mehr zu operas.js/operaHouses.js – node tests/werkzeug/mailvorlagen.mjs');
 });
+
+// ── Monatsmail (seit 4.12.2026) ──────────────────────────────────────────
+
+const MONAT = lies('supabase/migrations/monatsmail_migration.sql')
+    .split('\n').map(z => z.replace(/--.*$/, '')).join('\n');
+
+test('Monatsmail: nur eingeschaltet, nur bestätigte Adresse, je Monat einmal, am 1. bis 3.', () => {
+    // Vorgabe aus: niemand bekommt sie, ohne sie einzuschalten.
+    assert.match(MONAT, /ADD COLUMN IF NOT EXISTS monatsmail BOOLEAN NOT NULL DEFAULT false/);
+    const daten = MONAT.match(/FUNCTION public\.mail_monat_daten[\s\S]*?\$\$;/)[0];
+    assert.match(daten, /email_confirmed_at IS NOT NULL/);
+    assert.match(daten, /AND e\.monatsmail/);
+    assert.match(daten, /'token', e\.abmelde_token/);
+
+    const lauf = MONAT.match(/FUNCTION public\.mail_monatsmails[\s\S]*?\$\$;/)[0];
+    assert.match(lauf, /IF extract\(day FROM p_heute\) > 3 THEN\s+RETURN 0;/);
+    assert.match(lauf, /WHERE e\.monatsmail/);
+    assert.match(lauf, /email_confirmed_at IS NOT NULL/);
+    assert.match(lauf, /push_einmal\('mail-monat', nutzer \|\| ':' \|\| monat, nutzer, interval '25 days'\)/);
+    assert.match(lauf, /l\.art = 'mail-monat' AND l\.schluessel = e\.user_id \|\| ':' \|\| monat/);
+    assert.match(lauf, /mail_senden\('monat', nutzer, nutzer\)/);
+    assert.match(lauf, /LIMIT 50/);
+    assert.match(lauf, /EXCEPTION WHEN OTHERS THEN\s+RAISE WARNING/);
+    assert.match(MONAT, /cron\.schedule\('mail-monat', '\*\/15 6 1-3 \* \*', 'SELECT public\.mail_monatsmails\(\)'\)/);
+
+    for (const f of ['mail_monat_daten(UUID)', 'mail_monatsmails(DATE)']) {
+        assert.ok(MONAT.includes(`REVOKE ALL ON FUNCTION public.${f} FROM PUBLIC, anon, authenticated;`), f);
+    }
+    assert.match(MONAT, /GRANT EXECUTE ON FUNCTION public\.mail_monat_daten\(UUID\) TO service_role;/);
+    assert.match(FUNKTION, /monat: 'mail_monat_daten'/);
+});
+
+test('Monatsmail: abbestellen per Link schaltet nur die Monatsmail des Kontos mit dieser Kennung', () => {
+    const link = MONAT.match(/FUNCTION public\.monatsmail_per_link[\s\S]*?\$\$;/)[0];
+    assert.match(link, /SET monatsmail = coalesce\(p_an, false\)/);
+    assert.match(link, /WHERE abmelde_token = p_token/);
+    assert.ok(!/bei_anfrage|DELETE/i.test(link));
+    assert.match(MONAT, /abmelde_token UUID NOT NULL DEFAULT gen_random_uuid\(\)/);
+    assert.match(MONAT, /CREATE UNIQUE INDEX IF NOT EXISTS mail_einstellungen_abmelde_token/);
+});
+
+test('Monatsmail: ohne Inhalt nichts verschickt, Abbestellen auch in der Kopfzeile', () => {
+    assert.match(FUNKTION, /if \(!inhalt\) return json\(\{ gesendet: false, leer: true \}\);/);
+    assert.match(FUNKTION, /abbestellen: art === 'monat' \? felder\.ABBESTELLEN : undefined/);
+    // Die Daten kommen von opernlog.de, wie die App sie lädt.
+    assert.match(FUNKTION, /datei\('\/person\/personen\.json'\)/);
+    assert.match(FUNKTION, /datei\('\/daten\/spielplan\.json'\)/);
+    const v = VORLAGEN.monat;
+    assert.match(v.html, /<a href="%%ABBESTELLEN%%"[^>]*>Monatsmail abbestellen<\/a>/);
+    assert.match(v.text, /%%ABBESTELLEN%%/);
+    assert.match(v.html, /%%INHALT_HTML%%/);
+    assert.ok(!v.text.includes('_HTML'));
+});
+
+test('Profil: Stammhaus und Lieblingskomponist, lesbar wie das übrige Profil', () => {
+    assert.match(MONAT, /ADD COLUMN IF NOT EXISTS stammhaus TEXT/);
+    assert.match(MONAT, /ADD COLUMN IF NOT EXISTS lieblingskomponist TEXT/);
+    // select('*') auf profiles bräche ohne Leserecht auf die neuen Spalten.
+    assert.match(MONAT, /GRANT SELECT \(stammhaus, lieblingskomponist\) ON public\.profiles TO anon, authenticated;/);
+    assert.match(MONAT, /GRANT UPDATE \(stammhaus, lieblingskomponist\) ON public\.profiles TO authenticated;/);
+});

@@ -158,7 +158,8 @@ function builder(table) {
         // Wie die Regeln: nur die eigene Zeile, lesen und schreiben.
         if (op === 'upsert') {
           if (window.__mailFehler) return Promise.resolve({ data: null, error: { message: window.__mailFehler } }).then(res, rej);
-          window.__mailEinstellung = { user_id: UID, bei_anfrage: nutzlast.bei_anfrage };
+          // Wie upsert: nur die genannten Spalten ändern sich (bei_anfrage, monatsmail).
+          window.__mailEinstellung = { ...(window.__mailEinstellung || { user_id: UID }), ...nutzlast };
           window.__mailSchreiben.push(nutzlast);
           return Promise.resolve({ data: [window.__mailEinstellung], error: null }).then(res, rej);
         }
@@ -474,6 +475,13 @@ window.supabase = { createClient: () => ({
     },
   },
   rpc: async (name, args) => {
+    // Abbestellen der Monatsmail über den Link (__perLinkAntwort: was die
+    // Datenbank liefert; null heißt "Link gibt es nicht").
+    if (name === 'monatsmail_per_link') {
+      (window.__perLink = window.__perLink || []).push(args);
+      if (window.__perLinkFehler) return { data: null, error: { message: window.__perLinkFehler } };
+      return { data: window.__perLinkAntwort === undefined ? true : window.__perLinkAntwort, error: null };
+    }
     if (name === 'withdraw_friend_request') {
       if (window.__anfrageFehler) return { data: null, error: { message: window.__anfrageFehler } };
       window.__anfragen = window.__anfragen.filter(r => !(r.id === args.request_id && r.sender_id === UID && r.status === 'pending'));

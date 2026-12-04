@@ -84,6 +84,7 @@ Datenbank.
 | `fremdeDaten.test.js` | fremde Namen, Werke und Noten richten nichts an; Abmelden gilt nur für dieses Gerät |
 | `mitteilungen.test.js` | Mitteilungen im Bearbeiten-Fenster und die Frage beim ersten Start neuer Konten |
 | `mailEinstellungen.test.js` | „E-Mails“ im Bearbeiten-Fenster: ohne Einstellung an, Aus- und Einschalten wird gespeichert, auch ohne Push im Browser; Fehler beim Speichern lässt den Stand stehen |
+| `monatsmail.test.js` | Monatsmail: Schalter unter Einstellungen (aus, bis man ihn einschaltet; Stand nennt das Stammhaus), Stammhaus und Lieblingskomponist in „Profil bearbeiten“ (leer heißt automatisch), Abbestellen per Link ohne Anmeldung mit Rückgängig und ohne zweites Abbestellen beim Neuaufbau, einmalige Frage nach dem Folgen |
 | `installHinweis.test.js` | der Hinweis in der Leiste bleibt oben und verdeckt weder Inhalt noch Menü noch Fenster |
 | `zurueckGeste.test.js` | Zurück schließt das oberste Fenster; kein toter Schritt, kein Zurückwerfen nach einem Seitenwechsel |
 | `wunschlisteSpielplan.test.js` | „Läuft demnächst“ auf der Wunschliste: nur Kommendes, Links aufs Haus, nichts als HTML, Ordnung nach dem Standort |

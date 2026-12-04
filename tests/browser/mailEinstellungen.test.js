@@ -54,7 +54,7 @@ test('ohne Einstellung eingeschaltet; Ausschalten speichert und bleibt', { skip:
 
         await p.click('#mailAnfrageBtn');
         await p.waitForFunction(() => document.querySelector('#mailAnfrageBtn')?.textContent.trim() === 'Einschalten');
-        assert.match(await stand(p), /schickt dir OpernLog keine Mails/);
+        assert.match(await stand(p), /Keine Mails zu Freundschaftsanfragen und zum Saisonrückblick/);
         const geschrieben = await p.evaluate(() => window.__mailSchreiben);
         assert.equal(geschrieben.length, 1);
         assert.equal(geschrieben[0].bei_anfrage, false);
@@ -66,7 +66,7 @@ test('ohne Einstellung eingeschaltet; Ausschalten speichert und bleibt', { skip:
 test('abgeschaltet bleibt abgeschaltet und lässt sich wieder einschalten', { skip: fehltPlaywright }, async () => {
     const { ctx, p, fehler } = await bearbeiten({ vorgabe: { bei_anfrage: false } });
     try {
-        assert.match(await stand(p), /schickt dir OpernLog keine Mails/);
+        assert.match(await stand(p), /Keine Mails zu Freundschaftsanfragen und zum Saisonrückblick/);
         await p.click('#mailAnfrageBtn');
         await p.waitForFunction(() => document.querySelector('#mailAnfrageBtn')?.textContent.trim() === 'Ausschalten');
         assert.equal((await p.evaluate(() => window.__mailSchreiben))[0].bei_anfrage, true);

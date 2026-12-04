@@ -503,6 +503,41 @@ export async function mailBeiAnfrageSetzen(an) {
     return unwrapWritten(result, 'Mail-Einstellung speichern');
 }
 
+// ── Monatsmail (seit 4.12.2026, monatsmail_migration.sql) ────────────────
+// In derselben Zeile wie bei_anfrage, aber Vorgabe aus: keine Zeile heißt
+// hier ausgeschaltet.
+
+export async function monatsmailAn() {
+    const session = await getSession();
+    if (!session) return false;
+    const sb = getSupabase();
+    const zeile = await retryRead(
+        () => sb.from('mail_einstellungen').select('monatsmail').eq('user_id', session.user.id).maybeSingle(),
+        'Monatsmail lesen');
+    return zeile?.monatsmail === true;
+}
+
+export async function monatsmailSetzen(an) {
+    const session = await getSession();
+    if (!session) throw new SupabaseError('Monatsmail speichern', { message: 'Nicht eingeloggt' });
+    const sb = getSupabase();
+    const result = await sb.from('mail_einstellungen')
+        .upsert({ user_id: session.user.id, monatsmail: !!an, geaendert_am: new Date().toISOString() }, { onConflict: 'user_id' })
+        .select('monatsmail');
+    return unwrapWritten(result, 'Monatsmail speichern');
+}
+
+/**
+ * Ab- oder wieder anbestellen über den Link in der Mail, ohne Anmeldung.
+ * @returns {Promise<boolean>} false, wenn es den Link nicht (mehr) gibt
+ */
+export async function monatsmailPerLink(token, an = false) {
+    const sb = getSupabase();
+    const { data, error } = await sb.rpc('monatsmail_per_link', { p_token: token, p_an: !!an });
+    if (error) throw new SupabaseError('Monatsmail abbestellen', error);
+    return data === true;
+}
+
 export async function signOut() {
     const sb = getSupabase();
     // Nur dieses Gerät. Ohne Angabe meldet Supabase überall ab: wer sich am
@@ -1471,7 +1506,7 @@ export async function meineDatenCloud() {
         lesen('catalog_composers', q => q.select('*').eq('created_by', ich)),
         lesen('bild_ausschnitte', q => q.select('*').eq('geaendert_von', ich)),
         lesen('geplante_besuche', q => q.select('*').eq('user_id', ich).order('datum')),
-        lesen('mail_einstellungen', q => q.select('bei_anfrage, geaendert_am').eq('user_id', ich).maybeSingle()),
+        lesen('mail_einstellungen', q => q.select('bei_anfrage, monatsmail, geaendert_am').eq('user_id', ich).maybeSingle()),
         lesen('personen_folgen', q => q.select('name, created_at').eq('user_id', ich).order('created_at')),
     ]);
 

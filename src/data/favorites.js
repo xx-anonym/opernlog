@@ -44,6 +44,25 @@ export function topHouse(visits = []) {
 }
 
 /**
+ * Stammhaus und Lieblingskomponist fürs Profil: was man unter "Profil
+ * bearbeiten" gewählt hat, sonst das Errechnete (seit 4.12.2026, Jonas:
+ * "wenn man nichts einstellt, greift der altbekannte mechanismus").
+ * Ein gewähltes Haus, das der Katalog nicht (mehr) kennt, zählt nicht.
+ *
+ * @param {Array} visits
+ * @param {{stammhaus?: string|null, lieblingskomponist?: string|null}} [wahl]
+ * @returns {{haus: {house: object, gewaehlt?: boolean}|null, komponist: {composer: string, gewaehlt?: boolean}|null}}
+ */
+export function favoriten(visits = [], { stammhaus = null, lieblingskomponist = null } = {}) {
+    const gewaehlt = stammhaus ? operaHouses.find(h => h.id === stammhaus) : null;
+    const komponist = String(lieblingskomponist || '').trim();
+    return {
+        haus: gewaehlt ? { house: gewaehlt, gewaehlt: true } : topHouse(visits),
+        komponist: komponist ? { composer: komponist, gewaehlt: true } : topComposer(visits),
+    };
+}
+
+/**
  * Der Komponist mit den meisten Abenden; bei Gleichstand der besser bewertete.
  *
  * @param {Array} visits

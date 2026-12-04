@@ -76,6 +76,9 @@ export function datenExport(roh, { werke = [], haeuser = [], version = '', jetzt
         mitteilungen_geraete: (roh.pushAbos ?? []).map(({ p256dh, auth, ...rest }) => rest),
         // Keine Zeile heißt: nie umgestellt, also eingeschaltet.
         mail_bei_freundschaftsanfragen: roh.mailEinstellung ? roh.mailEinstellung.bei_anfrage !== false : true,
+        // Seit 4.12.2026; Vorgabe aus. Die Kennung zum Abbestellen bleibt
+        // draußen: mit ihr ließe sich die Mail ohne Anmeldung abschalten.
+        monatsmail: roh.mailEinstellung?.monatsmail === true,
     };
 
     // Abende, die ohne Netz geloggt wurden und nur auf diesem Gerät liegen.

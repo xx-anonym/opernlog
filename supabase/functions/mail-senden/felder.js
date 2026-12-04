@@ -6,6 +6,7 @@
 // einsetzen() setzt sie ein – im HTML maskiert, im Klartext nicht.
 
 import { KATALOG } from './katalog.js';
+import { monatsHtml, monatsText, monatsVorschau, monatsLink } from './monat.js';
 
 /** Für HTML: Benutzernamen und Titel dürfen kein Markup einschleusen. */
 export function maskieren(text) {
@@ -16,11 +17,16 @@ export function maskieren(text) {
  * Setzt jeden %%SCHLUESSEL%% aus `felder` ein. Ein Platzhalter ohne Wert
  * bleibt nicht stehen, sondern wird leer – eine Mail mit "%%HAUS%%" darin
  * wäre schlimmer als eine Lücke.
+ *
+ * Schlüssel auf _HTML sind schon fertiges HTML und kommen unverändert hinein
+ * (seit 4.12.2026 für die Monatsmail, monat.js maskiert jeden Wert darin).
+ * Nur felderFuer() legt solche Schlüssel an, nie die Datenbank.
  */
 export function einsetzen(text, felder, { html = false } = {}) {
     return String(text).replace(/%%([A-Z_]+)%%/g, (_, k) => {
         const wert = felder[k] ?? '';
-        return html ? maskieren(wert) : String(wert);
+        if (!html) return String(wert);
+        return k.endsWith('_HTML') ? String(wert) : maskieren(wert);
     });
 }
 
@@ -47,7 +53,7 @@ export function datumLang(iso) {
 // nichts eingetragen hat, soll nicht per Link in ein Konto kommen, das er
 // vielleicht gar nicht mehr will.
 export const ADRESSE_APP = 'https://opernlog.de';
-const STELLEN = { anfrage: '#/', erinnerung: '#/', saison: '#/season' };
+const STELLEN = { anfrage: '#/', erinnerung: '#/', saison: '#/season', monat: '#/' };
 export const MIT_ANMELDUNG = new Set(['anfrage', 'saison']);
 
 /**
@@ -61,13 +67,25 @@ export function knopfLink(art, code = null) {
     return `${ADRESSE_APP}/#/mail?${new URLSearchParams({ code, weiter: stelle })}`;
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Der Link zum Abbestellen der Monatsmail, ohne Anmeldung (src/pages/
+ * Abbestellen.js). Der Schlüssel steht im #-Teil: der geht an keinen Server,
+ * und wer die Mail nur vorab prüft (Virenscanner), bestellt nichts ab.
+ */
+export function abbestellLink(token) {
+    return UUID.test(String(token || '')) ? `${ADRESSE_APP}/#/abbestellen?t=${String(token).toLowerCase()}` : `${ADRESSE_APP}/#/einstellungen`;
+}
+
 const werkTitel = (id, ersatz) => KATALOG.werke[id] || ersatz || 'Ein Opernabend';
 const hausName = (id, ersatz) => KATALOG.haeuser[id] || ersatz || '';
 
 /**
  * Die Werte für eine Mail.
- * @param {string} art      'anfrage', 'erinnerung' oder 'saison'
- * @param {object} daten    Antwort der Datenbankfunktion (mail_*_daten)
+ * @param {string} art      'anfrage', 'erinnerung', 'saison' oder 'monat'
+ * @param {object} daten    Antwort der Datenbankfunktion (mail_*_daten);
+ *                          bei 'monat' dazu `inhalt` aus monatsInhalt()
  * @param {object} [o]
  * @param {string|null} [o.code]  Einmal-Code für den Knopf (nur MIT_ANMELDUNG)
  * @returns {Record<string, string>}
@@ -75,6 +93,20 @@ const hausName = (id, ersatz) => KATALOG.haeuser[id] || ersatz || '';
 export function felderFuer(art, daten, { code = null } = {}) {
     const name = String(daten?.name || (art === 'anfrage' ? 'Jemand' : 'Opernfan')).slice(0, 60);
     const LINK = knopfLink(art, MIT_ANMELDUNG.has(art) ? code : null);
+    if (art === 'monat') {
+        const inhalt = daten.inhalt;
+        return {
+            NAME: name,
+            // Ohne Einmal-Code: die Monatsmail meldet nicht an. Sie wird eher
+            // weitergeleitet ("schau, wer im Dezember singt").
+            LINK: monatsLink(inhalt),
+            MONAT: inhalt.monatsName,
+            VORSCHAU: monatsVorschau(inhalt),
+            INHALT_HTML: monatsHtml(inhalt, KATALOG.haeuser),
+            INHALT_TEXT: monatsText(inhalt),
+            ABBESTELLEN: abbestellLink(daten.token),
+        };
+    }
     if (art !== 'saison') return { NAME: name, LINK };
 
     const abende = Number(daten.abende) || 0;
