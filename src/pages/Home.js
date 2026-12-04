@@ -30,7 +30,7 @@ import { operas } from '../data/operas.js';
 import { operaHouses, distanceKm } from '../data/operaHouses.js';
 import { gefolgteInDerNaehe, alsKurz } from '../data/folgen.js';
 import { ladePersonenIndex } from '../data/personenIndex.js';
-import { personAdresse } from '../data/besetzung.js';
+import { personAdresse, personen, personSchluessel, initialen } from '../data/besetzung.js';
 import { kommendePlaene, offenePlaene, wannText } from '../data/geplant.js';
 import { heuteIso, terminMitWochentag, zeitText, abendeInDerNaehe, tagePlus } from '../data/spielplanAbfrage.js';
 import { spielplan } from '../data/spielplan.js';
@@ -272,6 +272,8 @@ function geplanteAbende(page, eigene) {
  * 4.12.2026): sonst gilt ein Reiseziel wie Zürich für immer als nah und
  * verdrängt den Abend in der Nachbarstadt. Gefragt wird hier nach nichts. Ohne Treffer bleibt die Seite, wie sie ist.
  * Die Termine (person/personen.json) lädt sie nur, wenn man jemandem folgt.
+ * Links steht ein kleines rundes Bild der Person (Jonas, 4.12.2026), wie auf
+ * der Personenseite von Wikipedia, sonst ihre Initialen.
  */
 function gefolgteBald(page, eigene) {
   const gefolgt = store.getGefolgt();
@@ -299,12 +301,21 @@ function gefolgteBald(page, eigene) {
       const was = [werk?.title || abend.werk, haus?.name || abend.haus].join(' · ');
       return `
       <a class="folge-bald__zeile fade-in" href="${escapeHTML(personAdresse(name))}">
+        <span class="folge-bald__bild" aria-hidden="true" data-name="${escapeHTML(name)}">${escapeHTML(initialen(name))}</span>
         <span class="folge-bald__wann">${escapeHTML(terminMitWochentag(abend.datum, heute))}</span>
         <span class="folge-bald__text"><strong>${escapeHTML(name)}</strong>${alsKurz(abend.als) ? ` ${escapeHTML(alsKurz(abend.als))}` : ''}</span>
         <span class="folge-bald__wo">${escapeHTML(was)}</span>
       </a>`;
     }).join('');
     ziel.hidden = false;
+    // PersonBild.js kommt erst hier dazu: die meisten Starts brauchen es nicht.
+    const meine = personen(eigene);
+    import('../components/PersonBild.js').then(({ personBildKlein, suchAls }) => {
+      for (const kreis of ziel.querySelectorAll('.folge-bald__bild')) {
+        const name = kreis.dataset.name;
+        personBildKlein(kreis, name, suchAls(meine.get(personSchluessel(name))?.abende));
+      }
+    }).catch(() => { /* ohne Netz: es bleiben die Initialen */ });
   });
 }
 

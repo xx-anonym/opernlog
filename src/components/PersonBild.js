@@ -72,6 +72,37 @@ export async function personBildSuchen(name, als) {
 }
 
 /**
+ * Wonach das Bild einer Person gesucht wird: was sie an den eigenen Abenden
+ * war. Ohne eigene Abende genügt irgendein Opernberuf (Jonas, 23.11.2026).
+ * Personenseite und Startseite fragen so gleich und teilen sich den Speicher.
+ * @param {{als: string[]}[]} abende  aus personen() in src/data/besetzung.js
+ */
+export function suchAls(abende) {
+    return abende?.length ? abende.flatMap(a => (a.als.length ? a.als : [''])) : ['Regie', 'Dirigat', ''];
+}
+
+/**
+ * Das kleine runde Bild neben einer Person, etwa in der Zeile auf der
+ * Startseite (seit 4.12.2026). Zuerst stehen die Initialen im Kreis; gibt es
+ * ein freies Bild, ersetzt es sie. Den Bildnachweis zeigt die Personenseite,
+ * zu der die Zeile führt – wie bei den Plakaten in Listen.
+ * @param {HTMLElement} kreis
+ * @param {string} name
+ * @param {string[]} als
+ */
+export function personBildKlein(kreis, name, als) {
+    personBildSuchen(name, als).then((treffer) => {
+        if (!treffer?.bild || !kreis.isConnected) return;
+        const initialen = [...kreis.childNodes];
+        const img = Object.assign(document.createElement('img'), {
+            src: treffer.bild, alt: '', width: 44, height: 44, decoding: 'async', className: 'person-bild__klein fade-in',
+        });
+        img.addEventListener('error', () => kreis.replaceChildren(...initialen));
+        kreis.replaceChildren(img);
+    });
+}
+
+/**
  * Setzt Kurzbeschreibung, Link und – wo es eins gibt – Bild mit Nachweis in
  * den Kopf der Personenseite (.person-hero), sobald sie da sind. Ohne Bild
  * bleiben die Initialen.

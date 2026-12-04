@@ -52,6 +52,15 @@ export function personSchluessel(name) {
     return String(name ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de');
 }
 
+/** "BS" aus "Bartlett Sher", "AN" aus "Anna Netrebko" – für den Kreis ohne Bild. */
+export function initialen(name) {
+    const teile = String(name || '').replace(/[()]/g, ' ').split(/\s+/).filter(w => /\p{L}/u.test(w));
+    if (!teile.length) return '?';
+    const erste = teile[0].match(/\p{L}/u)[0];
+    const letzte = teile.length > 1 ? teile[teile.length - 1].match(/\p{L}/u)[0] : '';
+    return (erste + letzte).toUpperCase();
+}
+
 /** Die Adresse der Personenseite. */
 export function personAdresse(name) {
     return `#/person/${encodeURIComponent(String(name ?? '').replace(/\s+/g, ' ').trim())}`;

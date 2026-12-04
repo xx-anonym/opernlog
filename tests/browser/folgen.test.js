@@ -44,7 +44,11 @@ const BESUCHE = [
     { id: 'aaaaaaaa-1111-4000-8000-000000000003', user_id: UID, opera_id: 'carmen', house_id: 'komische-oper-berlin', date: '2026-04-01', rating: 4 },
 ];
 
-async function oeffne(hash, { gefolgt = [], abgemeldet = false, vorher = null } = {}) {
+// Ein Bild von Anna Netrebko bei Wikipedia, für das runde Bild auf der Startseite.
+const NETREBKO_BILD = 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Netrebko.jpg/400px-Netrebko.jpg';
+const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==', 'base64');
+
+async function oeffne(hash, { gefolgt = [], abgemeldet = false, vorher = null, wikipedia = false } = {}) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     const p = await ctx.newPage();
     const fehler = [];
@@ -61,6 +65,19 @@ async function oeffne(hash, { gefolgt = [], abgemeldet = false, vorher = null } 
         return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(INDEX) });
     });
     await ersetzeSupabase(p);
+    // Sonst bricht umgebung.js jede Anfrage an Wikipedia ab; die zuletzt angelegte Route gewinnt.
+    if (wikipedia) {
+        await p.route('https://*.wikipedia.org/w/api.php**', (r) => {
+            const titel = new URL(r.request().url()).searchParams.get('titles');
+            const seite = titel === 'Anna Netrebko'
+                ? { title: titel, description: 'russisch-österreichische Opernsängerin (Sopran)', pageimage: 'Netrebko.jpg',
+                    thumbnail: { source: NETREBKO_BILD, width: 400, height: 600 } }
+                : { title: titel, missing: true };
+            return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' },
+                body: JSON.stringify({ query: { pages: [{ ns: 0, ...seite }] } }) });
+        });
+        await p.route('https://upload.wikimedia.org/**', r => r.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }));
+    }
     await p.goto(`${server.url}/index.html${hash}`);
     await p.waitForSelector('#splash', { state: 'detached', timeout: 15000 });
     return { ctx, p, fehler, termineGeladen };
@@ -114,6 +131,24 @@ test('Startseite: eine Zeile, wenn eine gefolgte Person bald an einem bekannten 
         assert.equal(await p.locator('.folge-bald__zeile').count(), 1);
         assert.match(await p.textContent('.folge-bald__zeile'), /Anna Netrebko als Floria Tosca[\s\S]*Tosca · Semperoper/);
         assert.match(await p.getAttribute('.folge-bald__zeile', 'href'), /#\/person\/Anna/);
+        // Ohne Antwort von Wikipedia stehen die Initialen im Kreis.
+        assert.equal((await p.textContent('.folge-bald__bild')).trim(), 'AN');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Startseite: in der Zeile ein rundes Bild der Person von Wikipedia, statt der Initialen', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await oeffne('#/', { gefolgt: [zeile('Anna Netrebko')], wikipedia: true });
+    try {
+        const bild = p.locator('.folge-bald__zeile .folge-bald__bild img.person-bild__klein');
+        await bild.waitFor();
+        assert.equal(await bild.getAttribute('src'), NETREBKO_BILD);
+        assert.equal(await p.locator('.folge-bald__bild').evaluate(e => getComputedStyle(e).borderRadius), '50%');
+        // Links neben dem Text, so hoch wie die Zeile es braucht – nicht darüber.
+        const kreis = await p.locator('.folge-bald__bild').boundingBox();
+        const text = await p.locator('.folge-bald__text').boundingBox();
+        assert.ok(kreis.x + kreis.width <= text.x, 'Bild steht links vom Text');
+        assert.ok(Math.abs(kreis.width - 44) < 1 && Math.abs(kreis.height - 44) < 1, 'Kreis 44 × 44');
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

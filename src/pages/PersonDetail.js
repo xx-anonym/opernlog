@@ -13,12 +13,12 @@
 
 import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
-import { personen, personSchluessel } from '../data/besetzung.js';
+import { personen, personSchluessel, initialen } from '../data/besetzung.js';
 import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
 import { escapeHTML, datumKurz, einblendVerzoegerung } from '../utils.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
-import { personBildImKopf } from '../components/PersonBild.js';
+import { personBildImKopf, suchAls } from '../components/PersonBild.js';
 import { ladePersonenIndex, kommendeAbende, lockererSchluessel } from '../data/personenIndex.js';
 import { heuteIso } from '../data/spielplanAbfrage.js';
 import { spielplan } from '../data/spielplan.js';
@@ -36,14 +36,8 @@ export function alsText(als) {
     return teile.join(' · ');
 }
 
-/** "BS" aus "Bartlett Sher", "AN" aus "Anna Netrebko" – für den Kreis ohne Bild. */
-export function initialen(name) {
-    const teile = String(name || '').replace(/[()]/g, ' ').split(/\s+/).filter(w => /\p{L}/u.test(w));
-    if (!teile.length) return '?';
-    const erste = teile[0].match(/\p{L}/u)[0];
-    const letzte = teile.length > 1 ? teile[teile.length - 1].match(/\p{L}/u)[0] : '';
-    return (erste + letzte).toUpperCase();
-}
+// Seit 4.12.2026 in src/data/besetzung.js; hier weiter zu haben für Personen.js.
+export { initialen };
 
 /** "★★★★½" – volle Sterne und ein halber, ohne leere. */
 export function sterneKurz(note) {
@@ -136,8 +130,7 @@ export function PersonDetailPage(param) {
     // eigene Abende – etwa über die Review eines Freundes hierher gekommen –
     // genügt irgendein Opernberuf: Regie, Dirigat oder Gesang (Jonas,
     // 23.11.2026). Der gleichnamige Fußballer bleibt so trotzdem draußen.
-    const als = abende.length ? abende.flatMap(a => a.als.length ? a.als : ['']) : ['Regie', 'Dirigat', ''];
-    personBildImKopf(page.querySelector('.person-hero'), anzeigeName, als);
+    personBildImKopf(page.querySelector('.person-hero'), anzeigeName, suchAls(abende));
     return page;
 }
 

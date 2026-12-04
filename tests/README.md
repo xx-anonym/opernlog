@@ -77,6 +77,7 @@ Datenbank.
 | `tagebuchSortierung.test.js` | nach Bewertung sortiert stehen Noten über den Blöcken, keine Monate |
 | `besetzung.test.js` | lange Besetzung eingeklappt, Aufklappen springt nicht zum Besuch |
 | `personBild.test.js` | rundes Bild unter den Abenden einer Person mit Link zu Wikipedia und Bildnachweis; ein Namensvetter mit anderem Beruf ergibt keins, auch nicht über die englische Wikipedia; das Ergebnis merkt sich das Gerät. Wikipedia ist in allen Browser-Tests gesperrt, wo nicht nachgestellt |
+| `folgen.test.js` | Personen folgen: Knopf auf der Personenseite, „Du folgst“ unter Personen, Entfolgen; auf der Startseite eine Zeile nur bei einem Haus in der Nähe oder mit zwei Besuchen, mit rundem Bild von Wikipedia, sonst Initialen; ohne gefolgte Personen keine Termine laden; ohne Konto erst anmelden |
 | `anmeldung.test.js` | Anmelden und Registrieren ohne Passwort: Code anfordern und einlösen, falscher Code, Einfügen löst ein, „Neuen Code senden“ erst nach einer Minute, das Feld übersteht ein Neuladen; Google bleibt |
 | `passkeys.test.js` | Anmeldeknopf, Verwaltung im Profil, Freischaltung in der echten Bibliothek |
 | `mailFehler.test.js` | scheitert der Mailversand (Postausgang, Stundenlimit), stehen beim Anmelden und in der Registrierung deutsche Sätze |

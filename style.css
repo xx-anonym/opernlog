@@ -4706,7 +4706,10 @@ body {
 
 .folge-bald__zeile {
     display: grid;
-    gap: 1px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 1px;
+    align-items: center;
     padding: 9px 2px 9px 12px;
     border-left: 2px solid var(--gold-dark);
     color: var(--text);
@@ -4719,6 +4722,39 @@ body {
 
 .folge-bald__zeile:hover {
     color: var(--text);
+}
+
+/* Das runde Bild wie im Kopf der Personenseite, nur klein: dunkler Grund,
+ * goldener Ring, ohne Bild die Initialen in Gold. */
+.folge-bald__bild {
+    grid-row: 1 / span 3;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, #3a1a22, #1a0d12);
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 3px var(--gold-dark);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+}
+
+.person-bild__klein {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    display: block;
+}
+
+.folge-bald__wann,
+.folge-bald__text,
+.folge-bald__wo {
+    grid-column: 2;
 }
 
 .folge-bald__wann {
