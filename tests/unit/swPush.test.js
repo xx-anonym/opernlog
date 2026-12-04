@@ -15,12 +15,13 @@ const URSPRUNG = 'https://opernlog.vercel.app';
 
 function worker({ fenster = [] } = {}) {
     const zuhoerer = {};
-    const log = { angezeigt: [], nachrichten: [], geoeffnet: [], fokussiert: 0 };
+    const log = { angezeigt: [], nachrichten: [], geoeffnet: [], fokussiert: 0, abonniert: [] };
     const self = {
         location: new URL(`${URSPRUNG}/sw.js`),
         registration: {
             scope: `${URSPRUNG}/`,
             showNotification: async (titel, optionen) => { log.angezeigt.push({ titel, ...optionen }); },
+            pushManager: { subscribe: async (o) => { log.abonniert.push(o); return {}; } },
         },
         clients: {
             matchAll: async () => fenster.map(url => ({
@@ -96,4 +97,21 @@ test('ein fremdes Ziel wird auch beim Tippen nicht geöffnet', async () => {
     const w = worker();
     await w.ausloesen('notificationclick', tippen('javascript:alert(1)'));
     assert.deepEqual(w.log.geoeffnet, [`${URSPRUNG}/#/`]);
+});
+
+test('ersetzt der Browser das Abo, abonniert der Worker gleich neu – mit demselben Schlüssel', async () => {
+    // Mitteilungen bleiben an, bis man sie ausschaltet (Jonas, 4.12.2026).
+    const w = worker();
+    const schluessel = new Uint8Array([4, 1, 2, 3]).buffer;
+    await w.ausloesen('pushsubscriptionchange', { oldSubscription: { options: { applicationServerKey: schluessel } } });
+    assert.equal(w.log.abonniert.length, 1);
+    assert.equal(w.log.abonniert[0].applicationServerKey, schluessel);
+    assert.equal(w.log.abonniert[0].userVisibleOnly, true);
+});
+
+test('ohne altes Abo (Safari schickt keins mit) tut der Worker nichts', async () => {
+    const w = worker();
+    const ereignis = { waitUntil: () => assert.fail('nichts zu warten') };
+    assert.doesNotThrow(() => w.ausloesen('pushsubscriptionchange', ereignis));
+    assert.equal(w.log.abonniert.length, 0);
 });

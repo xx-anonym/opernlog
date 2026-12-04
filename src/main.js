@@ -5,7 +5,7 @@ import { HomePage } from './pages/Home.js';
 import { AuthPage } from './pages/Auth.js';
 import { ProfileSetupPage } from './pages/ProfileSetup.js';
 import { mitteilungenFrage } from './components/MitteilungenFrage.js';
-import { mitteilungenFrageFaellig, pushAn, pushBeimAbmelden } from './push.js';
+import { mitteilungenFrageFaellig, pushAn, pushAusschalten } from './push.js';
 import { neuigkeitFenster } from './components/Neuigkeit.js';
 import { neuigkeitFaellig } from './neuigkeiten.js';
 import { willkommenFenster } from './components/Willkommen.js';
@@ -332,8 +332,8 @@ class App {
             const { data, error } = await getSupabase().functions.invoke('umzug', { method: 'POST' });
             if (error || !data?.code) throw error || new Error('kein Code');
             // Mitteilungen hier aus, dort wieder anbieten (src/umzug.js).
-            const push = await pushAn().catch(() => false);
-            if (push) await pushBeimAbmelden();
+            const push = await pushAn({ wiederherstellen: false }).catch(() => false);
+            if (push) await pushAusschalten().catch(e => console.warn('[Umzug] Abo nicht entfernt', e));
             window.location.replace(umzugZiel({ hash: window.location.hash, code: data.code, push }));
             return true;
         } catch (e) {
@@ -458,6 +458,10 @@ class App {
         this._positionen.clear();
         this._aktuellerHash = null;
         this._lastRefresh = 0;
+        // Meldet sich dasselbe Konto gleich wieder an, soll das Abo wieder
+        // in die Datenbank (mitteilungenWachhalten) – store.logout() hat es
+        // dort entfernt.
+        this._pushGeprueft = null;
         history.pushState(null, '', '#/auth');
         window.scrollTo(0, 0);
         this.buildLayout();
@@ -880,6 +884,7 @@ class App {
         this.vielleichtFolgenNachholen(path);
         this.vielleichtWillkommenZeigen(path);
         this.vielleichtNachMitteilungenFragen(path);
+        this.mitteilungenWachhalten();
         this.vielleichtNeuigkeitZeigen(path);
 
         this.stellePositionWiederher(zielPosition);
@@ -1005,6 +1010,21 @@ class App {
         } catch (e) {
             console.warn('[Mitteilungen] Frage nicht gestellt', e);
         }
+    }
+
+    /**
+     * Mitteilungen bleiben an, bis man sie ausschaltet (Jonas, 4.12.2026,
+     * siehe src/push.js): einmal je Seitenaufruf und Konto das Abo dieses
+     * Geräts wieder dem Konto zuordnen – etwa nach Ab- und Anmelden – oder
+     * erneuern, wenn der Browser es verworfen hat. In die Datenbank schreibt
+     * das höchstens einmal am Tag. Fragt nie nach einer Erlaubnis.
+     */
+    mitteilungenWachhalten() {
+        if (simulation() || !store.isCloud) return;
+        const id = store._profile?.id;
+        if (!id || this._pushGeprueft === id) return;
+        this._pushGeprueft = id;
+        pushAn({ selten: true }).catch(e => console.warn('[Push] nicht geprüft', e));
     }
 
     /**

@@ -69,9 +69,11 @@ function pushNachbau({ push = true, erlaubnis = 'default', antwort = 'granted', 
     };
 }
 
-async function starte({ nachbau = {}, userAgent, neuesKonto = false, willkommen = false } = {}) {
+async function starte({ nachbau = {}, userAgent, neuesKonto = false, willkommen = false, gewollt = false } = {}) {
     const ctx = await browser.newContext({ viewport: HANDY, ...(userAgent ? { userAgent } : {}) });
     await ctx.addInitScript(pushNachbau, nachbau);
+    // Auf diesem Gerät waren Mitteilungen schon einmal eingeschaltet (src/push.js).
+    if (gewollt) await ctx.addInitScript(() => { try { localStorage.setItem('opernlog:mitteilungenGewollt', '1'); } catch { /* egal */ } });
     // Die Frage nach Mitteilungen bekommen nur neue Konten. Das Testprofil ist
     // von 2024; neuesKonto macht es zwei Tage alt.
     if (neuesKonto) await ctx.addInitScript(() => { window.__profilErstellt = new Date(Date.now() - 2 * 864e5).toISOString(); });
@@ -142,7 +144,9 @@ test('ist das Gerät schon abonniert, steht es auf an und wird neu abgelegt', { 
     try {
         await bearbeiten(p);
         await p.waitForSelector('#mitteilungenAusBtn');
-        assert.equal((await p.evaluate(() => window.__pushAbos)).length, 1);
+        // Abgelegt beim Start (mitteilungenWachhalten) und beim Öffnen der Einstellungen.
+        const abos = await p.evaluate(() => window.__pushAbos);
+        assert.ok(abos.length >= 1 && abos.every(a => a.p_endpoint === 'https://web.push.apple.com/QTestgeraet'), JSON.stringify(abos));
         assert.equal(await p.evaluate(() => window.__pushLog.gefragt), 0, 'ohne Grund nach Erlaubnis gefragt');
     } finally { await ctx.close(); }
 });
@@ -212,14 +216,40 @@ test('scheitert das Ablegen, steht ein Fehler da und der Knopf geht wieder', { s
     } finally { await ctx.close(); }
 });
 
-test('beim Abmelden verschwindet das Abo – vor dem Abmelden', { skip: fehltPlaywright }, async () => {
+test('beim Abmelden verschwindet das Abo aus der Datenbank – vor dem Abmelden; im Browser bleibt es', { skip: fehltPlaywright }, async () => {
     // Danach gilt die Sitzung nicht mehr, und die Datenbank nähme das
-    // Entfernen nicht mehr an.
+    // Entfernen nicht mehr an. Im Browser bleibt das Abo seit 4.12.2026:
+    // Mitteilungen bleiben an, bis man sie ausschaltet.
     const { ctx, p } = await starte({ nachbau: { erlaubnis: 'granted', schonAbonniert: true } });
     try {
         await p.evaluate(() => import('/src/store/store.js').then(m => m.store.logout()));
         assert.deepEqual(await p.evaluate(() => window.__ablauf), ['push_abo_loeschen', 'signOut']);
-        assert.equal(await p.evaluate(() => window.__pushLog.abbestellt), 1);
+        assert.equal(await p.evaluate(() => window.__pushLog.abbestellt), 0);
+    } finally { await ctx.close(); }
+});
+
+test('beim Start legt die App ein bestehendes Abo wieder ab – ohne Einstellungen, ohne Frage', { skip: fehltPlaywright }, async () => {
+    // Etwa nach Ab- und Anmelden: das Abo ist im Browser, fehlt aber in der
+    // Datenbank. Jonas, 4.12.2026: "grundsätzlich an bleiben".
+    const { ctx, p } = await starte({ nachbau: { erlaubnis: 'granted', schonAbonniert: true } });
+    try {
+        await p.waitForFunction(() => window.__pushAbos.length === 1, null, { timeout: 10000 });
+        assert.equal(await p.evaluate(() => window.__pushAbos[0].p_endpoint), 'https://web.push.apple.com/QTestgeraet');
+        assert.equal(await p.evaluate(() => window.__pushLog.gefragt), 0);
+        assert.equal(await p.evaluate(() => window.__pushLog.abonniert), 0);
+        // Ein zweiter Seitenwechsel schreibt nicht noch einmal.
+        await p.evaluate(() => { window.location.hash = '#/search'; });
+        await p.waitForTimeout(500);
+        assert.equal(await p.evaluate(() => window.__pushAbos.length), 1);
+    } finally { await ctx.close(); }
+});
+
+test('gewollt, aber das Abo fehlt im Browser: beim Start wird es erneuert', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await starte({ nachbau: { erlaubnis: 'granted' }, gewollt: true });
+    try {
+        await p.waitForFunction(() => window.__pushAbos.length === 1, null, { timeout: 10000 });
+        assert.equal(await p.evaluate(() => window.__pushLog.abonniert), 1);
+        assert.equal(await p.evaluate(() => window.__pushLog.gefragt), 0);
     } finally { await ctx.close(); }
 });
 

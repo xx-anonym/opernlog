@@ -365,6 +365,19 @@ self.addEventListener('push', (event) => {
     }));
 });
 
+// Ersetzt der Browser das Abo von sich aus (Chrome und Firefox tun das
+// gelegentlich), gleich ein neues mit demselben Schlüssel – Mitteilungen
+// bleiben an, bis man sie ausschaltet (src/push.js). In die Datenbank kommt
+// das neue beim nächsten Start der App.
+self.addEventListener('pushsubscriptionchange', (event) => {
+    const schluessel = event.oldSubscription && event.oldSubscription.options
+        && event.oldSubscription.options.applicationServerKey;
+    if (!schluessel) return;
+    event.waitUntil(self.registration.pushManager
+        .subscribe({ userVisibleOnly: true, applicationServerKey: schluessel })
+        .catch(() => {}));
+});
+
 // Nur Pfade innerhalb der App. Was nicht mit "#/" beginnt, führt zur Startseite.
 function pushZiel(url) {
     return typeof url === 'string' && /^#\//.test(url) ? url : '#/';
