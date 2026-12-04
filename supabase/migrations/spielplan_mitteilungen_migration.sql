@@ -7,7 +7,8 @@
 -- (src/data/spielplan.js, dazu daten/spielplan.json für hier). Der Weg:
 --
 --   1. Jeden Morgen um 7 Uhr UTC holt spielplan_holen() über pg_net die
---      Datei https://opernlog.vercel.app/daten/spielplan.json.
+--      Datei https://opernlog.vercel.app/daten/spielplan.json (seit dem
+--      4.12.2026 von opernlog.de, umzug_restadressen_migration.sql).
 --   2. Fünf Minuten später vergleicht spielplan_abgleichen() sie mit
 --      spielplan_paare, den Paaren aus Werk und Haus, die schon bekannt sind
 --      und noch Termine vor sich haben. Was neu ist und auf einer

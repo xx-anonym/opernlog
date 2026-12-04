@@ -23,8 +23,10 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const DIENST = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
 // Apple verlangt eine Kontaktangabe im VAPID-Ausweis. Die Adresse der App statt
-// einer E-Mail: so steht keine persönliche Adresse in jeder Anfrage.
-const KONTAKT = 'https://opernlog.vercel.app';
+// einer E-Mail: so steht keine persönliche Adresse in jeder Anfrage. Seit dem
+// 4.12.2026 die neue Adresse; bestehende Abos hängen nicht daran, nur am
+// Schlüssel.
+const KONTAKT = 'https://opernlog.de';
 
 const CORS = {
     'Access-Control-Allow-Origin': '*',

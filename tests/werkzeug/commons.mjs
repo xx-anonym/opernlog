@@ -2,7 +2,7 @@
 
 import crypto from 'node:crypto';
 
-const KENNUNG = 'OpernLog-Katalogpflege/1.0 (https://opernlog.vercel.app; Katalogpflege)';
+const KENNUNG = 'OpernLog-Katalogpflege/1.0 (https://opernlog.de; Katalogpflege)';
 
 /**
  * Adresse eines Commons-Bildes aus seinem Dateinamen.

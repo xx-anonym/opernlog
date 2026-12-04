@@ -132,7 +132,7 @@ function vermerken(art, id, name, mangel) {
 // verlangt, eine Pause zwischen den Abrufen und bei 429 oder 503 ein paar
 // neue Versuche. Bleibt es dabei, sagt das nichts über das Bild – dann gilt
 // es heute als nicht prüfbar, mit einer Warnung, ohne Issue.
-const UA = 'OpernLog-Katalogpruefung/1.0 (https://opernlog.vercel.app; https://github.com/xx-anonym/opernlog)';
+const UA = 'OpernLog-Katalogpruefung/1.0 (https://opernlog.de; https://github.com/xx-anonym/opernlog)';
 const PAUSE_MS = 400;
 const WARTEN_MS = [2000, 5000, 15000];
 const warte = ms => new Promise(r => setTimeout(r, ms));

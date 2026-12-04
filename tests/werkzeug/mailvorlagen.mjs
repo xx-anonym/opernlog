@@ -264,9 +264,8 @@ export const MAILS = [
 // Die eigene Domain. Sie leitet bis zum Umzug auf opernlog.vercel.app weiter
 // (307, das #/... bleibt dabei erhalten). Links, die lange in Postfächern
 // liegen, zeigen schon dorthin, damit sie den Umzug überleben (seit
-// 18.11.2026, zuerst in der Erinnerung). Bilder und Schriften bleiben auf
-// vercel.app: manche Mailprogramme laden Bilder hinter einer Weiterleitung
-// nicht. Seit dem Umzug (18.11.2026) ist sie die Adresse der App; auch die
+// 18.11.2026, zuerst in der Erinnerung). Bilder und Schriften kommen seit
+// dem 27.11.2026 ebenfalls von dort (SEITE oben). Seit dem Umzug (18.11.2026) ist sie die Adresse der App; auch die
 // Freundschaftsanfrage zeigt seit 23.11.2026 dorthin. Ein Link unter der
 // alten Adresse öffnet am Android-Handy außerdem nicht die installierte App.
 const DOMAIN = 'https://opernlog.de';

@@ -63,12 +63,14 @@ test('die Datei ist so geschrieben, wie das Werkzeug schreibt', () => {
 // ── Die Seite der Datenbank ──────────────────────────────────────────────
 
 const SQL = fs.readFileSync(new URL('../../supabase/migrations/spielplan_mitteilungen_migration.sql', import.meta.url), 'utf8');
+// spielplan_holen() in der Fassung seit dem 4.12.2026: von opernlog.de.
+const HOLEN_SQL = fs.readFileSync(new URL('../../supabase/migrations/umzug_restadressen_migration.sql', import.meta.url), 'utf8');
 
 test('die Datenbank holt genau diese Datei, von dieser Website', () => {
-    const adresse = SQL.match(/url := '([^']+)'/)?.[1];
+    const adresse = HOLEN_SQL.match(/url := '([^']+)'/)?.[1];
     assert.ok(adresse, 'keine Adresse in spielplan_holen');
     const { pathname, hostname } = new URL(adresse);
-    assert.equal(hostname, 'opernlog.vercel.app');
+    assert.equal(hostname, 'opernlog.de');
     assert.ok(DATEN_DATEI.endsWith(pathname), `${pathname} ist nicht ${DATEN_DATEI}`);
     // und die Datei wird ausgeliefert
     const ausgeschlossen = fs.readFileSync(new URL('../../.vercelignore', import.meta.url), 'utf8')
@@ -86,6 +88,7 @@ test('holen und abgleichen laufen jeden Morgen, abgleichen nach holen', () => {
 
 test('niemand außer der Datenbank ruft die Funktionen', () => {
     assert.match(SQL, /REVOKE ALL ON FUNCTION public\.spielplan_holen\(\) FROM PUBLIC, anon, authenticated/);
+    assert.match(HOLEN_SQL, /REVOKE ALL ON FUNCTION public\.spielplan_holen\(\) FROM PUBLIC, anon, authenticated/);
     assert.match(SQL, /REVOKE ALL ON FUNCTION public\.spielplan_abgleichen\(JSONB, BOOLEAN\) FROM PUBLIC, anon, authenticated/);
 });
 

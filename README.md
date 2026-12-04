@@ -72,10 +72,10 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
   mit Passkey gesehen hat. Browser verraten nicht, ob Passkeys gespeichert
   sind; deshalb merkt sich `src/passkey.js` die Konten in `localStorage`.
 
-  Jeder Passkey ist an die Domain `opernlog.vercel.app` gebunden (Relying
-  Party ID unter Authentication → Passkeys im Supabase-Dashboard). **Zieht die
-  App auf eine andere Domain, taugt kein einziger Passkey mehr**, und jeder muss
-  einen neuen anlegen.
+  Jeder Passkey ist an die Domain `opernlog.de` gebunden (Relying Party ID
+  unter Authentication → Passkeys im Supabase-Dashboard; bis zum Umzug am
+  18.11.2026 `opernlog.vercel.app`). **Zieht die App auf eine andere Domain,
+  taugt kein einziger Passkey mehr**, und jeder muss einen neuen anlegen.
 - **E-Mails** – der Einmalcode zum Registrieren und zum Anmelden – schickt
   Supabase seit Oktober 2026 nicht mehr selbst, sondern über einen eigenen
   Postausgang, eingetragen im Supabase-Dashboard unter
@@ -119,7 +119,7 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
 
   „E-Mail ändern“ bietet die App selbst nicht an; die Mail geht nur hinaus,
   wenn die Adresse im Dashboard oder über die Schnittstelle geändert wird.
-  Logo und Schriften laden die Mails von `opernlog.vercel.app`;
+  Logo und Schriften laden die Mails von `opernlog.de`;
   `tests/checks/mailvorlagen.test.js` prüft, dass es sie dort gibt, dass jeder
   Knopf auf den Bestätigungslink führt und dass die Dateien dem Werkzeug
   entsprechen.
