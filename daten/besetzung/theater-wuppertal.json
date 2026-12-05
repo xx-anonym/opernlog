@@ -1,0 +1,953 @@
+{
+ "haus": "theater-wuppertal",
+ "stand": "2026-12-05",
+ "quelle": "https://www.oper-wuppertal.de/programm/alle-stuecke",
+ "abende": {
+  "haensel-gretel|2026-10-25": {
+   "zeit": "16:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Johannes Weigand",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Elena Fink"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "otello|2026-11-07": {
+   "zeit": "19:30",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Katharina Kastening",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Charne Rochford"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Byung Jun Ko"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Lodovico",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Bart Driessen"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Andreas Heichlinger"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Francesca Chiejina"
+    }
+   ]
+  },
+  "haensel-gretel|2026-11-29": {
+   "zeit": "16:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Johannes Weigand",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Elena Fink"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "otello|2026-12-11": {
+   "zeit": "19:30",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Katharina Kastening",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Charne Rochford"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Byung Jun Ko"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Lodovico",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Bart Driessen"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Andreas Heichlinger"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Francesca Chiejina"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-12": {
+   "zeit": "18:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Johannes Weigand",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Elena Fink"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "otello|2026-12-27": {
+   "zeit": "18:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Katharina Kastening",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Charne Rochford"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Byung Jun Ko"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Lodovico",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Bart Driessen"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Andreas Heichlinger"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Francesca Chiejina"
+    }
+   ]
+  },
+  "otello|2027-01-29": {
+   "zeit": "19:30",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Katharina Kastening",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Charne Rochford"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Byung Jun Ko"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Lodovico",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Bart Driessen"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Andreas Heichlinger"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Francesca Chiejina"
+    }
+   ]
+  },
+  "otello|2027-02-21": {
+   "zeit": "16:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Katharina Kastening",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Charne Rochford"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Byung Jun Ko"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Lodovico",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Bart Driessen"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Andreas Heichlinger"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Francesca Chiejina"
+    }
+   ]
+  },
+  "fledermaus|2027-02-27": {
+   "zeit": "19:30",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "fledermaus|2027-03-06": {
+   "zeit": "19:30",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "fledermaus|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "fledermaus|2027-04-18": {
+   "zeit": "16:00",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "carmen|2027-04-25": {
+   "zeit": "18:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "fledermaus|2027-04-27": {
+   "zeit": "14:00",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "carmen|2027-05-02": {
+   "zeit": "16:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "carmen|2027-05-09": {
+   "zeit": "19:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "fledermaus|2027-05-14": {
+   "zeit": "19:30",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "carmen|2027-06-04": {
+   "zeit": "19:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "fledermaus|2027-06-06": {
+   "zeit": "19:30",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "carmen|2027-06-09": {
+   "zeit": "14:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "carmen|2027-06-18": {
+   "zeit": "19:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "fledermaus|2027-06-27": {
+   "zeit": "18:00",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "carmen|2027-07-02": {
+   "zeit": "19:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "fledermaus|2027-07-10": {
+   "zeit": "19:30",
+   "dirigent": "Jakob Lehmann",
+   "regie": "Florian Mahlberg",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Zachary Wilson"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Elena Sverdiolaitė"
+    },
+    {
+     "rolle": "Gefängnisdirektor Frank",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Milan de Korte"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Sebastian Seitz"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Sergio Augusto"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Tamina Biber"
+    },
+    {
+     "rolle": "Ida",
+     "name": "Ekaterina Zhuravskaya"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Stefanie Smailes"
+    }
+   ]
+  },
+  "carmen|2027-07-11": {
+   "zeit": "18:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  },
+  "carmen|2027-07-17": {
+   "zeit": "19:00",
+   "dirigent": "Yorgos Ziavras",
+   "regie": "Greg Eldridge",
+   "besetzung": [
+    {
+     "rolle": "Don José",
+     "name": "Xavier Hetherington"
+    },
+    {
+     "rolle": "Carmen",
+     "name": "Edith Grossman"
+    },
+    {
+     "rolle": "Micaela",
+     "name": "Francesca Chiejina"
+    },
+    {
+     "rolle": "Mercédès",
+     "name": "Rosamond Thomas"
+    },
+    {
+     "rolle": "Zuniga",
+     "name": "Oliver Weidinger"
+    },
+    {
+     "rolle": "Moralès",
+     "name": "Hanjun Kim"
+    },
+    {
+     "rolle": "Remendado",
+     "name": "Sergio Augusto"
+    }
+   ]
+  }
+ }
+}

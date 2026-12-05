@@ -163,6 +163,9 @@
 // seiner "Tagesaktuellen Besetzung"; abgesagte Abende sind markiert. Siehe
 // dortmundAbende().
 //
+// Wuppertaler Bühnen (seit 5.12.2026): die Seiten laden alles aus einer
+// offenen Schnittstelle (api.wb.c4c.it); siehe wuppertalAbend().
+//
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
 //     "abende": { "eugen-onegin|2026-11-28": { "zeit": "19:00",
@@ -2902,6 +2905,80 @@ async function dortmundLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Wuppertaler Bühnen ──────────────────────────────────────────────────
+//
+// Die Seiten von oper-wuppertal.de bauen sich im Browser aus einer offenen
+// Schnittstelle (API Platform, https://api.wb.c4c.it/api/docs) auf:
+// /api/productions/<slug>/performances gibt die Abende einer Produktion
+// (startDateTime mit Versatz), /api/performances/<id>/roles die Mitwirkenden,
+// je { title, isLeading, ensembles: [{ firstName, lastName }] }. isLeading
+// ist das Team. Bisher steht dort für jeden Abend dieselbe Besetzung der
+// ganzen Serie; Partien mit zwei Namen ("Cassio: Milan de Korte, Zicong
+// Han*") sind im Wechsel ohne Daten und bleiben leer. Gäste tragen ", a. G.",
+// das Opernstudio einen Stern.
+
+const WB_API = 'https://api.wb.c4c.it/api';
+const WB_DIRIGAT = /^(musikalische leitung|dirigat|dirigent)$/i;
+const WB_KIND = /\bmädchen\b|\bknabe\b|\bkind(er)?\b|^ein hirte?$/i;
+
+/** "Xavier Hetherington, a. G." -> "Xavier Hetherington"; Sterne fallen weg. */
+const wbName = (e) => [e?.firstName, e?.lastName].map(x => String(x ?? '').trim()).filter(Boolean).join(' ')
+    .replace(/,?\s*a\.\s*G\.$/i, '').replace(/\*+$/, '').trim();
+
+/** Die Mitwirkenden eines Abends aus /api/performances/<id>/roles. */
+export function wuppertalAbend(rollen = []) {
+    const abend = {};
+    const regie = [];
+    const besetzung = [];
+    for (const r of Array.isArray(rollen) ? rollen : []) {
+        const titel = String(r?.title ?? '').trim();
+        const namen = (r?.ensembles || []).filter(e => String(e?.firstName ?? '').trim()).map(wbName).filter(Boolean);
+        if (!titel || !namen.length) continue;
+        if (WB_DIRIGAT.test(titel)) { if (namen.length === 1) abend.dirigent = namen[0]; continue; }
+        if (REGIE.test(titel)) { regie.push(...namen); continue; }
+        if (r.isLeading || namen.length !== 1 || GRUPPE.test(titel) || TEAM_ROLLE.test(titel) || WB_KIND.test(titel)) continue;
+        besetzung.push({ rolle: titel, name: namen[0] });
+    }
+    if (regie.length) abend.regie = [...new Set(regie)].join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    return abend.dirigent || abend.besetzung ? abend : null;
+}
+
+/** "2026-12-11T19:30:00+01:00" -> { datum, zeit } in der Zeit des Hauses. */
+export function wuppertalTermin(start) {
+    const m = String(start ?? '').match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+    return m ? { datum: m[1], zeit: m[2] } : null;
+}
+
+async function wuppertalLesen() {
+    const holen = async (pfad) => {
+        const r = await fetch(`${WB_API}${pfad}`, { headers: { 'User-Agent': KENNUNG, Accept: 'application/json' } });
+        if (!r.ok) throw new Error(`${pfad}: HTTP ${r.status}`);
+        return r.json();
+    };
+    const abende = {};
+    let abrufe = 0;
+    for (const e of spielplan.filter(e => e.haus === 'theater-wuppertal' && e.url)) {
+        const slug = new URL(e.url).pathname.split('/').filter(Boolean).pop();
+        let abendListe;
+        try { abendListe = await holen(`/productions/${encodeURIComponent(slug)}/performances`); abrufe++; }
+        catch (fehler) { console.warn(fehler.message); continue; }
+        for (const p of Array.isArray(abendListe) ? abendListe : []) {
+            const t = wuppertalTermin(p.startDateTime);
+            // Nur Abende, die auch in der App stehen.
+            if (!t || !e.termine.includes(t.datum) || !p.id) continue;
+            await pause(1000);
+            let rollen;
+            try { rollen = await holen(`/performances/${encodeURIComponent(p.id)}/roles`); abrufe++; }
+            catch (fehler) { console.warn(fehler.message); continue; }
+            const abend = wuppertalAbend(rollen);
+            if (abend) abende[`${e.werk}|${t.datum}`] = { zeit: t.zeit, ...abend };
+        }
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -2938,6 +3015,7 @@ export const LESER = {
     'oper-chemnitz': { lesen: chemnitzLesen, quelle: 'https://www.theater-chemnitz.de/spielplan' },
     'deutsche-oper-am-rhein': { lesen: rheinLesen, quelle: 'https://www.operamrhein.de/spielplan/kalender/' },
     'oper-dortmund': { lesen: dortmundLesen, quelle: 'https://www.theaterdo.de/oper/' },
+    'theater-wuppertal': { lesen: wuppertalLesen, quelle: 'https://www.oper-wuppertal.de/programm/alle-stuecke' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

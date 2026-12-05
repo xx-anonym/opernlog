@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -900,4 +900,29 @@ test('Theater Dortmund: Tagesbesetzung je Abend, Doppelabend nach Werken getrenn
     const einzeln = dortmundAbende(abend(9, Date.UTC(2026, 11, 6, 15, 0) / 1000, 'available', '06. Dezember 2026', paar('Hänsel', 'Ruth Katharina Peeck')), ['haensel-gretel']);
     assert.deepEqual(einzeln, [{ datum: '2026-12-06', zeit: '16:00', werke: { 'haensel-gretel': { besetzung: [{ rolle: 'Hänsel', name: 'Ruth Katharina Peeck' }] } } }]);
     assert.ok(LESER['oper-dortmund'] && HAEUSER_MIT_BESETZUNG.includes('oper-dortmund'));
+});
+
+test('Wuppertaler Bühnen: Mitwirkende aus der Schnittstelle, Team ohne Bühne und Kostüm, Partien im Wechsel bleiben leer', () => {
+    const p = (firstName, lastName) => ({ firstName, lastName });
+    const rollen = [
+        { title: 'Musikalische Leitung', isLeading: true, ensembles: [p('Yorgos', 'Ziavras')] },
+        { title: 'Inszenierung', isLeading: true, ensembles: [p('Katharina', 'Kastening')] },
+        { title: 'Bühne', isLeading: true, ensembles: [p('Matthias', 'Kronfuss')] },
+        { title: 'Otello', isLeading: false, ensembles: [p('Charne', 'Rochford, a. G.')] },
+        { title: 'Cassio', isLeading: false, ensembles: [p('Milan', 'de Korte'), p('Zicong', 'Han*')] },
+        { title: 'Mercédès', isLeading: false, ensembles: [p('Rosamond', 'Thomas*')] },
+        // Chor und Orchester stehen ohne Partie und ohne Vornamen da.
+        { title: null, isLeading: false, ensembles: [{ lastName: 'Opernchor der Wuppertaler Bühnen' }] },
+        { title: '* Mitglied im Opernstudio NRW', isLeading: false, ensembles: [] },
+    ];
+    assert.deepEqual(wuppertalAbend(rollen), {
+        dirigent: 'Yorgos Ziavras', regie: 'Katharina Kastening',
+        besetzung: [{ rolle: 'Otello', name: 'Charne Rochford' }, { rolle: 'Mercédès', name: 'Rosamond Thomas' }],
+    });
+    // Zwei Dirigenten ohne Daten: offen.
+    assert.deepEqual(wuppertalAbend([{ title: 'Musikalische Leitung', isLeading: true, ensembles: [p('A', 'B'), p('C', 'D')] }]), null);
+    assert.equal(wuppertalAbend(null), null);
+    assert.deepEqual(wuppertalTermin('2026-12-11T19:30:00+01:00'), { datum: '2026-12-11', zeit: '19:30' });
+    assert.equal(wuppertalTermin(''), null);
+    assert.ok(LESER['theater-wuppertal'] && HAEUSER_MIT_BESETZUNG.includes('theater-wuppertal'));
 });
