@@ -12,7 +12,7 @@ import { codeLesen, codeVollstaendig, codeOffen, codeOffenMerken, codeOffenVerge
 import { passkeyAnmeldungAnbieten, passkeyVermerken, passkeyFehlertext } from '../passkey.js';
 import { googleKnopfEinsetzen } from '../googleKnopf.js';
 import { icon } from '../components/Icon.js';
-import { authFehlertext, escapeHTML } from '../utils.js';
+import { authFehlertext, escapeHTML, ohneKonto } from '../utils.js';
 
 // ── E-Mail-Validierung ──────────────────────────────────
 const BLOCKED_DOMAINS = [
@@ -355,6 +355,28 @@ export function AuthPage(onSuccess) {
     });
   }
 
+  // Anmelden mit einer Adresse ohne Konto. Bis 5.12.2026 stand hier nur der
+  // Satz, man solle zum Registrieren wechseln – neue Leute tippten dann erst
+  // mehrmals auf "Code zuschicken". Jetzt führt ein Knopf hin und nimmt die
+  // Adresse mit. Ein Konto entsteht weiterhin nicht von selbst: sonst legte
+  // jeder Tippfehler in der Adresse eines an.
+  function zeigeOhneKonto(email) {
+    const errorEl = page.querySelector('#loginError');
+    errorEl.textContent = 'Zu dieser E-Mail-Adresse gibt es noch kein Konto.';
+    const knopf = document.createElement('button');
+    knopf.type = 'button';
+    knopf.className = 'btn btn--outline btn--sm auth-error__knopf';
+    knopf.id = 'ohneKontoBtn';
+    knopf.textContent = 'Jetzt registrieren';
+    knopf.addEventListener('click', () => {
+      errorEl.style.display = 'none';
+      page.querySelector('#regEmail').value = email.trim();
+      page.querySelector('.auth-tab[data-tab="register"]').click();
+      page.querySelector('#regUsername').focus({ preventScroll: true });
+    });
+    errorEl.appendChild(knopf);
+  }
+
   // Login
   page.querySelector('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -380,7 +402,8 @@ export function AuthPage(onSuccess) {
     try {
       await codeSchicken(email, null);
     } catch (err) {
-      errorEl.textContent = authFehlertext(err);
+      if (ohneKonto(err)) zeigeOhneKonto(email);
+      else errorEl.textContent = authFehlertext(err);
       errorEl.style.display = 'block';
     } finally {
       btnText.style.display = 'inline';

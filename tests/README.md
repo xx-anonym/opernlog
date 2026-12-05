@@ -27,7 +27,7 @@ node --test "tests/**/*.test.js"
 | `geo.test.js` | Entfernung und Vorauswahl des nächsten Opernhauses |
 | `credits.test.js` | Mitwirkende in beiden Schreibweisen, Kurzfassung der Besetzung |
 | `passkey.test.js` | wann es Passkeys gibt, welcher Fehler welchen Satz bekommt |
-| `anmeldecode.test.js` | der Einmalcode: nur Ziffern zählen, sechs bis zehn; der Merker für einen verschickten Code gilt eine Stunde; Supabases Meldungen als deutsche Sätze |
+| `anmeldecode.test.js` | der Einmalcode: nur Ziffern zählen, sechs bis zehn; der Merker für einen verschickten Code gilt eine Stunde; Supabases Meldungen als deutsche Sätze; `ohneKonto` erkennt die Absage „kein Konto“ |
 | `sterne.test.js` | Sterne als Text, auch bei Noten außerhalb von 0 bis 5 |
 | `authFehlertext.test.js` | Fehler beim Anmelden, Registrieren und Zurücksetzen als deutscher Satz: Postausgang, Stundenlimit, Wartezeit, unbestätigte E-Mail; Unbekanntes bleibt stehen |
 | `webpush.test.js` | Verschlüsselung Byte für Byte gegen RFC 8291, VAPID-Ausweis, nur bekannte Push-Dienste |
@@ -78,7 +78,7 @@ Datenbank.
 | `besetzung.test.js` | lange Besetzung eingeklappt, Aufklappen springt nicht zum Besuch |
 | `personBild.test.js` | rundes Bild unter den Abenden einer Person mit Link zu Wikipedia und Bildnachweis; ein Namensvetter mit anderem Beruf ergibt keins, auch nicht über die englische Wikipedia; das Ergebnis merkt sich das Gerät. Wikipedia ist in allen Browser-Tests gesperrt, wo nicht nachgestellt |
 | `folgen.test.js` | Personen folgen: Knopf auf der Personenseite, „Du folgst“ unter Personen, Entfolgen; auf der Startseite eine Zeile nur bei einem Haus in der Nähe oder mit zwei Besuchen, mit rundem Bild von Wikipedia, sonst Initialen; ohne gefolgte Personen keine Termine laden; ohne Konto erst anmelden |
-| `anmeldung.test.js` | Anmelden und Registrieren ohne Passwort: Code anfordern und einlösen, falscher Code, Einfügen löst ein, „Neuen Code senden“ erst nach einer Minute, das Feld übersteht ein Neuladen; Google bleibt |
+| `anmeldung.test.js` | Anmelden und Registrieren ohne Passwort: Code anfordern und einlösen, falscher Code, Einfügen löst ein, „Neuen Code senden“ erst nach einer Minute, das Feld übersteht ein Neuladen; ohne Konto führt „Jetzt registrieren“ mit der Adresse zum Registrieren; Google bleibt |
 | `passkeys.test.js` | Anmeldeknopf, Verwaltung im Profil, Freischaltung in der echten Bibliothek |
 | `mailFehler.test.js` | scheitert der Mailversand (Postausgang, Stundenlimit), stehen beim Anmelden und in der Registrierung deutsche Sätze |
 | `fremdeDaten.test.js` | fremde Namen, Werke und Noten richten nichts an; Abmelden gilt nur für dieses Gerät |

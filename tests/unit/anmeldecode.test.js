@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { codeLesen, codeVollstaendig, codeOffen, codeOffenMerken, codeOffenVergessen, CODE_OFFEN, CODE_LAENGE, GUELTIG_MS } from '../../src/anmeldecode.js';
-import { authFehlertext } from '../../src/utils.js';
+import { authFehlertext, ohneKonto } from '../../src/utils.js';
 
 function geraet(start = {}) {
     const daten = { ...start };
@@ -63,6 +63,16 @@ test('Unsinn im Speicher oder kein Speicher: dann ist eben nichts offen', () => 
     assert.equal(codeOffen({ umgebung: kaputt, jetzt: JETZT }), null);
     assert.doesNotThrow(() => codeOffenMerken('a@b.de', { umgebung: kaputt }));
     assert.doesNotThrow(() => codeOffenVergessen(kaputt));
+});
+
+test('ohneKonto erkennt nur die Absage "kein Konto zu dieser Adresse"', () => {
+    // Daran hängt der Knopf "Jetzt registrieren" auf der Anmeldeseite.
+    assert.equal(ohneKonto({ code: 'otp_disabled', message: 'Signups not allowed for otp' }), true);
+    assert.equal(ohneKonto({ message: 'Signups not allowed for otp' }), true);
+    assert.equal(ohneKonto({ code: 'signup_disabled', message: 'Signups not allowed for this instance' }), false);
+    assert.equal(ohneKonto({ code: 'otp_expired', message: 'Token has expired or is invalid' }), false);
+    assert.equal(ohneKonto(null), false);
+    assert.equal(ohneKonto('Signups not allowed for otp'), true);
 });
 
 test('was Supabase zum Code meldet, steht als deutscher Satz da', () => {

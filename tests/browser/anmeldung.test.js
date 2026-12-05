@@ -196,14 +196,43 @@ test('Registrieren: ein zu kurzer Name oder eine Wegwerf-Adresse verschickt nich
     } finally { await ctx.close(); }
 });
 
-test('Anmelden mit einer Adresse ohne Konto: der Satz sagt, wie es weitergeht', { skip: fehltPlaywright, timeout: 60000 }, async () => {
-    const { ctx, p } = await anmeldeseite({ codeFehler: { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 } });
+test('Anmelden mit einer Adresse ohne Konto: ein Knopf führt zum Registrieren und nimmt die Adresse mit', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    // Bis 5.12.2026 stand dort nur ein Satz; neue Leute versuchten es dann
+    // mehrmals mit "Code zuschicken". Ein Konto entsteht trotzdem nicht von
+    // selbst – erst nach "Registrieren" mit Benutzername.
+    const { ctx, p, fehler } = await anmeldeseite({ codeFehler: { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 } });
     try {
-        await p.fill('#loginEmail', 'niemand@opernlog.de');
+        await p.fill('#loginEmail', ' niemand@opernlog.de ');
         await p.click('#loginSubmitBtn');
         await p.waitForSelector('#loginError', { state: 'visible' });
-        assert.equal(await p.textContent('#loginError'), 'Zu dieser E-Mail-Adresse gibt es kein Konto. Unter „Registrieren“ legst du eines an.');
+        assert.match(await p.textContent('#loginError'), /^Zu dieser E-Mail-Adresse gibt es noch kein Konto\./);
         assert.equal(await sichtbar(p, '#codeForm'), false);
+        assert.equal((await p.evaluate(() => window.__codeAngefordert)).length, 1, 'nur der eine Versuch beim Anmelden');
+
+        await p.click('#ohneKontoBtn');
+        assert.equal(await sichtbar(p, '#registerForm'), true);
+        assert.equal(await sichtbar(p, '#loginForm'), false);
+        assert.equal(await sichtbar(p, '#loginError'), false);
+        assert.equal(await p.inputValue('#regEmail'), 'niemand@opernlog.de');
+        assert.equal(await p.evaluate(() => document.activeElement?.id), 'regUsername');
+        assert.equal(await p.getAttribute('.auth-tab[data-tab="register"]', 'class'), 'auth-tab auth-tab--active');
+        assert.equal((await p.evaluate(() => window.__codeAngefordert)).length, 1, 'der Knopf allein verschickt nichts');
+
+        // Zurück zum Anmelden: dort steht der Fehler nicht mehr.
+        await p.click('.auth-tab[data-tab="login"]');
+        assert.equal(await sichtbar(p, '#loginError'), false);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('andere Fehler beim Anmelden bleiben ein Satz ohne Knopf', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p } = await anmeldeseite({ codeFehler: { message: 'Error sending magic link email', status: 500 } });
+    try {
+        await p.fill('#loginEmail', 'fan@opernlog.de');
+        await p.click('#loginSubmitBtn');
+        await p.waitForSelector('#loginError', { state: 'visible' });
+        assert.match(await p.textContent('#loginError'), /konnte gerade nicht verschickt werden/);
+        assert.equal(await p.locator('#ohneKontoBtn').count(), 0);
     } finally { await ctx.close(); }
 });
 

@@ -3624,6 +3624,11 @@ h3 {
     text-align: center;
 }
 
+.auth-error__knopf {
+    display: block;
+    margin: 8px auto 0;
+}
+
 .auth-notice {
     padding: 16px;
     background: rgba(201, 168, 76, 0.1);

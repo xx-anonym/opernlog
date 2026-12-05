@@ -536,6 +536,18 @@ export function sterneText(note) {
 }
 
 /**
+ * Ob Supabase das Anmelden abgelehnt hat, weil es zu der Adresse kein Konto
+ * gibt. Beim Anmelden legt codeAnfordern() bewusst keins an (shouldCreateUser
+ * false), Supabase antwortet dann mit 422 "Signups not allowed for otp".
+ * @param {unknown} err
+ */
+export function ohneKonto(err) {
+    const code = err?.code || '';
+    const text = String(err?.message || err || '');
+    return code === 'otp_disabled' || /signups not allowed for otp/i.test(text);
+}
+
+/**
  * Ein Fehler beim Anmelden oder Registrieren als deutscher Satz.
  *
  * Supabase meldet auf Englisch, und die App zeigte das bisher roh an. Seit die
@@ -565,7 +577,7 @@ export function authFehlertext(err) {
         return 'Der Code stimmt nicht oder ist abgelaufen. Prüfe ihn noch einmal oder lass dir einen neuen schicken.';
     }
     // Anmelden mit einer Adresse, zu der es kein Konto gibt.
-    if (code === 'otp_disabled' || /signups not allowed for otp/i.test(text)) {
+    if (ohneKonto(err)) {
         return 'Zu dieser E-Mail-Adresse gibt es kein Konto. Unter „Registrieren“ legst du eines an.';
     }
     if (code === 'signup_disabled' || /signups not allowed/i.test(text)) {
