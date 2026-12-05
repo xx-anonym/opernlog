@@ -159,6 +159,10 @@
 // (cast__item / crew__item). Sie wechselt von Abend zu Abend, auch in
 // kleinen Partien.
 //
+// Theater Dortmund (seit 5.12.2026): die Stückseite listet jeden Abend mit
+// seiner "Tagesaktuellen Besetzung"; abgesagte Abende sind markiert. Siehe
+// dortmundAbende().
+//
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
 //     "abende": { "eugen-onegin|2026-11-28": { "zeit": "19:00",
@@ -2800,6 +2804,104 @@ async function rheinLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Theater Dortmund ────────────────────────────────────────────────────
+//
+// Die Stückseite listet jeden Abend als <div class="dates-tile-column"
+// id="event-N" data-button-state="…" data-start="<Unix-Zeit>">, darunter
+// klappt die "Tagesaktuelle Besetzung am 5. Dezember 2026" auf
+// (<div id="eventcast-N">): je <strong>Partie</strong> und verlinkte Namen,
+// das Dirigat als "Musikalische Leitung" am Ende. Bei einem Doppelabend
+// (Cavalleria / Gianni Schicchi) steht vor jedem Teil der Titel des Werks,
+// ohne Namen. Abgesagte Abende (data-button-state="cancelled", "Fällt
+// aus") zählen nicht. Die Regie steht nur einmal, im Team der Produktion.
+
+const DO_DIRIGAT = /^(musikalische leitung|dirigat|dirigent)$/i;
+const DO_KIND = /\bmädchen\b|\bknabe\b|\bkind(er)?\b|^ein hirte?$/i;
+
+/** Paare aus Aufgabe und Namen: [{ rolle, namen }], auch ohne Namen (Werktitel). */
+function dortmundPaare(html) {
+    return String(html ?? '').split(/<br\s*\/?>|<\/p>/i).map(stueck => {
+        const m = stueck.match(/<strong[^>]*>([\s\S]*?)<\/strong>([\s\S]*)$/i);
+        if (!m) return null;
+        const verlinkt = [...m[2].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(x => reinerText(x[1])).filter(Boolean);
+        const namen = verlinkt.length ? verlinkt : reinerText(m[2]).split(/\s*,\s*/).map(n => n.replace(/\*+$/, '').trim()).filter(Boolean);
+        return { rolle: reinerText(m[1]), namen };
+    }).filter(z => z?.rolle);
+}
+
+const berlinTag = (ms) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date(ms));
+const berlinZeit = (ms) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
+
+/**
+ * Die Abende einer Stückseite des Theaters Dortmund: [{ datum, zeit, werke }],
+ * werke je Werk-Id ihr Abend. `werke` sind die Werke, die in der App unter
+ * dieser Seite stehen; bei mehreren entscheidet der Titel vor jedem Teil.
+ */
+export function dortmundAbende(html, werke = [], verzeichnis = werkVerzeichnis()) {
+    const seite = String(html ?? '');
+    // Das Team der Produktion steht unter der Terminliste; in den
+    // Tagesbesetzungen kommt keine Regie vor.
+    const regie = [...new Set(dortmundPaare(seite).filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen))];
+    return seite.split(/<div class="dates-tile-column"/).slice(1).map(teil => {
+        if (/data-button-state="cancelled"/.test(teil.slice(0, 400))) return null;
+        const start = Number(teil.match(/data-start="(\d+)"/)?.[1]);
+        // Der letzte Abend reicht sonst bis in die Besetzung der ganzen
+        // Produktion hinein, die als nächster Abschnitt folgt.
+        const block = teil.split(/<div id="eventcast-\d+"[^>]*>/)[1]?.split(/<div class="section[\s"]/)[0];
+        if (!start || !block) return null;
+        const ueberschrift = reinerText(block.match(/Tagesaktuelle Besetzung am([^<]*)/)?.[1]);
+        const datum = berlinTag(start * 1000);
+        let aktuell = werke.length === 1 ? werke[0] : null;
+        const jeWerk = new Map(werke.map(w => [w, []]));
+        let dirigent = [];
+        for (const z of dortmundPaare(block)) {
+            if (!z.namen.length) {
+                // Ein Titel ohne Namen beginnt den Teil eines Werks.
+                const w = verzeichnis.get(titelSchluessel(z.rolle))?.id;
+                if (w && jeWerk.has(w)) aktuell = w;
+                continue;
+            }
+            if (DO_DIRIGAT.test(z.rolle)) { dirigent = z.namen; continue; }
+            // Mehrere Namen in einer Partie: offen (oder Kinder, wie die drei
+            // Gherardinos aus dem Knabenchor) – bleibt leer.
+            if (z.namen.length !== 1 || GRUPPE.test(z.rolle) || TEAM_ROLLE.test(z.rolle) || REGIE.test(z.rolle) || DO_KIND.test(z.rolle)) continue;
+            if (aktuell) jeWerk.get(aktuell).push({ rolle: z.rolle, name: z.namen[0] });
+        }
+        const ergebnis = {};
+        for (const [w, besetzung] of jeWerk) {
+            const abend = {};
+            if (dirigent.length === 1) abend.dirigent = dirigent[0];
+            if (regie.length) abend.regie = regie.join(', ');
+            if (besetzung.length) abend.besetzung = besetzung;
+            if (abend.dirigent || abend.besetzung) ergebnis[w] = abend;
+        }
+        if (!Object.keys(ergebnis).length || (ueberschrift && !ueberschrift.includes(String(Number(datum.slice(8)))))) return null;
+        return { datum, zeit: berlinZeit(start * 1000), werke: ergebnis };
+    }).filter(Boolean);
+}
+
+async function dortmundLesen() {
+    const werkeJeSeite = new Map();
+    for (const e of spielplan.filter(e => e.haus === 'oper-dortmund' && e.url)) werkeJeSeite.set(e.url, [...(werkeJeSeite.get(e.url) || []), e]);
+    const verzeichnis = werkVerzeichnis();
+    const abende = {};
+    let abrufe = 0;
+    for (const [url, eintraege] of werkeJeSeite) {
+        abrufe++;
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        for (const a of dortmundAbende(await r.text(), eintraege.map(e => e.werk), verzeichnis)) {
+            for (const e of eintraege) {
+                // Nur Abende, die auch in der App stehen.
+                if (!a.werke[e.werk] || !e.termine.includes(a.datum)) continue;
+                abende[`${e.werk}|${a.datum}`] = { zeit: a.zeit, ...a.werke[e.werk] };
+            }
+        }
+        await pause(1500);
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -2835,6 +2937,7 @@ export const LESER = {
     'theater-luebeck': { lesen: luebeckLesen, quelle: 'https://www.theaterluebeck.de/spielplan.html' },
     'oper-chemnitz': { lesen: chemnitzLesen, quelle: 'https://www.theater-chemnitz.de/spielplan' },
     'deutsche-oper-am-rhein': { lesen: rheinLesen, quelle: 'https://www.operamrhein.de/spielplan/kalender/' },
+    'oper-dortmund': { lesen: dortmundLesen, quelle: 'https://www.theaterdo.de/oper/' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

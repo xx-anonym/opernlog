@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -864,4 +864,40 @@ test('Deutsche Oper am Rhein: Termine aus dem iCal-Link, Abendbesetzung aus der 
             { rolle: 'Mimi', name: 'Luiza Fatyol' }, { rolle: 'Benoit / Alcindoro / Dottore', name: 'Günes Gürle' }] } },
     ]);
     assert.ok(LESER['deutsche-oper-am-rhein'] && HAEUSER_MIT_BESETZUNG.includes('deutsche-oper-am-rhein'));
+});
+
+test('Theater Dortmund: Tagesbesetzung je Abend, Doppelabend nach Werken getrennt, abgesagte Abende fallen weg', () => {
+    const paar = (rolle, ...namen) => `<span><strong>${rolle}&nbsp;</strong>${namen.map(n => ` <a title="${n}" href="/ueber-uns/x/">${n}</a>`).join(',')}</span><br>`;
+    const kopf = (titel) => `<span><strong>${titel}&nbsp;</strong></span><br>`;
+    // 5.12.2026, 19:30 Berliner Zeit = 18:30 UTC; 18.12. abgesagt; 27.12., 16:00.
+    const abend = (id, start, zustand, tag, inhalt) => `<div class="dates-tile-column" id="event-${id}" data-event-status="2" data-button-state="${zustand}" data-start="${start}">
+        <a href="#eventcast-${id}" class="dates-tile__cast-toggle">Tagesbesetzung</a></div>
+        <div id="eventcast-${id}"><div class="h4-style">Tagesaktuelle Besetzung am ${tag}</div><p>${inhalt}</p></div>`;
+    const seite = `<div class="dates">
+        ${abend(1, Date.UTC(2026, 11, 5, 18, 30) / 1000, 'available', '05. Dezember 2026',
+            kopf('Cavalleria rusticana') + paar('Santuzza', 'Bianca Mărgean') + kopf('Gianni Schicchi') + paar('Gianni Schicchi', 'Ks. Morgan Moody')
+            + paar('Gherardino', 'Kind A', 'Kind B') + paar('Musikalische Leitung', 'Vito Cristofaro'))}
+        ${abend(2, Date.UTC(2026, 11, 18, 18, 30) / 1000, 'cancelled', '18. Dezember 2026', paar('Santuzza', 'Jemand'))}
+        ${abend(3, Date.UTC(2026, 11, 27, 15, 0) / 1000, 'available', '27. Dezember 2026',
+            kopf('Cavalleria rusticana') + paar('Santuzza', 'Bianca Mărgean') + kopf('Gianni Schicchi') + paar('Lauretta', 'Sooyeon Lee')
+            + paar('Musikalische Leitung', 'Vito Cristofaro', 'Olivia Lee-Gundermann'))}
+        </div>
+        <div class="section section--white"><p>${paar('Santuzza', 'Bianca Mărgean', 'Zweite Besetzung')}</p></div>
+        <div class="section"><p><strong>Musikalische Leitung </strong> <a>Vito Cristofaro</a>, <a>Olivia Lee-Gundermann</a> <br> <strong>Inszenierung </strong> <a title="Gil Mehmert">Gil Mehmert</a> <br> <strong>Bühne </strong> <a>Frank Philipp Schlößmann</a></p></div>`;
+    assert.deepEqual(dortmundAbende(seite, ['cavalleria-rusticana', 'gianni-schicchi']), [
+        { datum: '2026-12-05', zeit: '19:30', werke: {
+            'cavalleria-rusticana': { dirigent: 'Vito Cristofaro', regie: 'Gil Mehmert', besetzung: [{ rolle: 'Santuzza', name: 'Bianca Mărgean' }] },
+            // Mehrere Namen in einer Partie (Kinder aus dem Knabenchor): leer.
+            'gianni-schicchi': { dirigent: 'Vito Cristofaro', regie: 'Gil Mehmert', besetzung: [{ rolle: 'Gianni Schicchi', name: 'Ks. Morgan Moody' }] },
+        } },
+        // Zwei Namen am Dirigentenpult: offen, also kein Dirigat.
+        { datum: '2026-12-27', zeit: '16:00', werke: {
+            'cavalleria-rusticana': { regie: 'Gil Mehmert', besetzung: [{ rolle: 'Santuzza', name: 'Bianca Mărgean' }] },
+            'gianni-schicchi': { regie: 'Gil Mehmert', besetzung: [{ rolle: 'Lauretta', name: 'Sooyeon Lee' }] },
+        } },
+    ]);
+    // Ein Werk allein braucht keinen Titel vor der Besetzung.
+    const einzeln = dortmundAbende(abend(9, Date.UTC(2026, 11, 6, 15, 0) / 1000, 'available', '06. Dezember 2026', paar('Hänsel', 'Ruth Katharina Peeck')), ['haensel-gretel']);
+    assert.deepEqual(einzeln, [{ datum: '2026-12-06', zeit: '16:00', werke: { 'haensel-gretel': { besetzung: [{ rolle: 'Hänsel', name: 'Ruth Katharina Peeck' }] } } }]);
+    assert.ok(LESER['oper-dortmund'] && HAEUSER_MIT_BESETZUNG.includes('oper-dortmund'));
 });

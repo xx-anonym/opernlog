@@ -1,0 +1,885 @@
+{
+ "haus": "oper-dortmund",
+ "stand": "2026-12-05",
+ "quelle": "https://www.theaterdo.de/oper/",
+ "abende": {
+  "cavalleria-rusticana|2026-12-05": {
+   "zeit": "19:30",
+   "dirigent": "Vito Cristofaro",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Viktor Antipenko"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Mandla Mndebele"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Tanja Christine Kuhn"
+    }
+   ]
+  },
+  "gianni-schicchi|2026-12-05": {
+   "zeit": "19:30",
+   "dirigent": "Vito Cristofaro",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Morgan Moody"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Sooyeon Lee"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Sungho Kim"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Shinyoung Hwang"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Denis Velev"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Maestro Spinelloccio, Arzt",
+     "name": "Andrew Liefländer"
+    },
+    {
+     "rolle": "Amantio di Nicolao",
+     "name": "Alex Martini"
+    },
+    {
+     "rolle": "Guccio, Färber",
+     "name": "Gerontiy Chernyshev"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-06": {
+   "zeit": "16:00",
+   "dirigent": "Jordan de Souza",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tanja Christine Kuhn"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Marianna Ortugno"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yeeun Yeo"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-10": {
+   "zeit": "19:30",
+   "dirigent": "Koji Ishizaka",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tanja Christine Kuhn"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Marianna Ortugno"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yeeun Yeo"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-20": {
+   "zeit": "14:30",
+   "dirigent": "Jordan de Souza",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Cosima Büsing"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Wendy Krikken"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Franz Schilling"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Natascha Valentin"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Vera Fischer"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Enny Kim"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-12-23": {
+   "zeit": "19:30",
+   "dirigent": "Vito Cristofaro",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Viktor Antipenko"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Mandla Mndebele"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Tanja Christine Kuhn"
+    }
+   ]
+  },
+  "gianni-schicchi|2026-12-23": {
+   "zeit": "19:30",
+   "dirigent": "Vito Cristofaro",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Morgan Moody"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Sooyeon Lee"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Ioan Hotea"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Shinyoung Hwang"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Denis Velev"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Maestro Spinelloccio, Arzt",
+     "name": "Andrew Liefländer"
+    },
+    {
+     "rolle": "Amantio di Nicolao",
+     "name": "Alex Martini"
+    },
+    {
+     "rolle": "Guccio, Färber",
+     "name": "Gerontiy Chernyshev"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-26": {
+   "zeit": "18:00",
+   "dirigent": "Koji Ishizaka",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Cosima Büsing"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Wendy Krikken"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Franz Schilling"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Natascha Valentin"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Vera Fischer"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yeeun Yeo"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-12-27": {
+   "zeit": "16:00",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Viktor Antipenko"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Mandla Mndebele"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Tanja Christine Kuhn"
+    }
+   ]
+  },
+  "gianni-schicchi|2026-12-27": {
+   "zeit": "16:00",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Morgan Moody"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Sooyeon Lee"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Sungho Kim"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Shinyoung Hwang"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Denis Velev"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Maestro Spinelloccio, Arzt",
+     "name": "Andrew Liefländer"
+    },
+    {
+     "rolle": "Amantio di Nicolao",
+     "name": "Sono Yu"
+    },
+    {
+     "rolle": "Guccio, Färber",
+     "name": "Gerontiy Chernyshev"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-07": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Mandla Mndebele"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Tanja Christine Kuhn"
+    }
+   ]
+  },
+  "gianni-schicchi|2027-01-07": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Morgan Moody"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Sooyeon Lee"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Sungho Kim"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Shinyoung Hwang"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Denis Velev"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Maestro Spinelloccio, Arzt",
+     "name": "Andrew Liefländer"
+    },
+    {
+     "rolle": "Amantio di Nicolao",
+     "name": "Sono Yu"
+    },
+    {
+     "rolle": "Guccio, Färber",
+     "name": "Gerontiy Chernyshev"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-09": {
+   "zeit": "18:00",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Cosima Büsing"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tanja Christine Kuhn"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Marianna Ortugno"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yeeun Yeo"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-15": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Mandla Mndebele"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Tanja Christine Kuhn"
+    }
+   ]
+  },
+  "gianni-schicchi|2027-01-15": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Morgan Moody"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Sooyeon Lee"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Sungho Kim"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Shinyoung Hwang"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Denis Velev"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Maestro Spinelloccio, Arzt",
+     "name": "Andrew Liefländer"
+    },
+    {
+     "rolle": "Amantio di Nicolao",
+     "name": "Sono Yu"
+    },
+    {
+     "rolle": "Guccio, Färber",
+     "name": "Gerontiy Chernyshev"
+    }
+   ]
+  },
+  "haensel-gretel|2027-01-29": {
+   "zeit": "19:30",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tanja Christine Kuhn"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Marianna Ortugno"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Yeeun Yeo"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Mandla Mndebele"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Tanja Christine Kuhn"
+    }
+   ]
+  },
+  "gianni-schicchi|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Morgan Moody"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Marianna Ortugno"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Sungho Kim"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Shinyoung Hwang"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Denis Velev"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Maestro Spinelloccio, Arzt",
+     "name": "Andrew Liefländer"
+    },
+    {
+     "rolle": "Amantio di Nicolao",
+     "name": "Sono Yu"
+    },
+    {
+     "rolle": "Guccio, Färber",
+     "name": "Gerontiy Chernyshev"
+    }
+   ]
+  },
+  "haensel-gretel|2027-02-03": {
+   "zeit": "19:30",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tanja Christine Kuhn"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Marianna Ortugno"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Enny Kim"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-02-12": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Viktor Antipenko"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Mandla Mndebele"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Tanja Christine Kuhn"
+    }
+   ]
+  },
+  "gianni-schicchi|2027-02-12": {
+   "zeit": "19:30",
+   "dirigent": "Olivia Lee-Gundermann",
+   "regie": "Gil Mehmert",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Morgan Moody"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Sooyeon Lee"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Sungho Kim"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Bianca Mărgean"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Shinyoung Hwang"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Denis Velev"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Maestro Spinelloccio, Arzt",
+     "name": "Andrew Liefländer"
+    },
+    {
+     "rolle": "Amantio di Nicolao",
+     "name": "Sono Yu"
+    },
+    {
+     "rolle": "Guccio, Färber",
+     "name": "Gerontiy Chernyshev"
+    }
+   ]
+  },
+  "haensel-gretel|2027-02-21": {
+   "zeit": "18:00",
+   "regie": "Alexander Becker",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Ruth Katharina Peeck"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Tanja Christine Kuhn"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Daegyun Jeong"
+    },
+    {
+     "rolle": "Gertrud, seine Frau",
+     "name": "Nefeli Kotseli"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Merlin Wagner"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Marianna Ortugno"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Enny Kim"
+    }
+   ]
+  }
+ }
+}
