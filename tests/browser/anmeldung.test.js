@@ -95,6 +95,9 @@ test('Anmelden: Adresse, Code zuschicken, Code eintippen – angemeldet', { skip
         assert.match(await p.textContent('#codeInfo'), /fan@opernlog\.de/);
         assert.match(await p.textContent('#codeSubmitBtn'), /Anmelden/);
         assert.equal(await p.evaluate(() => document.activeElement?.id), 'codeInput');
+        // GMX und web.de sortieren die Code-Mail bisweilen als Spam ein.
+        assert.equal(await sichtbar(p, '#codeSpamHinweis'), true);
+        assert.match(await p.textContent('#codeSpamHinweis'), /Spam-Ordner/);
 
         // Getippt wird Ziffer für Ziffer: fünf Ziffern schicken nichts ab,
         // die sechste löst den Code ein – ohne Knopf.

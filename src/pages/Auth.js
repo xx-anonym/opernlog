@@ -99,6 +99,8 @@ export function AuthPage(onSuccess) {
             <input type="text" class="input auth-code" id="codeInput" inputmode="numeric" pattern="[0-9 ]*"
               autocomplete="one-time-code" maxlength="12" placeholder="••••••" required />
           </div>
+          <!-- GMX und web.de sortieren die Code-Mail bisweilen als Spam ein (Test 5.12.2026). -->
+          <p class="form-hint auth-code-hinweis" id="codeSpamHinweis">Nichts angekommen? Schau auch im Spam-Ordner nach.</p>
           <div id="codeError" class="auth-error" style="display:none"></div>
           <button type="submit" class="btn btn--primary btn--lg btn--full" id="codeSubmitBtn">
             <span class="btn__text">Anmelden</span>
