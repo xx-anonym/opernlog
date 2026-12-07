@@ -1,6 +1,6 @@
 {
  "haus": "semperoper",
- "stand": "2026-12-01",
+ "stand": "2026-12-07",
  "quelle": "https://www.semperoper.de/spielplan.html",
  "abende": {
   "carmen|2026-08-29": {
@@ -2194,7 +2194,7 @@
     },
     {
      "rolle": "Köchin · Herold",
-     "name": "Taras Shtonda"
+     "name": "Peter Lobert"
     },
     {
      "rolle": "Farfarello",
@@ -2207,10 +2207,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
-    },
-    {
-     "rolle": "Stuntman (Double Fata Morgana)",
-     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2229,11 +2225,11 @@
     },
     {
      "rolle": "Rodolfo",
-     "name": "Pene Pati"
+     "name": "Francesco Demuro"
     },
     {
      "rolle": "Marcello",
-     "name": "Danylo Matviienko"
+     "name": "Jérôme Boutillier"
     },
     {
      "rolle": "Schaunard",
@@ -2257,7 +2253,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Matthias Beutlich"
     },
     {
      "rolle": "Ein Zöllner",
@@ -2388,10 +2384,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
-    },
-    {
-     "rolle": "Stuntman (Double Fata Morgana)",
-     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2477,7 +2469,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Matthias Beutlich"
     },
     {
      "rolle": "Ein Zöllner",
@@ -2616,10 +2608,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
-    },
-    {
-     "rolle": "Stuntman (Double Fata Morgana)",
-     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2820,10 +2808,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
-    },
-    {
-     "rolle": "Stuntman (Double Fata Morgana)",
-     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -3977,7 +3961,7 @@
     },
     {
      "rolle": "Octavian",
-     "name": "Emily Sierra"
+     "name": "Michèle Losier"
     },
     {
      "rolle": "Herr von Faninal",
@@ -4040,7 +4024,7 @@
     },
     {
      "rolle": "Octavian",
-     "name": "Emily Sierra"
+     "name": "Michèle Losier"
     },
     {
      "rolle": "Herr von Faninal",
@@ -4103,7 +4087,7 @@
     },
     {
      "rolle": "Octavian",
-     "name": "Emily Sierra"
+     "name": "Michèle Losier"
     },
     {
      "rolle": "Herr von Faninal",
@@ -4237,7 +4221,7 @@
     },
     {
      "rolle": "Octavian",
-     "name": "Emily Sierra"
+     "name": "Michèle Losier"
     },
     {
      "rolle": "Herr von Faninal",

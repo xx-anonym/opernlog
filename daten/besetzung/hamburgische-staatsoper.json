@@ -1,6 +1,6 @@
 {
  "haus": "hamburgische-staatsoper",
- "stand": "2026-12-01",
+ "stand": "2026-12-07",
  "quelle": "https://www.die-hamburgische-staatsoper.de/de/kalender/oper",
  "abende": {
   "barbiere|2026-12-13": {
@@ -972,6 +972,10 @@
     {
      "rolle": "Rodolphe",
      "name": "Colin Aikins"
+    },
+    {
+     "rolle": "Ruodi",
+     "name": "Filipe Manu"
     },
     {
      "rolle": "Leuthold",

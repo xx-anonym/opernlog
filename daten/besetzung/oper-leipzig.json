@@ -1,6 +1,6 @@
 {
  "haus": "oper-leipzig",
- "stand": "2026-12-01",
+ "stand": "2026-12-07",
  "quelle": "https://www.oper-leipzig.de/de/programm",
  "abende": {
   "eugen-onegin|2026-11-28": {
@@ -255,6 +255,10 @@
     {
      "rolle": "Kiss, Notar",
      "name": "Sebastian Gosch"
+    },
+    {
+     "rolle": "Ein Groom",
+     "name": "Georg Führer"
     }
    ]
   },
@@ -550,6 +554,10 @@
     {
      "rolle": "Kiss, Notar",
      "name": "Sebastian Gosch"
+    },
+    {
+     "rolle": "Ein Groom",
+     "name": "Georg Führer"
     }
    ]
   },
@@ -597,6 +605,10 @@
     {
      "rolle": "Kiss, Notar",
      "name": "Sebastian Gosch"
+    },
+    {
+     "rolle": "Ein Groom",
+     "name": "Georg Führer"
     }
    ]
   },
@@ -644,6 +656,10 @@
     {
      "rolle": "Kiss, Notar",
      "name": "Ulf-Christian Simons-Müller"
+    },
+    {
+     "rolle": "Ein Groom",
+     "name": "Georg Führer"
     }
    ]
   },
@@ -2215,11 +2231,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
@@ -2512,11 +2528,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
@@ -2963,11 +2979,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {

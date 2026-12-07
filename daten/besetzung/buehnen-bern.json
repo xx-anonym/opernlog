@@ -1,6 +1,6 @@
 {
  "haus": "buehnen-bern",
- "stand": "2026-12-02",
+ "stand": "2026-12-07",
  "quelle": "https://www.buehnenbern.ch/buhnen-bern/oper/",
  "abende": {
   "la-traviata|2026-12-10": {
@@ -330,8 +330,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -367,6 +371,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -427,8 +439,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -464,6 +480,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -512,8 +536,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -549,6 +577,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -562,8 +598,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -599,6 +639,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -612,8 +660,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -649,6 +701,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -767,8 +827,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -804,6 +868,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -852,8 +924,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -889,6 +965,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -902,8 +986,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -939,6 +1027,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -952,8 +1048,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -989,6 +1089,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   },
@@ -1002,8 +1110,12 @@
      "rolle": "Santuzza"
     },
     {
-     "name": "Ragaa Eldin",
+     "name": "Vasyl Solodkyy",
      "rolle": "Turiddu"
+    },
+    {
+     "name": "Toos van Houwelingen",
+     "rolle": "Lucia"
     },
     {
      "name": "Gustavo Castillo",
@@ -1039,6 +1151,14 @@
     {
      "name": "Jonathan McGovern",
      "rolle": "Silvio"
+    },
+    {
+     "name": "Carlos Nogueira",
+     "rolle": "Zwei Bauern"
+    },
+    {
+     "name": "Tiziano Martini",
+     "rolle": "Zwei Bauern"
     }
    ]
   }

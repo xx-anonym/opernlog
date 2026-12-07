@@ -1,6 +1,6 @@
 {
  "haus": "staatstheater-mainz",
- "stand": "2026-11-30",
+ "stand": "2026-12-07",
  "quelle": "https://www.staatstheater-mainz.com/premieren-26-27",
  "abende": {
   "lohengrin|2026-10-04": {
@@ -722,6 +722,10 @@
      "name": "Brett Carter"
     },
     {
+     "rolle": "Fenton",
+     "name": "Myungin Lee"
+    },
+    {
      "rolle": "Dr. Cajus",
      "name": "Yoonki Baek"
     },
@@ -744,6 +748,10 @@
     {
      "rolle": "Mrs. Quickly",
      "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Meg Page",
+     "name": "Alexandra Uchlin"
     },
     {
      "rolle": "Live-Kamera",

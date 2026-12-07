@@ -1,6 +1,6 @@
 {
  "haus": "grand-theatre-geneve",
- "stand": "2026-12-02",
+ "stand": "2026-12-07",
  "quelle": "https://www.gtg.ch/saison-26-27/",
  "abende": {
   "nozze-di-figaro|2026-12-13": {
@@ -1319,6 +1319,43 @@
     {
      "rolle": "Un postillon",
      "name": "Jaime Caicompai"
+    }
+   ]
+  },
+  "thais|2027-03-24": {
+   "zeit": "20:00",
+   "besetzung": [
+    {
+     "rolle": "Thaïs",
+     "name": "Amina Edris"
+    },
+    {
+     "rolle": "Athanaël",
+     "name": "Lionel Lhote"
+    },
+    {
+     "rolle": "Nicias",
+     "name": "Pene Pati"
+    },
+    {
+     "rolle": "Palémon",
+     "name": "Marc Scoffoni"
+    },
+    {
+     "rolle": "La Charmeuse",
+     "name": "Emma Delannoy"
+    },
+    {
+     "rolle": "Crobyle",
+     "name": "Roxane Macaudière"
+    },
+    {
+     "rolle": "Myrtale",
+     "name": "Louna Simon"
+    },
+    {
+     "rolle": "Albine",
+     "name": "Marie Bokatola"
     }
    ]
   },

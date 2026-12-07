@@ -1,6 +1,6 @@
 {
  "haus": "theater-bielefeld",
- "stand": "2026-12-02",
+ "stand": "2026-12-07",
  "quelle": "https://www.buo-bielefeld.de/theater/aktuelle-spielzeit/gesang",
  "abende": {
   "zauberflote|2026-10-10": {
@@ -918,6 +918,44 @@
     }
    ]
   },
+  "fledermaus|2027-01-17": {
+   "zeit": "15:00",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
+    }
+   ]
+  },
   "midsummer-nights-dream|2027-01-23": {
    "zeit": "19:30",
    "regie": "Nadja Loschky",
@@ -977,6 +1015,44 @@
     {
      "rolle": "Hippolyta",
      "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "fledermaus|2027-01-27": {
+   "zeit": "19:30",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
     }
    ]
   },
@@ -1339,6 +1415,44 @@
     }
    ]
   },
+  "fledermaus|2027-02-28": {
+   "zeit": "19:30",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
+    }
+   ]
+  },
   "zauberflote|2027-03-07": {
    "zeit": "19:30",
    "dirigent": "Robin Davis",
@@ -1445,6 +1559,196 @@
     {
      "rolle": "Hippolyta",
      "name": "Alexandra Ionis"
+    }
+   ]
+  },
+  "fledermaus|2027-03-28": {
+   "zeit": "19:30",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
+    }
+   ]
+  },
+  "fledermaus|2027-04-03": {
+   "zeit": "19:30",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
+    }
+   ]
+  },
+  "fledermaus|2027-04-07": {
+   "zeit": "19:30",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
+    }
+   ]
+  },
+  "fledermaus|2027-04-18": {
+   "zeit": "19:30",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
+    }
+   ]
+  },
+  "fledermaus|2027-04-23": {
+   "zeit": "19:30",
+   "regie": "Nick Westbrock",
+   "besetzung": [
+    {
+     "rolle": "Eisenstein",
+     "name": "Lorin Wey"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Dušica Bijelić"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Stephen Chaundy"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Tomas Kildišius"
+    },
+    {
+     "rolle": "Frank",
+     "name": "Junoh Lee"
+    },
+    {
+     "rolle": "Orlofsky",
+     "name": "Alexandra Ionis"
+    },
+    {
+     "rolle": "Dr. Blind",
+     "name": "Dumitru-Bogdan Sandu"
+    },
+    {
+     "rolle": "Frosch / Iwan",
+     "name": "Nikolaj Alexander Brucker"
     }
    ]
   },

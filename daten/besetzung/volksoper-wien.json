@@ -1,6 +1,6 @@
 {
  "haus": "volksoper-wien",
- "stand": "2026-12-01",
+ "stand": "2026-12-07",
  "quelle": "https://www.volksoper.at/spielplan/",
  "abende": {
   "zauberflote|2026-09-08": {
@@ -1794,6 +1794,80 @@
     {
      "rolle": "Kleine Pamina",
      "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "zauberflote|2026-12-03": {
+   "dirigent": "Christoph Altstaedt",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Rebecca Nelsen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Annie Fassea"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Aaron Pendleton"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Leopold Sommer"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
     }
    ]
   },

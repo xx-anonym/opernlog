@@ -1,6 +1,6 @@
 {
  "haus": "wiener-staatsoper",
- "stand": "2026-12-01",
+ "stand": "2026-12-07",
  "quelle": "https://www.wiener-staatsoper.at/kalender/oper/",
  "abende": {
   "ariadne-naxos|2026-12-01": {
@@ -244,6 +244,22 @@
     {
      "rolle": "Alcindor",
      "name": "Hans Peter Kammerer"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Daniel Lökös"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Oleg Savran"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Benjamin Harasko"
+    },
+    {
+     "rolle": "Obstverkäufer",
+     "name": "Juraj Kuchar"
     }
    ]
   },
@@ -350,6 +366,22 @@
     {
      "rolle": "Alcindor",
      "name": "Hans Peter Kammerer"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Daniel Lökös"
+    },
+    {
+     "rolle": "Sergeant",
+     "name": "Tambet Kikas"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Johannes Gisser"
+    },
+    {
+     "rolle": "Obstverkäufer",
+     "name": "Christopher Hutchinson"
     }
    ]
   },

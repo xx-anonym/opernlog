@@ -1,6 +1,6 @@
 {
  "haus": "theater-essen",
- "stand": "2026-12-02",
+ "stand": "2026-12-07",
  "quelle": "https://www.theater-essen.de/spielplan/",
  "abende": {
   "cenerentola|2026-12-11": {
@@ -586,6 +586,7 @@
   },
   "cavalleria-rusticana|2027-03-18": {
    "zeit": "19:30",
+   "dirigent": "Mino Marani",
    "regie": "Manuel Schmitt",
    "besetzung": [
     {
@@ -628,6 +629,7 @@
   },
   "pagliacci|2027-03-18": {
    "zeit": "19:30",
+   "dirigent": "Mino Marani",
    "regie": "Manuel Schmitt",
    "besetzung": [
     {
@@ -1080,6 +1082,7 @@
   },
   "cavalleria-rusticana|2027-06-11": {
    "zeit": "19:30",
+   "dirigent": "Mino Marani",
    "regie": "Manuel Schmitt",
    "besetzung": [
     {
@@ -1122,6 +1125,7 @@
   },
   "pagliacci|2027-06-11": {
    "zeit": "19:30",
+   "dirigent": "Mino Marani",
    "regie": "Manuel Schmitt",
    "besetzung": [
     {
@@ -1509,6 +1513,7 @@
   },
   "cavalleria-rusticana|2027-07-09": {
    "zeit": "19:30",
+   "dirigent": "Mino Marani",
    "regie": "Manuel Schmitt",
    "besetzung": [
     {
@@ -1551,6 +1556,7 @@
   },
   "pagliacci|2027-07-09": {
    "zeit": "19:30",
+   "dirigent": "Mino Marani",
    "regie": "Manuel Schmitt",
    "besetzung": [
     {

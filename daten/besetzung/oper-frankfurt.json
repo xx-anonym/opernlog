@@ -1,6 +1,6 @@
 {
  "haus": "oper-frankfurt",
- "stand": "2026-12-02",
+ "stand": "2026-12-07",
  "quelle": "https://oper-frankfurt.de/de/spielplan/",
  "abende": {
   "turandot|2026-08-22": {
@@ -556,7 +556,7 @@
     },
     {
      "rolle": "Taumännchen",
-     "name": "Younji Yi"
+     "name": "Bianca Tognocchi"
     }
    ]
   },
@@ -583,7 +583,7 @@
     },
     {
      "rolle": "Oscar",
-     "name": "Anna Nekhames"
+     "name": "Younji Yi"
     },
     {
      "rolle": "Samuel",
@@ -669,7 +669,7 @@
     },
     {
      "rolle": "Oscar",
-     "name": "Anna Nekhames"
+     "name": "Younji Yi"
     },
     {
      "rolle": "Samuel",
@@ -1505,12 +1505,16 @@
      "name": "Inho Jeong"
     },
     {
-     "rolle": "1. Nazarener",
+     "rolle": "1. Nazarener / 1. Soldat",
      "name": "Pete Thanapat"
     },
     {
      "rolle": "2. Nazarener / Cappadozier",
      "name": "Jonas Müller"
+    },
+    {
+     "rolle": "Ein Sklave",
+     "name": "Saskia Maas"
     }
    ]
   },
@@ -1529,7 +1533,7 @@
     },
     {
      "rolle": "Renato",
-     "name": "Mikołaj Trąbka"
+     "name": "Iain MacNeil"
     },
     {
      "rolle": "Ulrica",
@@ -1615,12 +1619,16 @@
      "name": "Inho Jeong"
     },
     {
-     "rolle": "1. Nazarener",
+     "rolle": "1. Nazarener / 1. Soldat",
      "name": "Pete Thanapat"
     },
     {
      "rolle": "2. Nazarener / Cappadozier",
      "name": "Jonas Müller"
+    },
+    {
+     "rolle": "Ein Sklave",
+     "name": "Saskia Maas"
     }
    ]
   },
@@ -1639,7 +1647,7 @@
     },
     {
      "rolle": "Renato",
-     "name": "Mikołaj Trąbka"
+     "name": "Iain MacNeil"
     },
     {
      "rolle": "Ulrica",
@@ -1772,12 +1780,16 @@
      "name": "Inho Jeong"
     },
     {
-     "rolle": "1. Nazarener",
+     "rolle": "1. Nazarener / 1. Soldat",
      "name": "Pete Thanapat"
     },
     {
      "rolle": "2. Nazarener / Cappadozier",
      "name": "Jonas Müller"
+    },
+    {
+     "rolle": "Ein Sklave",
+     "name": "Saskia Maas"
     }
    ]
   },
@@ -1878,12 +1890,16 @@
      "name": "Inho Jeong"
     },
     {
-     "rolle": "1. Nazarener",
+     "rolle": "1. Nazarener / 1. Soldat",
      "name": "Pete Thanapat"
     },
     {
      "rolle": "2. Nazarener / Cappadozier",
      "name": "Jonas Müller"
+    },
+    {
+     "rolle": "Ein Sklave",
+     "name": "Saskia Maas"
     }
    ]
   },
@@ -2173,12 +2189,16 @@
      "name": "Inho Jeong"
     },
     {
-     "rolle": "1. Nazarener",
+     "rolle": "1. Nazarener / 1. Soldat",
      "name": "Pete Thanapat"
     },
     {
      "rolle": "2. Nazarener / Cappadozier",
      "name": "Jonas Müller"
+    },
+    {
+     "rolle": "Ein Sklave",
+     "name": "Saskia Maas"
     }
    ]
   },

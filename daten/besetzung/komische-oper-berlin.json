@@ -1,6 +1,6 @@
 {
  "haus": "komische-oper-berlin",
- "stand": "2026-11-30",
+ "stand": "2026-12-07",
  "quelle": "https://www.komische-oper-berlin.de/spielplan/",
  "abende": {
   "madama-butterfly|2026-11-28": {
@@ -628,7 +628,7 @@
     },
     {
      "rolle": "Tänzer",
-     "name": "Danielle Bezaire"
+     "name": "Claudia Greco"
     },
     {
      "rolle": "Tänzer",
@@ -637,10 +637,6 @@
     {
      "rolle": "Tänzer",
      "name": "Giorgia Bortoluzzi"
-    },
-    {
-     "rolle": "Tänzer",
-     "name": "Brittany Young"
     },
     {
      "rolle": "Tänzer",
@@ -876,7 +872,7 @@
     },
     {
      "rolle": "Tante",
-     "name": "Sabine Hill"
+     "name": "Paula Rummel"
     },
     {
      "rolle": "Cousine",
@@ -1204,10 +1200,6 @@
     },
     {
      "rolle": "Tänzer",
-     "name": "Brittany Young"
-    },
-    {
-     "rolle": "Tänzer",
      "name": "Lea Birkhoff"
     }
    ]
@@ -1318,7 +1310,7 @@
     },
     {
      "rolle": "Tante",
-     "name": "Paula Rummel"
+     "name": "Sabine Hill"
     },
     {
      "rolle": "Cousine",
@@ -1450,10 +1442,6 @@
     {
      "rolle": "Tänzer",
      "name": "Giorgia Bortoluzzi"
-    },
-    {
-     "rolle": "Tänzer",
-     "name": "Brittany Young"
     },
     {
      "rolle": "Tänzer",
@@ -1628,10 +1616,6 @@
     {
      "rolle": "Tänzer",
      "name": "Giorgia Bortoluzzi"
-    },
-    {
-     "rolle": "Tänzer",
-     "name": "Brittany Young"
     },
     {
      "rolle": "Tänzer",
@@ -1954,7 +1938,7 @@
     },
     {
      "rolle": "Onkel Bonze",
-     "name": "Artyom Wasnetsow"
+     "name": "Artyom Wasnetsov"
     },
     {
      "rolle": "Fürst Yamadori",

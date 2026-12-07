@@ -1,6 +1,6 @@
 {
  "haus": "deutsche-oper-am-rhein",
- "stand": "2026-12-03",
+ "stand": "2026-12-07",
  "quelle": "https://www.operamrhein.de/spielplan/kalender/",
  "abende": {
   "la-boheme|2026-12-04": {
@@ -207,7 +207,7 @@
     },
     {
      "rolle": "Sandmännchen",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Taumännchen",
@@ -399,7 +399,7 @@
     },
     {
      "rolle": "Annina",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Alfredo Germont",
@@ -454,7 +454,7 @@
     },
     {
      "rolle": "Sandmännchen",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Taumännchen",
@@ -575,7 +575,7 @@
     },
     {
      "rolle": "Sandmännchen",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Taumännchen",
@@ -691,7 +691,7 @@
     },
     {
      "rolle": "Annina",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Alfredo Germont",
@@ -746,7 +746,7 @@
     },
     {
      "rolle": "Sandmännchen",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Taumännchen",
@@ -947,7 +947,7 @@
     },
     {
      "rolle": "Sandmännchen",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Taumännchen",
@@ -1067,6 +1067,10 @@
     {
      "rolle": "Colline",
      "name": "Žilvinas Miškinis"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Gürkan Gider"
     },
     {
      "rolle": "Benoit / Alcindoro / Dottore",
@@ -1336,7 +1340,7 @@
     },
     {
      "rolle": "Mercédès",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     }
    ]
   },
@@ -1586,7 +1590,7 @@
     },
     {
      "rolle": "Mercédès",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     }
    ]
   },
@@ -2025,7 +2029,7 @@
     },
     {
      "rolle": "Mercédès",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     }
    ]
   },
@@ -3377,7 +3381,7 @@
     },
     {
      "rolle": "Alisa",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Normanno",
@@ -3608,7 +3612,7 @@
     },
     {
      "rolle": "Alisa",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Normanno",
@@ -3720,7 +3724,7 @@
     },
     {
      "rolle": "Alisa",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Normanno",
@@ -3926,7 +3930,7 @@
     },
     {
      "rolle": "Alisa",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Normanno",
@@ -4182,7 +4186,7 @@
     },
     {
      "rolle": "Alisa",
-     "name": "Janetka Emilia Hosco"
+     "name": "Janetka Emilia Hoșco"
     },
     {
      "rolle": "Normanno",
