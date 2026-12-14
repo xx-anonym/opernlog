@@ -1,6 +1,6 @@
 {
  "haus": "niedersaechsische-staatsoper",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://staatstheater-hannover.de/de_DE/spielplan/staatsoper",
  "abende": {
   "haensel-gretel|2026-12-04": {
@@ -455,7 +455,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Junzhe Shu"
+     "name": "Antonio Fernandez Brixis"
     },
     {
      "rolle": "Colline",
@@ -655,7 +655,7 @@
     },
     {
      "rolle": "Angelina",
-     "name": "Beatriz Miranda"
+     "name": "Cassandra Doyle"
     },
     {
      "rolle": "Alidoro",
@@ -764,7 +764,7 @@
     },
     {
      "rolle": "Angelina",
-     "name": "Beatriz Miranda"
+     "name": "Cassandra Doyle"
     },
     {
      "rolle": "Alidoro",
@@ -912,7 +912,7 @@
     },
     {
      "rolle": "Angelina",
-     "name": "Beatriz Miranda"
+     "name": "Cassandra Doyle"
     },
     {
      "rolle": "Alidoro",
@@ -1200,7 +1200,7 @@
     },
     {
      "rolle": "Angelina",
-     "name": "Beatriz Miranda"
+     "name": "Cassandra Doyle"
     },
     {
      "rolle": "Alidoro",

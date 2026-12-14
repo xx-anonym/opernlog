@@ -1,6 +1,6 @@
 {
  "haus": "volksoper-wien",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.volksoper.at/spielplan/",
  "abende": {
   "zauberflote|2026-09-08": {
@@ -1871,6 +1871,56 @@
     }
    ]
   },
+  "fledermaus|2026-12-07": {
+   "dirigent": "Alfred Eschwé",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Annette Dasch"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Szymon Komasa"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Timothy Fallon"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Daniel Ohlenschläger"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Robert Palfrader"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Alexander Kemal Weinheber"
+    }
+   ]
+  },
   "zauberflote|2026-12-08": {
    "dirigent": "Christoph Altstaedt",
    "regie": "Lotte de Beer",
@@ -1909,7 +1959,7 @@
     },
     {
      "rolle": "Dritte Dame",
-     "name": "Katia Ledoux"
+     "name": "Annely Peebo"
     },
     {
      "rolle": "Monostatos",
@@ -1942,6 +1992,40 @@
     {
      "rolle": "Kleine Pamina",
      "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-12": {
+   "dirigent": "Ulf Schirmer",
+   "regie": "Karl Dönch",
+   "besetzung": [
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Wallis Giunta"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Mira Alkhovik"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Janice van Rooy"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Jamie Petutschnig"
     }
    ]
   },
@@ -2177,7 +2261,7 @@
    "besetzung": [
     {
      "rolle": "Gabriel von Eisenstein",
-     "name": "Jakob Semotan"
+     "name": "Carsten Süss"
     },
     {
      "rolle": "Rosalinde, seine Frau",
@@ -2319,7 +2403,7 @@
     },
     {
      "rolle": "Erste Dame",
-     "name": "Hedwig Ritter"
+     "name": "Anita Götz"
     },
     {
      "rolle": "Zweite Dame",
@@ -2360,6 +2444,250 @@
     {
      "rolle": "Kleine Pamina",
      "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "zauberflote|2027-02-08": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Rebecca Nelsen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anita Götz"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Jasmin White"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Yasushi Hirano"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Leopold Sommer"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Laetitia Arztmann"
+    }
+   ]
+  },
+  "zauberflote|2027-02-12": {
+   "dirigent": "Maayan Franco",
+   "regie": "Lotte de Beer",
+   "besetzung": [
+    {
+     "rolle": "Tamino",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Rebecca Nelsen"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Jakob Semotan"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Sarastro",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Diana Schnürpel"
+    },
+    {
+     "rolle": "Erste Dame",
+     "name": "Anita Götz"
+    },
+    {
+     "rolle": "Zweite Dame",
+     "name": "Annelie Sophie Müller"
+    },
+    {
+     "rolle": "Dritte Dame",
+     "name": "Jasmin White"
+    },
+    {
+     "rolle": "Monostatos",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Sprecher",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Erster Priester",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Zweiter Priester",
+     "name": "James Park"
+    },
+    {
+     "rolle": "Erster Geharnischter",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Zweiter Geharnischter",
+     "name": "Yasushi Hirano"
+    },
+    {
+     "rolle": "Ein Junge",
+     "name": "Finley Hasler"
+    },
+    {
+     "rolle": "Kleine Pamina",
+     "name": "Marlene Lehr"
+    }
+   ]
+  },
+  "fledermaus|2027-02-15": {
+   "dirigent": "Michael Papadopoulos",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Modestas Sedlevičius"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Gabor Oberegger"
+    }
+   ]
+  },
+  "fledermaus|2027-02-17": {
+   "dirigent": "Michael Papadopoulos",
+   "regie": "Robert Herzl",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Carsten Süss"
+    },
+    {
+     "rolle": "Rosalinde, seine Frau",
+     "name": "Anita Götz"
+    },
+    {
+     "rolle": "Adele, deren Stubenmädchen",
+     "name": "Jaye Simmons"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Julia Edtmeier"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Modestas Sedlevičius"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "David Kerber"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Frosch",
+     "name": "Sigrid Hauser"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Karl-Michael Ebner"
+    },
+    {
+     "rolle": "Ivan, Kammerdiener des Prinzen Orlofsky",
+     "name": "Gabor Oberegger"
     }
    ]
   }

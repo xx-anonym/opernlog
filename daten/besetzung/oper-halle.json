@@ -1,6 +1,6 @@
 {
  "haus": "oper-halle",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.buehnen-halle.de/de/program",
  "abende": {
   "carmen|2026-09-26": {
@@ -881,7 +881,7 @@
     },
     {
      "rolle": "Gretel",
-     "name": "Franziska Krötenheerdt"
+     "name": "Vanessa Waldhart"
     },
     {
      "rolle": "Vater",
@@ -916,7 +916,7 @@
     },
     {
      "rolle": "Gretel",
-     "name": "Franziska Krötenheerdt"
+     "name": "Vanessa Waldhart"
     },
     {
      "rolle": "Vater",
@@ -946,12 +946,8 @@
    "regie": "Matthias Hüstebeck",
    "besetzung": [
     {
-     "rolle": "Hänsel",
-     "name": "Yulia Sokolik"
-    },
-    {
      "rolle": "Gretel",
-     "name": "Franziska Krötenheerdt"
+     "name": "Vanessa Waldhart"
     },
     {
      "rolle": "Vater",
@@ -980,10 +976,6 @@
    "dirigent": "Fabrice Bollon",
    "regie": "Matthias Hüstebeck",
    "besetzung": [
-    {
-     "rolle": "Hänsel",
-     "name": "Yulia Sokolik"
-    },
     {
      "rolle": "Gretel",
      "name": "Vanessa Waldhart"
@@ -1141,10 +1133,6 @@
      "name": "Chulhyun Kim"
     },
     {
-     "rolle": "Escamillo",
-     "name": "Ki-Hyun Park"
-    },
-    {
      "rolle": "Dancaïro",
      "name": "Gerd Vogel"
     },
@@ -1237,10 +1225,6 @@
     {
      "rolle": "Don José",
      "name": "Chulhyun Kim"
-    },
-    {
-     "rolle": "Escamillo",
-     "name": "Ki-Hyun Park"
     },
     {
      "rolle": "Dancaïro",

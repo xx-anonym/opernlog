@@ -1,6 +1,6 @@
 {
  "haus": "semperoper",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.semperoper.de/spielplan.html",
  "abende": {
   "carmen|2026-08-29": {
@@ -1835,23 +1835,23 @@
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Danylo Matviienko"
+     "name": "Danylo Matviienko ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "David Roy"
+     "name": "David Roy ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Allen Boxer"
+     "name": "Allen Boxer ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Metehan Köklü"
+     "name": "Metehan Köklü ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Martin-Jan Nijhof"
+     "name": "Martin-Jan Nijhof ,"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -1914,23 +1914,23 @@
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Danylo Matviienko"
+     "name": "Danylo Matviienko ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "David Roy"
+     "name": "David Roy ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Allen Boxer"
+     "name": "Allen Boxer ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Metehan Köklü"
+     "name": "Metehan Köklü ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Martin-Jan Nijhof"
+     "name": "Martin-Jan Nijhof ,"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -2056,23 +2056,23 @@
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Danylo Matviienko"
+     "name": "Danylo Matviienko ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "David Roy"
+     "name": "David Roy ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Allen Boxer"
+     "name": "Allen Boxer ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Metehan Köklü"
+     "name": "Metehan Köklü ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Martin-Jan Nijhof"
+     "name": "Martin-Jan Nijhof ,"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -2207,6 +2207,10 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2316,7 +2320,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Kyungrak Jeong"
+     "name": "Hyunkwang Jo"
     }
    ]
   },
@@ -2371,7 +2375,7 @@
     },
     {
      "rolle": "Köchin · Herold",
-     "name": "Taras Shtonda"
+     "name": "Peter Lobert"
     },
     {
      "rolle": "Farfarello",
@@ -2384,6 +2388,10 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2492,7 +2500,7 @@
     },
     {
      "rolle": "Valencienne",
-     "name": "Magdalena Lucjan"
+     "name": "Serafina Starke"
     },
     {
      "rolle": "Graf Danilo Danilowitsch",
@@ -2608,6 +2616,10 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -2808,6 +2820,10 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Gerald Hupach"
+    },
+    {
+     "rolle": "Stuntman (Double Fata Morgana)",
+     "name": "Hendrik Leschke"
     }
    ]
   },
@@ -3031,7 +3047,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -3039,7 +3055,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -3051,7 +3067,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -3128,6 +3144,10 @@
      "name": "Jürgen Müller"
     },
     {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Gerald Hupach"
+    },
+    {
      "rolle": "Bogdanowitsch",
      "name": "Martin-Jan Nijhof"
     },
@@ -3184,7 +3204,7 @@
     },
     {
      "rolle": "Colline",
-     "name": "Vladyslav Buialskyi"
+     "name": "Aleksei Kulagin"
     },
     {
      "rolle": "Benoît",
@@ -3196,7 +3216,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -3204,7 +3224,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -3216,7 +3236,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -3252,6 +3272,10 @@
     {
      "rolle": "Vicomte Cascada",
      "name": "Jürgen Müller"
+    },
+    {
+     "rolle": "Raoul de Saint-Brioche",
+     "name": "Gerald Hupach"
     },
     {
      "rolle": "Bogdanowitsch",
@@ -3373,7 +3397,7 @@
     },
     {
      "rolle": "Colline",
-     "name": "Vladyslav Buialskyi"
+     "name": "Aleksei Kulagin"
     },
     {
      "rolle": "Benoît",
@@ -3385,7 +3409,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -3393,7 +3417,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -3405,7 +3429,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -3694,7 +3718,7 @@
     },
     {
      "rolle": "Olga",
-     "name": "Linda Heins"
+     "name": "Alice Hoffmann"
     },
     {
      "rolle": "Pritschitsch",
@@ -3863,7 +3887,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -3871,7 +3895,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -3883,7 +3907,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -4004,6 +4028,10 @@
      "name": "Dan Karlström"
     },
     {
+     "rolle": "Eine Modistin",
+     "name": "Dalia Medovnikov"
+    },
+    {
      "rolle": "Ein Polizeikommissar",
      "name": "Peter Lobert"
     }
@@ -4067,6 +4095,10 @@
      "name": "Dan Karlström"
     },
     {
+     "rolle": "Eine Modistin",
+     "name": "Dalia Medovnikov"
+    },
+    {
      "rolle": "Ein Polizeikommissar",
      "name": "Peter Lobert"
     }
@@ -4128,6 +4160,10 @@
     {
      "rolle": "Ein Wirt",
      "name": "Dan Karlström"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Dalia Medovnikov"
     },
     {
      "rolle": "Ein Polizeikommissar",
@@ -4262,6 +4298,10 @@
     {
      "rolle": "Ein Wirt",
      "name": "Dan Karlström"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Dalia Medovnikov"
     },
     {
      "rolle": "Ein Polizeikommissar",
@@ -4911,7 +4951,7 @@
     },
     {
      "rolle": "Erster Gefangener",
-     "name": "Jörg Reißmann"
+     "name": "Jörg Reißmann ,"
     },
     {
      "rolle": "Erster Gefangener",
@@ -4919,7 +4959,7 @@
     },
     {
      "rolle": "Zweiter Gefangener",
-     "name": "Norbert Klesse"
+     "name": "Norbert Klesse ,"
     },
     {
      "rolle": "Zweiter Gefangener",
@@ -5112,7 +5152,7 @@
     },
     {
      "rolle": "Erster Gefangener",
-     "name": "Jörg Reißmann"
+     "name": "Jörg Reißmann ,"
     },
     {
      "rolle": "Erster Gefangener",
@@ -5120,7 +5160,7 @@
     },
     {
      "rolle": "Zweiter Gefangener",
-     "name": "Norbert Klesse"
+     "name": "Norbert Klesse ,"
     },
     {
      "rolle": "Zweiter Gefangener",
@@ -5234,7 +5274,7 @@
     },
     {
      "rolle": "Erster Gefangener",
-     "name": "Jörg Reißmann"
+     "name": "Jörg Reißmann ,"
     },
     {
      "rolle": "Erster Gefangener",
@@ -5281,7 +5321,7 @@
     },
     {
      "rolle": "Erster Gefangener",
-     "name": "Jörg Reißmann"
+     "name": "Jörg Reißmann ,"
     },
     {
      "rolle": "Erster Gefangener",
@@ -5289,7 +5329,7 @@
     },
     {
      "rolle": "Zweiter Gefangener",
-     "name": "Norbert Klesse"
+     "name": "Norbert Klesse ,"
     },
     {
      "rolle": "Zweiter Gefangener",
@@ -5332,7 +5372,7 @@
     },
     {
      "rolle": "Erster Gefangener",
-     "name": "Jörg Reißmann"
+     "name": "Jörg Reißmann ,"
     },
     {
      "rolle": "Erster Gefangener",
@@ -5340,7 +5380,7 @@
     },
     {
      "rolle": "Zweiter Gefangener",
-     "name": "Norbert Klesse"
+     "name": "Norbert Klesse ,"
     },
     {
      "rolle": "Zweiter Gefangener",
@@ -5694,7 +5734,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -5702,7 +5742,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -5714,7 +5754,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -5804,7 +5844,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -5812,7 +5852,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -5824,7 +5864,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -5921,7 +5961,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -5929,7 +5969,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -5941,7 +5981,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -5996,7 +6036,7 @@
     },
     {
      "rolle": "Contadine",
-     "name": "Katharina Flade"
+     "name": "Katharina Flade ,"
     },
     {
      "rolle": "Contadine",
@@ -6039,7 +6079,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel"
+     "name": "Frank Blümel ,"
     },
     {
      "rolle": "Parpignol",
@@ -6047,7 +6087,7 @@
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert"
+     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -6059,7 +6099,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo"
+     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -6114,7 +6154,7 @@
     },
     {
      "rolle": "Contadine",
-     "name": "Beate Apitz"
+     "name": "Beate Apitz ,"
     },
     {
      "rolle": "Contadine",
@@ -6161,23 +6201,23 @@
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Vladyslav Buialskyi"
+     "name": "Vladyslav Buialskyi ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "David Roy"
+     "name": "David Roy ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Allen Boxer"
+     "name": "Allen Boxer ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Metehan Köklü"
+     "name": "Metehan Köklü ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Martin-Jan Nijhof"
+     "name": "Martin-Jan Nijhof ,"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -6224,23 +6264,23 @@
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Vladyslav Buialskyi"
+     "name": "Vladyslav Buialskyi ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "David Roy"
+     "name": "David Roy ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Allen Boxer"
+     "name": "Allen Boxer ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Metehan Köklü"
+     "name": "Metehan Köklü ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Martin-Jan Nijhof"
+     "name": "Martin-Jan Nijhof ,"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -6295,7 +6335,7 @@
     },
     {
      "rolle": "Contadine",
-     "name": "Katharina Flade"
+     "name": "Katharina Flade ,"
     },
     {
      "rolle": "Contadine",
@@ -6342,23 +6382,23 @@
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Vladyslav Buialskyi"
+     "name": "Vladyslav Buialskyi ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "David Roy"
+     "name": "David Roy ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Allen Boxer"
+     "name": "Allen Boxer ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Metehan Köklü"
+     "name": "Metehan Köklü ,"
     },
     {
      "rolle": "Deputati fiamminghi",
-     "name": "Martin-Jan Nijhof"
+     "name": "Martin-Jan Nijhof ,"
     },
     {
      "rolle": "Deputati fiamminghi",
@@ -6409,7 +6449,7 @@
     },
     {
      "rolle": "Contadine",
-     "name": "Beate Apitz"
+     "name": "Beate Apitz ,"
     },
     {
      "rolle": "Contadine",

@@ -1,6 +1,6 @@
 {
  "haus": "oper-koeln",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.oper.koeln/spielplan",
  "abende": {
   "rosenkavalier|2026-09-27": {
@@ -996,6 +996,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -1122,6 +1126,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -1181,6 +1189,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -1227,7 +1239,7 @@
     },
     {
      "rolle": "Nathanael",
-     "name": "Wesley Harrison"
+     "name": "Geonmuk Lim"
     },
     {
      "rolle": "Schlémil",
@@ -1240,6 +1252,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -1254,11 +1270,11 @@
     },
     {
      "rolle": "Der Baron Ochs auf Lerchenau",
-     "name": "Patrick Zielke"
+     "name": "Martin Summer"
     },
     {
      "rolle": "Octavian",
-     "name": "Bianca Andrew"
+     "name": "Florence Losseau"
     },
     {
      "rolle": "Herr von Faninal",
@@ -1266,7 +1282,7 @@
     },
     {
      "rolle": "Sophie",
-     "name": "Giulia Montanari"
+     "name": "Martha Eason"
     },
     {
      "rolle": "Jungfer Marianne Leitmetzerin",
@@ -1294,7 +1310,7 @@
     },
     {
      "rolle": "Ein Sänger",
-     "name": "Young Woo Kim"
+     "name": "Dmitry Ivanchey"
     },
     {
      "rolle": "Eine Modistin",
@@ -1438,7 +1454,7 @@
   },
   "hoffmanns-erzaehlungen|2026-12-17": {
    "zeit": "19:30",
-   "dirigent": "Andrés Orozco-Estrada",
+   "dirigent": "Dayner Tafur-Díaz",
    "regie": "André Heller-Lopes",
    "besetzung": [
     {
@@ -1492,6 +1508,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -1542,15 +1562,15 @@
     },
     {
      "rolle": "Monostatos",
-     "name": "Martin Koch"
-    },
-    {
-     "rolle": "2. Priester",
      "name": "Ralf Rachbauer"
     },
     {
+     "rolle": "2. Priester",
+     "name": "Martin Koch"
+    },
+    {
      "rolle": "1. Geharnischter",
-     "name": "Artjom Korotkov"
+     "name": "Geonmuk Lim"
     },
     {
      "rolle": "2. Geharnischter",
@@ -1614,6 +1634,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -1740,6 +1764,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -1925,6 +1953,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -2002,7 +2034,7 @@
     },
     {
      "rolle": "Tamino",
-     "name": "Dmitry Ivanchey"
+     "name": "SeungJick Kim"
     },
     {
      "rolle": "Die Königin der Nacht",
@@ -2110,6 +2142,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -2232,6 +2268,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -2350,6 +2390,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },
@@ -2409,6 +2453,10 @@
     {
      "rolle": "Luther",
      "name": "Ferhat Baday"
+    },
+    {
+     "rolle": "Stella",
+     "name": "Hilke Kluth"
     }
    ]
   },

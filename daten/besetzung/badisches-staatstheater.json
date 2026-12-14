@@ -1,6 +1,6 @@
 {
  "haus": "badisches-staatstheater",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://staatstheater-karlsruhe.de/programm/",
  "abende": {
   "tote-stadt|2026-12-10": {
@@ -260,7 +260,7 @@
     },
     {
      "rolle": "Gastone",
-     "name": "Klaus Schneider"
+     "name": "Wei Liu"
     },
     {
      "rolle": "Baron Douphol",
@@ -280,7 +280,7 @@
     },
     {
      "rolle": "Ein Diener / Ein Kommisionär",
-     "name": "Alexander Huck"
+     "name": "Hengli Bao"
     }
    ]
   },
@@ -444,7 +444,7 @@
     },
     {
      "rolle": "Gastone",
-     "name": "Klaus Schneider"
+     "name": "Wei Liu"
     },
     {
      "rolle": "Baron Douphol",
@@ -464,7 +464,7 @@
     },
     {
      "rolle": "Ein Diener / Ein Kommisionär",
-     "name": "Alexander Huck"
+     "name": "Hengli Bao"
     }
    ]
   },
@@ -607,6 +607,10 @@
      "name": "Tomohiro Takada"
     },
     {
+     "rolle": "Brigitta",
+     "name": "Ann-Beth Solvang"
+    },
+    {
      "rolle": "Juliette",
      "name": "Ralitsa Ralinova"
     },
@@ -655,7 +659,7 @@
     },
     {
      "rolle": "Gastone",
-     "name": "Klaus Schneider"
+     "name": "Wei Liu"
     },
     {
      "rolle": "Baron Douphol",
@@ -675,7 +679,7 @@
     },
     {
      "rolle": "Ein Diener / Ein Kommisionär",
-     "name": "Alexander Huck"
+     "name": "Hengli Bao"
     }
    ]
   },
@@ -706,7 +710,7 @@
     },
     {
      "rolle": "Gastone",
-     "name": "Klaus Schneider"
+     "name": "Wei Liu"
     },
     {
      "rolle": "Baron Douphol",
@@ -726,7 +730,7 @@
     },
     {
      "rolle": "Ein Diener / Ein Kommisionär",
-     "name": "Alexander Huck"
+     "name": "Hengli Bao"
     }
    ]
   },
@@ -1066,7 +1070,7 @@
     },
     {
      "rolle": "Gastone",
-     "name": "Klaus Schneider"
+     "name": "Wei Liu"
     },
     {
      "rolle": "Baron Douphol",
@@ -1083,10 +1087,6 @@
     {
      "rolle": "Joseph",
      "name": "Shichao Cheng"
-    },
-    {
-     "rolle": "Ein Diener / Ein Kommisionär",
-     "name": "Alexander Huck"
     }
    ]
   },

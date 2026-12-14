@@ -1,6 +1,6 @@
 {
  "haus": "deutsche-oper-am-rhein",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.operamrhein.de/spielplan/kalender/",
  "abende": {
   "la-boheme|2026-12-04": {
@@ -644,6 +644,7 @@
   },
   "haensel-gretel|2026-12-27": {
    "zeit": "18:30",
+   "dirigent": "Katharina Müllner",
    "regie": "Andreas Meyer-Hanno",
    "besetzung": [
     {
@@ -656,7 +657,7 @@
     },
     {
      "rolle": "Gertrud",
-     "name": "Romana Noack"
+     "name": "Sarah Ferede"
     },
     {
      "rolle": "Peter",
@@ -687,7 +688,7 @@
     },
     {
      "rolle": "Flora Bervoix",
-     "name": "Anna Harvey"
+     "name": "Maria van Hoof"
     },
     {
      "rolle": "Annina",
@@ -734,7 +735,7 @@
     },
     {
      "rolle": "Gertrud",
-     "name": "Romana Noack"
+     "name": "Rita Kapfhammer"
     },
     {
      "rolle": "Peter",
@@ -858,6 +859,7 @@
   },
   "haensel-gretel|2027-01-05": {
    "zeit": "19:00",
+   "dirigent": "Christoph Stöcker",
    "regie": "Andreas Meyer-Hanno",
    "besetzung": [
     {
@@ -918,11 +920,16 @@
     {
      "rolle": "Sciarrone",
      "name": "Robin Frindt"
+    },
+    {
+     "rolle": "Un Pastore",
+     "name": "Elizabeth Acosta Rondón"
     }
    ]
   },
   "haensel-gretel|2027-01-09": {
    "zeit": "18:00",
+   "dirigent": "Christoph Stöcker",
    "regie": "Andreas Meyer-Hanno",
    "besetzung": [
     {
@@ -957,6 +964,7 @@
   },
   "la-boheme|2027-01-09": {
    "zeit": "19:30",
+   "dirigent": "Vitali Alekseenok",
    "regie": "Philipp Westerbarkei",
    "besetzung": [
     {
@@ -1037,11 +1045,16 @@
     {
      "rolle": "Sciarrone",
      "name": "Robin Frindt"
+    },
+    {
+     "rolle": "Un Pastore",
+     "name": "Elizabeth Acosta Rondón"
     }
    ]
   },
   "la-boheme|2027-01-17": {
    "zeit": "18:30",
+   "dirigent": "André Callegaro",
    "regie": "Philipp Westerbarkei",
    "besetzung": [
     {
@@ -1066,7 +1079,7 @@
     },
     {
      "rolle": "Colline",
-     "name": "Žilvinas Miškinis"
+     "name": "Valentin Ruckebier"
     },
     {
      "rolle": "Parpignol",
@@ -1263,6 +1276,10 @@
     {
      "rolle": "Sciarrone",
      "name": "Robin Frindt"
+    },
+    {
+     "rolle": "Un Pastore",
+     "name": "Elizabeth Acosta Rondón"
     }
    ]
   },
@@ -1294,6 +1311,10 @@
     {
      "rolle": "Sciarrone",
      "name": "Robin Frindt"
+    },
+    {
+     "rolle": "Un Pastore",
+     "name": "Elizabeth Acosta Rondón"
     }
    ]
   },
@@ -1859,6 +1880,10 @@
     {
      "rolle": "Sciarrone",
      "name": "Robin Frindt"
+    },
+    {
+     "rolle": "Un Pastore",
+     "name": "Elizabeth Acosta Rondón"
     }
    ]
   },
@@ -2135,6 +2160,10 @@
     {
      "rolle": "Sciarrone",
      "name": "Robin Frindt"
+    },
+    {
+     "rolle": "Un Pastore",
+     "name": "Elizabeth Acosta Rondón"
     }
    ]
   },
@@ -2307,6 +2336,10 @@
     {
      "rolle": "Ines",
      "name": "Laura Miah"
+    },
+    {
+     "rolle": "Ruiz",
+     "name": "Iván Reséndiz"
     }
    ]
   },

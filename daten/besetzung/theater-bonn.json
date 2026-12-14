@@ -1,6 +1,6 @@
 {
  "haus": "theater-bonn",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://theater-bonn.de/de_DE/kalender?category=oper",
  "abende": {
   "fanciulla-del-west|2026-12-04": {
@@ -215,11 +215,11 @@
     },
     {
      "rolle": "2. Dame",
-     "name": "Susanne Blattert"
+     "name": "Alicia Grünwald"
     },
     {
      "rolle": "3. Dame",
-     "name": "Alicia Grünwald"
+     "name": "Rachel Barg"
     },
     {
      "rolle": "Papageno",
@@ -309,7 +309,7 @@
     },
     {
      "rolle": "Hexe",
-     "name": "Susanne Blattert"
+     "name": "Johannes Mertes"
     },
     {
      "rolle": "Super Mario",
@@ -352,7 +352,7 @@
     },
     {
      "rolle": "Hexe",
-     "name": "Susanne Blattert"
+     "name": "Johannes Mertes"
     },
     {
      "rolle": "Super Mario",
@@ -395,7 +395,7 @@
     },
     {
      "rolle": "Hexe",
-     "name": "Susanne Blattert"
+     "name": "Johannes Mertes"
     },
     {
      "rolle": "Super Mario",

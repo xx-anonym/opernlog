@@ -1,6 +1,6 @@
 {
  "haus": "oper-chemnitz",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.theater-chemnitz.de/spielplan",
  "abende": {
   "il-trovatore|2026-12-05": {
@@ -115,7 +115,7 @@
     },
     {
      "rolle": "Gertrud, sein Weib",
-     "name": "Maraike Schröter"
+     "name": "Michal Doron"
     },
     {
      "rolle": "Hänsel",
@@ -123,7 +123,7 @@
     },
     {
      "rolle": "Gretel",
-     "name": "Tea Trifković"
+     "name": "Daniela Gerstenmeyer"
     },
     {
      "rolle": "Die Knusperhexe",
@@ -145,7 +145,7 @@
     },
     {
      "rolle": "Gertrud, sein Weib",
-     "name": "Menna Cazel"
+     "name": "Michal Doron"
     },
     {
      "rolle": "Hänsel",
@@ -153,7 +153,7 @@
     },
     {
      "rolle": "Gretel",
-     "name": "Akiho Tsujii"
+     "name": "Daniela Gerstenmeyer"
     },
     {
      "rolle": "Die Knusperhexe",
@@ -191,7 +191,7 @@
     },
     {
      "rolle": "Ines, Vertraute Leonoras",
-     "name": "Akiho Tsujii"
+     "name": "Tea Trifković"
     },
     {
      "rolle": "Ruiz, Unterstützer Manricos",
@@ -247,7 +247,7 @@
     },
     {
      "rolle": "Gertrud, sein Weib",
-     "name": "Menna Cazel"
+     "name": "Maraike Schröter"
     },
     {
      "rolle": "Hänsel",
@@ -277,7 +277,7 @@
     },
     {
      "rolle": "Rosalinde, seine Frau",
-     "name": "Menna Cazel"
+     "name": "Maraike Schröter"
     },
     {
      "rolle": "Frank, Gefängnisdirektor",
@@ -347,7 +347,7 @@
     },
     {
      "rolle": "Adele, deren Stubenmädchen",
-     "name": "Tea Trifković"
+     "name": "Verena Tranker"
     },
     {
      "rolle": "Ida, Adeles Schwester",
@@ -465,7 +465,7 @@
     },
     {
      "rolle": "Adele, deren Stubenmädchen",
-     "name": "Tea Trifković"
+     "name": "Verena Tranker"
     },
     {
      "rolle": "Ida, Adeles Schwester",

@@ -1,6 +1,6 @@
 {
  "haus": "hamburgische-staatsoper",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.die-hamburgische-staatsoper.de/de/kalender/oper",
  "abende": {
   "barbiere|2026-12-13": {
@@ -754,7 +754,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -805,7 +805,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -903,7 +903,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -954,7 +954,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -1005,7 +1005,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -1185,7 +1185,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -1252,12 +1252,20 @@
      "name": "Alexander Roslavets"
     },
     {
-     "rolle": "Saretzki",
+     "rolle": "Hauptmann / Saretzki",
      "name": "Ferdinand Muradyan"
     },
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Onegin (Tänzer)",
+     "name": "Antonio Jorgos Papazis"
+    },
+    {
+     "rolle": "Lenski (Tänzer)",
+     "name": "Lorenzo Fiorito"
     }
    ]
   },
@@ -1295,12 +1303,20 @@
      "name": "Alexander Roslavets"
     },
     {
-     "rolle": "Saretzki",
+     "rolle": "Hauptmann / Saretzki",
      "name": "Ferdinand Muradyan"
     },
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Onegin (Tänzer)",
+     "name": "Antonio Jorgos Papazis"
+    },
+    {
+     "rolle": "Lenski (Tänzer)",
+     "name": "Lorenzo Fiorito"
     }
    ]
   },
@@ -1322,7 +1338,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -1432,12 +1448,20 @@
      "name": "Alexander Roslavets"
     },
     {
-     "rolle": "Saretzki",
+     "rolle": "Hauptmann / Saretzki",
      "name": "Ferdinand Muradyan"
     },
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Onegin (Tänzer)",
+     "name": "Antonio Jorgos Papazis"
+    },
+    {
+     "rolle": "Lenski (Tänzer)",
+     "name": "Lorenzo Fiorito"
     }
    ]
   },
@@ -1459,7 +1483,7 @@
      "name": "Jacques Imbrailo"
     },
     {
-     "rolle": "Walther Furst",
+     "rolle": "Walter Furst",
      "name": "Tigran Martirossian"
     },
     {
@@ -1569,12 +1593,20 @@
      "name": "Alexander Roslavets"
     },
     {
-     "rolle": "Saretzki",
+     "rolle": "Hauptmann / Saretzki",
      "name": "Ferdinand Muradyan"
     },
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Onegin (Tänzer)",
+     "name": "Antonio Jorgos Papazis"
+    },
+    {
+     "rolle": "Lenski (Tänzer)",
+     "name": "Lorenzo Fiorito"
     }
    ]
   },
@@ -1655,12 +1687,20 @@
      "name": "Alexander Roslavets"
     },
     {
-     "rolle": "Saretzki",
+     "rolle": "Hauptmann / Saretzki",
      "name": "Ferdinand Muradyan"
     },
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Onegin (Tänzer)",
+     "name": "Antonio Jorgos Papazis"
+    },
+    {
+     "rolle": "Lenski (Tänzer)",
+     "name": "Lorenzo Fiorito"
     }
    ]
   },
@@ -1698,12 +1738,16 @@
      "name": "Alexander Roslavets"
     },
     {
-     "rolle": "Saretzki",
+     "rolle": "Hauptmann / Saretzki",
      "name": "Ferdinand Muradyan"
     },
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Onegin (Tänzer)",
+     "name": "Antonio Jorgos Papazis"
     }
    ]
   },
@@ -1741,12 +1785,16 @@
      "name": "Alexander Roslavets"
     },
     {
-     "rolle": "Saretzki",
+     "rolle": "Hauptmann / Saretzki",
      "name": "Ferdinand Muradyan"
     },
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Lenski (Tänzer)",
+     "name": "Lorenzo Fiorito"
     }
    ]
   },

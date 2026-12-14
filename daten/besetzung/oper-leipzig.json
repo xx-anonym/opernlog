@@ -1,6 +1,6 @@
 {
  "haus": "oper-leipzig",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.oper-leipzig.de/de/programm",
  "abende": {
   "eugen-onegin|2026-11-28": {
@@ -340,7 +340,7 @@
     },
     {
      "rolle": "Figaro",
-     "name": "Peter Dolinšek"
+     "name": "Sejong Chang"
     },
     {
      "rolle": "Cherubino",
@@ -446,7 +446,7 @@
     },
     {
      "rolle": "Erster Priester",
-     "name": "Peter Dolinšek"
+     "name": "Marcel Brunner"
     },
     {
      "rolle": "Zweiter Priester",
@@ -506,7 +506,7 @@
     },
     {
      "rolle": "2. geharnischter Mann",
-     "name": "Peter Dolinšek"
+     "name": "Marcel Brunner"
     }
    ]
   },
@@ -2231,11 +2231,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
@@ -2528,11 +2528,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
@@ -2979,11 +2979,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
@@ -3679,11 +3679,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {
@@ -3917,11 +3917,11 @@
      "name": "Dan Karlström"
     },
     {
-     "rolle": "La Badessa (Äbtissin)",
+     "rolle": "Zita",
      "name": "Ulrike Schneider"
     },
     {
-     "rolle": "Zita",
+     "rolle": "La Badessa (Äbtissin)",
      "name": "Ulrike Schneider"
     },
     {

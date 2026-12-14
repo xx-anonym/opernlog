@@ -1,6 +1,6 @@
 {
  "haus": "dnt-weimar",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.dnt-weimar.de/de/programm/",
  "abende": {
   "haensel-gretel|2026-12-03": {
@@ -770,6 +770,10 @@
      "name": "Sarah Ferede"
     },
     {
+     "rolle": "1. Gralsritter",
+     "name": "Walter Farmer Hart"
+    },
+    {
      "rolle": "2. Gralsritter",
      "name": "Andreas Koch"
     },
@@ -849,6 +853,10 @@
      "name": "Sarah Ferede"
     },
     {
+     "rolle": "1. Gralsritter",
+     "name": "Walter Farmer Hart"
+    },
+    {
      "rolle": "2. Gralsritter",
      "name": "Andreas Koch"
     },
@@ -921,7 +929,7 @@
     },
     {
      "rolle": "Benoît",
-     "name": "Andreas Koch"
+     "name": "Günes Gürle"
     },
     {
      "rolle": "Mimì",
@@ -1081,6 +1089,10 @@
      "name": "Sarah Ferede"
     },
     {
+     "rolle": "1. Gralsritter",
+     "name": "Walter Farmer Hart"
+    },
+    {
      "rolle": "2. Gralsritter",
      "name": "Andreas Koch"
     },
@@ -1197,6 +1209,10 @@
     {
      "rolle": "Kundry",
      "name": "Sarah Ferede"
+    },
+    {
+     "rolle": "1. Gralsritter",
+     "name": "Walter Farmer Hart"
     },
     {
      "rolle": "2. Gralsritter",
@@ -1456,6 +1472,10 @@
     {
      "rolle": "Kundry",
      "name": "Sarah Ferede"
+    },
+    {
+     "rolle": "1. Gralsritter",
+     "name": "Walter Farmer Hart"
     },
     {
      "rolle": "2. Gralsritter",

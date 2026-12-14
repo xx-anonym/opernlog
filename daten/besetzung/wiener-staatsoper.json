@@ -1,6 +1,6 @@
 {
  "haus": "wiener-staatsoper",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.wiener-staatsoper.at/kalender/oper/",
  "abende": {
   "ariadne-naxos|2026-12-01": {
@@ -2475,6 +2475,7 @@
    ]
   },
   "norma|2027-03-03": {
+   "zeit": "18:30",
    "dirigent": "Lorenzo Passerini",
    "regie": "Cyril Teste",
    "besetzung": [
@@ -2505,6 +2506,7 @@
    ]
   },
   "tosca|2027-03-04": {
+   "zeit": "19:00",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Margarethe Wallmann",
    "besetzung": [
@@ -2523,6 +2525,7 @@
    ]
   },
   "un-ballo-in-maschera|2027-03-05": {
+   "zeit": "19:00",
    "dirigent": "Michele Mariotti",
    "regie": "Nikolaus Habjan",
    "besetzung": [
@@ -2569,6 +2572,7 @@
    ]
   },
   "tosca|2027-03-06": {
+   "zeit": "19:00",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Margarethe Wallmann",
    "besetzung": [
@@ -2587,6 +2591,7 @@
    ]
   },
   "un-ballo-in-maschera|2027-03-07": {
+   "zeit": "19:00",
    "dirigent": "Michele Mariotti",
    "regie": "Nikolaus Habjan",
    "besetzung": [
@@ -2633,6 +2638,7 @@
    ]
   },
   "tosca|2027-03-09": {
+   "zeit": "19:00",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Margarethe Wallmann",
    "besetzung": [
@@ -2651,6 +2657,7 @@
    ]
   },
   "un-ballo-in-maschera|2027-03-10": {
+   "zeit": "19:00",
    "dirigent": "Michele Mariotti",
    "regie": "Nikolaus Habjan",
    "besetzung": [
@@ -2697,6 +2704,7 @@
    ]
   },
   "la-traviata|2027-03-11": {
+   "zeit": "18:30",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Simon Stone",
    "besetzung": [
@@ -2719,6 +2727,7 @@
    ]
   },
   "pique-dame|2027-03-12": {
+   "zeit": "10:30",
    "dirigent": "Alexander Soddy",
    "regie": "Evgeny Titov",
    "besetzung": [
@@ -2757,6 +2766,7 @@
    ]
   },
   "tosca|2027-03-12": {
+   "zeit": "19:00",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Margarethe Wallmann",
    "besetzung": [
@@ -2775,6 +2785,7 @@
    ]
   },
   "la-traviata|2027-03-14": {
+   "zeit": "19:00",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Simon Stone",
    "besetzung": [
@@ -2797,6 +2808,7 @@
    ]
   },
   "pique-dame|2027-03-15": {
+   "zeit": "18:30",
    "dirigent": "Alexander Soddy",
    "regie": "Evgeny Titov",
    "besetzung": [
@@ -2835,6 +2847,7 @@
    ]
   },
   "la-traviata|2027-03-17": {
+   "zeit": "19:00",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Simon Stone",
    "besetzung": [
@@ -2857,6 +2870,7 @@
    ]
   },
   "pique-dame|2027-03-18": {
+   "zeit": "19:00",
    "dirigent": "Alexander Soddy",
    "regie": "Evgeny Titov",
    "besetzung": [
@@ -2895,6 +2909,7 @@
    ]
   },
   "salome|2027-03-19": {
+   "zeit": "19:00",
    "dirigent": "Lorenzo Viotti",
    "regie": "Cyril Teste",
    "besetzung": [
@@ -2933,6 +2948,7 @@
    ]
   },
   "la-traviata|2027-03-20": {
+   "zeit": "19:00",
    "dirigent": "Francesco Ivan Ciampa",
    "regie": "Simon Stone",
    "besetzung": [
@@ -2955,6 +2971,7 @@
    ]
   },
   "pique-dame|2027-03-21": {
+   "zeit": "18:00",
    "dirigent": "Alexander Soddy",
    "regie": "Evgeny Titov",
    "besetzung": [
@@ -2993,6 +3010,7 @@
    ]
   },
   "salome|2027-03-23": {
+   "zeit": "20:00",
    "dirigent": "Lorenzo Viotti",
    "regie": "Cyril Teste",
    "besetzung": [
@@ -3031,6 +3049,7 @@
    ]
   },
   "pique-dame|2027-03-24": {
+   "zeit": "19:00",
    "dirigent": "Alexander Soddy",
    "regie": "Evgeny Titov",
    "besetzung": [
@@ -3069,6 +3088,7 @@
    ]
   },
   "parsifal|2027-03-25": {
+   "zeit": "17:30",
    "dirigent": "Simone Young",
    "regie": "Kirill Serebrennikov",
    "besetzung": [
@@ -3103,6 +3123,7 @@
    ]
   },
   "pique-dame|2027-03-27": {
+   "zeit": "19:00",
    "dirigent": "Alexander Soddy",
    "regie": "Evgeny Titov",
    "besetzung": [
@@ -3141,6 +3162,7 @@
    ]
   },
   "salome|2027-03-28": {
+   "zeit": "19:00",
    "dirigent": "Lorenzo Viotti",
    "regie": "Cyril Teste",
    "besetzung": [
@@ -3179,6 +3201,7 @@
    ]
   },
   "parsifal|2027-03-29": {
+   "zeit": "17:00",
    "dirigent": "Simone Young",
    "regie": "Kirill Serebrennikov",
    "besetzung": [
@@ -3213,6 +3236,7 @@
    ]
   },
   "salome|2027-03-31": {
+   "zeit": "20:00",
    "dirigent": "Lorenzo Viotti",
    "regie": "Cyril Teste",
    "besetzung": [
@@ -3420,6 +3444,10 @@
      "name": "Elena Stikhina"
     },
     {
+     "rolle": "Lescaut,ihr Bruder,Sergeant",
+     "name": "Yeongtaek Yang"
+    },
+    {
      "rolle": "Chevalier René Des Grieux",
      "name": "Vittorio Grigolo"
     }
@@ -3493,6 +3521,10 @@
      "name": "Elena Stikhina"
     },
     {
+     "rolle": "Lescaut,ihr Bruder,Sergeant",
+     "name": "Yeongtaek Yang"
+    },
+    {
      "rolle": "Chevalier René Des Grieux",
      "name": "Vittorio Grigolo"
     }
@@ -3530,6 +3562,10 @@
     {
      "rolle": "Manon Lescaut",
      "name": "Elena Stikhina"
+    },
+    {
+     "rolle": "Lescaut,ihr Bruder,Sergeant",
+     "name": "Yeongtaek Yang"
     },
     {
      "rolle": "Chevalier René Des Grieux",
@@ -3661,6 +3697,10 @@
     {
      "rolle": "Manon Lescaut",
      "name": "Elena Stikhina"
+    },
+    {
+     "rolle": "Lescaut,ihr Bruder,Sergeant",
+     "name": "Yeongtaek Yang"
     },
     {
      "rolle": "Chevalier René Des Grieux",

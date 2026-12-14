@@ -1,6 +1,6 @@
 {
  "haus": "komische-oper-berlin",
- "stand": "2026-12-07",
+ "stand": "2026-12-14",
  "quelle": "https://www.komische-oper-berlin.de/spielplan/",
  "abende": {
   "madama-butterfly|2026-11-28": {
@@ -717,10 +717,6 @@
      "name": "Alma Sadé"
     },
     {
-     "rolle": "Knusperhexe",
-     "name": "Caspar Krieger"
-    },
-    {
      "rolle": "Sandmännchen / Taumännchen",
      "name": "Elisa Maayeshi"
     },
@@ -762,7 +758,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Wilma Hermine Rummel"
+     "name": "Junia Förster"
     }
    ]
   },
@@ -975,7 +971,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Wilma Hermine Rummel"
+     "name": "Emilia \"Milly\" Sobótka"
     }
    ]
   },
@@ -1516,7 +1512,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Wilma Hermine Rummel"
+     "name": "Junia Förster"
     }
    ]
   },
@@ -1781,7 +1777,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Wilma Hermine Rummel"
+     "name": "Emilia \"Milly\" Sobótka"
     }
    ]
   },
@@ -1845,6 +1841,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -1908,6 +1956,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -2062,6 +2162,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -2125,6 +2277,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -2259,6 +2463,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -2322,6 +2578,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -2385,6 +2693,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -2511,6 +2871,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
@@ -2574,6 +2986,58 @@
     {
      "rolle": "Tänzerin",
      "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
     }
    ]
   },
