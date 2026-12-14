@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -925,4 +925,83 @@ test('Wuppertaler Bühnen: Mitwirkende aus der Schnittstelle, Team ohne Bühne u
     assert.deepEqual(wuppertalTermin('2026-12-11T19:30:00+01:00'), { datum: '2026-12-11', zeit: '19:30' });
     assert.equal(wuppertalTermin(''), null);
     assert.ok(LESER['theater-wuppertal'] && HAEUSER_MIT_BESETZUNG.includes('theater-wuppertal'));
+});
+
+test('Musiktheater Linz: Abend aus der GraphQL-Schnittstelle, Nachdirigat zählt nicht, Kinder und Ensembles fallen weg', () => {
+    const p = (givenName, familyName) => ({ givenName, familyName });
+    const abend = {
+        identifier: 165379, startDate: '2026-12-29T18:00:00+01:00', cancelled: false,
+        contributor: [
+            { namedPosition: 'Musikalische Leitung', actor: [p('Marc', 'Reibel')] },
+            { namedPosition: 'Inszenierung', actor: [p('Michael', 'Schulz')] },
+            { namedPosition: 'Bühne', actor: [p('Dirk', 'Becker')] },
+            { namedPosition: 'Nachdirigat', actor: [p('Christoph', 'Koncz')] },
+        ],
+        performer: [
+            { roleName: 'Lohengrin', actor: [p('Marco', 'Jentzsch')] },
+            { roleName: 'Elsa von Brabant', actor: [p('Erica', 'Eloff'), p('Dorothea', 'Herbert')] },
+            { roleName: 'Erster Edelknabe', actor: [p('Antonia', 'Beteag')] },
+            { roleName: 'Herzog Gottfried', actor: [p('Elias', 'Kobyakov')] },
+            { roleName: 'Der Schwan', actor: [p('Patrick', 'Meixner')] },
+            { roleName: 'Chor', actor: [p('', 'Chor des Landestheaters Linz')] },
+        ],
+    };
+    assert.deepEqual(linzAbend(abend), {
+        datum: '2026-12-29', zeit: '18:00',
+        abend: {
+            dirigent: 'Marc Reibel', regie: 'Michael Schulz',
+            besetzung: [{ rolle: 'Lohengrin', name: 'Marco Jentzsch' }, { rolle: 'Erster Edelknabe', name: 'Antonia Beteag' }],
+        },
+    });
+    assert.equal(linzAbend({ ...abend, cancelled: true }), null);
+    assert.equal(linzAbend({ startDate: '2026-12-29T18:00:00+01:00', contributor: [], performer: [] }), null);
+    assert.equal(linzAbend(null), null);
+    assert.ok(LESER['musiktheater-linz'] && HAEUSER_MIT_BESETZUNG.includes('musiktheater-linz'));
+});
+
+test('Staatstheater Darmstadt: Namen je Zeitstempel, zwei Vorstellungen an einem Tag, Doppelabend teilt die Rollen', () => {
+    const ts = (tag, stunde, minute = 0) => String(Date.UTC(2026, 11, tag, stunde - 1, minute) / 1000);
+    const nachmittag = ts(31, 15), abends = ts(31, 19, 30), vorher = ts(12, 19, 30);
+    const name = (n, termine, liste = '') => `<div class="js-kuenstler" data-termine='${JSON.stringify(termine)}'><a href="/kuenstler/1/"><span>${n}</span></a>${liste}</div>`;
+    const liste = '<details-utils><details><summary><span><span>2 Termine mit X anzeigen</span><span>spielt am</span></span></summary><div><p>31.12.2026</p></div></details></details-utils>';
+    const zeile = (aufgabe, ...namen) => `<dt class="o-grid__col">${aufgabe}</dt><dd class="o-grid__col">${namen.join('')}</dd>`;
+    const alle = [vorher, nachmittag, abends];
+    const seite = (rollen, team) => `<nav><a href="#section-title-besetzung">Besetzung</a></nav>
+        <section aria-labelledby="section-title-besetzung"><h2 id="section-title-besetzung">Besetzung</h2>
+        <dl class="o-grid">${rollen}</dl></div><div><hr><dl class="o-grid">${team}</dl></section><section>Presse</section>`;
+    const fledermaus = seite(
+        zeile('Gabriel von Eisenstein', name('David Pichlmaier', alle))
+        + zeile('Prinz Orlofsky', name('Teresa Sales Rebordão', [abends], liste), name('Lena Sutor-Wernich', [vorher, nachmittag], liste))
+        + zeile('Drei Knaben', name('Kinderchor', alle))
+        + zeile('Mit', `<div data-termine='${JSON.stringify(alle)}'><span> Opernchor des Staatstheaters Darmstadt</span></div>`),
+        zeile('Musikalische Leitung', name('Nicolas Kierdorf', [nachmittag, abends], liste), name('Johannes Zahn', [vorher], liste))
+        + zeile('Regie und Kostümbild', name('Laurent Pelly', alle))
+        + zeile('Bühnenbild', name('Chantal Thomas', alle)),
+    );
+    const ergebnis = darmstadtAbende(fledermaus, ['fledermaus'], { '2026-12-31': '15:00' });
+    assert.deepEqual(ergebnis.map(a => [a.datum, a.zeit]), [['2026-12-12', '19:30'], ['2026-12-31', '15:00']]);
+    assert.deepEqual(ergebnis[1].werke.fledermaus, {
+        dirigent: 'Nicolas Kierdorf', regie: 'Laurent Pelly',
+        besetzung: [{ rolle: 'Gabriel von Eisenstein', name: 'David Pichlmaier' }, { rolle: 'Prinz Orlofsky', name: 'Lena Sutor-Wernich' }],
+    });
+    assert.equal(ergebnis[0].werke.fledermaus.dirigent, 'Johannes Zahn');
+    // Ohne Uhrzeit aus der App bleibt der Doppeltag offen.
+    assert.deepEqual(darmstadtAbende(fledermaus, ['fledermaus']).map(a => a.datum), ['2026-12-12']);
+
+    const t = [ts(30, 19, 30)];
+    const doppel = seite(
+        zeile('Santuzza', name('Réka Kristóf', t)) + zeile('Turiddu / Canio', name('Matthew Vickers', t))
+        + zeile('Nedda', name('Megan Marie Hart', t)) + zeile('Live-Kamera', name('Jemand', t)),
+        zeile('Musikalische Leitung', name('Alessandro Palumbo', t)) + zeile('Regie &amp; Bühne', name('Karsten Wiegand', t)),
+    );
+    const [abend] = darmstadtAbende(doppel, ['cavalleria-rusticana', 'pagliacci']);
+    assert.deepEqual(abend.werke['cavalleria-rusticana'].besetzung, [{ rolle: 'Santuzza', name: 'Réka Kristóf' }, { rolle: 'Turiddu', name: 'Matthew Vickers' }]);
+    assert.deepEqual(abend.werke.pagliacci.besetzung, [{ rolle: 'Canio', name: 'Matthew Vickers' }, { rolle: 'Nedda', name: 'Megan Marie Hart' }]);
+    assert.equal(abend.werke.pagliacci.regie, 'Karsten Wiegand');
+
+    // Vor der Premiere gibt es nur das Team.
+    const nurTeam = `<section aria-labelledby="section-title-besetzung"><dl>${zeile('Musikalische Leitung', name('Daniel Cohen', t))}${zeile('Regie / Bühne', name('Karsten Wiegand', t))}</dl></section>`;
+    assert.deepEqual(darmstadtAbende(nurTeam, ['peter-grimes'])[0].werke, { 'peter-grimes': { dirigent: 'Daniel Cohen', regie: 'Karsten Wiegand' } });
+    assert.deepEqual(darmstadtAbende('<p>keine Besetzung</p>', ['salome']), []);
+    assert.ok(LESER['staatstheater-darmstadt'] && HAEUSER_MIT_BESETZUNG.includes('staatstheater-darmstadt'));
 });

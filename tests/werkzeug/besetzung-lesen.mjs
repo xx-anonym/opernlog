@@ -166,6 +166,14 @@
 // Wuppertaler Bühnen (seit 5.12.2026): die Seiten laden alles aus einer
 // offenen Schnittstelle (api.wb.c4c.it); siehe wuppertalAbend().
 //
+// Musiktheater Linz (seit 14.12.2026): die Stückseite baut sich im Browser aus
+// einer GraphQL-Schnittstelle (/ltl-events-api) auf; eine Abfrage je
+// Produktion liefert jeden Abend mit Team und Besetzung. Siehe linzAbend().
+//
+// Staatstheater Darmstadt (seit 14.12.2026): die Stückseite nennt die
+// Besetzung der ganzen Serie, jeden Namen mit den Zeitstempeln der Abende, an
+// denen er singt (data-termine). Siehe darmstadtAbende().
+//
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
 //     "abende": { "eugen-onegin|2026-11-28": { "zeit": "19:00",
@@ -2979,6 +2987,195 @@ async function wuppertalLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Musiktheater Linz ───────────────────────────────────────────────────
+//
+// landestheater-linz.at zeigt die Stückseite (/stuecke/detail?ref=…) erst im
+// Browser; die Daten kommen aus der GraphQL-Schnittstelle /ltl-events-api.
+// production(identifier: <ref>) { subEvent { … contributor, performer } }
+// gibt jeden Abend der Produktion mit seinem Team (namedPosition) und seiner
+// Besetzung (roleName), die von Abend zu Abend wechselt. "Nachdirigat" steht
+// bei jedem Abend und ist nicht der Dirigent des Abends. Ensembles (Chor,
+// Orchester, Statisterie) haben keinen Vornamen.
+
+const LINZ_API = 'https://www.landestheater-linz.at/ltl-events-api';
+const LINZ_ABFRAGE = `query production($identifier: String!) {
+  production(identifier: $identifier) {
+    identifier
+    subEvent(includeRunning: true) {
+      identifier startDate cancelled
+      contributor { namedPosition actor { givenName familyName } }
+      performer { roleName actor { givenName familyName } }
+    }
+  }
+}`;
+const LINZ_DIRIGAT = /^(musikalische leitung|dirigat|dirigent)$/i;
+// Kinder bekommen keine Personenseite (Gottfried im Lohengrin ist ein Kind),
+// stumme Rollen der Statisterie wie der Schwan auch nicht.
+const LINZ_OHNE = /\bknaben?\b|\bkind(er)?\b|\bmädchen\b|\bjunge\b|^herzog gottfried$|^der schwan$/i;
+
+const linzName = (a) => [a?.givenName, a?.familyName].map(x => String(x ?? '').trim()).filter(Boolean).join(' ');
+
+/** Ein Abend aus subEvent: { datum, zeit, abend } oder null. */
+export function linzAbend(e) {
+    const m = String(e?.startDate ?? '').match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+    if (!m || e.cancelled) return null;
+    const personen = (z) => (z?.actor || []).filter(a => String(a?.givenName ?? '').trim()).map(linzName).filter(Boolean);
+    const abend = {};
+    const regie = [];
+    for (const z of e.contributor || []) {
+        const aufgabe = String(z?.namedPosition ?? '').trim();
+        const namen = personen(z);
+        if (LINZ_DIRIGAT.test(aufgabe) && namen.length === 1) abend.dirigent = namen[0];
+        else if (REGIE.test(aufgabe)) regie.push(...namen);
+    }
+    const besetzung = [];
+    for (const z of e.performer || []) {
+        const rolle = String(z?.roleName ?? '').trim();
+        const namen = personen(z);
+        // Mehrere Namen an einem Abend: noch offen, bleibt leer.
+        if (!rolle || namen.length !== 1 || GRUPPE.test(rolle) || TEAM_ROLLE.test(rolle) || LINZ_OHNE.test(rolle)) continue;
+        besetzung.push({ rolle, name: namen[0] });
+    }
+    if (regie.length) abend.regie = [...new Set(regie)].join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    return abend.dirigent || abend.besetzung ? { datum: m[1], zeit: m[2], abend } : null;
+}
+
+async function linzLesen() {
+    const abende = {};
+    let abrufe = 0;
+    for (const e of spielplan.filter(e => e.haus === 'musiktheater-linz' && e.url)) {
+        const ref = new URL(e.url).searchParams.get('ref');
+        if (!ref) continue;
+        if (abrufe) await pause(1500);
+        abrufe++;
+        const r = await fetch(LINZ_API, {
+            method: 'POST',
+            headers: { 'User-Agent': KENNUNG, 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ query: LINZ_ABFRAGE, variables: { identifier: ref } }),
+        });
+        if (!r.ok) { console.warn(`Linz ${ref}: HTTP ${r.status}`); continue; }
+        const d = await r.json().catch(() => null);
+        const gelesen = (d?.data?.production?.subEvent || []).map(linzAbend).filter(Boolean);
+        for (const a of gelesen) {
+            // Nur Abende, die auch in der App stehen; bei zwei Vorstellungen
+            // an einem Tag entscheidet die Uhrzeit der App ("19:30-22:15").
+            if (!e.termine.includes(a.datum)) continue;
+            if (gelesen.filter(b => b.datum === a.datum).length > 1 && !String(e.zeiten?.[a.datum] || '').startsWith(a.zeit)) continue;
+            abende[`${e.werk}|${a.datum}`] = { zeit: a.zeit, ...a.abend };
+        }
+    }
+    return { abende, seiten: abrufe };
+}
+
+// ── Staatstheater Darmstadt ─────────────────────────────────────────────
+//
+// Die Stückseite (/veranstaltungen/<stück>.<id>/) hat den Abschnitt
+// "Besetzung" (aria-labelledby="section-title-besetzung") mit zwei Listen:
+// Rollen und Team, je <dt> Aufgabe und <dd> mit einem <div data-termine='[…]'>
+// je Name. data-termine sind die Unix-Zeiten der Abende, an denen dieser Name
+// dran ist – auch vergangene, und bei zwei Vorstellungen an einem Tag
+// (Silvester 15:00 und 19:30) getrennt. Eine Doppelrolle steht als "Contessa
+// di Coigny / Madelon" und bleibt so. Bei Cavalleria / Pagliacci auf einer
+// Seite steht "Turiddu / Canio": dann bekommt jedes Werk seinen Teil, und
+// Rollen, die keinem Werk gehören, fallen weg.
+
+const DA_DIRIGAT = /^(musikalische leitung|dirigat|dirigent)$/i;
+const DA_KIND = /\bknaben?\b|\bkind(er)?\b|\bmädchen\b|\bjunge\b|\bhirte\b/i;
+/** Rollen je Werk, nur für Seiten mit zwei Werken. */
+const DA_ROLLEN = {
+    'cavalleria-rusticana': /^(santuzza|turiddu|alfio|lola|mamma lucia|lucia)$/i,
+    'pagliacci': /^(canio|nedda|tonio|beppe|peppe|silvio|bauer (tenor|bariton))$/i,
+};
+
+/** Die Zeilen einer <dl>: [{ aufgabe, namen: [{ name, termine: [Unix-Zeit] }] }]. */
+function darmstadtZeilen(dl) {
+    return [...String(dl).matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)].map(([, dt, dd]) => ({
+        aufgabe: reinerText(dt),
+        namen: dd.split(/data-termine='/).slice(1).map(stueck => {
+            const termine = (stueck.match(/^\[([^\]]*)\]/)?.[1].match(/\d+/g) || []).map(Number);
+            // "5 Termine mit … anzeigen" klappt unter dem Namen auf; der Name ist das erste <span>.
+            const ohneListe = stueck.replace(/<details-utils[\s\S]*?<\/details-utils>/g, '');
+            const name = reinerText(ohneListe.match(/<span[^>]*>([\s\S]*?)<\/span>/)?.[1]);
+            return name ? { name, termine } : null;
+        }).filter(Boolean),
+    })).filter(z => z.aufgabe);
+}
+
+/**
+ * Die Abende einer Darmstädter Stückseite: [{ datum, zeit, werke }], werke je
+ * Werk-Id ihr Abend. `werke` sind die Werke, die in der App unter dieser
+ * Seite stehen; `zeiten` je Datum die Uhrzeit aus der App, die bei zwei
+ * Vorstellungen an einem Tag entscheidet.
+ */
+export function darmstadtAbende(html, werke = [], zeiten = {}) {
+    const seite = String(html ?? '');
+    const start = seite.indexOf('aria-labelledby="section-title-besetzung"');
+    if (start < 0 || !werke.length) return [];
+    const ende = seite.indexOf('</section>', start);
+    const abschnitt = seite.slice(start, ende < 0 ? undefined : ende);
+    const listen = abschnitt.split(/<dl\b/).slice(1).map(darmstadtZeilen);
+    // Die Teamliste ist die mit dem Dirigat; vor der Premiere fehlt die Rollenliste.
+    const team = listen.find(l => l.some(z => DA_DIRIGAT.test(z.aufgabe))) || [];
+    const rollen = listen.find(l => l !== team) || [];
+    const zeitstempel = [...new Set([...team, ...rollen].flatMap(z => z.namen.flatMap(n => n.termine)))].sort((a, b) => a - b);
+    const jeTag = new Map();
+    for (const t of zeitstempel) jeTag.set(berlinTag(t * 1000), [...(jeTag.get(berlinTag(t * 1000)) || []), t]);
+    const ergebnis = [];
+    for (const [datum, stempel] of jeTag) {
+        // Zwei Vorstellungen an einem Tag: die Uhrzeit aus der App wählt
+        // ("15:00" oder "15:00-17:30").
+        const t = stempel.length === 1 ? stempel[0] : stempel.find(s => String(zeiten[datum] || '').startsWith(berlinZeit(s * 1000)));
+        if (!t) continue;
+        const wer = (z) => z.namen.filter(n => n.termine.includes(t)).map(n => n.name);
+        const dirigent = team.filter(z => DA_DIRIGAT.test(z.aufgabe)).flatMap(wer);
+        const regie = [...new Set(team.filter(z => REGIE.test(z.aufgabe)).flatMap(wer))];
+        const jeWerk = {};
+        for (const w of werke) {
+            const abend = {};
+            if (dirigent.length === 1) abend.dirigent = dirigent[0];
+            if (regie.length) abend.regie = regie.join(', ');
+            const besetzung = [];
+            for (const z of rollen) {
+                const namen = wer(z);
+                if (z.aufgabe === 'Mit' || namen.length !== 1 || GRUPPE.test(z.aufgabe) || TEAM_ROLLE.test(z.aufgabe) || DA_KIND.test(z.aufgabe)) continue;
+                let rolle = z.aufgabe;
+                if (werke.length > 1) {
+                    rolle = rolle.split(/\s*\/\s*/).find(teil => DA_ROLLEN[w]?.test(teil));
+                    if (!rolle) continue;
+                }
+                besetzung.push({ rolle, name: namen[0] });
+            }
+            if (besetzung.length) abend.besetzung = besetzung;
+            if (abend.dirigent || abend.besetzung) jeWerk[w] = abend;
+        }
+        if (Object.keys(jeWerk).length) ergebnis.push({ datum, zeit: berlinZeit(t * 1000), werke: jeWerk });
+    }
+    return ergebnis;
+}
+
+async function darmstadtLesen() {
+    const werkeJeSeite = new Map();
+    for (const e of spielplan.filter(e => e.haus === 'staatstheater-darmstadt' && e.url)) werkeJeSeite.set(e.url, [...(werkeJeSeite.get(e.url) || []), e]);
+    const abende = {};
+    let abrufe = 0;
+    for (const [url, eintraege] of werkeJeSeite) {
+        if (abrufe) await pause(1500);
+        abrufe++;
+        const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
+        const zeiten = Object.assign({}, ...eintraege.map(e => e.zeiten || {}));
+        for (const a of darmstadtAbende(await r.text(), eintraege.map(e => e.werk), zeiten)) {
+            for (const e of eintraege) {
+                // Nur Abende, die auch in der App stehen.
+                if (!a.werke[e.werk] || !e.termine.includes(a.datum)) continue;
+                abende[`${e.werk}|${a.datum}`] = { zeit: a.zeit, ...a.werke[e.werk] };
+            }
+        }
+    }
+    return { abende, seiten: abrufe };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -3016,6 +3213,8 @@ export const LESER = {
     'deutsche-oper-am-rhein': { lesen: rheinLesen, quelle: 'https://www.operamrhein.de/spielplan/kalender/' },
     'oper-dortmund': { lesen: dortmundLesen, quelle: 'https://www.theaterdo.de/oper/' },
     'theater-wuppertal': { lesen: wuppertalLesen, quelle: 'https://www.oper-wuppertal.de/programm/alle-stuecke' },
+    'musiktheater-linz': { lesen: linzLesen, quelle: 'https://www.landestheater-linz.at/stuecke' },
+    'staatstheater-darmstadt': { lesen: darmstadtLesen, quelle: 'https://www.staatstheater-darmstadt.de/spielplan/' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

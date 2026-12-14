@@ -1,0 +1,1940 @@
+{
+ "haus": "staatstheater-darmstadt",
+ "stand": "2026-12-14",
+ "quelle": "https://www.staatstheater-darmstadt.de/spielplan/",
+ "abende": {
+  "andrea-chenier|2026-10-03": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Cohen",
+   "regie": "John Dew",
+   "besetzung": [
+    {
+     "rolle": "Andrea Chenier",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Carlo Gérard",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "Maddalena di Coigny",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Bersi",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Contessa di Coigny / Madelon",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Pierre Fléville/ Fouquier Tinville",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Matthieu",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Roucher",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Incroyable",
+     "name": "Peter Bronder"
+    },
+    {
+     "rolle": "Schmidt / Der Haushofmeister",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Dumas",
+     "name": "Jared Ice"
+    },
+    {
+     "rolle": "Der Abbé",
+     "name": "Jaewon Jung"
+    }
+   ]
+  },
+  "zauberflote|2026-10-04": {
+   "zeit": "18:00",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Suvi Väyrynen"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Monostatos, ein Mohr",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Clarissa Maria Undritz"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-10-16": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Anaïk Morel"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Mamma Lucia",
+     "name": "Marie-Belle Sandis"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Lena Sutor-Wernich"
+    }
+   ]
+  },
+  "pagliacci|2026-10-16": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Tonio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Bauer Tenor",
+     "name": "Aleksandr Bogdanov"
+    },
+    {
+     "rolle": "Bauer Bariton",
+     "name": "Tae Won Eom"
+    }
+   ]
+  },
+  "zauberflote|2026-10-17": {
+   "zeit": "19:30",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Gan-ya Ben-gur Akselrod"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Monostatos, ein Mohr",
+     "name": "Daniel Ewald"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Clarissa Maria Undritz"
+    }
+   ]
+  },
+  "andrea-chenier|2026-10-23": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Cohen",
+   "regie": "John Dew",
+   "besetzung": [
+    {
+     "rolle": "Andrea Chenier",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Carlo Gérard",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "Maddalena di Coigny",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Bersi",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Contessa di Coigny / Madelon",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Pierre Fléville/ Fouquier Tinville",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Matthieu",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Roucher",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Incroyable",
+     "name": "Peter Bronder"
+    },
+    {
+     "rolle": "Schmidt / Der Haushofmeister",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Dumas",
+     "name": "Jared Ice"
+    },
+    {
+     "rolle": "Der Abbé",
+     "name": "Aleksandr Bogdanov"
+    }
+   ]
+  },
+  "andrea-chenier|2026-10-25": {
+   "zeit": "18:00",
+   "dirigent": "Daniel Cohen",
+   "regie": "John Dew",
+   "besetzung": [
+    {
+     "rolle": "Andrea Chenier",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Carlo Gérard",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "Maddalena di Coigny",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Bersi",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Contessa di Coigny / Madelon",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Pierre Fléville/ Fouquier Tinville",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Matthieu",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Roucher",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Incroyable",
+     "name": "Peter Bronder"
+    },
+    {
+     "rolle": "Schmidt / Der Haushofmeister",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Dumas",
+     "name": "Jared Ice"
+    },
+    {
+     "rolle": "Der Abbé",
+     "name": "Jaewon Jung"
+    }
+   ]
+  },
+  "zauberflote|2026-11-01": {
+   "zeit": "16:00",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Suvi Väyrynen"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Monostatos, ein Mohr",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Clarissa Maria Undritz"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-11-06": {
+   "zeit": "19:30",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "George Oniani"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Mamma Lucia",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Lena Sutor-Wernich"
+    }
+   ]
+  },
+  "pagliacci|2026-11-06": {
+   "zeit": "19:30",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Canio",
+     "name": "George Oniani"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Bauer Tenor",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "Bauer Bariton",
+     "name": "Tae Won Eom"
+    }
+   ]
+  },
+  "andrea-chenier|2026-11-15": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Zahn",
+   "regie": "John Dew",
+   "besetzung": [
+    {
+     "rolle": "Andrea Chenier",
+     "name": "David Baños"
+    },
+    {
+     "rolle": "Carlo Gérard",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "Maddalena di Coigny",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Bersi",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Contessa di Coigny / Madelon",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Pierre Fléville/ Fouquier Tinville",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Matthieu",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Roucher",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Incroyable",
+     "name": "Peter Bronder"
+    },
+    {
+     "rolle": "Schmidt / Der Haushofmeister",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Dumas",
+     "name": "Jared Ice"
+    },
+    {
+     "rolle": "Der Abbé",
+     "name": "Aleksandr Bogdanov"
+    }
+   ]
+  },
+  "poppea|2026-11-19": {
+   "zeit": "19:30",
+   "dirigent": "Clemens Flick",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "La Fortuna (das Schicksal) / Poppea, Geliebte Kaiser Neros und Gattin Ottones",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "La Virtù (Virtus, die Tugend) / Ottavia, regierende römische Kaiserin / Drusilla, in Ottone verliebte Hofdame",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Amore (Cupido, die sinnliche Liebe) / Nerone, Römischer Kaiser",
+     "name": "Benjamin Lyko"
+    },
+    {
+     "rolle": "Ottone, ein hochadeliger Höfling",
+     "name": "Rafał Tomkiewicz"
+    },
+    {
+     "rolle": "Erster Soldat aus Neros Leibwache",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Zweiter Soldat aus Neros Leibwache und Dichter Lucano, ein Neffe Senecas",
+     "name": "Marco Mondragón"
+    },
+    {
+     "rolle": "Arnalta, Poppeas Amme / Nutrice, Ottavias Amme / Alter Amor (Damigella)",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Seneca, Philosoph und Neros Erzieher",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Valletto, Page der Kaiserin",
+     "name": "Dora Pavlikova"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-11-21": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Mamma Lucia",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "pagliacci|2026-11-21": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Canio",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Tomohiro Takada"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Bauer Tenor",
+     "name": "Aleksandr Bogdanov"
+    },
+    {
+     "rolle": "Bauer Bariton",
+     "name": "Pedro Davoli Ometo"
+    }
+   ]
+  },
+  "fledermaus|2026-11-27": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "zauberflote|2026-12-07": {
+   "zeit": "10:00",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Gan-ya Ben-gur Akselrod"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Monostatos, ein Mohr",
+     "name": "Daniel Ewald"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Clarissa Maria Undritz"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-12-11": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Mamma Lucia",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "pagliacci|2026-12-11": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Canio",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Bauer Tenor",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "Bauer Bariton",
+     "name": "Tae Won Eom"
+    }
+   ]
+  },
+  "fledermaus|2026-12-12": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Shuang Zhang"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "andrea-chenier|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Cohen",
+   "regie": "John Dew",
+   "besetzung": [
+    {
+     "rolle": "Andrea Chenier",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Carlo Gérard",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "Maddalena di Coigny",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Bersi",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Contessa di Coigny / Madelon",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Pierre Fléville/ Fouquier Tinville",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Matthieu",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Roucher",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Incroyable",
+     "name": "Peter Bronder"
+    },
+    {
+     "rolle": "Schmidt / Der Haushofmeister",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Dumas",
+     "name": "Jared Ice"
+    },
+    {
+     "rolle": "Der Abbé",
+     "name": "Jaewon Jung"
+    }
+   ]
+  },
+  "zauberflote|2026-12-19": {
+   "zeit": "18:00",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Gan-ya Ben-gur Akselrod"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Monostatos, ein Mohr",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Clarissa Maria Undritz"
+    }
+   ]
+  },
+  "andrea-chenier|2026-12-20": {
+   "zeit": "18:00",
+   "dirigent": "Daniel Cohen",
+   "regie": "John Dew",
+   "besetzung": [
+    {
+     "rolle": "Andrea Chenier",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Carlo Gérard",
+     "name": "Aris Argiris"
+    },
+    {
+     "rolle": "Maddalena di Coigny",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Bersi",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Contessa di Coigny / Madelon",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Pierre Fléville/ Fouquier Tinville",
+     "name": "James Young"
+    },
+    {
+     "rolle": "Matthieu",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Roucher",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Incroyable",
+     "name": "Peter Bronder"
+    },
+    {
+     "rolle": "Schmidt / Der Haushofmeister",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Dumas",
+     "name": "Jared Ice"
+    },
+    {
+     "rolle": "Der Abbé",
+     "name": "Aleksandr Bogdanov"
+    }
+   ]
+  },
+  "zauberflote|2026-12-27": {
+   "zeit": "16:00",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Sarastro",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Königin der Nacht",
+     "name": "Gan-ya Ben-gur Akselrod"
+    },
+    {
+     "rolle": "Pamina",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Tamino",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "1. Dame",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "2. Dame",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "3. Dame",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Monostatos, ein Mohr",
+     "name": "Daniel Ewald"
+    },
+    {
+     "rolle": "Papageno",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Papagena",
+     "name": "Clarissa Maria Undritz"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-12-30": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Réka Kristóf"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Mamma Lucia",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "pagliacci|2026-12-30": {
+   "zeit": "19:30",
+   "dirigent": "Alessandro Palumbo",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "Canio",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Rafał Pawnuk"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Rafael Helbig-Kostka"
+    },
+    {
+     "rolle": "Bauer Tenor",
+     "name": "Aleksandr Bogdanov"
+    },
+    {
+     "rolle": "Bauer Bariton",
+     "name": "Pedro Davoli Ometo"
+    }
+   ]
+  },
+  "fledermaus|2026-12-31": {
+   "zeit": "15:00",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "fledermaus|2027-01-17": {
+   "zeit": "19:30",
+   "dirigent": "Nicolas Kierdorf",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Shuang Zhang"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "fledermaus|2027-01-22": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "salome|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Kerem Hillel",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Georg Festl"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "1, Jude",
+     "name": "Patrick Vogel"
+    },
+    {
+     "rolle": "4. Jude",
+     "name": "Nathan Fischer"
+    },
+    {
+     "rolle": "5. Jude",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "1. Nazarener",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "2. Nazarener",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Kwanghee Choi"
+    },
+    {
+     "rolle": "1. Soldat",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "2. Soldat",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Page/Sklavin",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "fledermaus|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Shuang Zhang"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "poppea|2027-02-07": {
+   "zeit": "18:00",
+   "dirigent": "Clemens Flick",
+   "regie": "Karsten Wiegand",
+   "besetzung": [
+    {
+     "rolle": "La Fortuna (das Schicksal) / Poppea, Geliebte Kaiser Neros und Gattin Ottones",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "La Virtù (Virtus, die Tugend) / Ottavia, regierende römische Kaiserin / Drusilla, in Ottone verliebte Hofdame",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Amore (Cupido, die sinnliche Liebe) / Nerone, Römischer Kaiser",
+     "name": "Benjamin Lyko"
+    },
+    {
+     "rolle": "Ottone, ein hochadeliger Höfling",
+     "name": "Rafał Tomkiewicz"
+    },
+    {
+     "rolle": "Erster Soldat aus Neros Leibwache",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Zweiter Soldat aus Neros Leibwache und Dichter Lucano, ein Neffe Senecas",
+     "name": "Christopher Willoughby"
+    },
+    {
+     "rolle": "Arnalta, Poppeas Amme / Nutrice, Ottavias Amme / Alter Amor (Damigella)",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Seneca, Philosoph und Neros Erzieher",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Valletto, Page der Kaiserin",
+     "name": "Karola Sophia Schmid"
+    }
+   ]
+  },
+  "salome|2027-02-12": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Kerem Hillel",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Georg Festl"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "1, Jude",
+     "name": "Patrick Vogel"
+    },
+    {
+     "rolle": "2. Jude",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "3. Jude",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "4. Jude",
+     "name": "Nathan Fischer"
+    },
+    {
+     "rolle": "5. Jude",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "1. Nazarener",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "2. Nazarener",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Kwanghee Choi"
+    },
+    {
+     "rolle": "1. Soldat",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "2. Soldat",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Page/Sklavin",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "fledermaus|2027-02-18": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Lena Sutor-Wernich"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "salome|2027-02-21": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Zahn",
+   "regie": "Kerem Hillel",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Georg Festl"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "1, Jude",
+     "name": "Patrick Vogel"
+    },
+    {
+     "rolle": "2. Jude",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "3. Jude",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "4. Jude",
+     "name": "Nathan Fischer"
+    },
+    {
+     "rolle": "5. Jude",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "1. Nazarener",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "2. Nazarener",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Kwanghee Choi"
+    },
+    {
+     "rolle": "1. Soldat",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "2. Soldat",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Page/Sklavin",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "peter-grimes|2027-03-13": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Cohen",
+   "regie": "Karsten Wiegand"
+  },
+  "salome|2027-03-19": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Kerem Hillel",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Georg Festl"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "1, Jude",
+     "name": "Patrick Vogel"
+    },
+    {
+     "rolle": "2. Jude",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "3. Jude",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "4. Jude",
+     "name": "Nathan Fischer"
+    },
+    {
+     "rolle": "5. Jude",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "1. Nazarener",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "2. Nazarener",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Kwanghee Choi"
+    },
+    {
+     "rolle": "1. Soldat",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "2. Soldat",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Page/Sklavin",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "peter-grimes|2027-03-25": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Cohen",
+   "regie": "Karsten Wiegand"
+  },
+  "salome|2027-04-04": {
+   "zeit": "18:00",
+   "dirigent": "Johannes Zahn",
+   "regie": "Kerem Hillel",
+   "besetzung": [
+    {
+     "rolle": "Herodias",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Georg Festl"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "1, Jude",
+     "name": "Patrick Vogel"
+    },
+    {
+     "rolle": "2. Jude",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "3. Jude",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "4. Jude",
+     "name": "Nathan Fischer"
+    },
+    {
+     "rolle": "5. Jude",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "1. Nazarener",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "2. Nazarener",
+     "name": "Tornike Abramishvili"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Kwanghee Choi"
+    },
+    {
+     "rolle": "1. Soldat",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "2. Soldat",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Page/Sklavin",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "peter-grimes|2027-04-08": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Cohen",
+   "regie": "Karsten Wiegand"
+  },
+  "salome|2027-04-10": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Kerem Hillel",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Georg Festl"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "1, Jude",
+     "name": "Patrick Vogel"
+    },
+    {
+     "rolle": "2. Jude",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "3. Jude",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "4. Jude",
+     "name": "Nathan Fischer"
+    },
+    {
+     "rolle": "5. Jude",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "1. Nazarener",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "2. Nazarener",
+     "name": "Tornike Abramishvili"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Kwanghee Choi"
+    },
+    {
+     "rolle": "1. Soldat",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "2. Soldat",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Page/Sklavin",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "fledermaus|2027-04-11": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Zahn",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Ofeliya Pogosyan"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  },
+  "peter-grimes|2027-04-16": {
+   "zeit": "19:30",
+   "dirigent": "Daniel Cohen",
+   "regie": "Karsten Wiegand"
+  },
+  "salome|2027-04-24": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Kerem Hillel",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Matthias Wohlbrecht"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Katrin Gerstenberger"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Megan Marie Hart"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Georg Festl"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "Matthew Vickers"
+    },
+    {
+     "rolle": "1, Jude",
+     "name": "Patrick Vogel"
+    },
+    {
+     "rolle": "2. Jude",
+     "name": "Jaewon Jung"
+    },
+    {
+     "rolle": "3. Jude",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "4. Jude",
+     "name": "Nathan Fischer"
+    },
+    {
+     "rolle": "5. Jude",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "1. Nazarener",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "2. Nazarener",
+     "name": "Tornike Abramishvili"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Kwanghee Choi"
+    },
+    {
+     "rolle": "1. Soldat",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "2. Soldat",
+     "name": "Zaza Gagua"
+    },
+    {
+     "rolle": "Page/Sklavin",
+     "name": "Teresa Sales Rebordão"
+    }
+   ]
+  },
+  "peter-grimes|2027-05-02": {
+   "zeit": "16:00",
+   "dirigent": "Daniel Cohen",
+   "regie": "Karsten Wiegand"
+  },
+  "fledermaus|2027-05-21": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Zahn",
+   "regie": "Laurent Pelly",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "David Pichlmaier"
+    },
+    {
+     "rolle": "Rosalinde, Gabriels Frau",
+     "name": "Jana Baumeister"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Johannes Seokhoon Moon"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Teresa Sales Rebordão"
+    },
+    {
+     "rolle": "Alfred",
+     "name": "Lars Tappert"
+    },
+    {
+     "rolle": "Dr. Falke",
+     "name": "Benjamin Russell"
+    },
+    {
+     "rolle": "Dr Blind, Advokat",
+     "name": "Kiduck Kwon"
+    },
+    {
+     "rolle": "Adele, Kammermädchen",
+     "name": "Clarissa Maria Undritz"
+    },
+    {
+     "rolle": "Ida, ihre Schwester",
+     "name": "Shuang Zhang"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Sébastien Dutrieux"
+    }
+   ]
+  }
+ }
+}
