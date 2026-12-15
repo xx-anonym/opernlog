@@ -217,7 +217,10 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
   dass sich der Eintrag ändert (`src/data/abendListe.js`). Wer die Liste
   ansieht, liest dazu die öffentlichen Abende des Besitzers: gesehen mit
   Sternen, vorgemerkt, oder nur das Datum. Ergänzen und streichen geht auf der
-  Seite der Liste.
+  Seite der Liste. „Teilen“ dort (seit 15.12.2026) teilt `opernlog.de/liste/<id>`:
+  eine Seite vom Server (`api/liste.mjs`, wie `/abend/<id>`) mit Linkvorschau,
+  ohne Konto lesbar; wer angemeldet ist, landet gleich in der App. Den Knopf
+  gibt es nur bei öffentlichen Listen in der Datenbank.
 - **Spielpläne:** Auf der Wunschliste steht bei jedem Werk, an welchen Häusern
   des Katalogs es in dieser Spielzeit noch läuft, mit Link auf die Seite des
   Hauses; auf der Seite eines Werks klappt „Aktuelle Termine“ dasselbe auf.

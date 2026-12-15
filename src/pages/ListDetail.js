@@ -1,7 +1,8 @@
 // List Detail Page – shows all items of a list
 import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
-import { runWithFeedback, showError } from '../components/Toast.js';
+import { runWithFeedback, showError, showToast } from '../components/Toast.js';
+import { teilenLink, listenLink } from '../teilen.js';
 import { escapeHTML, coverBackground, getCachedPosition } from '../utils.js';
 import { spielplanBlock, spielplanQuelle, nachStandortOrdnen } from '../components/SpielplanBlock.js';
 import { operas } from '../data/operas.js';
@@ -152,6 +153,9 @@ export function ListDetailPage(listId) {
         : list.items.map(id => operaHouses.find(h => h.id === id)).filter(Boolean);
 
     const isLiked = list.liked_by && list.liked_by.includes('user-me');
+    // Öffentliche Listen in der Datenbank lassen sich per Link teilen
+    // (opernlog.de/liste/<id>, api/liste.mjs) – auch die anderer.
+    const teilLink = listenLink(list);
 
     page.innerHTML = `
       <div class="page-header">
@@ -166,10 +170,17 @@ export function ListDetailPage(listId) {
               <span class="btn-icon__count" id="listLikeCount">${list.likes || 0}</span>
             </button>
           ` : ''}
+          ${teilLink ? `<button type="button" class="btn btn--outline btn--sm" id="listTeilenBtn">${icon('share')}Teilen</button>` : ''}
         </div>
       </div>
       <div id="listDetailContent"></div>
     `;
+
+    page.querySelector('#listTeilenBtn')?.addEventListener('click', async () => {
+      const ergebnis = await teilenLink({ titel: list.name, url: teilLink, protokoll: 'Liste teilen' });
+      if (ergebnis === 'kopiert') showToast('Link zur Liste kopiert');
+      else if (ergebnis === 'fehlgeschlagen') showError('Teilen hat nicht geklappt.', { melden: false });
+    });
 
     const likeBtn = page.querySelector('#listLikeBtn');
     if (likeBtn) {
