@@ -220,7 +220,12 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
   Seite der Liste. „Teilen“ dort (seit 15.12.2026) teilt `opernlog.de/liste/<id>`:
   eine Seite vom Server (`api/liste.mjs`, wie `/abend/<id>`) mit Linkvorschau,
   ohne Konto lesbar; wer angemeldet ist, landet gleich in der App. Den Knopf
-  gibt es nur bei öffentlichen Listen in der Datenbank.
+  gibt es nur bei öffentlichen Listen in der Datenbank. Bei Listen von Abenden
+  bringt „Alle in den Kalender“ alle kommenden Abende in einer Datei in den
+  Kalender (`src/listenKalender.js`): Uhrzeit und Link aus dem Spielplan, sonst
+  aus dem Vormerken, Besetzung vom Haus, dieselben UIDs wie die einzelnen
+  Dateien. Auf iPhone und iPad kommt sie vom Server
+  (`/liste/<id>/kalender.ics`), sonst landete sie in „Dateien“.
 - **Spielpläne:** Auf der Wunschliste steht bei jedem Werk, an welchen Häusern
   des Katalogs es in dieser Spielzeit noch läuft, mit Link auf die Seite des
   Hauses; auf der Seite eines Werks klappt „Aktuelle Termine“ dasselbe auf.

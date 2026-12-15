@@ -356,6 +356,10 @@
       "destination": "/api/rueckblick?nutzer=:nutzer&jahr=:jahr"
     },
     {
+      "source": "/liste/:id/kalender.ics",
+      "destination": "/api/liste?id=:id&format=ics"
+    },
+    {
       "source": "/liste/:id",
       "destination": "/api/liste?id=:id"
     }

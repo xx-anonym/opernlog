@@ -16,6 +16,8 @@ import { operaHouses } from '../src/data/operaHouses.js';
 import { ABEND_TYP, listenAbende, schluesselLesen } from '../src/data/abendListe.js';
 import { ladeHausBesetzung, bekannterAbend } from '../src/data/hausBesetzung.js';
 import { datumKurz, heuteIso } from '../src/utils.js';
+import { spielplan } from '../src/data/spielplan.js';
+import { listenKalender, listenDateiname } from '../src/listenKalender.js';
 import { SEITE, UUID, maske, holen, katalogLaden, sterneZeichen, seite, nichtDa, antwort } from './_gemeinsam.mjs';
 
 const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
@@ -115,10 +117,40 @@ export async function seiteFuer(id, { abruf = fetch, heute = heuteIso() } = {}) 
     return antwort(listenSeite({ liste, profil: profile[0], eintraege }));
 }
 
+/**
+ * /liste/<id>/kalender.ics: alle kommenden Abende einer Liste in einer Datei
+ * (src/listenKalender.js). Für iPhone und iPad, die eine Datei aus dem
+ * Browser nicht in den Kalender bringen, wohl aber eine vom Server.
+ */
+export async function kalenderFuer(id, { abruf = fetch, heute = heuteIso(), jetzt = new Date(), plan = spielplan } = {}) {
+    const keiner = (text) => new Response(text, {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=60', 'X-Robots-Tag': 'noindex' },
+    });
+    if (!UUID.test(id || '')) return keiner('Liste nicht gefunden.');
+    const [liste] = await holen(`lists?id=eq.${id}&select=*`, { abruf });
+    if (!liste || liste.type !== ABEND_TYP) return keiner('Liste nicht gefunden.');
+    await Promise.all([katalogLaden({ abruf }), hausAngabenLaden(liste, abruf)]);
+    const abende = listenAbende(liste.items, { heute });
+    const text = listenKalender(liste, abende, { spielplan: plan, heute, hausAngaben: bekannterAbend, jetzt });
+    if (!text) return keiner('In dieser Liste kommt kein Abend mehr.');
+    return new Response(text, {
+        status: 200,
+        headers: {
+            'Content-Type': 'text/calendar; charset=utf-8',
+            'Content-Disposition': `inline; filename="${listenDateiname(liste)}"`,
+            'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600',
+            'X-Robots-Tag': 'noindex',
+        },
+    });
+}
+
 export default {
     async fetch(request) {
-        const id = new URL(request.url).searchParams.get('id');
+        const p = new URL(request.url).searchParams;
+        const id = p.get('id');
         try {
+            if (p.get('format') === 'ics') return await kalenderFuer(id);
             return await seiteFuer(id);
         } catch (e) {
             console.error('[liste]', e);

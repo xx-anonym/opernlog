@@ -231,12 +231,40 @@ test('Liste: private, unbekannte oder kaputte Id gibt 404; Abende werden nur fü
     }
 });
 
+test('Kalender einer Liste von Abenden: nur kommende, als text/calendar, mit Regie vom Haus', async () => {
+    const plan = [{ werk: 'carmen', haus: 'komische-oper-berlin', url: 'https://komische-oper-berlin.de/carmen', termine: ['2027-01-10'], zeiten: { '2027-01-10': '19:30-22:15' } }];
+    const r = await listeSeite.kalenderFuer('cccccccc-1111-4000-8000-000000000002', { ...attrappe(), heute: '2026-12-15', plan });
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get('content-type'), /^text\/calendar; charset=utf-8$/);
+    assert.equal(r.headers.get('content-disposition'), 'inline; filename="opernlog-kosky.ics"');
+    assert.equal(r.headers.get('x-robots-tag'), 'noindex');
+    const ics = (await r.text()).replace(/\r\n /g, '');
+    assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 1);
+    assert.match(ics, /^UID:carmen-komische-oper-berlin-2027-01-10@/m);
+    assert.match(ics, /^DTSTART;TZID=Europe\/Berlin:20270110T193000/m);
+    assert.match(ics, /^URL:https:\/\/komische-oper-berlin\.de\/carmen/m);
+    assert.match(ics, /Regie: Barrie Kosky/);
+    assert.match(ics, /^X-WR-CALNAME:Kosky/m);
+});
+
+test('Kalender: Liste ohne Abende, private, kaputte Id oder nichts mehr kommend gibt 404', async () => {
+    const a = attrappe();
+    assert.equal((await listeSeite.kalenderFuer('1 or 1=1', a)).status, 404);
+    assert.equal(a.gefragt.length, 0);
+    assert.equal((await listeSeite.kalenderFuer(LISTE, a)).status, 404);   // Werke, keine Abende
+    assert.equal((await listeSeite.kalenderFuer('cccccccc-1111-4000-8000-000000000004', a)).status, 404);
+    const vorbei = await listeSeite.kalenderFuer('cccccccc-1111-4000-8000-000000000002', { ...a, heute: '2027-06-01', plan: [] });
+    assert.equal(vorbei.status, 404);
+    assert.match(await vorbei.text(), /kommt kein Abend mehr/);
+});
+
 test('vercel.json leitet /abend/…, /rueckblick/… und /liste/… auf die Funktionen', async () => {
     const fs = await import('node:fs');
     const v = JSON.parse(fs.readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
     assert.deepEqual(v.rewrites, [
         { source: '/abend/:id', destination: '/api/abend?id=:id' },
         { source: '/rueckblick/:nutzer/:jahr', destination: '/api/rueckblick?nutzer=:nutzer&jahr=:jahr' },
+        { source: '/liste/:id/kalender.ics', destination: '/api/liste?id=:id&format=ics' },
         { source: '/liste/:id', destination: '/api/liste?id=:id' },
     ]);
     // Und api/ wird ausgeliefert.

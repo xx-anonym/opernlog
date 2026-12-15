@@ -3,6 +3,9 @@ import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
 import { runWithFeedback, showError, showToast } from '../components/Toast.js';
 import { teilenLink, listenLink } from '../teilen.js';
+import { kalenderHerunterladen } from '../kalender.js';
+import { listenKalender, listenTermine, listenDateiname } from '../listenKalender.js';
+import { spielplan } from '../data/spielplan.js';
 import { escapeHTML, coverBackground, getCachedPosition } from '../utils.js';
 import { spielplanBlock, spielplanQuelle, nachStandortOrdnen } from '../components/SpielplanBlock.js';
 import { operas } from '../data/operas.js';
@@ -223,14 +226,38 @@ export function ListDetailPage(listId) {
     if (isAbende) {
       // Abende: nach Datum, mit Status; Besitzer ergänzen und streichen hier.
       // Kommentare gibt es wie bei jeder Liste (unten).
+      const aktionen = document.createElement('div');
+      aktionen.className = 'list-detail-add';
       if (isOwner) {
         const plus = document.createElement('button');
-        plus.className = 'btn btn--primary list-detail-add';
+        plus.className = 'btn btn--primary';
         plus.id = 'abendeHinzufuegenBtn';
         plus.textContent = '+ Abende hinzufügen';
         plus.addEventListener('click', () => abendeErgaenzen(list, { fertig: render }));
-        content.appendChild(plus);
+        aktionen.appendChild(plus);
       }
+      // Alle kommenden Abende in einer Kalenderdatei (src/listenKalender.js).
+      // Auf iPhone und iPad kommt sie vom Server, sonst bliebe sie in
+      // "Dateien" – das geht nur bei öffentlichen Listen in der Datenbank.
+      const kalenderOptionen = () => ({ spielplan, plaene: isOwner ? store.getGeplant() : [], heute: heuteIso(), hausAngaben: bekannterAbend });
+      const kommend = listenTermine(items, kalenderOptionen()).length;
+      if (kommend) {
+        const kalender = document.createElement('button');
+        kalender.type = 'button';
+        kalender.className = 'btn btn--outline';
+        kalender.id = 'abendeKalenderBtn';
+        kalender.innerHTML = `${icon('calendar')}${kommend === 1 ? 'In den Kalender' : `Alle ${kommend} in den Kalender`}`;
+        kalender.addEventListener('click', () => {
+          const text = listenKalender(list, abendeAufloesen(), kalenderOptionen());
+          if (!text) return;
+          kalenderHerunterladen(text, listenDateiname(list), globalThis, {
+            aufDemServer: listenLink(list) ? `/liste/${encodeURIComponent(list.id)}/kalender.ics` : null,
+          });
+          showToast(kommend === 1 ? 'Kalendereintrag erstellt' : `Kalenderdatei mit ${kommend} Abenden erstellt`);
+        });
+        aktionen.appendChild(kalender);
+      }
+      if (aktionen.children.length) content.appendChild(aktionen);
       const grid = document.createElement('div');
       grid.className = 'list-detail-grid';
       const zeichnen = (abende) => {

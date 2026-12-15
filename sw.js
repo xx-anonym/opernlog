@@ -177,6 +177,7 @@ const APP_SHELL = [
     './src/teilen.js',
     './src/data/werkTexte.js',
     './src/abendTeilen.js',
+    './src/listenKalender.js',
     './src/data/musik.js',
     './src/data/bildnachweise.js',
     './src/data/bildnachweisRegeln.js',
