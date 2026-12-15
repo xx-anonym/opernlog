@@ -5160,6 +5160,11 @@ body {
     }
 }
 
+/* .btn setzt display und schlüge sonst das hidden-Attribut. */
+.abend-wahl__kopf .btn[hidden] {
+    display: none;
+}
+
 .abend-wahl__kopf {
     display: flex;
     align-items: center;

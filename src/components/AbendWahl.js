@@ -72,7 +72,8 @@ export function abendWahl({ istGewaehlt, waehlen }) {
     let abende = meineAbende();
 
     function zeichnen() {
-        const offen = abende.filter(a => !istGewaehlt(a.schluessel) && abendPasst(a, suche.value));
+        const passend = abende.filter(a => abendPasst(a, suche.value));
+        const offen = passend.filter(a => !istGewaehlt(a.schluessel));
         liste.innerHTML = '';
 
         if (!abende.length) {
@@ -108,7 +109,10 @@ export function abendWahl({ istGewaehlt, waehlen }) {
                 `<p class="text-muted abend-wahl__mehr">… und ${offen.length - SICHTBAR} weitere. Genauer suchen oder alle hinzufügen.</p>`);
         }
         if (!offen.length) {
-            liste.innerHTML = `<p class="text-muted abend-wahl__leer">${suche.value.trim() ? 'Kein Abend passt.' : 'Alle Abende stehen schon in der Liste.'}</p>`;
+            const text = !passend.length ? 'Kein Abend passt.'
+                : suche.value.trim() ? 'Alle passenden Abende stehen schon in der Liste.'
+                    : 'Alle Abende stehen schon in der Liste.';
+            liste.innerHTML = `<p class="text-muted abend-wahl__leer">${text}</p>`;
         }
 
         alle.onclick = () => { waehlen(offen.map(a => a.schluessel)); zeichnen(); };

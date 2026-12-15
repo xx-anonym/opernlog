@@ -96,7 +96,8 @@ test('Liste von Abenden anlegen: "Kosky" findet geloggte und vorgemerkte, alle a
 
         await p.click('#abendAlleBtn');
         assert.equal(await p.locator('#selectedItems .tag').count(), 3);
-        assert.match(await p.locator('.abend-wahl__leer').innerText(), /Kein Abend passt|Alle Abende/);
+        assert.equal((await p.locator('.abend-wahl__leer').innerText()).trim(), 'Alle passenden Abende stehen schon in der Liste.');
+        assert.equal(await p.locator('#abendAlleBtn').isVisible(), false);
 
         // Einen wieder herausnehmen: er steht dann wieder zur Wahl.
         await p.locator('#selectedItems .tag', { hasText: 'Carmen' }).locator('.tag__remove').click();
@@ -131,6 +132,8 @@ test('eine Liste von Abenden: nach Datum, gesehen mit Sternen, vorgemerkt, Regie
         assert.equal((await letzte.locator('.list-detail-card__status').innerText()).trim(), 'vorgemerkt');
         await p.waitForFunction(() => /Dirigat: James Gaffigan/.test(document.querySelectorAll('.list-detail-card--abend')[2]?.innerText || ''));
         assert.equal(await letzte.locator('a[href^="#/visit/"]').count(), 0);
+        // Nur die drei Abende – keine Karten als Werk oder Haus dazu.
+        assert.equal(await p.locator('.list-detail-card').count(), 3);
 
         await p.locator('.list-detail-card--abend', { hasText: 'Carmen' }).locator('.list-detail-card__remove').click();
         await p.waitForFunction(() => window.__lists[0].items.length === 2);

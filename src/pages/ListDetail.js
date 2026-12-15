@@ -254,6 +254,8 @@ export function ListDetailPage(listId) {
       return;
     }
 
+    // Werke und Häuser. Abende stehen schon oben, nur die Kommentare folgen.
+    const katalogEintraege = isAbende ? [] : items;
     const grid = document.createElement('div');
     grid.className = 'list-detail-grid';
     // Auf der Wunschliste steht bei jedem Werk, wo es demnächst läuft, die
@@ -261,7 +263,7 @@ export function ListDetailPage(listId) {
     // wird nach dem aktuellen gefragt (siehe unten).
     const position = isWishlist ? getCachedPosition() : null;
 
-    items.forEach(item => {
+    katalogEintraege.forEach(item => {
       const card = document.createElement('div');
       card.className = 'list-detail-card';
 
@@ -319,7 +321,7 @@ export function ListDetailPage(listId) {
       grid.appendChild(card);
     });
 
-    content.appendChild(grid);
+    if (!isAbende) content.appendChild(grid);
     if (isWishlist) content.appendChild(spielplanQuelle());
 
     // Standort erfragen und die Häuser danach neu ordnen.
