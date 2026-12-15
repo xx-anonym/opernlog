@@ -8,7 +8,7 @@
 //
 // Von Hand nachgeführt, weil ein klassischer Worker kein ES-Modul importieren
 // kann. tests/checks/version.test.js hält beide Stellen zusammen.
-const CACHE_NAME = 'opernlog-2026.12.14';
+const CACHE_NAME = 'opernlog-2026.12.15';
 
 // Getrennter Cache für Bilder: er überlebt eine Versionserhöhung der App-Shell,
 // damit ein Code-Update nicht 175 mühsam geladene Bilder wegwirft.
@@ -152,10 +152,12 @@ const APP_SHELL = [
     './src/data/besetzung.js',
     './src/data/hausBesetzung.js',
     './src/data/geplant.js',
+    './src/data/abendListe.js',
     './src/data/folgen.js',
     './src/components/DatenExport.js',
     './src/components/SammlungBalken.js',
     './src/components/Andenken.js',
+    './src/components/AbendWahl.js',
     './src/components/SpeicherHinweis.js',
     './src/components/SimulationsLeiste.js',
     './src/simulation.js',

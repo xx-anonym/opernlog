@@ -30,6 +30,13 @@ export function exportDateiname(jetzt = new Date()) {
 export function datenExport(roh, { werke = [], haeuser = [], version = '', jetzt = new Date(), ausstehend = [] } = {}) {
     const werkTitel = id => werke.find(w => w.id === id)?.title ?? null;
     const hausName = id => haeuser.find(h => h.id === id)?.name ?? null;
+    // Listen von Abenden haben "werk|haus|datum" als Eintrag (data/abendListe.js).
+    const eintragName = id => {
+        const teile = String(id).split('|');
+        if (teile.length !== 3) return werkTitel(id) ?? hausName(id);
+        const [werk, haus, datum] = [werkTitel(teile[0]), hausName(teile[1]), teile[2]];
+        return werk && haus ? `${werk}, ${haus}, ${datum}` : null;
+    };
     const personen = new Map((roh.personen ?? []).map(p => [p.id, p.username]));
     const person = id => ({ id, name: personen.get(id) ?? null });
 
@@ -51,7 +58,7 @@ export function datenExport(roh, { werke = [], haeuser = [], version = '', jetzt
         })),
         listen: (roh.listen ?? []).map(l => ({
             ...l,
-            eintraege: (l.items ?? []).map(id => ({ id, name: werkTitel(id) ?? hausName(id) })),
+            eintraege: (l.items ?? []).map(id => ({ id, name: eintragName(id) })),
         })),
         schon_gesehen: (roh.gesehen ?? []).map(g => ({ ...g, werk: werkTitel(g.opera_id) })),
         geplante_besuche: (roh.geplant ?? []).map(g => ({ ...g, werk: werkTitel(g.opera_id), haus: hausName(g.house_id) })),

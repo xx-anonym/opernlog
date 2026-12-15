@@ -26,6 +26,7 @@ import { lastCompletedSeasonStartYear, seasonsWithVisits } from '../data/season.
 import { eigeneSammlungen, begonnen, sammlungKopf, teilChip } from '../components/SammlungBalken.js';
 import { fortschritt } from '../data/sammlungen.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
+import { vorschauTitel } from '../data/abendListe.js';
 import { simulationMerken, neuAufbauen } from '../simulation.js';
 
 /**
@@ -567,10 +568,10 @@ async function renderCloudProfile(page, userId) {
     if (regularLists.length > 0) {
       const listsContainer = page.querySelector('#cloudLists');
       regularLists.forEach(list => {
-        const isOpera = list.type === 'operas';
-        const items = isOpera
-          ? list.items.map(id => operas.find(o => o.id === id)).filter(Boolean)
-          : list.items.map(id => operaHouses.find(h => h.id === id)).filter(Boolean);
+        // Werke, Häuser oder Abende – die Namen liefert vorschauTitel.
+        // Hier stand die Auflösung ein zweites Mal, nur für Werke und Häuser:
+        // eine Liste von Abenden hätte als leer gegolten.
+        const titel = vorschauTitel(list);
 
         const card = document.createElement('div');
         card.className = 'list-card fade-in';
@@ -579,8 +580,8 @@ async function renderCloudProfile(page, userId) {
           <h3 class="list-card__name">${escapeHTML(list.name)}</h3>
           <p class="list-card__desc">${escapeHTML(list.description || '')}</p>
           <div class="list-card__items">
-            ${items.slice(0, 5).map(item => `<span class="list-card__item">${item.title || item.name}</span>`).join('')}
-            ${items.length > 5 ? `<span class="list-card__more">+${items.length - 5} weitere</span>` : ''}
+            ${titel.slice(0, 5).map(t => `<span class="list-card__item">${escapeHTML(t)}</span>`).join('')}
+            ${titel.length > 5 ? `<span class="list-card__more">+${titel.length - 5} weitere</span>` : ''}
           </div>
           <div class="list-card__meta">
             <span>${list.items.length} Einträge</span>

@@ -205,6 +205,19 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
   Funktion ausweist, und der private VAPID-Schlüssel. **Den VAPID-Schlüssel nie
   austauschen**: jedes Abo hängt an ihm, ein neuer machte alle auf einen
   Schlag wertlos.
+- **Listen:** Werke, Häuser oder Abende, öffentlich auf dem Profil, mit Likes
+  und Kommentaren. Eine Liste von Abenden (seit 15.12.2026) sammelt eigene
+  geloggte und vorgemerkte Abende – „alle Kosky-Inszenierungen 2026“: Die
+  Suche beim Anlegen geht über Werk, Haus, Stadt, Regie, Dirigat, Besetzung
+  und Datum, jedes Wort muss passen, und ein Knopf nimmt alle Treffer auf
+  einmal. Regie vorgemerkter Abende kommt aus den Angaben der Häuser
+  (`daten/besetzung/`). Ein Eintrag ist die Vorstellung selbst,
+  `werk|haus|datum` in `lists.items` – keine Kennung eines Besuchs: Vorgemerktes
+  ist privat und für andere nicht lesbar, und aus vorgemerkt wird gesehen, ohne
+  dass sich der Eintrag ändert (`src/data/abendListe.js`). Wer die Liste
+  ansieht, liest dazu die öffentlichen Abende des Besitzers: gesehen mit
+  Sternen, vorgemerkt, oder nur das Datum. Ergänzen und streichen geht auf der
+  Seite der Liste.
 - **Spielpläne:** Auf der Wunschliste steht bei jedem Werk, an welchen Häusern
   des Katalogs es in dieser Spielzeit noch läuft, mit Link auf die Seite des
   Hauses; auf der Seite eines Werks klappt „Aktuelle Termine“ dasselbe auf.

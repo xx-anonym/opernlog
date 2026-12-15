@@ -5121,6 +5121,128 @@ body {
     font-size: 0.8rem;
 }
 
+/* --- Listen von Abenden (seit 15.12.2026) --- */
+.list-detail-add {
+    margin-bottom: 20px;
+}
+
+.list-detail-card__actions {
+    flex-wrap: wrap;
+}
+
+.list-detail-card__meta--mitwirkende {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+/* Gesehen mit Sternen, oder vorgemerkt – unten links auf dem Bild. */
+.list-detail-card__status {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-secondary);
+}
+
+.list-detail-card__status--gesehen {
+    color: var(--gold);
+}
+
+/* Ohne Maus gibt es kein Hover – das Kreuz muss dort von Anfang an da sein. */
+@media (hover: none) {
+    .list-detail-card__remove {
+        opacity: 1;
+    }
+}
+
+/* .btn setzt display und schlüge sonst das hidden-Attribut. */
+.abend-wahl__kopf .btn[hidden] {
+    display: none;
+}
+
+.abend-wahl__kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+    margin: 8px 0 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.abend-wahl__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 320px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.abend-wahl__zeile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.abend-wahl__zeile:hover,
+.abend-wahl__zeile:focus-visible {
+    background: var(--bg-elevated);
+}
+
+.abend-wahl__haupt {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.abend-wahl__titel {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.abend-wahl__unter {
+    color: var(--text-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.abend-wahl__status {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.abend-wahl__plus {
+    flex-shrink: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text-muted);
+}
+
+.abend-wahl__leer,
+.abend-wahl__mehr {
+    font-size: 13px;
+    margin: 6px 2px;
+}
+
 .back-link {
     display: inline-block;
     color: var(--text-muted);
