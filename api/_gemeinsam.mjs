@@ -1,5 +1,5 @@
-// Gemeinsames für die geteilten Seiten unter /abend/… und /rueckblick/…
-// (api/abend.mjs, api/rueckblick.mjs). Dateien mit _ vorn sind für Vercel
+// Gemeinsames für die geteilten Seiten unter /abend/…, /rueckblick/… und
+// /liste/… (api/abend.mjs, api/rueckblick.mjs, api/liste.mjs). Dateien mit _ vorn sind für Vercel
 // keine eigenen Funktionen.
 //
 // Warum Funktionen und nicht die App: ein Link auf opernlog.de/#/visit/…

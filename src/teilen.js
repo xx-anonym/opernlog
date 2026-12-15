@@ -1,6 +1,7 @@
 // Teilen mit Bild: gemeinsam für den Saisonrückblick und einzelne Abende.
 
 import { copyToClipboard } from './utils.js';
+import { NEUE_ADRESSE } from './umzug.js';
 
 /** Eine Leinwand als PNG-Datei, wie navigator.share() sie annimmt. */
 export async function alsPng(leinwand, name) {
@@ -67,3 +68,14 @@ export async function teilenLink({ titel, url, protokoll = 'Teilen' }) {
 
 /** Ids aus der Datenbank sind UUIDs; lokale Einträge (ohne Konto) nicht. */
 export const istCloudId = id => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id ?? ''));
+
+/**
+ * opernlog.de/liste/<id> (api/liste.mjs): mit Linkvorschau, ohne Konto
+ * lesbar. Nur für öffentliche Listen in der Datenbank – eine private oder nur
+ * im Gerät gespeicherte könnte niemand öffnen.
+ */
+export function listenLink(list) {
+    if (!istCloudId(list?.id)) return null;
+    if (list.isPublic === false || list.is_public === false) return null;
+    return `${NEUE_ADRESSE}/liste/${list.id}`;
+}

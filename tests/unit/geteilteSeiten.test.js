@@ -1,5 +1,5 @@
-// Die geteilten Seiten /abend/<id> und /rueckblick/<nutzer>/<jahr>
-// (api/abend.mjs, api/rueckblick.mjs): auf dem Server gebaut, mit
+// Die geteilten Seiten /abend/<id>, /rueckblick/<nutzer>/<jahr> und
+// /liste/<id> (api/abend.mjs, api/rueckblick.mjs, api/liste.mjs): auf dem Server gebaut, mit
 // Linkvorschau, ohne Konto lesbar, nicht für Suchmaschinen.
 //
 // Die Datenbank wird hier durch eine Attrappe für fetch ersetzt.
@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 
 import * as abend from '../../api/abend.mjs';
 import * as rueckblick from '../../api/rueckblick.mjs';
+import * as listeSeite from '../../api/liste.mjs';
 import { sterneZeichen, maske } from '../../api/_gemeinsam.mjs';
 
 const UID = '11111111-1111-4111-8111-111111111111';
@@ -22,16 +23,39 @@ const BESUCHE = [
 ];
 
 /** fetch-Attrappe: beantwortet die Abfragen der Seiten aus BESUCHE. */
+const LISTE = 'cccccccc-1111-4000-8000-000000000001';
+const LISTEN = [
+    { id: LISTE, user_id: UID, name: 'Puccini <komplett>', description: '', type: 'operas', items: ['tosca', 'la-boheme', 'gibt-es-nicht'], is_public: true },
+    { id: 'cccccccc-1111-4000-8000-000000000002', user_id: UID, name: 'Kosky', description: 'Alle Kosky-Abende 2026', type: 'abende', is_public: true,
+        items: ['tosca|semperoper|2026-05-01', 'carmen|komische-oper-berlin|2027-01-10', 'salome|oper-leipzig|2026-06-01', 'kaputt'] },
+    { id: 'cccccccc-1111-4000-8000-000000000003', user_id: UID, name: 'Reise', description: '', type: 'houses', items: ['semperoper', 'oper-leipzig'], is_public: true },
+    { id: 'cccccccc-1111-4000-8000-000000000004', user_id: UID, name: 'Geheim', description: '', type: 'operas', items: ['tosca'], is_public: false },
+];
+
+const HAUS_ANGABEN = {
+    'komische-oper-berlin': { abende: { 'carmen|2027-01-10': { regie: 'Barrie Kosky', dirigent: 'James Gaffigan', besetzung: [] } } },
+};
+
 function attrappe({ besuche = BESUCHE, name = 'Opernfreundin' } = {}) {
     const gefragt = [];
     const abruf = async (url, optionen) => {
         gefragt.push({ url, optionen });
         const u = new URL(url);
+        // Angaben der Häuser (daten/besetzung/) liefert die Seite selbst aus.
+        if (u.pathname.startsWith('/daten/besetzung/')) {
+            const haus = u.pathname.split('/').pop().replace(/\.json$/, '');
+            return HAUS_ANGABEN[haus]
+                ? new Response(JSON.stringify(HAUS_ANGABEN[haus]), { status: 200 })
+                : new Response('', { status: 404 });
+        }
         const tabelle = u.pathname.split('/').pop();
         const filter = (feld) => u.searchParams.get(feld)?.replace(/^eq\./, '');
         let daten = [];
         if (tabelle === 'visits') {
             daten = besuche.filter(b => (!filter('id') || b.id === filter('id')) && (!filter('user_id') || b.user_id === filter('user_id')));
+        } else if (tabelle === 'lists') {
+            // Wie die Datenbank ohne Anmeldung (RLS): nur öffentliche Listen.
+            daten = LISTEN.filter(l => l.is_public && l.id === filter('id'));
         } else if (tabelle === 'profiles') {
             daten = filter('id') === UID ? [{ username: name }] : [];
         }
@@ -148,12 +172,100 @@ test('Sterne als Zeichen, halbe als ½', () => {
     assert.equal(maske('<"\'&>'), '&lt;&quot;&#39;&amp;&gt;');
 });
 
-test('vercel.json leitet /abend/… und /rueckblick/… auf die Funktionen', async () => {
+test('Liste: Titel, Vorschau und Einträge, maskiert; unbekannte Kennungen fallen weg', async () => {
+    const r = await listeSeite.seiteFuer(LISTE, attrappe());
+    assert.equal(r.status, 200);
+    const html = await r.text();
+    assert.equal(titel(html), 'Puccini &lt;komplett&gt; – eine Liste von Opernfreundin | OpernLog');
+    assert.equal(meta(html, 'og:title'), titel(html));
+    assert.equal(meta(html, 'og:description'), '2 Werke: Tosca, La Bohème. Zusammengestellt von Opernfreundin auf OpernLog.');
+    assert.equal(meta(html, 'og:url'), `https://opernlog.de/liste/${LISTE}`);
+    assert.match(meta(html, 'og:image'), /^https:\/\//);
+    assert.doesNotMatch(html, /<komplett>/);
+    assert.match(html, /Eine Liste von <strong>Opernfreundin<\/strong>/);
+    assert.match(html, /<li><a href="\/oper\/tosca\/">Tosca<\/a> <span class="ort">Giacomo Puccini<\/span><\/li>/);
+    assert.match(html, /<a href="\/oper\/la-boheme\/">La Bohème<\/a>/);
+    assert.doesNotMatch(html, /gibt-es-nicht/);
+});
+
+test('Liste: Knopf und Weiterleitung führen in die App zur Liste', async () => {
+    const html = await (await listeSeite.seiteFuer(LISTE, attrappe())).text();
+    assert.match(html, new RegExp(`<a class="knopf" href="/#/list/${LISTE}">In OpernLog öffnen</a>`));
+    assert.match(html, new RegExp(`location\\.replace\\("/#/list/${LISTE}"\\)`));
+});
+
+test('Liste von Abenden: nach Datum, Sterne aus den Abenden des Besitzers, vorgemerkt', async () => {
+    const a = attrappe();
+    const html = await (await listeSeite.seiteFuer('cccccccc-1111-4000-8000-000000000002', { ...a, heute: '2026-12-15' })).text();
+    assert.equal(meta(html, 'og:description'), 'Alle Kosky-Abende 2026 – 3 Abende, zusammengestellt von Opernfreundin auf OpernLog.');
+    const zeilen = [...html.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]);
+    assert.deepEqual(zeilen, [
+        '<a href="/oper/tosca/">Tosca</a> <span class="ort">1. Mai 2026 · Semperoper</span> <span class="anzahl">★★★★½</span>',
+        '<a href="/oper/salome/">Salome</a> <span class="ort">1. Juni 2026 · Oper Leipzig</span>',
+        // Die Regie des vorgemerkten Abends kommt aus den Angaben des Hauses.
+        '<a href="/oper/carmen/">Carmen</a> <span class="ort">10. Jan. 2027 · Komische Oper Berlin · Regie: Barrie Kosky</span> <span class="anzahl">vorgemerkt</span>',
+    ]);
+    // Nur die Abende des Besitzers werden gefragt, die Häuser bei opernlog.de.
+    assert.ok(a.gefragt.some(g => g.url.includes(`visits?user_id=eq.${UID}`)));
+    assert.ok(a.gefragt.some(g => g.url === 'https://opernlog.de/daten/besetzung/komische-oper-berlin.json'));
+});
+
+test('Liste von Häusern: Name und Stadt, wo sie nicht schon im Namen steht', async () => {
+    const html = await (await listeSeite.seiteFuer('cccccccc-1111-4000-8000-000000000003', attrappe())).text();
+    assert.match(html, /<li><a href="\/haus\/semperoper\/">Semperoper<\/a> <span class="ort">Dresden<\/span><\/li>/);
+    assert.match(html, /<li><a href="\/haus\/oper-leipzig\/">Oper Leipzig<\/a><\/li>/);
+    assert.match(meta(html, 'og:description'), /^2 Häuser: Semperoper, Oper Leipzig\./);
+});
+
+test('Liste: private, unbekannte oder kaputte Id gibt 404; Abende werden nur für Abend-Listen gefragt', async () => {
+    const a = attrappe();
+    assert.equal((await listeSeite.seiteFuer('1 or 1=1', a)).status, 404);
+    assert.equal((await listeSeite.seiteFuer(undefined, a)).status, 404);
+    assert.equal(a.gefragt.length, 0);
+    assert.equal((await listeSeite.seiteFuer('cccccccc-1111-4000-8000-000000000004', a)).status, 404);
+    assert.equal((await listeSeite.seiteFuer('cccccccc-1111-4000-8000-0000000000ff', a)).status, 404);
+    await listeSeite.seiteFuer(LISTE, a);
+    assert.ok(!a.gefragt.some(g => /\/visits\?/.test(g.url)));
+    for (const { optionen } of a.gefragt) {
+        assert.equal(JSON.parse(Buffer.from(optionen.headers.apikey.split('.')[1], 'base64url')).role, 'anon');
+    }
+});
+
+test('Kalender einer Liste von Abenden: nur kommende, als text/calendar, mit Regie vom Haus', async () => {
+    const plan = [{ werk: 'carmen', haus: 'komische-oper-berlin', url: 'https://komische-oper-berlin.de/carmen', termine: ['2027-01-10'], zeiten: { '2027-01-10': '19:30-22:15' } }];
+    const r = await listeSeite.kalenderFuer('cccccccc-1111-4000-8000-000000000002', { ...attrappe(), heute: '2026-12-15', plan });
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get('content-type'), /^text\/calendar; charset=utf-8$/);
+    assert.equal(r.headers.get('content-disposition'), 'inline; filename="opernlog-kosky.ics"');
+    assert.equal(r.headers.get('x-robots-tag'), 'noindex');
+    const ics = (await r.text()).replace(/\r\n /g, '');
+    assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 1);
+    assert.match(ics, /^UID:carmen-komische-oper-berlin-2027-01-10@/m);
+    assert.match(ics, /^DTSTART;TZID=Europe\/Berlin:20270110T193000/m);
+    assert.match(ics, /^URL:https:\/\/komische-oper-berlin\.de\/carmen/m);
+    assert.match(ics, /Regie: Barrie Kosky/);
+    assert.match(ics, /^X-WR-CALNAME:Kosky/m);
+});
+
+test('Kalender: Liste ohne Abende, private, kaputte Id oder nichts mehr kommend gibt 404', async () => {
+    const a = attrappe();
+    assert.equal((await listeSeite.kalenderFuer('1 or 1=1', a)).status, 404);
+    assert.equal(a.gefragt.length, 0);
+    assert.equal((await listeSeite.kalenderFuer(LISTE, a)).status, 404);   // Werke, keine Abende
+    assert.equal((await listeSeite.kalenderFuer('cccccccc-1111-4000-8000-000000000004', a)).status, 404);
+    const vorbei = await listeSeite.kalenderFuer('cccccccc-1111-4000-8000-000000000002', { ...a, heute: '2027-06-01', plan: [] });
+    assert.equal(vorbei.status, 404);
+    assert.match(await vorbei.text(), /kommt kein Abend mehr/);
+});
+
+test('vercel.json leitet /abend/…, /rueckblick/… und /liste/… auf die Funktionen', async () => {
     const fs = await import('node:fs');
     const v = JSON.parse(fs.readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
     assert.deepEqual(v.rewrites, [
         { source: '/abend/:id', destination: '/api/abend?id=:id' },
         { source: '/rueckblick/:nutzer/:jahr', destination: '/api/rueckblick?nutzer=:nutzer&jahr=:jahr' },
+        { source: '/liste/:id/kalender.ics', destination: '/api/liste?id=:id&format=ics' },
+        { source: '/liste/:id', destination: '/api/liste?id=:id' },
     ]);
     // Und api/ wird ausgeliefert.
     const ignoriert = fs.readFileSync(new URL('../../.vercelignore', import.meta.url), 'utf8').split('\n').map(z => z.trim());

@@ -54,8 +54,8 @@ const liste = (id, items, mehr = {}) => ({
     created_at: '2026-12-15T10:00:00Z', ...mehr,
 });
 
-async function oeffne(hash, { besuche = BESUCHE, plaene = PLAENE, listen = [] } = {}) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block' });
+async function oeffne(hash, { besuche = BESUCHE, plaene = PLAENE, listen = [], kontext = {} } = {}) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block', acceptDownloads: true, ...kontext });
     const p = await ctx.newPage();
     const fehler = [];
     p.on('pageerror', e => fehler.push(e.message));
@@ -179,6 +179,58 @@ test('eine fremde Liste von Abenden: lesbar, mit den Bewertungen des Besitzers, 
         assert.equal(await p.locator('.list-detail-card__remove').count(), 0);
         // Kommentieren geht wie bei jeder Liste.
         assert.equal(await p.locator('#submitCommentBtn').count(), 1);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+// Alle kommenden Abende mit einem Klick in den Kalender (src/listenKalender.js).
+const K_SALOME_SPAETER = K('salome', 'oper-leipzig', iso(40));
+
+test('Kalender: eine Datei mit allen kommenden Abenden, gesehene bleiben draußen', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await oeffne('#/list/l-abende', { listen: [liste('l-abende', [K_TOSCA, K_BOHEME, K_SALOME_SPAETER])] });
+    try {
+        await p.waitForFunction(() => document.querySelectorAll('.list-detail-card--abend').length === 3);
+        assert.equal((await p.locator('#abendeKalenderBtn').innerText()).trim(), 'Alle 2 in den Kalender');
+        // Die Regie des vorgemerkten Abends kommt vom Haus – erst danach klicken.
+        await p.waitForFunction(() => /Dirigat: James Gaffigan/.test(document.body.innerText));
+        const [download] = await Promise.all([p.waitForEvent('download'), p.click('#abendeKalenderBtn')]);
+        assert.equal(download.suggestedFilename(), 'opernlog-kosky.ics');
+        const fs = await import('node:fs');
+        const ics = fs.readFileSync(await download.path(), 'utf8').replace(/\r\n /g, '');
+        assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+        assert.match(ics, new RegExp(`^UID:la-boheme-komische-oper-berlin-${PLAN_DATUM}@`, 'm'));
+        assert.match(ics, /^UID:salome-oper-leipzig-/m);
+        assert.doesNotMatch(ics, /UID:tosca-/);
+        assert.match(ics, /Regie: Barrie Kosky/);
+        assert.match(ics, /^X-WR-CALNAME:Kosky/m);
+        await p.waitForSelector('.toast', { hasText: 'Kalenderdatei mit 2 Abenden erstellt' });
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Kalender auf dem iPhone: die Datei kommt vom Server, sonst landete sie in "Dateien"', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const ID = 'dddddddd-1111-4000-8000-000000000001';
+    const { ctx, p, fehler } = await oeffne(`#/list/${ID}`, {
+        listen: [liste(ID, [K_TOSCA, K_BOHEME])],
+        kontext: { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' },
+    });
+    try {
+        await p.waitForSelector('#abendeKalenderBtn');
+        assert.equal((await p.locator('#abendeKalenderBtn').innerText()).trim(), 'In den Kalender');
+        await p.evaluate(() => { window.__geoeffnet = []; window.open = (url) => { window.__geoeffnet.push(url); return null; }; });
+        await p.click('#abendeKalenderBtn');
+        const geoeffnet = await p.evaluate(() => window.__geoeffnet);
+        assert.equal(geoeffnet.length, 1);
+        assert.ok(geoeffnet[0].endsWith(`/liste/${ID}/kalender.ics`), geoeffnet[0]);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Kalender: ohne kommende Abende kein Knopf', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await oeffne('#/list/l-abende', { listen: [liste('l-abende', [K_TOSCA, K_CARMEN])] });
+    try {
+        await p.waitForFunction(() => document.querySelectorAll('.list-detail-card--abend').length === 2);
+        assert.equal(await p.locator('#abendeKalenderBtn').count(), 0);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

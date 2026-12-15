@@ -76,7 +76,7 @@ export function DatenschutzPage() {
       <p>OpernLog ist ein offenes Tagebuch: dein Profil, deine Abende mit Bewertungen und Reviews,
       Markierungen „schon gesehen“, Kommentare, Likes, Freundschaften und öffentliche Listen kann jeder
       sehen, auch ohne Konto. Nimmst du Abende in eine Liste auf, stehen dort Werk, Haus und Datum – auch
-      bei Abenden, die du erst vorgemerkt hast. Teilst du einen Abend oder deinen Saisonrückblick als Link, zeigt die
+      bei Abenden, die du erst vorgemerkt hast. Teilst du einen Abend, eine Liste oder deinen Saisonrückblick als Link, zeigt die
       Seite dahinter genau das – ohne Fotos, und Suchmaschinen nehmen sie nicht auf.
       Loggt jemand denselben Abend wie du (gleiches Haus, Werk und Datum), schlägt das Formular ihm
       die Mitwirkenden vor, die du eingetragen hast – Dirigent, Regie, Besetzung –, ohne deinen Namen.

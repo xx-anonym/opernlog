@@ -140,7 +140,42 @@ function zeitzone(tzid) {
  *                                { dirigent, regie, besetzung: [{ rolle, name }] }
  * @returns {string} Inhalt der .ics-Datei, Zeilenenden CRLF
  */
-export function kalenderEintrag({ werk, haus, datum, zeit = null, url = '', besetzung = null, jetzt = new Date() }) {
+export function kalenderEintrag(o) {
+    return kalender([ereignis(o)]);
+}
+
+/**
+ * Mehrere Abende in einer Datei – etwa alle kommenden einer Liste
+ * (src/listenKalender.js). Kalender bieten dann "Alle hinzufügen" an. Jeder
+ * Abend trägt dieselbe UID wie seine einzelne Datei: wer beides importiert,
+ * hat ihn trotzdem nur einmal im Kalender.
+ *
+ * @param {object[]} termine  je wie bei kalenderEintrag
+ * @param {object} [o]
+ * @param {string} [o.name]   Name des Kalenders (X-WR-CALNAME)
+ */
+export function kalenderSammlung(termine, { name = '', jetzt = new Date() } = {}) {
+    return kalender(termine.map(t => ereignis({ jetzt, ...t })), { name });
+}
+
+function kalender(ereignisse, { name = '' } = {}) {
+    const zonen = [...new Set(ereignisse.map(e => e.tzid).filter(Boolean))];
+    const zeilen = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//OpernLog//Spielplan//DE',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        ...(name ? [`X-WR-CALNAME:${feld(name)}`] : []),
+        ...zonen.flatMap(zeitzone),
+        ...ereignisse.flatMap(e => e.zeilen),
+        'END:VCALENDAR',
+    ];
+    return zeilen.map(falten).join('\r\n') + '\r\n';
+}
+
+/** Ein Abend als VEVENT; tzid nur, wenn er eine Uhrzeit hat (sonst ganztägig). */
+function ereignis({ werk, haus, datum, zeit = null, url = '', besetzung = null, jetzt = new Date() }) {
     const tzid = zoneFuer(haus);
     const hinweise = [];
     let zeitZeilen;
@@ -171,27 +206,22 @@ export function kalenderEintrag({ werk, haus, datum, zeit = null, url = '', bese
         'Aus OpernLog – maßgeblich ist die Seite des Hauses.',
     ].filter(Boolean).join('\n');
 
-    const zeilen = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//OpernLog//Spielplan//DE',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
-        ...(m ? zeitzone(tzid) : []),
-        'BEGIN:VEVENT',
-        `UID:${werk.id}-${haus.id}-${datum}@opernlog.vercel.app`,
-        `DTSTAMP:${utcStempel(jetzt)}`,
-        ...zeitZeilen,
-        `SUMMARY:${feld(`${werk.title} – ${haus.name}`)}`,
-        `LOCATION:${feld(ortText(haus))}`,
-        ...(Number.isFinite(haus.lat) && Number.isFinite(haus.lon) ? [`GEO:${haus.lat};${haus.lon}`] : []),
-        ...appleOrt(haus),
-        ...(url ? [`URL:${url}`] : []),
-        `DESCRIPTION:${feld(beschreibung)}`,
-        'END:VEVENT',
-        'END:VCALENDAR',
-    ];
-    return zeilen.map(falten).join('\r\n') + '\r\n';
+    return {
+        tzid: m ? tzid : null,
+        zeilen: [
+            'BEGIN:VEVENT',
+            `UID:${werk.id}-${haus.id}-${datum}@opernlog.vercel.app`,
+            `DTSTAMP:${utcStempel(jetzt)}`,
+            ...zeitZeilen,
+            `SUMMARY:${feld(`${werk.title} – ${haus.name}`)}`,
+            `LOCATION:${feld(ortText(haus))}`,
+            ...(Number.isFinite(haus.lat) && Number.isFinite(haus.lon) ? [`GEO:${haus.lat};${haus.lon}`] : []),
+            ...appleOrt(haus),
+            ...(url ? [`URL:${url}`] : []),
+            `DESCRIPTION:${feld(beschreibung)}`,
+            'END:VEVENT',
+        ],
+    };
 }
 
 /**
@@ -233,9 +263,11 @@ export function kalenderDateiname(werk, haus, datum) {
  * geht die Adresse deshalb an das echte Safari (x-safari-https:, ab iOS 17),
  * das dann nachfragt und den Termin übernimmt.
  */
-export function kalenderHerunterladen(text, dateiname, umgebung = globalThis) {
-    if (istAppleMobil(umgebung)) {
-        const datei = new URL(`/kalender/${encodeURIComponent(dateiname)}`, umgebung.location.href).href;
+export function kalenderHerunterladen(text, dateiname, umgebung = globalThis, { aufDemServer = `/kalender/${encodeURIComponent(dateiname)}` } = {}) {
+    // aufDemServer: wo dieselbe Datei auf dem Server liegt; null, wenn
+    // nirgends – dann bleibt auch iPhone und iPad nur der Download.
+    if (aufDemServer && istAppleMobil(umgebung)) {
+        const datei = new URL(aufDemServer, umgebung.location.href).href;
         if (istInstalliert(umgebung)) umgebung.location.href = `x-safari-${datei}`;
         else umgebung.open(datei, '_blank');
         return;

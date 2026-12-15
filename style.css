@@ -5123,6 +5123,9 @@ body {
 
 /* --- Listen von Abenden (seit 15.12.2026) --- */
 .list-detail-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 20px;
 }
 
