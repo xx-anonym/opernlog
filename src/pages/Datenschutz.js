@@ -17,7 +17,7 @@ import { SUPPORT_ADRESSE } from '../config.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 
 export const KONTAKT = SUPPORT_ADRESSE;
-export const STAND = '4. Dezember 2026';
+export const STAND = '15. Dezember 2026';
 
 export function DatenschutzPage() {
     const page = document.createElement('div');
@@ -75,13 +75,15 @@ export function DatenschutzPage() {
       <h2>Wer was sehen kann</h2>
       <p>OpernLog ist ein offenes Tagebuch: dein Profil, deine Abende mit Bewertungen und Reviews,
       Markierungen „schon gesehen“, Kommentare, Likes, Freundschaften und öffentliche Listen kann jeder
-      sehen, auch ohne Konto. Teilst du einen Abend oder deinen Saisonrückblick als Link, zeigt die
+      sehen, auch ohne Konto. Nimmst du Abende in eine Liste auf, stehen dort Werk, Haus und Datum – auch
+      bei Abenden, die du erst vorgemerkt hast. Teilst du einen Abend oder deinen Saisonrückblick als Link, zeigt die
       Seite dahinter genau das – ohne Fotos, und Suchmaschinen nehmen sie nicht auf.
       Loggt jemand denselben Abend wie du (gleiches Haus, Werk und Datum), schlägt das Formular ihm
       die Mitwirkenden vor, die du eingetragen hast – Dirigent, Regie, Besetzung –, ohne deinen Namen.
       Fotos, die du für Freunde freigibst, sehen nur deine Freunde – wer dir folgt und dem du folgst –,
       niemand sonst. Alle anderen Fotos sind privat.
-      Nicht öffentlich sind deine E-Mail-Adresse, vorgemerkte Abende, wem du folgst, private Listen,
+      Nicht öffentlich sind deine E-Mail-Adresse, vorgemerkte Abende (außer denen, die du selbst in eine
+      Liste aufnimmst), wem du folgst, private Listen,
       Einladungslinks, Vorschläge und Mitteilungseinstellungen.
       Bei einem Problem mit deinem Konto kann ein Administrator OpernLog vorübergehend so ansehen, wie du es siehst,
       um den Fehler nachzuvollziehen – nur lesend und ohne deine E-Mail-Adresse.

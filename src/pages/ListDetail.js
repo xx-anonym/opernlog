@@ -10,6 +10,103 @@ import * as sb from '../store/supabase.js';
 import { isSupabaseConfigured } from '../config.js';
 import { composerFarbe } from '../data/composerFarben.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
+import { ABEND_TYP, listenAbende } from '../data/abendListe.js';
+import { bekannterAbend } from '../data/hausBesetzung.js';
+import { abendWahl, hausAngabenLaden, abendStatusText } from '../components/AbendWahl.js';
+import { heuteIso, datumKurz } from '../utils.js';
+
+/**
+ * Die Abende des Besitzers einer Liste: eigene aus dem Store, fremde aus der
+ * Cloud (Abende sind öffentlich). Ohne sie stünde bei keinem Eintrag, ob er
+ * gesehen ist – die Liste selbst nennt nur Werk, Haus und Datum.
+ */
+async function besucheDesBesitzers(list, isOwner) {
+  if (isOwner) return store.getAllVisits();
+  const besitzer = list.user_id || list.userId;
+  if (!besitzer || !isSupabaseConfigured()) return [];
+  try {
+    return await sb.getUserVisitsCloud(besitzer);
+  } catch (e) {
+    console.warn('[Liste] Abende des Besitzers', e);
+    return [];
+  }
+}
+
+/** Eine Karte je Abend – das Werk im Bild, darunter wann, wo, wer. */
+function abendKarte(a, { isOwner, entfernen }) {
+  const card = document.createElement('div');
+  card.className = 'list-detail-card list-detail-card--abend';
+  card.dataset.schluessel = a.schluessel;
+  const color = composerFarbe(a.opera.composer);
+  const status = abendStatusText(a);
+  const mitwirkende = [
+    a.regie ? `Regie: ${a.regie}` : '',
+    a.dirigent ? `Dirigat: ${a.dirigent}` : '',
+  ].filter(Boolean);
+  card.innerHTML = `
+    <div class="list-detail-card__image" style="${coverBackground(a.opera.image, `linear-gradient(135deg, ${color}, #14181c)`, 'rgba(0,0,0,0.1), rgba(20,24,28,0.85)', a.opera.bildAusschnitt)}">
+      ${status ? `<span class="list-detail-card__status list-detail-card__status--${a.status}">${escapeHTML(status)}</span>` : ''}
+      ${isOwner ? `<button class="list-detail-card__remove" title="Aus der Liste nehmen" aria-label="Aus der Liste nehmen">✕</button>` : ''}
+    </div>
+    <div class="list-detail-card__body">
+      <h3 class="list-detail-card__title">${escapeHTML(a.opera.title)}</h3>
+      <p class="list-detail-card__subtitle">${icon('calendar', { className: 'icon--meta' })}${escapeHTML(datumKurz(a.datum))} · ${escapeHTML(a.haus.name)}${a.haus.city && a.haus.city !== a.haus.name ? `, ${escapeHTML(a.haus.city)}` : ''}</p>
+      ${mitwirkende.length ? `<div class="list-detail-card__meta list-detail-card__meta--mitwirkende">${mitwirkende.map(m => `<span>${escapeHTML(m)}</span>`).join('')}</div>` : ''}
+      <div class="list-detail-card__actions">
+        ${a.besuch?.id && (isOwner || store.isCloud) ? `<a href="#/visit/${encodeURIComponent(a.besuch.id)}" class="btn btn--primary btn--sm">Zum Abend</a>` : ''}
+        <a href="#/opera/${encodeURIComponent(a.operaId)}" class="btn btn--outline btn--sm">Werk</a>
+        <a href="#/house/${encodeURIComponent(a.houseId)}" class="btn btn--outline btn--sm">Haus</a>
+      </div>
+    </div>
+  `;
+  card.querySelector('.list-detail-card__remove')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    entfernen(a);
+  });
+  return card;
+}
+
+/** Fenster zum Ergänzen einer Liste von Abenden. */
+function abendeErgaenzen(list, { fertig }) {
+  const neu = [];
+  const modal = document.createElement('div');
+  modal.className = 'modal modal--active';
+  modal.innerHTML = `
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+      <h2 class="modal__title">Abende hinzufügen</h2>
+      <div id="abendWahlOrt"></div>
+      <div class="form-actions" style="margin-top: 1rem;">
+        <button class="btn btn--primary" id="abendeUebernehmenBtn" disabled>Hinzufügen</button>
+        <button class="btn btn--outline" id="abendeAbbrechenBtn">Abbrechen</button>
+      </div>
+    </div>
+  `;
+  const knopf = modal.querySelector('#abendeUebernehmenBtn');
+  const wahl = abendWahl({
+    istGewaehlt: k => list.items.includes(k) || neu.includes(k),
+    waehlen: keys => {
+      neu.push(...keys.filter(k => !neu.includes(k) && !list.items.includes(k)));
+      knopf.disabled = !neu.length;
+      knopf.textContent = neu.length ? `${neu.length} hinzufügen` : 'Hinzufügen';
+    },
+  });
+  modal.querySelector('#abendWahlOrt').appendChild(wahl);
+  const schliessen = () => modal.remove();
+  modal.querySelector('.modal__overlay').addEventListener('click', schliessen);
+  modal.querySelector('#abendeAbbrechenBtn').addEventListener('click', schliessen);
+  knopf.addEventListener('click', async () => {
+    knopf.disabled = true;
+    const ok = await runWithFeedback(() => store.updateList(list.id, { items: [...list.items, ...neu] }), {
+      failure: 'Abende konnten nicht hinzugefügt werden',
+    });
+    if (!ok) { knopf.disabled = false; return; }
+    schliessen();
+    fertig();
+  });
+  document.body.appendChild(modal);
+  modal.querySelector('#abendSuche')?.focus();
+}
 
 export function ListDetailPage(listId) {
   const page = document.createElement('div');
@@ -40,14 +137,19 @@ export function ListDetailPage(listId) {
       return;
     }
 
+    const isWishlist = list.type === 'wishlist';
+    const isAbende = list.type === ABEND_TYP;
+    const isOwner = list.userId === 'user-me' || list.user_id === store._profile?.id;
+
     // Resolve items based on type
     const isOpera = list.type === 'operas' || list.type === 'wishlist';
-    const items = isOpera
-      ? list.items.map(id => operas.find(o => o.id === id)).filter(Boolean)
-      : list.items.map(id => operaHouses.find(h => h.id === id)).filter(Boolean);
-
-    const isWishlist = list.type === 'wishlist';
-    const isOwner = list.userId === 'user-me' || list.user_id === store._profile?.id;
+    const besucheBesitzer = isAbende ? await besucheDesBesitzers(list, isOwner) : [];
+    const abendeAufloesen = () => listenAbende(list.items, { besuche: besucheBesitzer, heute: heuteIso(), hausAngaben: bekannterAbend });
+    const items = isAbende
+      ? abendeAufloesen()
+      : isOpera
+        ? list.items.map(id => operas.find(o => o.id === id)).filter(Boolean)
+        : list.items.map(id => operaHouses.find(h => h.id === id)).filter(Boolean);
 
     const isLiked = list.liked_by && list.liked_by.includes('user-me');
 
@@ -107,7 +209,40 @@ export function ListDetailPage(listId) {
 
     const content = page.querySelector('#listDetailContent');
 
-    if (items.length === 0) {
+    if (isAbende) {
+      // Abende: nach Datum, mit Status; Besitzer ergänzen und streichen hier.
+      // Kommentare gibt es wie bei jeder Liste (unten).
+      if (isOwner) {
+        const plus = document.createElement('button');
+        plus.className = 'btn btn--primary list-detail-add';
+        plus.id = 'abendeHinzufuegenBtn';
+        plus.textContent = '+ Abende hinzufügen';
+        plus.addEventListener('click', () => abendeErgaenzen(list, { fertig: render }));
+        content.appendChild(plus);
+      }
+      const grid = document.createElement('div');
+      grid.className = 'list-detail-grid';
+      const zeichnen = (abende) => {
+        grid.innerHTML = '';
+        if (!abende.length) {
+          grid.innerHTML = `<div class="empty-state"><p>Diese Liste ist noch leer.</p>${isOwner ? '<p class="text-muted">Nimm Abende auf, die du gesehen oder vorgemerkt hast.</p>' : ''}</div>`;
+          return;
+        }
+        abende.forEach(a => grid.appendChild(abendKarte(a, {
+          isOwner,
+          entfernen: async (x) => {
+            const ok = await runWithFeedback(() => store.updateList(list.id, { items: list.items.filter(k => k !== x.schluessel) }), {
+              failure: 'Abend konnte nicht aus der Liste genommen werden',
+            });
+            if (ok) render();
+          },
+        })));
+      };
+      zeichnen(items);
+      content.appendChild(grid);
+      // Regie und Dirigat aus den Angaben der Häuser – nachgeladen, dann neu.
+      hausAngabenLaden(items).then(() => { if (grid.isConnected) zeichnen(abendeAufloesen()); });
+    } else if (items.length === 0) {
       content.innerHTML = `
         <div class="empty-state">
           <p>Diese Liste ist noch leer.</p>

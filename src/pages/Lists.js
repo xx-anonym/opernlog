@@ -8,6 +8,9 @@ import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { leerHTML } from '../components/Leer.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
+import { abendWahl } from '../components/AbendWahl.js';
+import { ABEND_TYP, listenAbende, abendKurz, vorschauTitel } from '../data/abendListe.js';
+import { heuteIso } from '../utils.js';
 
 export function ListsPage() {
   const page = document.createElement('div');
@@ -17,7 +20,7 @@ export function ListsPage() {
     ${zurueckLink('#/')}
     <div class="page-header">
       <h1 class="page-header__title">${icon('list')}Listen</h1>
-      <p class="page-header__subtitle">Werke und Häuser, von dir zusammengestellt</p>
+      <p class="page-header__subtitle">Werke, Häuser und Abende, von dir zusammengestellt</p>
     </div>
     
     <div id="listsContent"></div>
@@ -39,11 +42,13 @@ export function ListsPage() {
           <select class="select" id="listType">
             <option value="operas">Opern</option>
             <option value="houses">Opernhäuser</option>
+            <option value="${ABEND_TYP}">Abende – gesehen oder vorgemerkt</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">Einträge hinzufügen</label>
-          <div class="autocomplete">
+          <div id="abendWahlOrt" hidden></div>
+          <div class="autocomplete" id="katalogSuche">
             <input type="text" class="input" id="listItemSearch" placeholder="Suchen..." autocomplete="off" />
             <div class="autocomplete__list" id="listItemResults"></div>
           </div>
@@ -70,7 +75,7 @@ export function ListsPage() {
     createBtn.textContent = '+ Neue Liste erstellen';
     createBtn.addEventListener('click', () => {
       selectedItems = [];
-      renderSelectedItems();
+      typWechseln();
       page.querySelector('#createListModal').style.display = 'flex';
     });
     content.appendChild(createBtn);
@@ -80,7 +85,7 @@ export function ListsPage() {
       content.insertAdjacentHTML('beforeend', leerHTML({
         zeichen: 'list',
         titel: 'Noch keine Listen',
-        text: 'Stell Werke oder Häuser zusammen – deine Lieblingsopern etwa oder die Häuser einer Reise.',
+        text: 'Stell Werke, Häuser oder Abende zusammen – deine Lieblingsopern etwa, die Häuser einer Reise oder alle Kosky-Abende des Jahres.',
       }));
     } else {
       const grid = document.createElement('div');
@@ -92,9 +97,7 @@ export function ListsPage() {
 
   function renderListCard(container, list, canDelete) {
     const user = store.getUser(list.userId);
-    const items = list.type === 'operas' || list.type === 'wishlist'
-      ? list.items.map(id => operas.find(o => o.id === id)).filter(Boolean)
-      : list.items.map(id => operaHouses.find(h => h.id === id)).filter(Boolean);
+    const titel = vorschauTitel(list);
 
     const card = document.createElement('div');
     card.className = 'list-card fade-in';
@@ -109,10 +112,10 @@ export function ListsPage() {
         <span>${user ? escapeHTML(user.name) : 'Unbekannt'}</span>
       </div>
       <div class="list-card__items">
-        ${items.slice(0, 5).map(item => `
-          <span class="list-card__item">${item.title || item.name}</span>
+        ${titel.slice(0, 5).map(t => `
+          <span class="list-card__item">${escapeHTML(t)}</span>
         `).join('')}
-        ${items.length > 5 ? `<span class="list-card__more">+${items.length - 5} weitere</span>` : ''}
+        ${titel.length > 5 ? `<span class="list-card__more">+${titel.length - 5} weitere</span>` : ''}
       </div>
       <div class="list-card__meta">
         <span>${list.items.length} Einträge</span>
@@ -183,12 +186,51 @@ export function ListsPage() {
     });
   });
 
+  // Abende werden anders gewählt als Werke und Häuser: aus den eigenen,
+  // mit eigener Suche (components/AbendWahl.js).
+  const abendOrt = page.querySelector('#abendWahlOrt');
+  let wahl = null;
+
+  function typWechseln() {
+    const abende = page.querySelector('#listType').value === ABEND_TYP;
+    page.querySelector('#katalogSuche').hidden = abende;
+    abendOrt.hidden = !abende;
+    abendOrt.innerHTML = '';
+    wahl = null;
+    if (abende) {
+      wahl = abendWahl({
+        istGewaehlt: k => selectedItems.includes(k),
+        waehlen: keys => {
+          selectedItems.push(...keys.filter(k => !selectedItems.includes(k)));
+          renderSelectedItems();
+        },
+      });
+      abendOrt.appendChild(wahl);
+    }
+    renderSelectedItems();
+  }
+
   function renderSelectedItems() {
     const container = page.querySelector('#selectedItems');
     const type = page.querySelector('#listType').value;
-    const source = type === 'operas' ? operas : operaHouses;
 
     container.innerHTML = '';
+    if (type === ABEND_TYP) {
+      listenAbende(selectedItems, { besuche: store.getAllVisits(), heute: heuteIso() }).forEach(a => {
+        const tag = document.createElement('span');
+        tag.className = 'tag tag--removable';
+        tag.innerHTML = `${escapeHTML(abendKurz(a))} <span class="tag__remove" role="button" aria-label="Entfernen">×</span>`;
+        tag.querySelector('.tag__remove').addEventListener('click', () => {
+          selectedItems = selectedItems.filter(k => k !== a.schluessel);
+          renderSelectedItems();
+          wahl?.neuZeichnen();
+        });
+        container.appendChild(tag);
+      });
+      return;
+    }
+
+    const source = type === 'operas' ? operas : operaHouses;
     selectedItems.forEach(id => {
       const item = source.find(i => i.id === id);
       if (!item) return;
@@ -206,7 +248,7 @@ export function ListsPage() {
   // Type change resets items
   page.querySelector('#listType').addEventListener('change', () => {
     selectedItems = [];
-    renderSelectedItems();
+    typWechseln();
   });
 
   // Save list

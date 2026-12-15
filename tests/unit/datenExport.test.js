@@ -46,6 +46,15 @@ test('Listeneinträge tragen ihren Namen, unbekannte Kennungen bleiben mit null 
     ]);
 });
 
+test('Einträge einer Liste von Abenden heißen nach Werk, Haus und Datum', () => {
+    const listen = [{ id: 'l2', type: 'abende', items: ['tosca|semperoper|2026-05-01', 'tosca|gibt-es-nicht|2026-05-02'] }];
+    const [liste] = datenExport(roh({ listen }), { werke: WERKE, haeuser: HAEUSER }).listen;
+    assert.deepEqual(liste.eintraege, [
+        { id: 'tosca|semperoper|2026-05-01', name: 'Tosca, Semperoper, 2026-05-01' },
+        { id: 'tosca|gibt-es-nicht|2026-05-02', name: null },
+    ]);
+});
+
 test('Freunde und Anfragen nennen die andere Person beim Namen', () => {
     const e = datenExport(roh(), { werke: WERKE, haeuser: HAEUSER });
     assert.deepEqual(e.freunde.du_folgst, [{ id: ANNA, name: 'Anna', seit: '2026-02-01' }]);

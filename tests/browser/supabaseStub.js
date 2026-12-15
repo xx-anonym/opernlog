@@ -14,7 +14,9 @@ const PROFILE = { id: UID, username: 'Testnutzer', avatar_initials: 'TN', avatar
   bio: '', profile_complete: true, created_at: '2024-01-01T00:00:00Z' };
 
 window.__seen = window.__seenVorgabe || [];     // opera_id-Liste in der "Datenbank"
-window.__lists = [];    // Listen (Wunschliste u. a.), die die App anlegt oder ändert
+// Listen (Wunschliste u. a.), die die App anlegt oder ändert. __listsVorgabe per
+// addInitScript: Listen, die beim Start schon da sind – auch fremde (user_id).
+window.__lists = window.__listsVorgabe || [];
 // Besuchszeilen, wie sie aus der Cloud kaemen. __besucheVorgabe per
 // addInitScript setzen, wenn beim Start schon welche da sein sollen.
 window.__visits = window.__besucheVorgabe || [];
@@ -351,7 +353,7 @@ function builder(table) {
       }
       // Angelegte Listen kommen beim nächsten Abgleich wieder – sonst leerte
       // ein Abgleich im falschen Moment die gerade gesetzte Wunschliste.
-      if (table === 'lists') rows = window.__lists.filter(l => !filter.user_id || l.user_id === filter.user_id);
+      if (table === 'lists') rows = window.__lists.filter(l => (!filter.user_id || l.user_id === filter.user_id) && (!filter.id || l.id === filter.id));
       if (table === 'visits') {
         // Alle eq()-Filter, die eine Spalte der Besuche betreffen – sonst
         // stünden auf der Seite eines Werks die Abende aller Werke.
