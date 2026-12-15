@@ -54,14 +54,15 @@ const liste = (id, items, mehr = {}) => ({
     created_at: '2026-12-15T10:00:00Z', ...mehr,
 });
 
-async function oeffne(hash, { besuche = BESUCHE, plaene = PLAENE, listen = [], kontext = {} } = {}) {
+async function oeffne(hash, { besuche = BESUCHE, plaene = PLAENE, listen = [], kontext = {}, abgemeldet = false } = {}) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block', acceptDownloads: true, ...kontext });
     const p = await ctx.newPage();
     const fehler = [];
     p.on('pageerror', e => fehler.push(e.message));
-    await p.addInitScript(([b, g, l]) => {
+    await p.addInitScript(([b, g, l, ab]) => {
         window.__besucheVorgabe = b; window.__geplantVorgabe = g; window.__listsVorgabe = l;
-    }, [besuche, plaene, listen]);
+        if (ab) window.__ohneSitzungVorgabe = true;
+    }, [besuche, plaene, listen, abgemeldet]);
     await ersetzeSupabase(p);
     // Angaben der Häuser fest: nur die Komische Oper kennt den vorgemerkten
     // Abend. Nach ersetzeSupabase, das sie sonst alle mit 404 beantwortet –
@@ -74,7 +75,7 @@ async function oeffne(hash, { besuche = BESUCHE, plaene = PLAENE, listen = [], k
     await vorhangAuf(p);
     // Erst wenn Abende und Pläne aus der "Cloud" da sind, gibt es etwas zu wählen.
     await p.waitForFunction(n => import('/src/store/store.js').then(m => m.store.getAllVisits().length === n),
-        besuche.filter(b => b.user_id === UID).length);
+        abgemeldet ? 0 : besuche.filter(b => b.user_id === UID).length);
     return { ctx, p, fehler };
 }
 
@@ -231,6 +232,25 @@ test('Kalender: ohne kommende Abende kein Knopf', { skip: fehltPlaywright, timeo
     try {
         await p.waitForFunction(() => document.querySelectorAll('.list-detail-card--abend').length === 2);
         assert.equal(await p.locator('#abendeKalenderBtn').count(), 0);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Kalender auch abgemeldet: eine fremde Liste von Abenden, ohne Konto', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await oeffne('#/list/l-fremd', {
+        abgemeldet: true,
+        listen: [liste('l-fremd', [K_TOSCA, K_SALOME_SPAETER], { user_id: FREMD, name: 'Fremde Liste' })],
+    });
+    try {
+        await p.waitForFunction(() => document.querySelectorAll('.list-detail-card--abend').length === 2);
+        assert.equal(await p.locator('#abendeHinzufuegenBtn').count(), 0);
+        assert.equal((await p.locator('#abendeKalenderBtn').innerText()).trim(), 'In den Kalender');
+        const [download] = await Promise.all([p.waitForEvent('download'), p.click('#abendeKalenderBtn')]);
+        assert.equal(download.suggestedFilename(), 'opernlog-fremde-liste.ics');
+        const fs = await import('node:fs');
+        const ics = fs.readFileSync(await download.path(), 'utf8');
+        assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 1);
+        assert.match(ics, /^UID:salome-oper-leipzig-/m);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

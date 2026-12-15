@@ -160,6 +160,11 @@ h2 {
 }
 .knopf:hover { background: var(--rot-hell); }
 
+/* Ein zweiter Knopf, leiser als "In OpernLog öffnen" – etwa "In den
+   Kalender" auf einer geteilten Liste (api/liste.mjs). */
+.knopf--leise { background: transparent; color: var(--gold-hell); }
+.knopf--leise:hover { background: rgba(255, 255, 255, 0.06); }
+
 .fuss {
     padding: 24px 20px 40px;
     text-align: center;

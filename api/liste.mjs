@@ -17,7 +17,7 @@ import { ABEND_TYP, listenAbende, schluesselLesen } from '../src/data/abendListe
 import { ladeHausBesetzung, bekannterAbend } from '../src/data/hausBesetzung.js';
 import { datumKurz, heuteIso } from '../src/utils.js';
 import { spielplan } from '../src/data/spielplan.js';
-import { listenKalender, listenDateiname } from '../src/listenKalender.js';
+import { listenKalender, listenTermine, listenDateiname } from '../src/listenKalender.js';
 import { SEITE, UUID, maske, holen, katalogLaden, sterneZeichen, seite, nichtDa, antwort } from './_gemeinsam.mjs';
 
 const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
@@ -65,7 +65,12 @@ const ART = {
     wishlist: ['Werk', 'Werke'],
 };
 
-export function listenSeite({ liste, profil, eintraege }) {
+/**
+ * @param {number} [kommend]  kommende Abende einer Liste von Abenden: dann
+ *   steht ein Knopf da, der sie alle in den Kalender bringt – auch für alle
+ *   ohne Konto, die über den geteilten Link kommen.
+ */
+export function listenSeite({ liste, profil, eintraege, kommend = 0 }) {
     const name = profil?.username || 'Jemand';
     const [eins, viele] = ART[liste.type] || ['Eintrag', 'Einträge'];
     const anzahl = mehrzahl(eintraege.length, eins, viele);
@@ -90,7 +95,9 @@ export function listenSeite({ liste, profil, eintraege }) {
       <h2>${maske(anzahl)}</h2>
       ${eintraege.length ? `<ul class="liste">
 ${eintraege.map(e => `        <li>${e.zeile}</li>`).join('\n')}
-      </ul>` : '<p>Die Liste ist noch leer.</p>'}
+      </ul>` : '<p>Die Liste ist noch leer.</p>'}${kommend ? `
+      <p class="weiter"><a class="knopf knopf--leise" href="/liste/${encodeURIComponent(liste.id)}/kalender.ics">${kommend === 1 ? 'In den Kalender' : `Alle ${kommend} in den Kalender`}</a></p>
+      <p class="klein">${kommend === 1 ? 'Der kommende Abend' : `Die ${kommend} kommenden Abende`} als Kalenderdatei, mit Uhrzeit, Ort und Link zum Haus, soweit bekannt.</p>` : ''}
     </article>`,
     });
 }
@@ -114,7 +121,8 @@ export async function seiteFuer(id, { abruf = fetch, heute = heuteIso() } = {}) 
         abende && hausAngabenLaden(liste, abruf),
     ]);
     const eintraege = listenEintraege(liste, { besuche, heute });
-    return antwort(listenSeite({ liste, profil: profile[0], eintraege }));
+    const kommend = abende ? listenTermine(listenAbende(liste.items, { heute }), { heute }).length : 0;
+    return antwort(listenSeite({ liste, profil: profile[0], eintraege, kommend }));
 }
 
 /**
