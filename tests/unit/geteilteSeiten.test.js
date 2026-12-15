@@ -186,6 +186,8 @@ test('Liste: Titel, Vorschau und Einträge, maskiert; unbekannte Kennungen falle
     assert.match(html, /<li><a href="\/oper\/tosca\/">Tosca<\/a> <span class="ort">Giacomo Puccini<\/span><\/li>/);
     assert.match(html, /<a href="\/oper\/la-boheme\/">La Bohème<\/a>/);
     assert.doesNotMatch(html, /gibt-es-nicht/);
+    // Werke haben keine Termine: kein Kalender.
+    assert.doesNotMatch(html, /kalender\.ics/);
 });
 
 test('Liste: Knopf und Weiterleitung führen in die App zur Liste', async () => {
@@ -205,9 +207,18 @@ test('Liste von Abenden: nach Datum, Sterne aus den Abenden des Besitzers, vorge
         // Die Regie des vorgemerkten Abends kommt aus den Angaben des Hauses.
         '<a href="/oper/carmen/">Carmen</a> <span class="ort">10. Jan. 2027 · Komische Oper Berlin · Regie: Barrie Kosky</span> <span class="anzahl">vorgemerkt</span>',
     ]);
+    // Ein Abend kommt noch: ihn bringt ein Knopf in den Kalender – auch ohne Konto.
+    assert.match(html, /<a class="knopf knopf--leise" href="\/liste\/cccccccc-1111-4000-8000-000000000002\/kalender\.ics">In den Kalender<\/a>/);
+    assert.match(html, /Der kommende Abend als Kalenderdatei/);
     // Nur die Abende des Besitzers werden gefragt, die Häuser bei opernlog.de.
     assert.ok(a.gefragt.some(g => g.url.includes(`visits?user_id=eq.${UID}`)));
     assert.ok(a.gefragt.some(g => g.url === 'https://opernlog.de/daten/besetzung/komische-oper-berlin.json'));
+});
+
+test('Liste von Abenden ohne kommende: kein Kalender-Knopf', async () => {
+    const html = await (await listeSeite.seiteFuer('cccccccc-1111-4000-8000-000000000002', { ...attrappe(), heute: '2027-06-01' })).text();
+    assert.doesNotMatch(html, /kalender\.ics/);
+    assert.match(html, /<h2>3 Abende<\/h2>/);
 });
 
 test('Liste von Häusern: Name und Stadt, wo sie nicht schon im Namen steht', async () => {

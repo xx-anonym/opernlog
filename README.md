@@ -225,7 +225,9 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
   Kalender (`src/listenKalender.js`): Uhrzeit und Link aus dem Spielplan, sonst
   aus dem Vormerken, Besetzung vom Haus, dieselben UIDs wie die einzelnen
   Dateien. Auf iPhone und iPad kommt sie vom Server
-  (`/liste/<id>/kalender.ics`), sonst landete sie in „Dateien“.
+  (`/liste/<id>/kalender.ics`), sonst landete sie in „Dateien“. Den Knopf hat
+  auch die geteilte Seite, also ohne Konto: wer den Link bekommt, holt sich die
+  Abende in den Kalender, ohne sich anzumelden.
 - **Spielpläne:** Auf der Wunschliste steht bei jedem Werk, an welchen Häusern
   des Katalogs es in dieser Spielzeit noch läuft, mit Link auf die Seite des
   Hauses; auf der Seite eines Werks klappt „Aktuelle Termine“ dasselbe auf.
