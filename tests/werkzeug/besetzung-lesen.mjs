@@ -456,38 +456,78 @@ function castListe(html) {
     }).filter(z => z.rolle && z.namen.length);
 }
 
-/** Alle Termine einer Stückseite der Semperoper mit ihren Mitwirkenden. */
-export function semperAbende(html) {
+/** Eine Zwischenüberschrift ("Cavalleria rusticana") als Werkkennung. */
+const alsKennung = (t) => reinerText(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/**
+ * Die Rollenlisten eines Termins: [{ werk, rollen }]. Ein Doppelabend
+ * (Cavalleria/Pagliacci) hat je Werk eine Zwischenüberschrift
+ * (<h5 class="so_subtitle">) und eine eigene Liste; sonst gibt es eine
+ * Liste ohne Überschrift (werk: null).
+ */
+function semperListen(teil) {
+    const sterne = teil.match(/ni-cast-section ni-cast-stars">([\s\S]*?)<\/div>/)?.[1] ?? '';
+    const [vorne, ...stuecke] = sterne.split(/<h5[^>]*class="so_subtitle"[^>]*>/);
+    const listen = [{ werk: null, rollen: castListe(vorne) }];
+    for (const stueck of stuecke) {
+        const [kopf, ...rest] = stueck.split('</h5>');
+        listen.push({ werk: alsKennung(kopf), rollen: castListe(rest.join('</h5>')) });
+    }
+    return listen.filter(l => l.rollen.length);
+}
+
+/**
+ * Alle Termine einer Stückseite der Semperoper mit ihren Mitwirkenden.
+ *
+ * werke: die Werke, die im Spielplan auf diese Seite zeigen. Sind es
+ * mehrere (Doppelabend), gibt es je Termin und Werk einen Eintrag mit werk
+ * und nur dessen Rollen; Dirigat und Regie gelten für beide. Bis 17.12.2026
+ * landete der ganze Abend unter dem letzten Werk, und nur die erste Liste
+ * (Cavalleria) wurde gelesen.
+ */
+export function semperAbende(html, werke = []) {
     const teile = String(html ?? '').split(/class="accordion-item ni-event-item/).slice(1);
     const abende = [];
     for (const teil of teile) {
         const zeit = teil.match(/<time[^>]*datetime="(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
         if (!zeit) continue;
         const team = castListe(teil.match(/ni-cast-section ni-cast-it">([\s\S]*?)(?:<div class="ni-cast-additional"|<\/ul>)/)?.[1]);
-        const rollen = castListe(teil.match(/ni-cast-section ni-cast-stars">([\s\S]*?)<\/ul>/)?.[1]);
+        const listen = semperListen(teil);
         const wer = (muster) => team.filter(z => muster.test(z.rolle)).flatMap(z => z.namen);
-        const abend = { zeit: zeit[2] };
         const dirigent = wer(/^musikalische leitung(?:\s*(?:,|und|&)\s*(?:hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo))?$|^dirigent/i);
         const regie = wer(REGIE);
-        const besetzung = rollen.flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
-        if (dirigent.length) abend.dirigent = dirigent.join(', ');
-        if (regie.length) abend.regie = regie.join(', ');
-        if (besetzung.length) abend.besetzung = besetzung;
-        if (abend.dirigent || abend.regie || abend.besetzung) abende.push({ datum: zeit[1], abend });
+        // Je Werk seine Liste: nach der Überschrift, sonst nach den Rollen.
+        const fuer = werke.length > 1
+            ? werke.map(w => [w, (listen.find(l => l.werk === w) ?? listen.find(l => l.werk && l.rollen.some(z => DA_ROLLEN[w]?.test(z.rolle))))?.rollen ?? []])
+            : [[null, listen.flatMap(l => l.rollen)]];
+        for (const [werk, rollen] of fuer) {
+            const abend = { zeit: zeit[2] };
+            const besetzung = rollen.flatMap(z => z.namen.map(name => ({ rolle: z.rolle, name })));
+            if (dirigent.length) abend.dirigent = dirigent.join(', ');
+            if (regie.length) abend.regie = regie.join(', ');
+            if (besetzung.length) abend.besetzung = besetzung;
+            if (abend.dirigent || abend.regie || abend.besetzung) abende.push(werk ? { datum: zeit[1], werk, abend } : { datum: zeit[1], abend });
+        }
     }
     return abende;
 }
 
 async function semperLesen() {
-    const seiten = [...new Map(spielplan.filter(e => e.haus === 'semperoper' && e.url).map(e => [e.url, e.werk])).entries()];
+    // Je Seite alle Werke, die dorthin zeigen (Doppelabende teilen eine Seite).
+    const seiten = new Map();
+    for (const e of spielplan.filter(e => e.haus === 'semperoper' && e.url)) {
+        if (!seiten.has(e.url)) seiten.set(e.url, []);
+        if (!seiten.get(e.url).includes(e.werk)) seiten.get(e.url).push(e.werk);
+    }
     const abende = {};
-    for (const [url, werk] of seiten) {
+    for (const [url, werke] of seiten) {
         const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
         if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
-        for (const { datum, abend } of semperAbende(await r.text())) abende[`${werk}|${datum}`] = abend;
+        for (const { datum, werk, abend } of semperAbende(await r.text(), werke)) abende[`${werk ?? werke[0]}|${datum}`] = abend;
         await pause(1500);
     }
-    return { abende, seiten: seiten.length };
+    return { abende, seiten: seiten.size };
 }
 
 // ── Komische Oper Berlin ────────────────────────────────────────────────

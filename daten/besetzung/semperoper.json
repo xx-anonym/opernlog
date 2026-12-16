@@ -1,6 +1,6 @@
 {
  "haus": "semperoper",
- "stand": "2026-12-14",
+ "stand": "2026-12-17",
  "quelle": "https://www.semperoper.de/spielplan.html",
  "abende": {
   "carmen|2026-08-29": {
@@ -3500,7 +3500,61 @@
     }
    ]
   },
+  "cavalleria-rusticana|2027-01-20": {
+   "zeit": "19:00",
+   "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Angelo Villari"
+    },
+    {
+     "rolle": "Mamma Lucia",
+     "name": "Rosalind Plowright"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Oleksandr Pushniak"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nicole Chirka"
+    }
+   ]
+  },
   "pagliacci|2027-01-20": {
+   "zeit": "19:00",
+   "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
+   "besetzung": [
+    {
+     "rolle": "Canio",
+     "name": "Riccardo Massi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Neven Crnić"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Jin Yu"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Anton Beliaev"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-23": {
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
    "regie": "Philipp Stölzl",
@@ -3533,24 +3587,24 @@
    "regie": "Philipp Stölzl",
    "besetzung": [
     {
-     "rolle": "Santuzza",
-     "name": "Irene Roberts"
+     "rolle": "Canio",
+     "name": "Riccardo Massi"
     },
     {
-     "rolle": "Turiddu",
-     "name": "Angelo Villari"
+     "rolle": "Nedda",
+     "name": "Marjukka Tepponen"
     },
     {
-     "rolle": "Mamma Lucia",
-     "name": "Rosalind Plowright"
+     "rolle": "Tonio",
+     "name": "Neven Crnić"
     },
     {
-     "rolle": "Alfio",
-     "name": "Oleksandr Pushniak"
+     "rolle": "Beppe",
+     "name": "Jin Yu"
     },
     {
-     "rolle": "Lola",
-     "name": "Nicole Chirka"
+     "rolle": "Silvio",
+     "name": "Anton Beliaev"
     }
    ]
   },
@@ -3617,7 +3671,61 @@
     }
    ]
   },
+  "cavalleria-rusticana|2027-01-26": {
+   "zeit": "19:00",
+   "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Irene Roberts"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Angelo Villari"
+    },
+    {
+     "rolle": "Mamma Lucia",
+     "name": "Rosalind Plowright"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Oleksandr Pushniak"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Nicole Chirka"
+    }
+   ]
+  },
   "pagliacci|2027-01-26": {
+   "zeit": "19:00",
+   "dirigent": "Paolo Arrivabeni",
+   "regie": "Philipp Stölzl",
+   "besetzung": [
+    {
+     "rolle": "Canio",
+     "name": "Riccardo Massi"
+    },
+    {
+     "rolle": "Nedda",
+     "name": "Marjukka Tepponen"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Neven Crnić"
+    },
+    {
+     "rolle": "Beppe",
+     "name": "Jin Yu"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Anton Beliaev"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-29": {
    "zeit": "19:00",
    "dirigent": "Paolo Arrivabeni",
    "regie": "Philipp Stölzl",
@@ -3650,24 +3758,24 @@
    "regie": "Philipp Stölzl",
    "besetzung": [
     {
-     "rolle": "Santuzza",
-     "name": "Irene Roberts"
+     "rolle": "Canio",
+     "name": "Riccardo Massi"
     },
     {
-     "rolle": "Turiddu",
-     "name": "Angelo Villari"
+     "rolle": "Nedda",
+     "name": "Marjukka Tepponen"
     },
     {
-     "rolle": "Mamma Lucia",
-     "name": "Rosalind Plowright"
+     "rolle": "Tonio",
+     "name": "Neven Crnić"
     },
     {
-     "rolle": "Alfio",
-     "name": "Oleksandr Pushniak"
+     "rolle": "Beppe",
+     "name": "Jin Yu"
     },
     {
-     "rolle": "Lola",
-     "name": "Nicole Chirka"
+     "rolle": "Silvio",
+     "name": "Anton Beliaev"
     }
    ]
   },

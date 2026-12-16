@@ -101,6 +101,23 @@ test('Semperoper: je Termin Datum, Zeit, Dirigat, Regie und Besetzung; Orchester
     assert.deepEqual(semperAbende('<html>keine Termine</html>'), []);
 });
 
+// Ein Doppelabend: eine Seite, je Werk eine Zwischenüberschrift mit eigener Liste.
+const SEMPER_DOPPEL = `<div class="accordion-item ni-event-item pt-3 pb-3"><time datetime="2027-01-20T19:00:00">20. Januar</time>
+<div class="ni-cast-section ni-cast-it"><ul><li><span class="ni-cast-item-label ni-genre-color"> Musikalische Leitung&nbsp;</span><span class="person_link ni-cast-item-link"><a href="#">Paolo Arrivabeni</a></span></li>
+<li><span class="ni-cast-item-label ni-genre-color"> Inszenierung &amp; Bühnenbild&nbsp;</span><span class="person_link ni-cast-item-link"><a href="#">Philipp Stölzl</a></span></li></ul></div>
+<div class="ni-cast-section ni-cast-stars"><h5 class="so_subtitle">Cavalleria rusticana</h5><ul><li><span class="ni-cast-item-label ni-genre-color"> Santuzza&nbsp;</span><span class="person_link ni-cast-item-link"><a href="#">Irene Roberts</a></span></li></ul>
+<h5 class="so_subtitle">Pagliacci</h5><ul><li><span class="ni-cast-item-label ni-genre-color"> Canio&nbsp;</span><span class="person_link ni-cast-item-link"><a href="#">Riccardo Massi</a></span></li></ul></div></div>`;
+
+test('Semperoper: ein Doppelabend gibt jedem Werk seine eigene Liste, Dirigat und Regie beiden', () => {
+    const team = { zeit: '19:00', dirigent: 'Paolo Arrivabeni', regie: 'Philipp Stölzl' };
+    assert.deepEqual(semperAbende(SEMPER_DOPPEL, ['cavalleria-rusticana', 'pagliacci']), [
+        { datum: '2027-01-20', werk: 'cavalleria-rusticana', abend: { ...team, besetzung: [{ rolle: 'Santuzza', name: 'Irene Roberts' }] } },
+        { datum: '2027-01-20', werk: 'pagliacci', abend: { ...team, besetzung: [{ rolle: 'Canio', name: 'Riccardo Massi' }] } },
+    ]);
+    // Nur ein Werk auf der Seite: alle Listen zusammen, wie bisher ohne werk.
+    assert.deepEqual(semperAbende(SEMPER_DOPPEL).map(a => a.abend.besetzung.map(b => b.rolle)), [['Santuzza', 'Canio']]);
+});
+
 test('Bayerische Staatsoper: Terminadressen und die drei Besetzungslisten ergeben einen Abend', () => {
     const start = 'https://www.staatsoper.de/stuecke/die-zauberfloete';
     assert.deepEqual(bayerischerTermin(`${start}/2026-12-03-1900-16154`), {
