@@ -1,6 +1,6 @@
 {
  "haus": "staatstheater-mainz",
- "stand": "2026-12-14",
+ "stand": "2026-12-17",
  "quelle": "https://www.staatstheater-mainz.com/premieren-26-27",
  "abende": {
   "lohengrin|2026-10-04": {
@@ -1260,6 +1260,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -1334,6 +1338,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -1408,6 +1416,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -1532,6 +1544,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -1636,6 +1652,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -1790,6 +1810,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -1864,6 +1888,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -1964,6 +1992,10 @@
     {
      "rolle": "Ein Offizier",
      "name": "Felix Läpple"
+    },
+    {
+     "rolle": "Der alte Komponist",
+     "name": "Petra Bischoff"
     }
    ]
   },
@@ -2045,6 +2077,74 @@
     }
    ]
   },
+  "doctor-atomic|2027-06-13": {
+   "dirigent": "Samuel Hogarth",
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Gabriel Rollinson"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Robert Wilson",
+     "name": "Mark Watson Williams"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Tim-Lukas Reuter"
+    },
+    {
+     "rolle": "Jack Hubbard",
+     "name": "Daniel Semsichko"
+    },
+    {
+     "rolle": "Nolan",
+     "name": "Yoonki Baek"
+    },
+    {
+     "rolle": "Pascalita",
+     "name": "Ariana Lucas"
+    }
+   ]
+  },
+  "doctor-atomic|2027-06-17": {
+   "dirigent": "Samuel Hogarth",
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Gabriel Rollinson"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Robert Wilson",
+     "name": "Mark Watson Williams"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Tim-Lukas Reuter"
+    },
+    {
+     "rolle": "Jack Hubbard",
+     "name": "Daniel Semsichko"
+    },
+    {
+     "rolle": "Nolan",
+     "name": "Yoonki Baek"
+    },
+    {
+     "rolle": "Pascalita",
+     "name": "Ariana Lucas"
+    }
+   ]
+  },
   "don-giovanni|2027-06-19": {
    "dirigent": "Gabriel Venzago",
    "regie": "Jan Eßinger",
@@ -2068,6 +2168,40 @@
     {
      "rolle": "Masetto",
      "name": "Tim-Lukas Reuter"
+    }
+   ]
+  },
+  "doctor-atomic|2027-06-24": {
+   "dirigent": "Samuel Hogarth",
+   "regie": "Bernd Mottl",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Gabriel Rollinson"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Stephan Bootz"
+    },
+    {
+     "rolle": "Robert Wilson",
+     "name": "Mark Watson Williams"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Tim-Lukas Reuter"
+    },
+    {
+     "rolle": "Jack Hubbard",
+     "name": "Daniel Semsichko"
+    },
+    {
+     "rolle": "Nolan",
+     "name": "Yoonki Baek"
+    },
+    {
+     "rolle": "Pascalita",
+     "name": "Ariana Lucas"
     }
    ]
   }

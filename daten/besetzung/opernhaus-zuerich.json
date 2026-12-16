@@ -1,6 +1,6 @@
 {
  "haus": "opernhaus-zuerich",
- "stand": "2026-12-14",
+ "stand": "2026-12-17",
  "quelle": "https://www.opernhaus.ch/spielplan/kalendarium/",
  "abende": {
   "elektra|2026-12-02": {
@@ -2457,6 +2457,201 @@
     }
    ]
   },
+  "doctor-atomic|2027-02-07": {
+   "zeit": "18:00",
+   "dirigent": "Elim Chan",
+   "regie": "Vanessa Beecroft",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Leigh Melrose"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Xiaomeng Zhang"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Robert R. Wilson",
+     "name": "Mauro Peter"
+    },
+    {
+     "rolle": "Frank Hubbard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Captain James Nolan",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Pasqualita",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Kitty Oppenheimer",
+     "name": "Julia Bullock"
+    }
+   ]
+  },
+  "doctor-atomic|2027-02-11": {
+   "zeit": "19:00",
+   "dirigent": "Elim Chan",
+   "regie": "Vanessa Beecroft",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Leigh Melrose"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Xiaomeng Zhang"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Robert R. Wilson",
+     "name": "Mauro Peter"
+    },
+    {
+     "rolle": "Frank Hubbard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Captain James Nolan",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Pasqualita",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Kitty Oppenheimer",
+     "name": "Julia Bullock"
+    }
+   ]
+  },
+  "doctor-atomic|2027-02-14": {
+   "zeit": "19:00",
+   "dirigent": "Elim Chan",
+   "regie": "Vanessa Beecroft",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Leigh Melrose"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Xiaomeng Zhang"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Robert R. Wilson",
+     "name": "Mauro Peter"
+    },
+    {
+     "rolle": "Frank Hubbard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Captain James Nolan",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Pasqualita",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Kitty Oppenheimer",
+     "name": "Julia Bullock"
+    }
+   ]
+  },
+  "doctor-atomic|2027-02-20": {
+   "zeit": "19:00",
+   "dirigent": "Elim Chan",
+   "regie": "Vanessa Beecroft",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Leigh Melrose"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Xiaomeng Zhang"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Robert R. Wilson",
+     "name": "Mauro Peter"
+    },
+    {
+     "rolle": "Frank Hubbard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Captain James Nolan",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Pasqualita",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Kitty Oppenheimer",
+     "name": "Julia Bullock"
+    }
+   ]
+  },
+  "doctor-atomic|2027-02-24": {
+   "zeit": "19:00",
+   "dirigent": "Elim Chan",
+   "regie": "Vanessa Beecroft",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Leigh Melrose"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Xiaomeng Zhang"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Robert R. Wilson",
+     "name": "Mauro Peter"
+    },
+    {
+     "rolle": "Frank Hubbard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Captain James Nolan",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Pasqualita",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Kitty Oppenheimer",
+     "name": "Julia Bullock"
+    }
+   ]
+  },
   "fanciulla-del-west|2027-02-25": {
    "zeit": "19:00",
    "dirigent": "Marco Armiliato",
@@ -2533,6 +2728,45 @@
     {
      "rolle": "Joe",
      "name": "Rafael Rojas"
+    }
+   ]
+  },
+  "doctor-atomic|2027-02-28": {
+   "zeit": "13:00",
+   "dirigent": "Elim Chan",
+   "regie": "Vanessa Beecroft",
+   "besetzung": [
+    {
+     "rolle": "Robert Oppenheimer",
+     "name": "Leigh Melrose"
+    },
+    {
+     "rolle": "General Leslie Groves",
+     "name": "Xiaomeng Zhang"
+    },
+    {
+     "rolle": "Edward Teller",
+     "name": "Matthew Rose"
+    },
+    {
+     "rolle": "Robert R. Wilson",
+     "name": "Mauro Peter"
+    },
+    {
+     "rolle": "Frank Hubbard",
+     "name": "Yannick Debus"
+    },
+    {
+     "rolle": "Captain James Nolan",
+     "name": "Nathan Haller"
+    },
+    {
+     "rolle": "Pasqualita",
+     "name": "Dominika Stefańska"
+    },
+    {
+     "rolle": "Kitty Oppenheimer",
+     "name": "Julia Bullock"
     }
    ]
   },
