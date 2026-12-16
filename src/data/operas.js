@@ -177,6 +177,7 @@ export const operas = [
 
     // ── John Adams ───────────────────────────────────────
     { id: 'nixon-in-china', title: 'Nixon in China', composer: 'John Adams', yearComposed: 1987, language: 'Englisch', acts: 3, genre: 'Oper', librettist: 'Alice Goodman', description: 'Minimalistisches Opernmeisterwerk über Nixons historischen Besuch bei Mao Zedong 1972 – Politik als Oper.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/President_Richard_Nixon_and_Mao_Zedong.jpg/500px-President_Richard_Nixon_and_Mao_Zedong.jpg' },
+    { id: 'doctor-atomic', title: 'Doctor Atomic', composer: 'John Adams', yearComposed: 2005, language: 'Englisch', acts: 2, genre: 'Oper', librettist: 'Peter Sellars', description: 'Die Stunden vor dem ersten Atombombentest im Juli 1945: J. Robert Oppenheimer und sein Team zwischen Forscherdrang, Angst und Gewissen.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Trinity_Detonation_T%26B.jpg/500px-Trinity_Detonation_T%26B.jpg' },
 
     // ── Zeitgenössisch ────────────────────────────────────
     { id: 'written-on-skin', title: 'Written on Skin', composer: 'George Benjamin', yearComposed: 2012, language: 'Englisch', acts: 3, genre: 'Oper', librettist: 'Martin Crimp', description: 'Eines der gefeiertsten zeitgenössischen Opernwerke – mittelalterliche Dreiecksgeschichte.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/%22Written_on_Skin%22_at_Opera_Philadelphia_%2826709172448%29.jpg/500px-%22Written_on_Skin%22_at_Opera_Philadelphia_%2826709172448%29.jpg' },

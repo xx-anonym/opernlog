@@ -1,0 +1,52 @@
+{
+  "dauer": "ca. 3 Std.",
+  "anriss": "Los Alamos im Sommer 1945: Die erste Atombombe ist fertig, der Test in der Wüste von New Mexico steht bevor. John Adams erzählt von den Stunden davor – von J. Robert Oppenheimer, seinen Physikern, seiner Frau Kitty und der Frage, was sie da in die Welt setzen.",
+  "urauffuehrung": {
+    "datum": "2005-10-01",
+    "ort": "San Francisco Opera, San Francisco"
+  },
+  "akte": [
+    {
+      "titel": "1. Akt",
+      "ort": "Los Alamos und das Testgelände Trinity, Juni und Juli 1945",
+      "text": "Im Labor von Los Alamos streiten die Wissenschaftler über die Bombe. Der Physiker Robert Wilson will eine Petition verbreiten, damit sie nicht ohne Warnung gegen Japan eingesetzt wird; Oppenheimer lehnt das ab, Edward Teller teilt seine Zweifel nur halb. Nachts zu Hause sucht Kitty die Nähe ihres Mannes, der in Gedanken bei der Arbeit bleibt. Am Vorabend des Tests steht Oppenheimer allein vor dem Turm mit der Bombe und spricht John Donnes Gedicht, nach dem er den Test benannt hat."
+    },
+    {
+      "titel": "2. Akt",
+      "ort": "Los Alamos und das Testgelände, Nacht zum 16. Juli 1945",
+      "text": "Kitty wacht zu Hause mit dem Tewa-Hausmädchen Pasqualita, die ein Lied ihres Volkes singt. Auf dem Testgelände droht ein Gewitter den Termin zu verschieben; General Groves bedrängt den Meteorologen Hubbard, gutes Wetter vorherzusagen. Die Männer warten, wetten und fürchten das Ergebnis. Der Countdown läuft, und die Oper endet im gedehnten Augenblick der Zündung."
+    }
+  ],
+  "stellen": [
+    {
+      "titel": "We believed that matter can be neither created nor destroyed",
+      "wer": "Chor",
+      "akt": "1. Akt",
+      "was": "Der Eingangschor, gesungen auf Sätze aus dem amtlichen Bericht über das Atomprojekt."
+    },
+    {
+      "titel": "Am I in your light?",
+      "wer": "Kitty",
+      "akt": "1. Akt",
+      "was": "Kittys nächtliche Szene, nach einem Gedicht von Muriel Rukeyser."
+    },
+    {
+      "titel": "Batter my heart, three person'd God",
+      "wer": "Oppenheimer",
+      "akt": "1. Akt",
+      "was": "Oppenheimers Arie am Aktschluss, auf John Donnes Sonett."
+    },
+    {
+      "titel": "At the sight of this",
+      "wer": "Chor",
+      "akt": "2. Akt",
+      "was": "Der Chor mit Versen aus der Bhagavad Gita."
+    }
+  ],
+  "wissen": [
+    "Das Textbuch stellte der Regisseur Peter Sellars aus Quellen zusammen: freigegebene Akten und Erinnerungen der Beteiligten, dazu Gedichte von Donne, Baudelaire und Muriel Rukeyser sowie Verse aus der Bhagavad Gita.",
+    "Den Namen „Trinity“ für den Test wählte Oppenheimer nach Donnes Sonett „Batter my heart, three person'd God“.",
+    "Bei der Uraufführung sang Gerald Finley den Oppenheimer; Donald Runnicles dirigierte, Peter Sellars inszenierte.",
+    "Aus der Musik der Oper machte Adams 2007 die „Doctor Atomic Symphony“."
+  ]
+}

@@ -91,6 +91,7 @@ export const ANDERE_TITEL = {
     'wildschuetz': ['Wildschütz'],
     'dido-aeneas': ['Dido und Aeneas', 'Didon et Énée'],
     'akhnaten': ['Echnaton'],
+    'doctor-atomic': ['Dr. Atomic'],
     // aus der Datenbank; deutsche Häuser spielen sie oft unter deutschem Titel
     'la-gazza-ladra': ['Die diebische Elster', 'Diebische Elster'],
     'l-italiana-in-algeri': ['Die Italienerin in Algier', 'Italienerin in Algier', "L'Italiana in Algeri"],

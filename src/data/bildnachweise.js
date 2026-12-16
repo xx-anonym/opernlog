@@ -1,7 +1,7 @@
 // Erzeugt von tests/werkzeug/bildnachweise-holen.mjs – nicht von Hand ändern.
 // Urheber und Lizenz der Katalogbilder laut Wikimedia Commons. pflicht: die
-// Lizenz verlangt eine Namensnennung (126 von 229).
-// Stand: 2026-12-02
+// Lizenz verlangt eine Namensnennung (126 von 230).
+// Stand: 2026-12-16
 
 export const BILDNACHWEISE = {
     "\"Written_on_Skin\"_at_Opera_Philadelphia_(26709172448).jpg": {"urheber":"Feast of Music from New York City, United States","lizenz":"CC BY 2.0","lizenzUrl":"https://creativecommons.org/licenses/by/2.0","seite":"https://commons.wikimedia.org/wiki/File:%22Written_on_Skin%22_at_Opera_Philadelphia_(26709172448).jpg","pflicht":true},
@@ -216,6 +216,7 @@ export const BILDNACHWEISE = {
     "Tischbein_-_Tannhäuser_1845.jpg": {"urheber":"F. Tischbein","lizenz":"Public domain","lizenzUrl":null,"seite":"https://commons.wikimedia.org/wiki/File:Tischbein_-_Tannh%C3%A4user_1845.jpg","pflicht":false},
     "Tosca_libretto_cover.jpg": {"urheber":"Alfredo Montalti","lizenz":"Public domain","lizenzUrl":null,"seite":"https://commons.wikimedia.org/wiki/File:Tosca_libretto_cover.jpg","pflicht":false},
     "Trier_Theater_BW_2025-04-04_13-43-23.jpg": {"urheber":"Berthold Werner","lizenz":"CC BY-SA 4.0","lizenzUrl":"https://creativecommons.org/licenses/by-sa/4.0","seite":"https://commons.wikimedia.org/wiki/File:Trier_Theater_BW_2025-04-04_13-43-23.jpg","pflicht":true},
+    "Trinity_Detonation_T&B.jpg": {"urheber":"United States Department of Energy","lizenz":"Public domain","lizenzUrl":null,"seite":"https://commons.wikimedia.org/wiki/File:Trinity_Detonation_T%26B.jpg","pflicht":false},
     "Tristan-Isolde-boot-schaakspel-miniatuur-1470.jpg": {"urheber":"Évrard d'Espinques","lizenz":"Public domain","lizenzUrl":null,"seite":"https://commons.wikimedia.org/wiki/File:Tristan-Isolde-boot-schaakspel-miniatuur-1470.jpg","pflicht":false},
     "Trovatore_Michelides_6654.jpg": {"urheber":"Christian Michelides","lizenz":"CC BY-SA 4.0","lizenzUrl":"https://creativecommons.org/licenses/by-sa/4.0","seite":"https://commons.wikimedia.org/wiki/File:Trovatore_Michelides_6654.jpg","pflicht":true},
     "Ulm_theater.jpg": {"urheber":"Density","lizenz":"CC BY-SA 3.0","lizenzUrl":"https://creativecommons.org/licenses/by-sa/3.0","seite":"https://commons.wikimedia.org/wiki/File:Ulm_theater.jpg","pflicht":true},
