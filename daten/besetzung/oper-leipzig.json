@@ -1,6 +1,6 @@
 {
  "haus": "oper-leipzig",
- "stand": "2026-12-14",
+ "stand": "2026-12-18",
  "quelle": "https://www.oper-leipzig.de/de/programm",
  "abende": {
   "eugen-onegin|2026-11-28": {
@@ -438,7 +438,7 @@
     },
     {
      "rolle": "Tamino",
-     "name": "Matthias Stier"
+     "name": "Andrei Danilov"
     },
     {
      "rolle": "Sprecher",
@@ -694,7 +694,7 @@
     },
     {
      "rolle": "Fürst Gremin",
-     "name": "Peter Dolinšek"
+     "name": "Yorck Felix Speer"
     },
     {
      "rolle": "Triquet",
@@ -702,7 +702,7 @@
     },
     {
      "rolle": "Saretzkij/Ein Hauptmann",
-     "name": "Randall Jakobsh"
+     "name": "Peter Dolinšek"
     },
     {
      "rolle": "Vorsänger",
@@ -1126,7 +1126,7 @@
     },
     {
      "rolle": "1. Knabe",
-     "name": "Florencia Santini"
+     "name": "Rebecca Suta"
     },
     {
      "rolle": "2. Knabe",
@@ -2203,6 +2203,104 @@
    "regie": "Vincent Boussard",
    "besetzung": [
     {
+     "rolle": "Gianni Schicchi",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Daniel Arnaldos"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Sejong Chang"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Frieder Flesch"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Maestro Spinelloccio",
+     "name": "Frank Wernstedt"
+    },
+    {
+     "rolle": "Ser Amantio di Nicolao",
+     "name": "Tomislav Jukić"
+    }
+   ]
+  },
+  "il-tabarro|2027-04-17": {
+   "zeit": "19:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Michele",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Luigi",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Tinca",
+     "name": "Dan Karlström"
+    },
+    {
+     "rolle": "Talpa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Giorgetta",
+     "name": "Solen Mainguené"
+    },
+    {
+     "rolle": "Frugola",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Un venditore di canzonetta",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Tenor)",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Sopran)",
+     "name": "Samantha Gaul"
+    }
+   ]
+  },
+  "il-trittico|2027-04-17": {
+   "zeit": "19:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
      "rolle": "Michele",
      "name": "Lucio Gallo"
     },
@@ -2431,6 +2529,93 @@
     }
    ]
   },
+  "suor-angelica|2027-04-17": {
+   "zeit": "19:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Suor Angelica",
+     "name": "Elbenita Kajtazi"
+    },
+    {
+     "rolle": "La Zia Principessa",
+     "name": "Doris Soffel"
+    },
+    {
+     "rolle": "La Badessa (Äbtissin)",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "La Suor Zelatrice (Klosterschwester)",
+     "name": "Marie-Luise Dreßen"
+    },
+    {
+     "rolle": "La Maestra delle Novizie",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Suor Genovieffa",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Dorota Bronikowska"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Marijke Janssens"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Juliane Bookhagen"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Anna Elisabeth Hempel"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Ana Beatriz Machado"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Julia Moorman"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Reba Bernhardt"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Susana Boccato"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Alice Chinaglia"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Amelie Petrich"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Mira Beck"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Leah Weil"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Eliza Albert"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Anna Kristina Michelsen"
+    }
+   ]
+  },
   "lustige-witwe|2027-04-18": {
    "zeit": "15:00",
    "dirigent": "Tobias Engeli",
@@ -2495,6 +2680,108 @@
    ]
   },
   "gianni-schicchi|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Daniel Arnaldos"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Einar Dagur Jónsson"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Sejong Chang"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Frieder Flesch"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Maestro Spinelloccio",
+     "name": "Frank Wernstedt"
+    },
+    {
+     "rolle": "Ser Amantio di Nicolao",
+     "name": "Tomislav Jukić"
+    }
+   ]
+  },
+  "il-tabarro|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Michele",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Luigi",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Tinca",
+     "name": "Dan Karlström"
+    },
+    {
+     "rolle": "Talpa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Giorgetta",
+     "name": "Solen Mainguené"
+    },
+    {
+     "rolle": "Frugola",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Un venditore di canzonetta",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Tenor)",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Sopran)",
+     "name": "Samantha Gaul"
+    }
+   ]
+  },
+  "il-trittico|2027-04-23": {
    "zeit": "19:30",
    "dirigent": "Ivan Repušić",
    "regie": "Vincent Boussard",
@@ -2666,6 +2953,93 @@
     {
      "rolle": "Ser Amantio di Nicolao",
      "name": "Tomislav Jukić"
+    }
+   ]
+  },
+  "suor-angelica|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Suor Angelica",
+     "name": "Elbenita Kajtazi"
+    },
+    {
+     "rolle": "La Zia Principessa",
+     "name": "Doris Soffel"
+    },
+    {
+     "rolle": "La Badessa (Äbtissin)",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "La Suor Zelatrice (Klosterschwester)",
+     "name": "Marie-Luise Dreßen"
+    },
+    {
+     "rolle": "La Maestra delle Novizie",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Suor Genovieffa",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Dorota Bronikowska"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Marijke Janssens"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Juliane Bookhagen"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Anna Elisabeth Hempel"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Ana Beatriz Machado"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Julia Moorman"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Reba Bernhardt"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Susana Boccato"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Alice Chinaglia"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Amelie Petrich"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Mira Beck"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Leah Weil"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Eliza Albert"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Anna Kristina Michelsen"
     }
    ]
   },
@@ -2951,6 +3325,108 @@
    "regie": "Vincent Boussard",
    "besetzung": [
     {
+     "rolle": "Gianni Schicchi",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Daniel Arnaldos"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Einar Dagur Jónsson"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Sejong Chang"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Frieder Flesch"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Maestro Spinelloccio",
+     "name": "Marcello Mejia Mejia"
+    },
+    {
+     "rolle": "Ser Amantio di Nicolao",
+     "name": "Tomislav Jukić"
+    }
+   ]
+  },
+  "il-tabarro|2027-05-07": {
+   "zeit": "19:30",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Michele",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Luigi",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Tinca",
+     "name": "Dan Karlström"
+    },
+    {
+     "rolle": "Talpa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Giorgetta",
+     "name": "Solen Mainguené"
+    },
+    {
+     "rolle": "Frugola",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Un venditore di canzonetta",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Tenor)",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Sopran)",
+     "name": "Samantha Gaul"
+    }
+   ]
+  },
+  "il-trittico|2027-05-07": {
+   "zeit": "19:30",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
      "rolle": "Michele",
      "name": "Lucio Gallo"
     },
@@ -3183,6 +3659,93 @@
     }
    ]
   },
+  "suor-angelica|2027-05-07": {
+   "zeit": "19:30",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Suor Angelica",
+     "name": "Elbenita Kajtazi"
+    },
+    {
+     "rolle": "La Zia Principessa",
+     "name": "Doris Soffel"
+    },
+    {
+     "rolle": "La Badessa (Äbtissin)",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "La Suor Zelatrice (Klosterschwester)",
+     "name": "Marie-Luise Dreßen"
+    },
+    {
+     "rolle": "La Maestra delle Novizie",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Suor Genovieffa",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Dorota Bronikowska"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Marijke Janssens"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Juliane Bookhagen"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Anna Elisabeth Hempel"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Ana Beatriz Machado"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Julia Moorman"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Reba Bernhardt"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Susana Boccato"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Alice Chinaglia"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Amelie Petrich"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Mira Beck"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Leah Weil"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Eliza Albert"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Anna Kristina Michelsen"
+    }
+   ]
+  },
   "carmen|2027-05-09": {
    "zeit": "17:00",
    "dirigent": "Friedrich Praetorius",
@@ -3289,7 +3852,7 @@
     },
     {
      "rolle": "1. Knabe",
-     "name": "Rebecca Suta"
+     "name": "Florencia Santini"
     },
     {
      "rolle": "2. Knabe",
@@ -3651,6 +4214,108 @@
    "regie": "Vincent Boussard",
    "besetzung": [
     {
+     "rolle": "Gianni Schicchi",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Daniel Arnaldos"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Einar Dagur Jónsson"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Sejong Chang"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Frieder Flesch"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Maestro Spinelloccio",
+     "name": "Frank Wernstedt"
+    },
+    {
+     "rolle": "Ser Amantio di Nicolao",
+     "name": "Tomislav Jukić"
+    }
+   ]
+  },
+  "il-tabarro|2027-06-13": {
+   "zeit": "17:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Michele",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Luigi",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Tinca",
+     "name": "Dan Karlström"
+    },
+    {
+     "rolle": "Talpa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Giorgetta",
+     "name": "Solen Mainguené"
+    },
+    {
+     "rolle": "Frugola",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Un venditore di canzonetta",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Tenor)",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Sopran)",
+     "name": "Samantha Gaul"
+    }
+   ]
+  },
+  "il-trittico|2027-06-13": {
+   "zeit": "17:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
      "rolle": "Michele",
      "name": "Lucio Gallo"
     },
@@ -3820,6 +4485,93 @@
     }
    ]
   },
+  "suor-angelica|2027-06-13": {
+   "zeit": "17:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Suor Angelica",
+     "name": "Elbenita Kajtazi"
+    },
+    {
+     "rolle": "La Zia Principessa",
+     "name": "Doris Soffel"
+    },
+    {
+     "rolle": "La Badessa (Äbtissin)",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "La Suor Zelatrice (Klosterschwester)",
+     "name": "Marie-Luise Dreßen"
+    },
+    {
+     "rolle": "La Maestra delle Novizie",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Suor Genovieffa",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Dorota Bronikowska"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Marijke Janssens"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Juliane Bookhagen"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Anna Elisabeth Hempel"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Ana Beatriz Machado"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Julia Moorman"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Reba Bernhardt"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Susana Boccato"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Alice Chinaglia"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Amelie Petrich"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Mira Beck"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Leah Weil"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Eliza Albert"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Anna Kristina Michelsen"
+    }
+   ]
+  },
   "lustige-witwe|2027-06-15": {
    "zeit": "19:30",
    "dirigent": "Tobias Engeli",
@@ -3884,6 +4636,108 @@
    ]
   },
   "gianni-schicchi|2027-06-19": {
+   "zeit": "19:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Gianni Schicchi",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Lauretta",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Zita",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "Rinuccio",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Daniel Arnaldos"
+    },
+    {
+     "rolle": "Gherardo",
+     "name": "Einar Dagur Jónsson"
+    },
+    {
+     "rolle": "Nella",
+     "name": "Maria Vasilevskaya"
+    },
+    {
+     "rolle": "Betto di Signa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Simone",
+     "name": "Sejong Chang"
+    },
+    {
+     "rolle": "Marco",
+     "name": "Frieder Flesch"
+    },
+    {
+     "rolle": "La Ciesca",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Maestro Spinelloccio",
+     "name": "Frank Wernstedt"
+    },
+    {
+     "rolle": "Ser Amantio di Nicolao",
+     "name": "Tomislav Jukić"
+    }
+   ]
+  },
+  "il-tabarro|2027-06-19": {
+   "zeit": "19:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Michele",
+     "name": "Lucio Gallo"
+    },
+    {
+     "rolle": "Luigi",
+     "name": "Rodrigo Garull"
+    },
+    {
+     "rolle": "Tinca",
+     "name": "Dan Karlström"
+    },
+    {
+     "rolle": "Talpa",
+     "name": "Peter Dolinšek"
+    },
+    {
+     "rolle": "Giorgetta",
+     "name": "Solen Mainguené"
+    },
+    {
+     "rolle": "Frugola",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Un venditore di canzonetta",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Tenor)",
+     "name": "Tomislav Jukić"
+    },
+    {
+     "rolle": "Amante (Sopran)",
+     "name": "Samantha Gaul"
+    }
+   ]
+  },
+  "il-trittico|2027-06-19": {
    "zeit": "19:00",
    "dirigent": "Ivan Repušić",
    "regie": "Vincent Boussard",
@@ -4055,6 +4909,93 @@
     {
      "rolle": "Ser Amantio di Nicolao",
      "name": "Tomislav Jukić"
+    }
+   ]
+  },
+  "suor-angelica|2027-06-19": {
+   "zeit": "19:00",
+   "dirigent": "Ivan Repušić",
+   "regie": "Vincent Boussard",
+   "besetzung": [
+    {
+     "rolle": "Suor Angelica",
+     "name": "Elbenita Kajtazi"
+    },
+    {
+     "rolle": "La Zia Principessa",
+     "name": "Doris Soffel"
+    },
+    {
+     "rolle": "La Badessa (Äbtissin)",
+     "name": "Ulrike Schneider"
+    },
+    {
+     "rolle": "La Suor Zelatrice (Klosterschwester)",
+     "name": "Marie-Luise Dreßen"
+    },
+    {
+     "rolle": "La Maestra delle Novizie",
+     "name": "Kathrin Göring"
+    },
+    {
+     "rolle": "Suor Genovieffa",
+     "name": "Samantha Gaul"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Dorota Bronikowska"
+    },
+    {
+     "rolle": "Suor Osmina",
+     "name": "Marijke Janssens"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Juliane Bookhagen"
+    },
+    {
+     "rolle": "Suor Dolcina",
+     "name": "Anna Elisabeth Hempel"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Ana Beatriz Machado"
+    },
+    {
+     "rolle": "Prima Cercatrice",
+     "name": "Julia Moorman"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Reba Bernhardt"
+    },
+    {
+     "rolle": "Seconda Cercatrice",
+     "name": "Susana Boccato"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Alice Chinaglia"
+    },
+    {
+     "rolle": "Prima Novizia",
+     "name": "Amelie Petrich"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Mira Beck"
+    },
+    {
+     "rolle": "Prima Conversa",
+     "name": "Leah Weil"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Eliza Albert"
+    },
+    {
+     "rolle": "Seconda Conversa",
+     "name": "Anna Kristina Michelsen"
     }
    ]
   },

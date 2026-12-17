@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, leipzigAbende, sammelwerk, karlsruheTeile, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -35,6 +35,36 @@ test('eine Vorstellung der Oper Leipzig: Werk, Datum, Zeit, Dirigat, Regie, Einz
     assert.equal(leipzigAbend({ ...EREIGNIS, title: 'Kostprobe' }, v), null);
     assert.equal(leipzigAbend({ ...EREIGNIS, title: 'Carmen', writer: 'Ballett von Mats Ek' }, v), null);
     assert.equal(titelSchluessel('Così fan tutte'), 'cosi fan tutte');
+});
+
+test('Oper Leipzig: Il trittico wird zu drei Werken mit eigener Besetzung und dem ganzen Abend', () => {
+    const v = werkVerzeichnis();
+    const rolle = (name, vor, nach) => ({ role_obj: { name }, persons_objs: [person(vor, nach)] });
+    const e = {
+        title: 'Il trittico', writer: 'Giacomo Puccini', start: '2027-04-17T19:00:00+02:00',
+        productionteam_objs: [
+            { role_obj: { name: 'Musikalische Leitung' }, persons_objs: [person('Ivan', 'Repušić')] },
+            { role_obj: { name: 'Regie' }, persons_objs: [person('Vincent', 'Boussard')] },
+        ],
+        cast_objs: [rolle('Michele', 'Lucio', 'Gallo'), rolle('Suor Angelica', 'Elbenita', 'Kajtazi'), rolle('Lauretta', 'Samantha', 'Gaul')],
+        production_parts: [
+            { title: 'Il tabarro', productionteam_objs: [{ role_obj: { name: 'Musikalische Leitung' }, persons_objs: [person('Ivan', 'Repušić')] }], cast_objs: [rolle('Michele', 'Lucio', 'Gallo')] },
+            { title: 'Suor Angelica', cast_objs: [rolle('Suor Angelica', 'Elbenita', 'Kajtazi')] },
+            { title: 'Gianni Schicchi', cast_objs: [rolle('Lauretta', 'Samantha', 'Gaul')] },
+        ],
+    };
+    const team = { zeit: '19:00', dirigent: 'Ivan Repušić', regie: 'Vincent Boussard' };
+    assert.deepEqual(leipzigAbende(e, v), [
+        { schluessel: 'il-tabarro|2027-04-17', abend: { ...team, besetzung: [{ rolle: 'Michele', name: 'Lucio Gallo' }] } },
+        { schluessel: 'suor-angelica|2027-04-17', abend: { ...team, besetzung: [{ rolle: 'Suor Angelica', name: 'Elbenita Kajtazi' }] } },
+        { schluessel: 'gianni-schicchi|2027-04-17', abend: { ...team, besetzung: [{ rolle: 'Lauretta', name: 'Samantha Gaul' }] } },
+        { schluessel: 'il-trittico|2027-04-17', abend: { ...team, besetzung: [
+            { rolle: 'Michele', name: 'Lucio Gallo' }, { rolle: 'Suor Angelica', name: 'Elbenita Kajtazi' }, { rolle: 'Lauretta', name: 'Samantha Gaul' }] } },
+    ]);
+    // Ein gewöhnlicher Abend bleibt ein Eintrag.
+    assert.deepEqual(leipzigAbende(EREIGNIS, v), [leipzigAbend(EREIGNIS, v)]);
+    assert.equal(sammelwerk(['il-tabarro', 'gianni-schicchi']), 'il-trittico');
+    assert.equal(sammelwerk(['cavalleria-rusticana', 'pagliacci']), null);
 });
 
 test('Gelesenes bleibt stehen, bis es älter als 400 Tage ist – geloggt wird hinterher', () => {
@@ -561,6 +591,41 @@ test('Karlsruhe: Dirigent aus dem Ensemble, wenn er nicht in der Besetzungsliste
     assert.equal(karlsruheAbende(seite, 2026)[0].abend.dirigent, undefined);
     // Passen zwei Ensemblenamen, ist es offen.
     assert.equal(karlsruheAbende(seite, 2026, ['Giuseppe Barile', 'Maria Barile'])[0].abend.dirigent, undefined);
+});
+
+// Il trittico in Karlsruhe: eine Liste mit Abschnitten je Werk, eine Zeile je Abend.
+const KARLSRUHE_TRITTICO = `<b>Samstag, 3.7.</b>, 18:00<p>Großes Haus<br><span class="small">ML Willig; Giorgetta: Ks. Dobrzanska, Amante: Taratorkina, Suor Angelica: Ks. Schlingensiepen, Lauretta: Taratorkina, Gianni Schicchi: Ks. Kolarczyk</span></p>
+<table><caption class="visually-hidden">Besetzung</caption><tbody>
+<tr><th scope="row"><b>IL TABARRO</b></th><td></td></tr>
+<tr><th scope="row"><b>Giorgetta</b></th><td><a href="x">Kammersängerin Barbara Dobrzanska </a></td></tr>
+<tr><th scope="row"><b>Amante</b></th><td><a href="x">Anastasiya Taratorkina </a></td></tr>
+<tr><th scope="row"><b>SUOR ANGELICA</b></th><td></td></tr>
+<tr><th scope="row"><b>Suor Angelica</b></th><td><a href="x">Kammersängerin Ina Schlingensiepen </a></td></tr>
+<tr><th scope="row"><b>GIANNI SCHICCHI</b></th><td></td></tr>
+<tr><th scope="row"><b>Gianni Schicchi</b></th><td><a href="x">Kammersänger Armin Kolarczyk </a></td></tr>
+<tr><th scope="row"><b>Lauretta</b></th><td><a href="x">Anastasiya Taratorkina </a></td></tr>
+<tr><th scope="row"><b>Musikalische Leitung</b></th><td><a href="x">Johannes Willig </a></td></tr>
+<tr><th scope="row"><b>Regie, Bühne & Kostüme</b></th><td><a href="x">Hinrich Horstkotte </a></td></tr>
+</tbody></table>`;
+
+test('Karlsruhe: Il trittico wird nach den Abschnitten der Liste auf die drei Werke verteilt, das Sammelwerk bekommt alles', () => {
+    assert.deepEqual(karlsruheTeile(KARLSRUHE_TRITTICO).map(t => [t.titel, [...t.rollen]]), [
+        ['IL TABARRO', ['Giorgetta', 'Amante']],
+        ['SUOR ANGELICA', ['Suor Angelica']],
+        ['GIANNI SCHICCHI', ['Gianni Schicchi', 'Lauretta', 'Musikalische Leitung', 'Regie, Bühne & Kostüme']],
+    ]);
+    const werke = ['gianni-schicchi', 'il-tabarro', 'il-trittico', 'suor-angelica'];
+    const abende = karlsruheAbende(KARLSRUHE_TRITTICO, 2026, [], werke);
+    const team = { zeit: '18:00', dirigent: 'Johannes Willig', regie: 'Hinrich Horstkotte' };
+    assert.deepEqual(abende.map(a => [a.werk, a.abend.besetzung.map(b => b.name)]), [
+        ['il-tabarro', ['Barbara Dobrzanska', 'Anastasiya Taratorkina']],
+        ['suor-angelica', ['Ina Schlingensiepen']],
+        ['gianni-schicchi', ['Anastasiya Taratorkina', 'Armin Kolarczyk']],
+        ['il-trittico', ['Barbara Dobrzanska', 'Anastasiya Taratorkina', 'Ina Schlingensiepen', 'Anastasiya Taratorkina', 'Armin Kolarczyk']],
+    ]);
+    assert.ok(abende.every(a => a.datum === '2027-07-03' && a.abend.dirigent === team.dirigent && a.abend.regie === team.regie));
+    // Ein einzelnes Werk wie bisher ohne Werkangabe.
+    assert.equal(karlsruheAbende(KARLSRUHE_TRITTICO, 2026)[0].werk, undefined);
 });
 
 test('DNT Weimar: Termine aus der Auswahl, Besetzung je Block, Regie aus dem Team', () => {

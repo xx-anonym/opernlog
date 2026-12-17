@@ -190,6 +190,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { operas } from '../../src/data/operas.js';
 import { ANDERE_TITEL, seite, sparsam } from './spielplaene-lesen.mjs';
 import { spielplan } from '../../src/data/spielplan.js';
+import { ENTHAELT } from '../../src/data/sammlungen.js';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const ORDNER = 'daten/besetzung';
@@ -262,6 +263,41 @@ export function leipzigAbend(e, verzeichnis) {
     if (besetzung.length) abend.besetzung = besetzung;
     if (!abend.dirigent && !abend.regie && !abend.besetzung) return null;
     return { schluessel: `${werk.id}|${m[1]}`, abend };
+}
+
+/** Ein Abend in fester Reihenfolge der Felder, wie in den Dateien. */
+const abendGeordnet = ({ zeit, dirigent, regie, besetzung }) => Object.fromEntries(
+    Object.entries({ zeit, dirigent, regie, besetzung }).filter(([, v]) => v !== undefined && !(Array.isArray(v) && !v.length)));
+
+/**
+ * Das Werk, das einen ganzen Abend aus diesen Teilen bildet (Il trittico,
+ * siehe ENTHAELT in src/data/sammlungen.js) – oder null.
+ */
+export function sammelwerk(teile) {
+    const ids = [...new Set(teile)];
+    if (ids.length < 2) return null;
+    return Object.keys(ENTHAELT).find(k => ids.every(id => ENTHAELT[k].includes(id))) ?? null;
+}
+
+/**
+ * Alle Einträge einer Vorstellung der Oper Leipzig. Ein Abend aus mehreren
+ * Werken (Il trittico) hat in production_parts je Werk eine eigene
+ * Besetzung und ein eigenes Team. Dann bekommt jedes Werk seinen Teil,
+ * dazu Dirigat und Regie des ganzen Abends, wo der Teil keine nennt, und
+ * das Sammelwerk den ganzen Abend. Bis 18.12.2026 stand alles unter Gianni
+ * Schicchi, dem ersten Werk mit dem Titel "Il trittico" im Verzeichnis.
+ */
+export function leipzigAbende(e, verzeichnis) {
+    const ganz = leipzigAbend(e, verzeichnis);
+    const teile = (e.production_parts || [])
+        .map(t => leipzigAbend({ ...e, title: t.title, productionteam_objs: t.productionteam_objs || [], cast_objs: t.cast_objs || [] }, verzeichnis))
+        .filter(Boolean);
+    if (new Set(teile.map(t => t.schluessel)).size < 2) return ganz ? [ganz] : [];
+    const ergebnis = teile.map(t => ({ schluessel: t.schluessel, abend: abendGeordnet({
+        ...t.abend, dirigent: t.abend.dirigent ?? ganz?.abend.dirigent, regie: t.abend.regie ?? ganz?.abend.regie }) }));
+    const sammel = sammelwerk(teile.map(t => t.schluessel.split('|')[0]));
+    if (sammel && ganz) ergebnis.push({ schluessel: `${sammel}|${ganz.schluessel.split('|')[1]}`, abend: ganz.abend });
+    return ergebnis;
 }
 
 // "N. N." (nomen nescio) ist kein Mensch, sondern der Platzhalter der Häuser
@@ -421,8 +457,7 @@ async function leipzigLesen() {
         if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
         const d = await r.json();
         for (const e of d.results || []) {
-            const a = leipzigAbend(e, verzeichnis);
-            if (a) abende[a.schluessel] = a.abend;
+            for (const a of leipzigAbende(e, verzeichnis)) abende[a.schluessel] = a.abend;
         }
         url = d.next;
         seiten++;
@@ -513,13 +548,18 @@ export function semperAbende(html, werke = []) {
     return abende;
 }
 
-async function semperLesen() {
-    // Je Seite alle Werke, die dorthin zeigen (Doppelabende teilen eine Seite).
+/** Die Stückseiten eines Hauses mit allen Werken, die dorthin zeigen (Doppelabende teilen eine Seite). */
+function seitenMitWerken(haus) {
     const seiten = new Map();
-    for (const e of spielplan.filter(e => e.haus === 'semperoper' && e.url)) {
+    for (const e of spielplan.filter(e => e.haus === haus && e.url)) {
         if (!seiten.has(e.url)) seiten.set(e.url, []);
         if (!seiten.get(e.url).includes(e.werk)) seiten.get(e.url).push(e.werk);
     }
+    return seiten;
+}
+
+async function semperLesen() {
+    const seiten = seitenMitWerken('semperoper');
     const abende = {};
     for (const [url, werke] of seiten) {
         const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
@@ -1585,6 +1625,42 @@ export function karlsruheListe(html) {
 }
 
 /**
+ * Die Abschnitte der Besetzungsliste bei einem Abend aus mehreren Werken:
+ * eine Zeile in Großbuchstaben ohne Namen ("IL TABARRO") beginnt einen
+ * Abschnitt. [{ titel, rollen: Set }], leer ohne solche Zeilen.
+ */
+export function karlsruheTeile(html) {
+    const tabelle = String(html ?? '').split('<caption class="visually-hidden">Besetzung</caption>')[1]?.split('</table>')[0] || '';
+    const teile = [];
+    for (const [, th, td] of tabelle.matchAll(/<tr>\s*<th[^>]*>([\s\S]*?)<\/th>\s*<td>([\s\S]*?)<\/td>\s*<\/tr>/g)) {
+        const text = reinerText(th);
+        if (!text) continue;
+        if (!reinerText(td) && /\p{Lu}/u.test(text) && text === text.toUpperCase()) teile.push({ titel: text, rollen: new Set() });
+        else teile.at(-1)?.rollen.add(text);
+    }
+    return teile;
+}
+
+/**
+ * Die Rollen eines Abends nach Werken getrennt: Map Werk-Id → Rollenpaare.
+ * Die Paare stehen in der Reihenfolge der Werke; eine Rolle, die in zwei
+ * Werken vorkommt, gehört zum ersten Werk ab dem zuletzt erkannten.
+ */
+function nachTeilen(paare, teile, werke) {
+    const werkVon = teile.map(t => werke.find(w => titelSchluessel(operas.find(o => o.id === w)?.title) === titelSchluessel(t.titel)) ?? null);
+    const je = new Map(werkVon.filter(Boolean).map(w => [w, []]));
+    let ab = 0;
+    for (const p of paare) {
+        let i = teile.findIndex((t, n) => n >= ab && t.rollen.has(p.rolle));
+        if (i < 0) i = teile.findIndex(t => t.rollen.has(p.rolle));
+        if (i < 0 || !werkVon[i]) continue;
+        ab = i;
+        je.get(werkVon[i]).push(p);
+    }
+    return je;
+}
+
+/**
  * Die Termine der Stückseite mit der Besetzung je Abend. Dort stehen nur
  * Nachnamen ("ML Willig; Rosalinde von Eisenstein: Ks. Schlingensiepen,
  * Adele, deren Kammerzofe: Taratorkina, …"); die vollen Namen kommen aus der
@@ -1603,8 +1679,12 @@ export function karlsruheListe(html) {
  * @param {number} spielzeit  das Jahr, in dem die Spielzeit beginnt (Termine ohne Jahr)
  * @param {string[]} [ensemble]  volle Namen aus /ensemble/
  */
-export function karlsruheAbende(html, spielzeit, ensemble = []) {
+export function karlsruheAbende(html, spielzeit, ensemble = [], werke = []) {
     const seite = String(html ?? '');
+    // Ein Abend aus mehreren Werken (Il trittico, Premiere 3.7.2027): die
+    // Liste ist in Abschnitte je Werk geteilt, die Zeile eines Abends nicht.
+    const abschnitte = werke.length > 1 ? karlsruheTeile(seite) : [];
+    const sammel = abschnitte.length > 1 ? werke.find(w => ENTHAELT[w]) ?? null : null;
     const liste = karlsruheListe(seite);
     const alle = [...new Set([...liste.values()].flat())];
     const schluessel = (t) => titelSchluessel(ohneTitel(t));
@@ -1644,8 +1724,15 @@ export function karlsruheAbende(html, spielzeit, ensemble = []) {
         if (dirigent) abend.dirigent = dirigent;
         if (regie.length) abend.regie = regie.join(', ');
         if (besetzung.length) abend.besetzung = besetzung;
-        if (abend.dirigent || abend.besetzung) {
-            abende.push({ datum: `${m >= 8 ? spielzeit : spielzeit + 1}-${String(m).padStart(2, '0')}-${tag.padStart(2, '0')}`, abend });
+        const datum = `${m >= 8 ? spielzeit : spielzeit + 1}-${String(m).padStart(2, '0')}-${tag.padStart(2, '0')}`;
+        if (abschnitte.length > 1) {
+            for (const [werk, paare] of nachTeilen(besetzung, abschnitte, werke)) {
+                const teil = abendGeordnet({ ...abend, besetzung: paare });
+                if (teil.dirigent || teil.besetzung) abende.push({ datum, werk, abend: teil });
+            }
+            if (sammel && (abend.dirigent || abend.besetzung)) abende.push({ datum, werk: sammel, abend });
+        } else if (abend.dirigent || abend.besetzung) {
+            abende.push(werke.length > 1 ? { datum, werk: werke.at(-1), abend } : { datum, abend });
         }
     }
     return abende;
@@ -1658,7 +1745,7 @@ export function karlsruheEnsemble(html) {
 }
 
 async function karlsruheLesen() {
-    const seiten = [...new Map(spielplan.filter(e => e.haus === 'badisches-staatstheater' && e.url).map(e => [e.url, e.werk])).entries()];
+    const seiten = [...seitenMitWerken('badisches-staatstheater')];
     const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
     const spielzeit = Number(heute.slice(0, 4)) - (Number(heute.slice(5, 7)) >= 8 ? 0 : 1);
     const abende = {};
@@ -1666,10 +1753,10 @@ async function karlsruheLesen() {
     const e = await fetch('https://staatstheater-karlsruhe.de/ensemble/', { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
     if (e.ok) ensemble = karlsruheEnsemble(await e.text()); else console.warn(`Karlsruhe Ensemble: HTTP ${e.status}`);
     await pause(1500);
-    for (const [url, werk] of seiten) {
+    for (const [url, werke] of seiten) {
         const r = await fetch(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
         if (!r.ok) { console.warn(`${url}: HTTP ${r.status}`); continue; }
-        for (const { datum, abend } of karlsruheAbende(await r.text(), spielzeit, ensemble)) abende[`${werk}|${datum}`] = abend;
+        for (const { datum, werk, abend } of karlsruheAbende(await r.text(), spielzeit, ensemble, werke)) abende[`${werk ?? werke[0]}|${datum}`] = abend;
         await pause(1500);
     }
     return { abende, seiten: seiten.length };

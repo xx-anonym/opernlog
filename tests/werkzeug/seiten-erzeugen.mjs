@@ -41,6 +41,7 @@ import { dateinameAus, nachweisZeile } from '../../src/data/bildnachweisRegeln.j
 import { WERKTEXT_ORDNER, werkTextFehler, eigenerWerkText, stelleZitat } from '../../src/data/werkTexte.js';
 import { idVorschlag } from '../../src/data/katalogRegeln.js';
 import { personSchluessel } from '../../src/data/besetzung.js';
+import { ENTHAELT } from '../../src/data/sammlungen.js';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const SEITE = 'https://opernlog.de';
@@ -676,7 +677,11 @@ export function besetzungsAbende(besetzung, plan = spielplan) {
  */
 export function personenAus(termine) {
     const nachName = new Map();
+    // Il trittico steht neben seinen drei Teilen mit derselben Besetzung:
+    // auf der Personenseite zählt nur der Teil, sonst stünde der Abend doppelt.
+    const teilAbende = new Set(termine.filter(t => Object.values(ENTHAELT).some(teile => teile.includes(t.werk))).map(t => `${t.haus}|${t.datum}`));
     for (const t of termine) {
+        if (ENTHAELT[t.werk] && teilAbende.has(`${t.haus}|${t.datum}`)) continue;
         for (const m of mitwirkende(t.besetzung)) {
             const schluessel = personSchluessel(m.name);
             // Chöre und Orchester als Name einer Rolle bekommen keine Seite.

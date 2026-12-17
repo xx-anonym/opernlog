@@ -170,6 +170,19 @@ test('Besetzung je Termin: Dirigat, Regie, Rollen, verlinkt auf Personenseiten',
     assert.match(html, /href="\/#\/person\/Yaritza%20V%C3%A9liz"/);
 });
 
+test('Personenseiten: Il trittico neben seinen Teilen zählt den Abend nur einmal', async () => {
+    const { besetzungsAbende, personenAus } = await import('../werkzeug/seiten-erzeugen.mjs');
+    const gallo = { rolle: 'Michele', name: 'Lucio Gallo' };
+    const besetzung = new Map([['oper-leipzig', {
+        'il-tabarro|2027-04-17': { besetzung: [gallo] },
+        'il-trittico|2027-04-17': { besetzung: [gallo, { rolle: 'Gianni Schicchi', name: 'Lucio Gallo' }] },
+        // Ohne Teil am selben Abend zählt das Sammelwerk.
+        'il-trittico|2027-04-23': { besetzung: [gallo] },
+    }]]);
+    const p = personenAus(besetzungsAbende(besetzung, [])).get('lucio-gallo');
+    assert.deepEqual(p.abende.map(a => `${a.t.werk}|${a.t.datum}`), ['il-tabarro|2027-04-17', 'il-trittico|2027-04-23']);
+});
+
 test('die Werkseite zeigt die Besetzung der Häuser, die sie nennen, und die Personenseiten gibt es', () => {
     const html = lies('oper/la-traviata/index.html');
     const links = [...html.matchAll(/<details class="besetzung">[\s\S]*?<\/details>/g)].flatMap(m => [...m[0].matchAll(/href="https:\/\/opernlog\.de\/(person\/[^"]+)"/g)].map(x => x[1]));
