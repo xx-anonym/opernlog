@@ -4,7 +4,7 @@ import { icon } from '../components/Icon.js';
 import { istAdmin } from '../store/supabase.js';
 import { loeschSchalter } from '../components/KatalogLoeschen.js';
 import { bildAusschnittKnopf } from '../components/BildAusschnitt.js';
-import { coverBackground, escapeHTML, datumKurz, getCachedPosition } from '../utils.js';
+import { coverBackground, escapeHTML, datumKurz, getCachedPosition, sitzungsMenge } from '../utils.js';
 import { spielplanBlock, spielplanQuelle, nachStandortOrdnen, hatKommendeTermine } from '../components/SpielplanBlock.js';
 import { werkVerlauf } from '../data/werkVerlauf.js';
 import { composerLink } from './ComposerDetail.js';
@@ -120,9 +120,9 @@ function wunschlisteBeschriftung(drauf) {
 }
 
 // Werke, deren "Aktuelle Termine" gerade aufgeklappt sind. Die Seite wird
-// neu gebaut, sobald die App aus dem Hintergrund zurückkommt; ohne das
-// klappte die Liste dabei jedes Mal wieder zu.
-const offeneTermine = new Set();
+// neu gebaut, sobald die App aus dem Hintergrund zurückkommt oder man von
+// einer Personenseite zurückkehrt; ohne das klappte die Liste dabei zu.
+const offeneTermine = sitzungsMenge('opernlog:offeneTermine');
 
 export function OperaDetailPage(operaId) {
   const opera = operas.find(o => o.id === operaId);

@@ -4,7 +4,7 @@ import { icon } from '../components/Icon.js';
 import { istAdmin } from '../store/supabase.js';
 import { loeschSchalter } from '../components/KatalogLoeschen.js';
 import { bildAusschnittKnopf } from '../components/BildAusschnitt.js';
-import { coverBackground, escapeHTML } from '../utils.js';
+import { coverBackground, escapeHTML, sitzungsMenge } from '../utils.js';
 import { showError, showToast } from '../components/Toast.js';
 import { operas } from '../data/operas.js';
 import { kurzname } from '../data/composers.js';
@@ -30,7 +30,7 @@ const ABENDE_SICHTBAR = 2;
 // Häuser, deren "Alle Abende zeigen" gerade aufgeklappt ist. Wer von dort
 // ein Werk öffnet und zurückkehrt, bekommt die Seite neu gebaut; ohne das
 // klappte die Liste dabei wieder zu. Wie offeneTermine auf der Werkseite.
-const aufgeklappt = new Set();
+const aufgeklappt = sitzungsMenge('opernlog:alleAbende');
 
 /**
  * "Demnächst hier": was das Haus in dieser Spielzeit spielt, aus dem

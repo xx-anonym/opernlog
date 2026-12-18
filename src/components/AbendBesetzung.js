@@ -8,7 +8,7 @@
 // ihn ein, sobald die Datei da ist – nur bei Abenden, für die sie etwas sagt.
 
 import { icon } from './Icon.js';
-import { escapeHTML } from '../utils.js';
+import { escapeHTML, sitzungsMenge } from '../utils.js';
 import { HAEUSER_MIT_BESETZUNG, ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 import { personAdresse } from '../data/besetzung.js';
 
@@ -60,7 +60,7 @@ export function besetzungTafel(abend) {
 // Aufgeklappte Tafeln merken: Wer einen Namen antippt und zurückkommt, findet
 // die Seite neu gezeichnet – die Tafel soll dann offen bleiben, wie die
 // Besetzung im Tagebuch (ReviewCard.js, #33). Gilt für diese Sitzung.
-const offeneTafeln = new Set();
+const offeneTafeln = sitzungsMenge('opernlog:offeneTafeln');
 const tafelSchluessel = (knopf) => `${knopf.dataset.haus}|${knopf.dataset.werk}|${knopf.dataset.datum}`;
 const offeneTafel = (zeile) => (zeile?.nextElementSibling?.classList.contains('abend-besetzung') ? zeile.nextElementSibling : null);
 

@@ -3,7 +3,7 @@
 // Je Haus eine Zeile mit den nächsten Terminen, verlinkt auf die Seite des
 // Hauses – dort wird gebucht, und dort stehen die verbindlichen Termine.
 
-import { escapeHTML, requestPosition } from '../utils.js';
+import { escapeHTML, requestPosition, sitzungsMenge } from '../utils.js';
 import { icon } from './Icon.js';
 import { kalenderWahl } from './KalenderWahl.js';
 import { distanceKm } from '../data/operaHouses.js';
@@ -47,9 +47,12 @@ export function spielplanBlock(werkId, position = null) {
       <div class="spielplan-block" data-werk="${escapeHTML(werkId)}">
         <p class="spielplan-block__titel">Läuft demnächst</p>
         ${zeilen.slice(0, HAEUSER_SICHTBAR).map(zeile).join('')}
-        ${rest.length ? `<details class="spielplan-block__weitere"><summary>${rest.length} ${rest.length === 1 ? 'weiteres Haus' : 'weitere Häuser'}</summary>${rest.map(zeile).join('')}</details>` : ''}
+        ${rest.length ? `<details class="spielplan-block__weitere"${weitereOffen.has(werkId) ? ' open' : ''}><summary>${rest.length} ${rest.length === 1 ? 'weiteres Haus' : 'weitere Häuser'}</summary>${rest.map(zeile).join('')}</details>` : ''}
       </div>`;
 }
+
+// Werke, deren "weitere Häuser" aufgeklappt sind – nach "Zurück" noch offen.
+const weitereOffen = sitzungsMenge('opernlog:weitereHaeuser');
 
 // Ein Zuhörer für alle Kalender-Knöpfe, auch für die in Blöcken, die
 // nachStandortOrdnen() neu zeichnet.
@@ -58,6 +61,13 @@ if (typeof document !== 'undefined') {
         const knopf = e.target.closest?.('.spielplan-zeile__kalender');
         if (knopf) kalenderWahl(knopf.dataset.werk, knopf.dataset.haus);
     });
+    // "toggle" steigt nicht auf, deshalb in der Einfangphase.
+    document.addEventListener('toggle', (e) => {
+        const weitere = e.target instanceof Element && e.target.matches('.spielplan-block__weitere') ? e.target : null;
+        const werk = weitere?.closest('.spielplan-block')?.dataset.werk;
+        if (!werk) return;
+        if (weitere.open) weitereOffen.add(werk); else weitereOffen.delete(werk);
+    }, true);
 }
 
 /** Läuft das Werk demnächst irgendwo? Sonst braucht es keinen Knopf dafür. */

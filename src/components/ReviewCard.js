@@ -3,7 +3,7 @@ import { StarRating } from './StarRating.js';
 import { icon } from '../components/Icon.js';
 import { renderAvatarHTML } from '../data/profileIcons.js';
 import { showError, runWithFeedback } from '../components/Toast.js';
-import { escapeHTML, visitCredits, besetzungKurz, ausstehendMarke } from '../utils.js';
+import { escapeHTML, visitCredits, besetzungKurz, ausstehendMarke, sitzungsMenge } from '../utils.js';
 import { besetzungLesen, personAdresse } from '../data/besetzung.js';
 import { store } from '../store/store.js';
 import { operaHouses } from '../data/operaHouses.js';
@@ -13,11 +13,11 @@ import { isSupabaseConfigured } from '../config.js';
 import { tippen } from '../haptik.js';
 
 // Welche Besetzungen gerade aufgeklappt sind, je Besuch – für die Dauer der
-// Sitzung, nur im Speicher. Beim Zurückkommen (ein Name führt auf die
+// Sitzung (sitzungsMenge). Beim Zurückkommen (ein Name führt auf die
 // Personenseite, "Zurück" zurück) baut die App die Seite neu; vorher war die
 // Besetzung dann wieder zu (Jonas, 25.11.2026). Gesetzt wird beim Zeichnen,
 // also bevor die Scrollposition zurückkommt – die Stelle stimmt.
-const offeneBesetzungen = new Set();
+const offeneBesetzungen = sitzungsMenge('opernlog:offeneBesetzungen');
 
 export function ReviewCard(visit, options = {}) {
   const { showHouse = true, showOpera = true, compact = false, standalone = false } = options;

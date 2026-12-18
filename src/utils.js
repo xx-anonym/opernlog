@@ -184,6 +184,26 @@ export function kommazahl(n, stellen = 1) {
     return Number.isFinite(z) ? z.toFixed(stellen).replace('.', ',') : '';
 }
 
+/**
+ * Eine Menge, die für diese Sitzung im sessionStorage liegt: für alles
+ * Aufgeklappte, das nach "Zurück" noch offen sein soll. Ein Set im Speicher
+ * reichte nicht – lädt das iPhone die App neu (etwa nach einem kurzen
+ * Wechsel in eine andere App), war es leer und alles wieder zu (Jonas,
+ * 18.12.2026, "Aktuelle Termine"). Ohne sessionStorage gilt nur der Speicher.
+ */
+export function sitzungsMenge(schluessel, speicher = globalThis.sessionStorage) {
+    let werte;
+    try { werte = new Set(JSON.parse(speicher?.getItem(schluessel) || '[]')); } catch { werte = new Set(); }
+    const sichern = () => {
+        try { speicher?.setItem(schluessel, JSON.stringify([...werte])); } catch { /* dann nur im Speicher */ }
+    };
+    return {
+        has: (wert) => werte.has(wert),
+        add: (wert) => { werte.add(wert); sichern(); },
+        delete: (wert) => { werte.delete(wert); sichern(); },
+    };
+}
+
 export function escapeHTML(str) {
     if (str == null) return '';
     return String(str)
