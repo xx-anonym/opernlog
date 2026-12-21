@@ -1,6 +1,6 @@
 {
  "haus": "theater-krefeld-mg",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://theater-kr-mg.de/spielplan/",
  "abende": {
   "la-boheme|2026-12-13": {
@@ -164,6 +164,10 @@
     {
      "name": "Rafael Bruck",
      "rolle": "Montàno"
+    },
+    {
+     "name": "Eva Maria Günschmann",
+     "rolle": "Emilia"
     }
    ]
   },
@@ -177,6 +181,10 @@
      "rolle": "Rodolfo"
     },
     {
+     "name": "Jeconiah Retulla",
+     "rolle": "Schaunard"
+    },
+    {
      "name": "Rafael Bruck",
      "rolle": "Marcello"
     },
@@ -185,12 +193,74 @@
      "rolle": "Colline"
     },
     {
+     "name": "Hayk Deinyan",
+     "rolle": "Benoit"
+    },
+    {
      "name": "Sofia Poulopoulou",
      "rolle": "Mimi"
     },
     {
+     "name": "Jeanne Océane Jansen",
+     "rolle": "Musetta"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Parpignol"
+    },
+    {
+     "name": "Thomas Peter",
+     "rolle": "Alcindor"
+    },
+    {
      "name": "Yasuyuki Toki",
      "rolle": "Sergeant"
+    }
+   ]
+  },
+  "pagliacci|2027-01-20": {
+   "zeit": "18:45",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
+    }
+   ]
+  },
+  "pagliacci|2027-01-24": {
+   "zeit": "18:00",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Sophie Witte",
+     "rolle": "Nedda / Colombine"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
+    },
+    {
+     "name": "Jeconiah Retulla",
+     "rolle": "Silvio"
     }
    ]
   },
@@ -204,6 +274,10 @@
      "rolle": "Rodolfo"
     },
     {
+     "name": "Johannes Eder",
+     "rolle": "Schaunard"
+    },
+    {
      "name": "Rafael Bruck",
      "rolle": "Marcello"
     },
@@ -212,12 +286,47 @@
      "rolle": "Colline"
     },
     {
+     "name": "Hayk Deinyan",
+     "rolle": "Benoit"
+    },
+    {
      "name": "Sofia Poulopoulou",
      "rolle": "Mimi"
     },
     {
+     "name": "Jeanne Océane Jansen",
+     "rolle": "Musetta"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Parpignol"
+    },
+    {
+     "name": "Thomas Peter",
+     "rolle": "Alcindor"
+    },
+    {
      "name": "Yasuyuki Toki",
      "rolle": "Sergeant"
+    }
+   ]
+  },
+  "pagliacci|2027-02-02": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
     }
    ]
   },
@@ -248,6 +357,25 @@
     }
    ]
   },
+  "pagliacci|2027-02-07": {
+   "zeit": "16:00",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
+    }
+   ]
+  },
   "la-boheme|2027-02-25": {
    "zeit": "19:30",
    "dirigent": "Mihkel Kütson",
@@ -272,6 +400,82 @@
     {
      "name": "Yasuyuki Toki",
      "rolle": "Sergeant"
+    }
+   ]
+  },
+  "pagliacci|2027-03-03": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
+    }
+   ]
+  },
+  "pagliacci|2027-03-25": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
+    }
+   ]
+  },
+  "pagliacci|2027-04-02": {
+   "zeit": "19:30",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
+    }
+   ]
+  },
+  "pagliacci|2027-04-10": {
+   "zeit": "18:00",
+   "dirigent": "Mihkel Kütson",
+   "regie": "François De Carpentries",
+   "besetzung": [
+    {
+     "name": "Aldo Di Toro",
+     "rolle": "Canio / Bajazzo"
+    },
+    {
+     "name": "Johannes Schwärsky",
+     "rolle": "Tonio / Taddeo"
+    },
+    {
+     "name": "Ramon Mundin",
+     "rolle": "Beppo / Harlekin"
     }
    ]
   },

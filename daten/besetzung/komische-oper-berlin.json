@@ -1,6 +1,6 @@
 {
  "haus": "komische-oper-berlin",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.komische-oper-berlin.de/spielplan/",
  "abende": {
   "madama-butterfly|2026-11-28": {
@@ -1777,7 +1777,7 @@
     },
     {
      "rolle": "Das himmlische Kind",
-     "name": "Emilia \"Milly\" Sobótka"
+     "name": "Milly Sobótka"
     }
    ]
   },
@@ -2811,9 +2811,195 @@
     }
    ]
   },
+  "madama-butterfly|2027-02-07": {
+   "zeit": "18:00",
+   "dirigent": "Yi-Chen Lin",
+   "regie": "Andrea Breth",
+   "besetzung": [
+    {
+     "rolle": "Cio-Cio-San",
+     "name": "Gloria Jieun Choi"
+    },
+    {
+     "rolle": "Pinkerton",
+     "name": "Mihails Culpajevs"
+    },
+    {
+     "rolle": "Suzuki",
+     "name": "Susan Zarrabi"
+    },
+    {
+     "rolle": "Sharpless",
+     "name": "Günter Papendell"
+    },
+    {
+     "rolle": "Goro",
+     "name": "Johannes Dunz"
+    },
+    {
+     "rolle": "Onkel Bonze",
+     "name": "Artyom Wasnetsov"
+    },
+    {
+     "rolle": "Fürst Yamadori",
+     "name": "Ivan Turšić"
+    },
+    {
+     "rolle": "Kate Pinkerton",
+     "name": "Naomi Steele"
+    },
+    {
+     "rolle": "Kaiserlicher Kommissar",
+     "name": "Jaewon Kwak"
+    },
+    {
+     "rolle": "Onkel Yakusidé",
+     "name": "Simon Wallfisch"
+    },
+    {
+     "rolle": "Cio-Cio-Sans Mutter",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Darsteller",
+     "name": "Aya Yasuda"
+    },
+    {
+     "rolle": "Darsteller",
+     "name": "Jun Azuma"
+    },
+    {
+     "rolle": "Darsteller",
+     "name": "Natsuki Katori"
+    },
+    {
+     "rolle": "Darsteller",
+     "name": "Tomoya Kawamura"
+    },
+    {
+     "rolle": "Darsteller",
+     "name": "Shintaro Oue"
+    }
+   ]
+  },
   "akhnaten|2027-02-13": {
    "zeit": "19:00",
    "dirigent": "Jonathan Stockhammer",
+   "regie": "Barrie Kosky",
+   "besetzung": [
+    {
+     "rolle": "Echnaton",
+     "name": "John Holiday"
+    },
+    {
+     "rolle": "Nofretete",
+     "name": "Susan Zarrabi"
+    },
+    {
+     "rolle": "Königin Teje",
+     "name": "Kiandra Howarth"
+    },
+    {
+     "rolle": "Horemhab",
+     "name": "Giacomo Schmidt"
+    },
+    {
+     "rolle": "Hohepriester des Amun",
+     "name": "Stefan Cifolelli"
+    },
+    {
+     "rolle": "Aye",
+     "name": "Jolyon Loy"
+    },
+    {
+     "rolle": "Der Schreiber (Chronist)",
+     "name": "Peter Renz"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Benjamin Gericke"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Shane Dickson"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Danilo Brunetti"
+    },
+    {
+     "rolle": "Tänzer",
+     "name": "Andrii Zubchevskyi"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Danielle Bezaire"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Martina Borroni"
+    },
+    {
+     "rolle": "Tänzerin",
+     "name": "Claudia Greco"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Lea Maria Koch"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Valentina Rieks"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sophia Linden"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Sabine Hill"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Camille Frank"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Kyriaki Sirlantzi"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Anna-Lisa Gebhardt"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Annette Hörle"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "SaeEum Jang"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katharina Thomas"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Katrin Hacker"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Hannah Kretschmer"
+    },
+    {
+     "rolle": "Töchter Echnatons",
+     "name": "Paula Rummel"
+    }
+   ]
+  },
+  "akhnaten|2027-02-18": {
+   "zeit": "19:00",
+   "dirigent": "Christoph Breidler",
    "regie": "Barrie Kosky",
    "besetzung": [
     {

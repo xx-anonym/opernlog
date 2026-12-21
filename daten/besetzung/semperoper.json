@@ -1,6 +1,6 @@
 {
  "haus": "semperoper",
- "stand": "2026-12-17",
+ "stand": "2026-12-21",
  "quelle": "https://www.semperoper.de/spielplan.html",
  "abende": {
   "carmen|2026-08-29": {
@@ -2673,7 +2673,7 @@
     },
     {
      "rolle": "Musetta",
-     "name": "Rosalia Cid"
+     "name": "Marina Monzó"
     },
     {
      "rolle": "Rodolfo",
@@ -3047,19 +3047,11 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel ,"
-    },
-    {
-     "rolle": "Parpignol",
-     "name": "Jun-Seok Bang"
+     "name": "Frank Blümel"
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert ,"
-    },
-    {
-     "rolle": "Sergeant der Zollwache",
-     "name": "Matthias Beutlich"
+     "name": "Holger Steinert"
     },
     {
      "rolle": "Ein Zöllner",
@@ -3067,11 +3059,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo ,"
-    },
-    {
-     "rolle": "Ein Händler",
-     "name": "Kyungrak Jeong"
+     "name": "Hyunkwang Jo"
     }
    ]
   },
@@ -3216,15 +3204,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel ,"
-    },
-    {
-     "rolle": "Parpignol",
      "name": "Jun-Seok Bang"
-    },
-    {
-     "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -3233,10 +3213,6 @@
     {
      "rolle": "Ein Zöllner",
      "name": "Andreas Heinze"
-    },
-    {
-     "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",
@@ -3409,19 +3385,11 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel ,"
-    },
-    {
-     "rolle": "Parpignol",
-     "name": "Jun-Seok Bang"
+     "name": "Frank Blümel"
     },
     {
      "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert ,"
-    },
-    {
-     "rolle": "Sergeant der Zollwache",
-     "name": "Matthias Beutlich"
+     "name": "Holger Steinert"
     },
     {
      "rolle": "Ein Zöllner",
@@ -3429,11 +3397,7 @@
     },
     {
      "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo ,"
-    },
-    {
-     "rolle": "Ein Händler",
-     "name": "Kyungrak Jeong"
+     "name": "Hyunkwang Jo"
     }
    ]
   },
@@ -3995,15 +3959,7 @@
     },
     {
      "rolle": "Parpignol",
-     "name": "Frank Blümel ,"
-    },
-    {
-     "rolle": "Parpignol",
      "name": "Jun-Seok Bang"
-    },
-    {
-     "rolle": "Sergeant der Zollwache",
-     "name": "Holger Steinert ,"
     },
     {
      "rolle": "Sergeant der Zollwache",
@@ -4012,10 +3968,6 @@
     {
      "rolle": "Ein Zöllner",
      "name": "Andreas Heinze"
-    },
-    {
-     "rolle": "Ein Händler",
-     "name": "Hyunkwang Jo ,"
     },
     {
      "rolle": "Ein Händler",

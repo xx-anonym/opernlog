@@ -1,6 +1,6 @@
 {
  "haus": "wuerttembergische-staatstheater",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.staatstheater-wiesbaden.de/spielplan/",
  "abende": {
   "la-boheme|2026-12-03": {
@@ -1594,7 +1594,7 @@
    "besetzung": [
     {
      "rolle": "Rodolfo",
-     "name": "Jihoon Park"
+     "name": "Pavel Valuzhin"
     },
     {
      "rolle": "Mimì",
@@ -2597,11 +2597,7 @@
      "name": "Young Doo Park"
     },
     {
-     "rolle": "Ein Arzt",
-     "name": "Fabian-Jakob Balkhausen"
-    },
-    {
-     "rolle": "Ein Hirt",
+     "rolle": "Arzt | Hirte",
      "name": "Fabian-Jakob Balkhausen"
     }
    ]
@@ -2632,11 +2628,7 @@
      "name": "Young Doo Park"
     },
     {
-     "rolle": "Ein Arzt",
-     "name": "Fabian-Jakob Balkhausen"
-    },
-    {
-     "rolle": "Ein Hirt",
+     "rolle": "Arzt | Hirte",
      "name": "Fabian-Jakob Balkhausen"
     }
    ]
@@ -2667,11 +2659,7 @@
      "name": "Young Doo Park"
     },
     {
-     "rolle": "Ein Arzt",
-     "name": "Fabian-Jakob Balkhausen"
-    },
-    {
-     "rolle": "Ein Hirt",
+     "rolle": "Arzt | Hirte",
      "name": "Fabian-Jakob Balkhausen"
     }
    ]

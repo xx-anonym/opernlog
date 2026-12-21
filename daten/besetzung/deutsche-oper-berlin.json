@@ -1,6 +1,6 @@
 {
  "haus": "deutsche-oper-berlin",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://deutscheoperberlin.de/de_DE/calendar",
  "abende": {
   "zauberflote|2026-11-24": {
@@ -399,7 +399,7 @@
    "besetzung": [
     {
      "rolle": "Sarastro",
-     "name": "Tobias Kehrer"
+     "name": "Markus Suihkonen"
     },
     {
      "rolle": "Tamino",
@@ -517,7 +517,7 @@
     },
     {
      "rolle": "Gaston",
-     "name": "Thomas Cilluffo"
+     "name": "Michael Dimovski"
     },
     {
      "rolle": "Baron Douphol",
@@ -603,7 +603,7 @@
     },
     {
      "rolle": "Gaston",
-     "name": "Thomas Cilluffo"
+     "name": "Michael Dimovski"
     },
     {
      "rolle": "Baron Douphol",
@@ -725,7 +725,7 @@
     },
     {
      "rolle": "Gaston",
-     "name": "Thomas Cilluffo"
+     "name": "Michael Dimovski"
     },
     {
      "rolle": "Baron Douphol",
@@ -780,7 +780,7 @@
     },
     {
      "rolle": "Gaston",
-     "name": "Thomas Cilluffo"
+     "name": "Michael Dimovski"
     },
     {
      "rolle": "Baron Douphol",
@@ -854,7 +854,7 @@
     },
     {
      "rolle": "Hänsel",
-     "name": "Karis Tucker"
+     "name": "Marlen Bieber"
     },
     {
      "rolle": "Gretel",
@@ -1174,6 +1174,14 @@
     {
      "rolle": "Barbarina",
      "name": "Sophie Salvesani"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Asahi Wada"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Yuuki Tamai"
     }
    ]
   },
@@ -1192,7 +1200,7 @@
     },
     {
      "rolle": "Gilda",
-     "name": "Serena Sáenz"
+     "name": "Soraya Mafi"
     },
     {
      "rolle": "Graf von Monterone",
@@ -1343,6 +1351,14 @@
     {
      "rolle": "Barbarina",
      "name": "Sophie Salvesani"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Stephanie Lloyd"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Kristina Griep"
     }
    ]
   },
@@ -1361,7 +1377,7 @@
     },
     {
      "rolle": "Gilda",
-     "name": "Serena Sáenz"
+     "name": "Soraya Mafi"
     },
     {
      "rolle": "Graf von Monterone",
@@ -1449,6 +1465,14 @@
     {
      "rolle": "Barbarina",
      "name": "Sophie Salvesani"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Asahi Wada"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Yuuki Tamai"
     }
    ]
   },
@@ -1467,7 +1491,7 @@
     },
     {
      "rolle": "Gilda",
-     "name": "Serena Sáenz"
+     "name": "Soraya Mafi"
     },
     {
      "rolle": "Graf von Monterone",
@@ -1555,6 +1579,14 @@
     {
      "rolle": "Barbarina",
      "name": "Sophie Salvesani"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Stephanie Lloyd"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Kristina Griep"
     }
    ]
   },

@@ -1,6 +1,6 @@
 {
  "haus": "oper-dortmund",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.theaterdo.de/oper/",
  "abende": {
   "cavalleria-rusticana|2026-12-05": {
@@ -403,7 +403,6 @@
   },
   "cavalleria-rusticana|2027-01-07": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {
@@ -430,7 +429,6 @@
   },
   "gianni-schicchi|2027-01-07": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {
@@ -523,7 +521,6 @@
   },
   "cavalleria-rusticana|2027-01-15": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {
@@ -550,7 +547,6 @@
   },
   "gianni-schicchi|2027-01-15": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {
@@ -643,7 +639,6 @@
   },
   "cavalleria-rusticana|2027-01-30": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {
@@ -670,7 +665,6 @@
   },
   "gianni-schicchi|2027-01-30": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {
@@ -763,7 +757,6 @@
   },
   "cavalleria-rusticana|2027-02-12": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {
@@ -790,7 +783,6 @@
   },
   "gianni-schicchi|2027-02-12": {
    "zeit": "19:30",
-   "dirigent": "Olivia Lee-Gundermann",
    "regie": "Gil Mehmert",
    "besetzung": [
     {

@@ -1,6 +1,6 @@
 {
  "haus": "hamburgische-staatsoper",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.die-hamburgische-staatsoper.de/de/kalender/oper",
  "abende": {
   "barbiere|2026-12-13": {
@@ -423,7 +423,7 @@
     },
     {
      "rolle": "Annina",
-     "name": "Inés López Fernández"
+     "name": "Claire Gascoin"
     },
     {
      "rolle": "Alfredo Germont",
@@ -470,7 +470,7 @@
     },
     {
      "rolle": "Annina",
-     "name": "Inés López Fernández"
+     "name": "Claire Gascoin"
     },
     {
      "rolle": "Alfredo Germont",
@@ -779,7 +779,7 @@
     },
     {
      "rolle": "Leuthold",
-     "name": "Chao Deng"
+     "name": "Hubert Kowalczyk"
     },
     {
      "rolle": "Hedwige",
@@ -830,7 +830,7 @@
     },
     {
      "rolle": "Leuthold",
-     "name": "Chao Deng"
+     "name": "Hubert Kowalczyk"
     },
     {
      "rolle": "Hedwige",
@@ -928,7 +928,7 @@
     },
     {
      "rolle": "Leuthold",
-     "name": "Chao Deng"
+     "name": "Hubert Kowalczyk"
     },
     {
      "rolle": "Hedwige",
@@ -979,7 +979,7 @@
     },
     {
      "rolle": "Leuthold",
-     "name": "Chao Deng"
+     "name": "Hubert Kowalczyk"
     },
     {
      "rolle": "Hedwige",
@@ -1030,7 +1030,7 @@
     },
     {
      "rolle": "Leuthold",
-     "name": "Chao Deng"
+     "name": "Hubert Kowalczyk"
     },
     {
      "rolle": "Hedwige",
@@ -1260,6 +1260,10 @@
      "name": "Jürgen Sacher"
     },
     {
+     "rolle": "Tatjana (Tänzerin)",
+     "name": "Stīne Elīza Kristapsone"
+    },
+    {
      "rolle": "Onegin (Tänzer)",
      "name": "Antonio Jorgos Papazis"
     },
@@ -1309,6 +1313,10 @@
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Tatjana (Tänzerin)",
+     "name": "Stīne Elīza Kristapsone"
     },
     {
      "rolle": "Onegin (Tänzer)",
@@ -1456,6 +1464,10 @@
      "name": "Jürgen Sacher"
     },
     {
+     "rolle": "Tatjana (Tänzerin)",
+     "name": "Stīne Elīza Kristapsone"
+    },
+    {
      "rolle": "Onegin (Tänzer)",
      "name": "Antonio Jorgos Papazis"
     },
@@ -1601,6 +1613,10 @@
      "name": "Jürgen Sacher"
     },
     {
+     "rolle": "Tatjana (Tänzerin)",
+     "name": "Stīne Elīza Kristapsone"
+    },
+    {
      "rolle": "Onegin (Tänzer)",
      "name": "Antonio Jorgos Papazis"
     },
@@ -1695,6 +1711,10 @@
      "name": "Jürgen Sacher"
     },
     {
+     "rolle": "Tatjana (Tänzerin)",
+     "name": "Stīne Elīza Kristapsone"
+    },
+    {
      "rolle": "Onegin (Tänzer)",
      "name": "Antonio Jorgos Papazis"
     },
@@ -1746,8 +1766,16 @@
      "name": "Jürgen Sacher"
     },
     {
+     "rolle": "Tatjana (Tänzerin)",
+     "name": "Stīne Elīza Kristapsone"
+    },
+    {
      "rolle": "Onegin (Tänzer)",
      "name": "Antonio Jorgos Papazis"
+    },
+    {
+     "rolle": "Lenski (Tänzer)",
+     "name": "Sebastien Kapps"
     }
    ]
   },
@@ -1791,6 +1819,14 @@
     {
      "rolle": "Triquet",
      "name": "Jürgen Sacher"
+    },
+    {
+     "rolle": "Tatjana (Tänzerin)",
+     "name": "Stīne Elīza Kristapsone"
+    },
+    {
+     "rolle": "Onegin (Tänzer)",
+     "name": "Sebastien Kapps"
     },
     {
      "rolle": "Lenski (Tänzer)",

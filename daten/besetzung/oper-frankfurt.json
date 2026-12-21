@@ -1,6 +1,6 @@
 {
  "haus": "oper-frankfurt",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://oper-frankfurt.de/de/spielplan/",
  "abende": {
   "turandot|2026-08-22": {
@@ -723,8 +723,12 @@
      "name": "Anna Nekhames"
     },
     {
-     "rolle": "Samuel",
-     "name": "Pete Thanapat"
+     "rolle": "Samuel (musikalisch)",
+     "name": "Erik van Heyningen"
+    },
+    {
+     "rolle": "Samuel (szenisch)",
+     "name": "Alan Barnes"
     },
     {
      "rolle": "Tom",
@@ -826,7 +830,7 @@
     },
     {
      "rolle": "Sandmännchen",
-     "name": "Ruby Dibble"
+     "name": "Katharina Magiera"
     },
     {
      "rolle": "Taumännchen",
@@ -1374,6 +1378,42 @@
     {
      "rolle": "Ein junger Hirt",
      "name": "Daniela Zib"
+    },
+    {
+     "rolle": "Amor / Bacchus / Jupiter als Adler",
+     "name": "Guillermo de la Chica López"
+    },
+    {
+     "rolle": "Heiliger Sebastian / Ganymed / Satyr 1",
+     "name": "Tommaso Bertasi"
+    },
+    {
+     "rolle": "Leda / Saytyr 2",
+     "name": "Andrii Punko"
+    },
+    {
+     "rolle": "Strömkarl / Botticellis Venus als Mann",
+     "name": "Carlos Díaz Torres"
+    },
+    {
+     "rolle": "Tannhäuser Double 1 / Schwarzer Bock",
+     "name": "Ken Bridgen"
+    },
+    {
+     "rolle": "Tannhäuser Double 2 / Student",
+     "name": "Damjan Batistić"
+    },
+    {
+     "rolle": "Ein junger Student",
+     "name": "Joel Riganti"
+    },
+    {
+     "rolle": "Botticellis Venus / Elisabeth Double",
+     "name": "Annabelle Krukow"
+    },
+    {
+     "rolle": "Alte Elisabeth",
+     "name": "Susanne Beck"
     }
    ]
   },
@@ -1452,6 +1492,42 @@
     {
      "rolle": "Ein junger Hirt",
      "name": "Daniela Zib"
+    },
+    {
+     "rolle": "Amor / Bacchus / Jupiter als Adler",
+     "name": "Guillermo de la Chica López"
+    },
+    {
+     "rolle": "Heiliger Sebastian / Ganymed / Satyr 1",
+     "name": "Tommaso Bertasi"
+    },
+    {
+     "rolle": "Leda / Saytyr 2",
+     "name": "Andrii Punko"
+    },
+    {
+     "rolle": "Strömkarl / Botticellis Venus als Mann",
+     "name": "Carlos Díaz Torres"
+    },
+    {
+     "rolle": "Tannhäuser Double 1 / Schwarzer Bock",
+     "name": "Ken Bridgen"
+    },
+    {
+     "rolle": "Tannhäuser Double 2 / Student",
+     "name": "Damjan Batistić"
+    },
+    {
+     "rolle": "Ein junger Student",
+     "name": "Joel Riganti"
+    },
+    {
+     "rolle": "Botticellis Venus / Elisabeth Double",
+     "name": "Annabelle Krukow"
+    },
+    {
+     "rolle": "Alte Elisabeth",
+     "name": "Susanne Beck"
     }
    ]
   },
@@ -1727,6 +1803,42 @@
     {
      "rolle": "Ein junger Hirt",
      "name": "Daniela Zib"
+    },
+    {
+     "rolle": "Amor / Bacchus / Jupiter als Adler",
+     "name": "Guillermo de la Chica López"
+    },
+    {
+     "rolle": "Heiliger Sebastian / Ganymed / Satyr 1",
+     "name": "Tommaso Bertasi"
+    },
+    {
+     "rolle": "Leda / Saytyr 2",
+     "name": "Andrii Punko"
+    },
+    {
+     "rolle": "Strömkarl / Botticellis Venus als Mann",
+     "name": "Carlos Díaz Torres"
+    },
+    {
+     "rolle": "Tannhäuser Double 1 / Schwarzer Bock",
+     "name": "Ken Bridgen"
+    },
+    {
+     "rolle": "Tannhäuser Double 2 / Student",
+     "name": "Damjan Batistić"
+    },
+    {
+     "rolle": "Ein junger Student",
+     "name": "Joel Riganti"
+    },
+    {
+     "rolle": "Botticellis Venus / Elisabeth Double",
+     "name": "Annabelle Krukow"
+    },
+    {
+     "rolle": "Alte Elisabeth",
+     "name": "Susanne Beck"
     }
    ]
   },
@@ -1837,6 +1949,42 @@
     {
      "rolle": "Ein junger Hirt",
      "name": "Daniela Zib"
+    },
+    {
+     "rolle": "Amor / Bacchus / Jupiter als Adler",
+     "name": "Guillermo de la Chica López"
+    },
+    {
+     "rolle": "Heiliger Sebastian / Ganymed / Satyr 1",
+     "name": "Tommaso Bertasi"
+    },
+    {
+     "rolle": "Leda / Saytyr 2",
+     "name": "Andrii Punko"
+    },
+    {
+     "rolle": "Strömkarl / Botticellis Venus als Mann",
+     "name": "Carlos Díaz Torres"
+    },
+    {
+     "rolle": "Tannhäuser Double 1 / Schwarzer Bock",
+     "name": "Ken Bridgen"
+    },
+    {
+     "rolle": "Tannhäuser Double 2 / Student",
+     "name": "Damjan Batistić"
+    },
+    {
+     "rolle": "Ein junger Student",
+     "name": "Joel Riganti"
+    },
+    {
+     "rolle": "Botticellis Venus / Elisabeth Double",
+     "name": "Annabelle Krukow"
+    },
+    {
+     "rolle": "Alte Elisabeth",
+     "name": "Susanne Beck"
     }
    ]
   },
@@ -1947,6 +2095,42 @@
     {
      "rolle": "Ein junger Hirt",
      "name": "Daniela Zib"
+    },
+    {
+     "rolle": "Amor / Bacchus / Jupiter als Adler",
+     "name": "Guillermo de la Chica López"
+    },
+    {
+     "rolle": "Heiliger Sebastian / Ganymed / Satyr 1",
+     "name": "Tommaso Bertasi"
+    },
+    {
+     "rolle": "Leda / Saytyr 2",
+     "name": "Andrii Punko"
+    },
+    {
+     "rolle": "Strömkarl / Botticellis Venus als Mann",
+     "name": "Carlos Díaz Torres"
+    },
+    {
+     "rolle": "Tannhäuser Double 1 / Schwarzer Bock",
+     "name": "Ken Bridgen"
+    },
+    {
+     "rolle": "Tannhäuser Double 2 / Student",
+     "name": "Damjan Batistić"
+    },
+    {
+     "rolle": "Ein junger Student",
+     "name": "Joel Riganti"
+    },
+    {
+     "rolle": "Botticellis Venus / Elisabeth Double",
+     "name": "Annabelle Krukow"
+    },
+    {
+     "rolle": "Alte Elisabeth",
+     "name": "Susanne Beck"
     }
    ]
   },
@@ -1994,6 +2178,42 @@
     {
      "rolle": "Ein junger Hirt",
      "name": "Daniela Zib"
+    },
+    {
+     "rolle": "Amor / Bacchus / Jupiter als Adler",
+     "name": "Guillermo de la Chica López"
+    },
+    {
+     "rolle": "Heiliger Sebastian / Ganymed / Satyr 1",
+     "name": "Tommaso Bertasi"
+    },
+    {
+     "rolle": "Leda / Saytyr 2",
+     "name": "Andrii Punko"
+    },
+    {
+     "rolle": "Strömkarl / Botticellis Venus als Mann",
+     "name": "Carlos Díaz Torres"
+    },
+    {
+     "rolle": "Tannhäuser Double 1 / Schwarzer Bock",
+     "name": "Ken Bridgen"
+    },
+    {
+     "rolle": "Tannhäuser Double 2 / Student",
+     "name": "Damjan Batistić"
+    },
+    {
+     "rolle": "Ein junger Student",
+     "name": "Joel Riganti"
+    },
+    {
+     "rolle": "Botticellis Venus / Elisabeth Double",
+     "name": "Annabelle Krukow"
+    },
+    {
+     "rolle": "Alte Elisabeth",
+     "name": "Susanne Beck"
     }
    ]
   },
@@ -2051,7 +2271,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2061,10 +2281,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },
@@ -2122,7 +2338,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2132,10 +2348,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },
@@ -2291,7 +2503,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2301,10 +2513,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },
@@ -2362,7 +2570,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2372,10 +2580,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },
@@ -2468,7 +2672,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2478,10 +2682,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },
@@ -2574,7 +2774,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2584,10 +2784,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },
@@ -2680,7 +2876,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2690,10 +2886,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },
@@ -2751,7 +2943,7 @@
      "name": "Alfred Reiter"
     },
     {
-     "rolle": "Farfarello",
+     "rolle": "Farfarello / Herold",
      "name": "Aleksander Myrling"
     },
     {
@@ -2761,10 +2953,6 @@
     {
      "rolle": "Zeremonienmeister",
      "name": "Kudaibergen Abildin"
-    },
-    {
-     "rolle": "Herold",
-     "name": "Aleksander Myrling"
     }
    ]
   },

@@ -1,6 +1,6 @@
 {
  "haus": "staatstheater-darmstadt",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.staatstheater-darmstadt.de/spielplan/",
  "abende": {
   "andrea-chenier|2026-10-03": {
@@ -581,7 +581,7 @@
     },
     {
      "rolle": "Bauer Bariton",
-     "name": "Pedro Davoli Ometo"
+     "name": "Pedro Davoli Ometto"
     }
    ]
   },
@@ -835,7 +835,7 @@
     },
     {
      "rolle": "Dumas",
-     "name": "Jared Ice"
+     "name": "Pedro Davoli Ometto"
     },
     {
      "rolle": "Der Abbé",
@@ -937,7 +937,7 @@
     },
     {
      "rolle": "Dumas",
-     "name": "Jared Ice"
+     "name": "Pedro Davoli Ometto"
     },
     {
      "rolle": "Der Abbé",
@@ -1050,13 +1050,13 @@
     },
     {
      "rolle": "Bauer Bariton",
-     "name": "Pedro Davoli Ometo"
+     "name": "Pedro Davoli Ometto"
     }
    ]
   },
   "fledermaus|2026-12-31": {
    "zeit": "15:00",
-   "dirigent": "Nicolas Kierdorf",
+   "dirigent": "Johannes Zahn",
    "regie": "Laurent Pelly",
    "besetzung": [
     {
@@ -1273,7 +1273,7 @@
     },
     {
      "rolle": "Frank, Gefängnisdirektor",
-     "name": "Johannes Seokhoon Moon"
+     "name": "Georg Festl"
     },
     {
      "rolle": "Prinz Orlofsky",
@@ -1332,7 +1332,7 @@
     },
     {
      "rolle": "Zweiter Soldat aus Neros Leibwache und Dichter Lucano, ein Neffe Senecas",
-     "name": "Christopher Willoughby"
+     "name": "Marco Mondragón"
     },
     {
      "rolle": "Arnalta, Poppeas Amme / Nutrice, Ottavias Amme / Alter Amor (Damigella)",
@@ -1434,7 +1434,7 @@
     },
     {
      "rolle": "Frank, Gefängnisdirektor",
-     "name": "Johannes Seokhoon Moon"
+     "name": "Georg Festl"
     },
     {
      "rolle": "Prinz Orlofsky",
@@ -1776,7 +1776,7 @@
     },
     {
      "rolle": "Frank, Gefängnisdirektor",
-     "name": "Johannes Seokhoon Moon"
+     "name": "Georg Festl"
     },
     {
      "rolle": "Prinz Orlofsky",
@@ -1904,7 +1904,7 @@
     },
     {
      "rolle": "Frank, Gefängnisdirektor",
-     "name": "Johannes Seokhoon Moon"
+     "name": "Georg Festl"
     },
     {
      "rolle": "Prinz Orlofsky",

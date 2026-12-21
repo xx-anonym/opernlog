@@ -1,6 +1,6 @@
 {
  "haus": "theater-bonn",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://theater-bonn.de/de_DE/kalender?category=oper",
  "abende": {
   "fanciulla-del-west|2026-12-04": {
@@ -360,7 +360,7 @@
     },
     {
      "rolle": "Schlumpf",
-     "name": "Galina Zubayrova"
+     "name": "Anton Götz"
     },
     {
      "rolle": "Pippi Langstrumpf",
@@ -782,7 +782,7 @@
   "zauberflote|2027-01-29": {
    "zeit": "19:30",
    "dirigent": "Avishay Shalom",
-   "regie": "Julien Lubek, Cécile Roussat",
+   "regie": "Cécile Roussat, Julien Lubek",
    "besetzung": [
     {
      "rolle": "Sarastro",
@@ -965,10 +965,6 @@
      "name": "Anne-Fleur Werner"
     },
     {
-     "rolle": "Thoas, König der Skythen",
-     "name": "Pavel Kudinov"
-    },
-    {
      "rolle": "Orest, Iphigenies Bruder",
      "name": "Giorgos Kanaris"
     },
@@ -977,8 +973,8 @@
      "name": "Valerie Haunz"
     },
     {
-     "rolle": "Ein Skythe / Bote / Tempeldiener",
-     "name": "Martin Tzonev"
+     "rolle": "Erster Skythe / Bote",
+     "name": "Mark Morouse"
     }
    ]
   },
@@ -1070,10 +1066,6 @@
      "name": "Anne-Fleur Werner"
     },
     {
-     "rolle": "Thoas, König der Skythen",
-     "name": "Pavel Kudinov"
-    },
-    {
      "rolle": "Orest, Iphigenies Bruder",
      "name": "Giorgos Kanaris"
     },
@@ -1082,8 +1074,8 @@
      "name": "Valerie Haunz"
     },
     {
-     "rolle": "Ein Skythe / Bote / Tempeldiener",
-     "name": "Martin Tzonev"
+     "rolle": "Erster Skythe / Bote",
+     "name": "Mark Morouse"
     }
    ]
   },
@@ -1136,10 +1128,6 @@
      "name": "Anne-Fleur Werner"
     },
     {
-     "rolle": "Thoas, König der Skythen",
-     "name": "Pavel Kudinov"
-    },
-    {
      "rolle": "Orest, Iphigenies Bruder",
      "name": "Giorgos Kanaris"
     },
@@ -1148,8 +1136,8 @@
      "name": "Valerie Haunz"
     },
     {
-     "rolle": "Ein Skythe / Bote / Tempeldiener",
-     "name": "Martin Tzonev"
+     "rolle": "Erster Skythe / Bote",
+     "name": "Mark Morouse"
     }
    ]
   },
@@ -1163,10 +1151,6 @@
      "name": "Anne-Fleur Werner"
     },
     {
-     "rolle": "Thoas, König der Skythen",
-     "name": "Pavel Kudinov"
-    },
-    {
      "rolle": "Orest, Iphigenies Bruder",
      "name": "Giorgos Kanaris"
     },
@@ -1175,8 +1159,8 @@
      "name": "Valerie Haunz"
     },
     {
-     "rolle": "Ein Skythe / Bote / Tempeldiener",
-     "name": "Martin Tzonev"
+     "rolle": "Erster Skythe / Bote",
+     "name": "Mark Morouse"
     }
    ]
   },
@@ -1190,10 +1174,6 @@
      "name": "Anne-Fleur Werner"
     },
     {
-     "rolle": "Thoas, König der Skythen",
-     "name": "Pavel Kudinov"
-    },
-    {
      "rolle": "Orest, Iphigenies Bruder",
      "name": "Giorgos Kanaris"
     },
@@ -1202,8 +1182,8 @@
      "name": "Valerie Haunz"
     },
     {
-     "rolle": "Ein Skythe / Bote / Tempeldiener",
-     "name": "Martin Tzonev"
+     "rolle": "Erster Skythe / Bote",
+     "name": "Mark Morouse"
     }
    ]
   },
@@ -1217,10 +1197,6 @@
      "name": "Anne-Fleur Werner"
     },
     {
-     "rolle": "Thoas, König der Skythen",
-     "name": "Pavel Kudinov"
-    },
-    {
      "rolle": "Orest, Iphigenies Bruder",
      "name": "Giorgos Kanaris"
     },
@@ -1229,8 +1205,8 @@
      "name": "Valerie Haunz"
     },
     {
-     "rolle": "Ein Skythe / Bote / Tempeldiener",
-     "name": "Martin Tzonev"
+     "rolle": "Erster Skythe / Bote",
+     "name": "Mark Morouse"
     }
    ]
   },

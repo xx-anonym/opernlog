@@ -1,6 +1,6 @@
 {
  "haus": "staatstheater-stuttgart",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.staatsoper-stuttgart.de/spielplan/kalender/",
  "abende": {
   "haensel-gretel|2026-12-03": {
@@ -2718,7 +2718,7 @@
   "zauberflote|2027-06-11": {
    "zeit": "19:00",
    "dirigent": "Omer Ein Zvi",
-   "regie": "Barrie Kosky, Suzanne Andrade",
+   "regie": "Suzanne Andrade, Barrie Kosky",
    "besetzung": [
     {
      "rolle": "Sarastro, Sprecher",
@@ -2769,7 +2769,7 @@
   "zauberflote|2027-06-18": {
    "zeit": "19:00",
    "dirigent": "Omer Ein Zvi",
-   "regie": "Barrie Kosky, Suzanne Andrade",
+   "regie": "Suzanne Andrade, Barrie Kosky",
    "besetzung": [
     {
      "rolle": "Sarastro, Sprecher",
@@ -2820,7 +2820,7 @@
   "zauberflote|2027-06-21": {
    "zeit": "19:00",
    "dirigent": "Omer Ein Zvi",
-   "regie": "Barrie Kosky, Suzanne Andrade",
+   "regie": "Suzanne Andrade, Barrie Kosky",
    "besetzung": [
     {
      "rolle": "Sarastro, Sprecher",
@@ -2871,7 +2871,7 @@
   "zauberflote|2027-06-27": {
    "zeit": "19:00",
    "dirigent": "Omer Ein Zvi",
-   "regie": "Barrie Kosky, Suzanne Andrade",
+   "regie": "Suzanne Andrade, Barrie Kosky",
    "besetzung": [
     {
      "rolle": "Sarastro, Sprecher",
@@ -2922,7 +2922,7 @@
   "zauberflote|2027-07-02": {
    "zeit": "19:00",
    "dirigent": "Omer Ein Zvi",
-   "regie": "Barrie Kosky, Suzanne Andrade",
+   "regie": "Suzanne Andrade, Barrie Kosky",
    "besetzung": [
     {
      "rolle": "Sarastro, Sprecher",

@@ -1,6 +1,6 @@
 {
  "haus": "dnt-weimar",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.dnt-weimar.de/de/programm/",
  "abende": {
   "haensel-gretel|2026-12-03": {
@@ -253,7 +253,7 @@
     },
     {
      "rolle": "Gretel",
-     "name": "Emma Moore"
+     "name": "Hannah-Theres Weigl"
     },
     {
      "rolle": "Hänsel",
@@ -677,7 +677,7 @@
     },
     {
      "rolle": "Don Curzio",
-     "name": "Alexander Günther"
+     "name": "Ludvig Sjöstedt"
     },
     {
      "rolle": "Antonio",
@@ -728,7 +728,7 @@
     },
     {
      "rolle": "Don Curzio",
-     "name": "Alexander Günther"
+     "name": "Ludvig Sjöstedt"
     },
     {
      "rolle": "Antonio",
@@ -929,7 +929,7 @@
     },
     {
      "rolle": "Benoît",
-     "name": "Günes Gürle"
+     "name": "Andreas Koch"
     },
     {
      "rolle": "Mimì",
@@ -996,7 +996,7 @@
     },
     {
      "rolle": "Don Curzio",
-     "name": "Alexander Günther"
+     "name": "Ludvig Sjöstedt"
     },
     {
      "rolle": "Antonio",
@@ -1299,7 +1299,7 @@
     },
     {
      "rolle": "Don Curzio",
-     "name": "Alexander Günther"
+     "name": "Ludvig Sjöstedt"
     },
     {
      "rolle": "Antonio",

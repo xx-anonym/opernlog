@@ -1,6 +1,6 @@
 {
  "haus": "staatstheater-mainz",
- "stand": "2026-12-17",
+ "stand": "2026-12-21",
  "quelle": "https://www.staatstheater-mainz.com/premieren-26-27",
  "abende": {
   "lohengrin|2026-10-04": {
@@ -781,7 +781,7 @@
     },
     {
      "rolle": "Bardolfo",
-     "name": "Collin André Schöning"
+     "name": "Scott Ingham"
     },
     {
      "rolle": "Pistola",
@@ -1581,6 +1581,36 @@
     }
    ]
   },
+  "nabucco|2027-03-07": {
+   "dirigent": "Sebastian Hernandez-Laverny",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Nabucco",
+     "name": "Brett Carter"
+    },
+    {
+     "rolle": "Ismaele",
+     "name": "Vasyl Solodkyy"
+    },
+    {
+     "rolle": "Zaccaria",
+     "name": "Derrick Ballard"
+    },
+    {
+     "rolle": "Abigaille",
+     "name": "Julija Vasiljeva"
+    },
+    {
+     "rolle": "Abdallo",
+     "name": "Myungin Lee"
+    },
+    {
+     "rolle": "Anna",
+     "name": "Jeeho Anja Park"
+    }
+   ]
+  },
   "ariadne-naxos|2027-03-09": {
    "dirigent": "Gabriel Venzago",
    "regie": "Rahel Thiel",
@@ -1739,6 +1769,36 @@
     }
    ]
   },
+  "nabucco|2027-03-25": {
+   "dirigent": "Sebastian Hernandez-Laverny",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Nabucco",
+     "name": "Brett Carter"
+    },
+    {
+     "rolle": "Ismaele",
+     "name": "Vasyl Solodkyy"
+    },
+    {
+     "rolle": "Zaccaria",
+     "name": "Derrick Ballard"
+    },
+    {
+     "rolle": "Abigaille",
+     "name": "Julija Vasiljeva"
+    },
+    {
+     "rolle": "Abdallo",
+     "name": "Myungin Lee"
+    },
+    {
+     "rolle": "Anna",
+     "name": "Jeeho Anja Park"
+    }
+   ]
+  },
   "ariadne-naxos|2027-03-28": {
    "dirigent": "Gabriel Venzago",
    "regie": "Rahel Thiel",
@@ -1814,6 +1874,36 @@
     {
      "rolle": "Der alte Komponist",
      "name": "Petra Bischoff"
+    }
+   ]
+  },
+  "nabucco|2027-04-04": {
+   "dirigent": "Sebastian Hernandez-Laverny",
+   "regie": "Marcos Darbyshire",
+   "besetzung": [
+    {
+     "rolle": "Nabucco",
+     "name": "Brett Carter"
+    },
+    {
+     "rolle": "Ismaele",
+     "name": "Vasyl Solodkyy"
+    },
+    {
+     "rolle": "Zaccaria",
+     "name": "Derrick Ballard"
+    },
+    {
+     "rolle": "Abigaille",
+     "name": "Julija Vasiljeva"
+    },
+    {
+     "rolle": "Abdallo",
+     "name": "Myungin Lee"
+    },
+    {
+     "rolle": "Anna",
+     "name": "Jeeho Anja Park"
     }
    ]
   },

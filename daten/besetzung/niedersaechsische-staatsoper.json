@@ -1,6 +1,6 @@
 {
  "haus": "niedersaechsische-staatsoper",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://staatstheater-hannover.de/de_DE/spielplan/staatsoper",
  "abende": {
   "haensel-gretel|2026-12-04": {
@@ -734,6 +734,14 @@
     {
      "rolle": "Borsa",
      "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Graf Ceprano",
+     "name": "Simon Wittkowsky"
+    },
+    {
+     "rolle": "Gräfin Ceprano, Page",
+     "name": "Yuxuan Wang"
     }
    ]
   },
@@ -799,15 +807,23 @@
     },
     {
      "rolle": "Graf Monterone",
-     "name": "Frank Schneiders"
+     "name": "Chanhee Cho"
     },
     {
      "rolle": "Marullo",
-     "name": "Juhyeon Kim"
+     "name": "Marcel Durka"
     },
     {
      "rolle": "Borsa",
      "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Graf Ceprano",
+     "name": "Simon Wittkowsky"
+    },
+    {
+     "rolle": "Gräfin Ceprano, Page",
+     "name": "Yuxuan Wang"
     }
    ]
   },
@@ -873,15 +889,23 @@
     },
     {
      "rolle": "Graf Monterone",
-     "name": "Frank Schneiders"
+     "name": "Chanhee Cho"
     },
     {
      "rolle": "Marullo",
-     "name": "Juhyeon Kim"
+     "name": "Marcel Durka"
     },
     {
      "rolle": "Borsa",
      "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Graf Ceprano",
+     "name": "Marek Durka"
+    },
+    {
+     "rolle": "Gräfin Ceprano, Page",
+     "name": "Yuxuan Wang"
     }
    ]
   },
@@ -947,15 +971,23 @@
     },
     {
      "rolle": "Graf Monterone",
-     "name": "Frank Schneiders"
+     "name": "Chanhee Cho"
     },
     {
      "rolle": "Marullo",
-     "name": "Juhyeon Kim"
+     "name": "Marcel Durka"
     },
     {
      "rolle": "Borsa",
      "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Graf Ceprano",
+     "name": "Marek Durka"
+    },
+    {
+     "rolle": "Gräfin Ceprano, Page",
+     "name": "Yuxuan Wang"
     }
    ]
   },
@@ -1100,6 +1132,14 @@
     {
      "rolle": "Borsa",
      "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Graf Ceprano",
+     "name": "Simon Wittkowsky"
+    },
+    {
+     "rolle": "Gräfin Ceprano, Page",
+     "name": "Yuxuan Wang"
     }
    ]
   },
@@ -1279,6 +1319,14 @@
     {
      "rolle": "Borsa",
      "name": "Jonathan Winell"
+    },
+    {
+     "rolle": "Graf Ceprano",
+     "name": "Marek Durka"
+    },
+    {
+     "rolle": "Gräfin Ceprano, Page",
+     "name": "Yuxuan Wang"
     }
    ]
   },

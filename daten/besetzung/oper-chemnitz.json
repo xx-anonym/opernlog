@@ -1,6 +1,6 @@
 {
  "haus": "oper-chemnitz",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.theater-chemnitz.de/spielplan",
  "abende": {
   "il-trovatore|2026-12-05": {
@@ -224,10 +224,6 @@
      "name": "Johanna Thomsen"
     },
     {
-     "rolle": "Gretel",
-     "name": "Tea Trifković"
-    },
-    {
      "rolle": "Die Knusperhexe",
      "name": "David Sitka"
     },
@@ -252,10 +248,6 @@
     {
      "rolle": "Hänsel",
      "name": "Paula Meisinger"
-    },
-    {
-     "rolle": "Gretel",
-     "name": "Akiho Tsujii"
     },
     {
      "rolle": "Die Knusperhexe",
@@ -416,10 +408,6 @@
     {
      "rolle": "Hänsel",
      "name": "Paula Meisinger"
-    },
-    {
-     "rolle": "Gretel",
-     "name": "Tea Trifković"
     },
     {
      "rolle": "Die Knusperhexe",
@@ -754,7 +742,7 @@
     },
     {
      "rolle": "Bartolo, Arzt aus Sevilla",
-     "name": "Felix Rohleder"
+     "name": "Jakob Ewert"
     },
     {
      "rolle": "Basilio, Musiklehrer der Gräfin",
@@ -855,7 +843,7 @@
     },
     {
      "rolle": "Bartolo, Arzt aus Sevilla",
-     "name": "Felix Rohleder"
+     "name": "Jakob Ewert"
     },
     {
      "rolle": "Basilio, Musiklehrer der Gräfin",
@@ -919,7 +907,7 @@
     },
     {
      "rolle": "Bartolo, Arzt aus Sevilla",
-     "name": "Felix Rohleder"
+     "name": "Jakob Ewert"
     },
     {
      "rolle": "Basilio, Musiklehrer der Gräfin",
@@ -949,7 +937,7 @@
     },
     {
      "rolle": "Bartolo, Arzt aus Sevilla",
-     "name": "Felix Rohleder"
+     "name": "Jakob Ewert"
     },
     {
      "rolle": "Basilio, Musiklehrer der Gräfin",
@@ -1008,7 +996,7 @@
     },
     {
      "rolle": "Bartolo, Arzt aus Sevilla",
-     "name": "Felix Rohleder"
+     "name": "Jakob Ewert"
     },
     {
      "rolle": "Basilio, Musiklehrer der Gräfin",
@@ -1067,7 +1055,7 @@
     },
     {
      "rolle": "Bartolo, Arzt aus Sevilla",
-     "name": "Felix Rohleder"
+     "name": "Jakob Ewert"
     },
     {
      "rolle": "Basilio, Musiklehrer der Gräfin",

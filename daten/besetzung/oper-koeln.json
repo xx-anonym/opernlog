@@ -1,6 +1,6 @@
 {
  "haus": "oper-koeln",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "quelle": "https://www.oper.koeln/spielplan",
  "abende": {
   "rosenkavalier|2026-09-27": {
@@ -1424,7 +1424,7 @@
     },
     {
      "rolle": "Papagena",
-     "name": "Maike Raschke"
+     "name": "Alina König Rannenberg"
     },
     {
      "rolle": "Sarastro",
@@ -1580,7 +1580,7 @@
   },
   "hoffmanns-erzaehlungen|2026-12-19": {
    "zeit": "19:30",
-   "dirigent": "Andrés Orozco-Estrada",
+   "dirigent": "Dayner Tafur-Díaz",
    "regie": "André Heller-Lopes",
    "besetzung": [
     {
@@ -1643,7 +1643,7 @@
   },
   "rosenkavalier|2026-12-20": {
    "zeit": "18:00",
-   "dirigent": "Andrés Orozco-Estrada",
+   "dirigent": "Felix Bender",
    "regie": "Marie-Ève Signeyrole",
    "besetzung": [
     {
@@ -1652,7 +1652,7 @@
     },
     {
      "rolle": "Der Baron Ochs auf Lerchenau",
-     "name": "Patrick Zielke"
+     "name": "David Steffens"
     },
     {
      "rolle": "Octavian",
@@ -1664,7 +1664,7 @@
     },
     {
      "rolle": "Sophie",
-     "name": "Elsa Benoit"
+     "name": "Martha Eason"
     },
     {
      "rolle": "Jungfer Marianne Leitmetzerin",
@@ -1794,7 +1794,7 @@
     },
     {
      "rolle": "2. Dame",
-     "name": "Laura Kriese"
+     "name": "Regina Richter"
     },
     {
      "rolle": "3. Dame",
@@ -1826,7 +1826,7 @@
     },
     {
      "rolle": "1. Geharnischter",
-     "name": "Geonmuk Lim"
+     "name": "Artjom Korotkov"
     },
     {
      "rolle": "2. Geharnischter",
@@ -1857,7 +1857,7 @@
     },
     {
      "rolle": "2. Dame",
-     "name": "Laura Kriese"
+     "name": "Regina Richter"
     },
     {
      "rolle": "3. Dame",
@@ -1889,7 +1889,7 @@
     },
     {
      "rolle": "1. Geharnischter",
-     "name": "Geonmuk Lim"
+     "name": "Artjom Korotkov"
     },
     {
      "rolle": "2. Geharnischter",
@@ -2046,7 +2046,7 @@
     },
     {
      "rolle": "2. Dame",
-     "name": "Regina Richter"
+     "name": "Laura Kriese"
     },
     {
      "rolle": "3. Dame",
