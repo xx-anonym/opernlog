@@ -8444,41 +8444,54 @@ html.story-offen body {
     margin: 0;
 }
 
-/* Die Einladung als QR-Code: der ganze Bildschirm weiß, über allem –
- * auch über Kopf und Leiste. Weiß ist das Hellste, was eine Seite zeigen
- * kann; die Displayhelligkeit selbst bleibt dem Gerät überlassen. */
+/* Die Einladung als QR-Code: bildschirmfüllend als Bühnenbild, über allem –
+ * auch über Kopf und Leiste. Gezeichnet in src/components/QrBuehne.js. */
 .qr-fenster {
     z-index: 10050;
     padding: 0;
-    background: #fff;
-    color: #111;
+    background: #1a050a;
+    color: #f1dede;
     animation: none;
 }
 
 .qr-fenster .qr-fenster__flaeche {
-    background: #fff;
+    background: radial-gradient(circle at 50% 40%, #4a0d19, #1a050a 75%);
     backdrop-filter: none;
 }
 
 .qr-fenster__inhalt {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding: 24px;
+    height: 100%;
 }
 
 .qr-fenster__code svg {
     display: block;
-    width: min(88vw, 76vh, 560px);
-    height: auto;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
 }
 
 .qr-fenster__text {
+    position: absolute;
+    right: 0;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    left: 0;
     margin: 0;
-    font-size: 16px;
-    color: #444;
+    font-size: 15px;
+    text-align: center;
+}
+
+.qr-fenster__text strong {
+    display: block;
+    color: var(--gold-light);
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+/* Handy quer: der Code füllt die Höhe, für Text ist kein Platz. */
+@media (max-height: 519px) {
+    .qr-fenster__text {
+        display: none;
+    }
 }
 
 .qr-fenster__zu {
@@ -8487,11 +8500,11 @@ html.story-offen body {
     right: 16px;
     width: 44px;
     height: 44px;
-    border: 0;
+    border: 1px solid var(--gold);
     border-radius: 50%;
-    background: #eee;
-    color: #111;
-    font-size: 20px;
+    background: rgba(26, 5, 10, 0.78);
+    color: var(--gold-light);
+    font-size: 18px;
     cursor: pointer;
 }
 

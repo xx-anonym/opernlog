@@ -54,3 +54,34 @@ test('jeder erzeugte Code liest sich wieder als derselbe Text', { skip: fehltPla
         assert.deepEqual(gelesen, texte);
     } finally { await p.close(); }
 });
+
+test('auch als Bühnenbild liest sich der Einladungs-Code, in jeder Fenstergröße', { skip: fehltPlaywright, timeout: 60000 }, async (t) => {
+    // Vorhang, Masken und runde Felder dürfen ihn nicht unlesbar machen
+    // (src/components/QrBuehne.js). Klein gerechnet, als stünde das andere
+    // Handy eine Armlänge entfernt.
+    const link = 'https://opernlog.de/#/invite/AB12CD34';
+    const groessen = [[390, 844], [375, 600], [320, 568], [360, 390], [576, 800], [820, 1180]];
+    const p = await browser.newPage();
+    try {
+        await p.goto(`${server.url}/404.html`);
+        const gelesen = await p.evaluate(async ({ link, groessen }) => {
+            if (!('BarcodeDetector' in window)) return null;
+            const { qrBuehne } = await import('/src/components/QrBuehne.js');
+            const leser = new BarcodeDetector({ formats: ['qr_code'] });
+            const aus = [];
+            for (const [breite, hoehe] of groessen) for (const massstab of [2, .8]) {
+                const bild = new Image();
+                bild.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(qrBuehne(link, { breite, hoehe }));
+                await bild.decode();
+                const c = document.createElement('canvas');
+                c.width = breite * massstab;
+                c.height = hoehe * massstab;
+                c.getContext('2d').drawImage(bild, 0, 0, c.width, c.height);
+                aus.push(`${breite}×${hoehe} ×${massstab}: ${(await leser.detect(c))[0]?.rawValue ?? 'nicht gelesen'}`);
+            }
+            return aus;
+        }, { link, groessen });
+        if (gelesen === null) { t.skip('Dieser Browser hat keinen BarcodeDetector'); return; }
+        assert.deepEqual(gelesen, groessen.flatMap(([b, h]) => [2, .8].map(m => `${b}×${h} ×${m}: ${link}`)));
+    } finally { await p.close(); }
+});

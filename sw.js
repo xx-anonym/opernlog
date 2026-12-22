@@ -80,6 +80,7 @@ const APP_SHELL = [
     './src/pages/Home.js',
     './src/components/Anfragen.js',
     './src/components/EinladungQr.js',
+    './src/components/QrBuehne.js',
     './src/qrcode.js',
     './src/pages/HouseDetail.js',
     './src/pages/Houses.js',

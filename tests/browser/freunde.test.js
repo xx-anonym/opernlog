@@ -115,13 +115,22 @@ test('der QR-Knopf zeigt die Einladung bildschirmfüllend; Antippen schließt', 
             return { breit: r.width, hoch: r.height, farbe: getComputedStyle(el).backgroundColor, link: el.dataset.link };
         });
         assert.deepEqual({ breit: lage.breit, hoch: lage.hoch }, { breit: 390, hoch: 844 }, 'nicht bildschirmfüllend');
-        assert.equal(lage.farbe, 'rgb(255, 255, 255)');
+        assert.equal(lage.farbe, 'rgb(26, 5, 10)');
         assert.match(lage.link, /#\/invite\/[A-Za-z0-9]+$/);
         // Über der Leiste unten.
         assert.equal(await p.evaluate(() => {
             const r = document.querySelector('.tab-leiste')?.getBoundingClientRect();
             return !r || document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('.qr-fenster') !== null;
         }), true, 'die Leiste liegt über dem Code');
+
+        // Nach dem Drehen passt das Bühnenbild wieder genau ins Fenster.
+        const buehne = () => p.$eval('.qr-fenster svg', el => { const r = el.getBoundingClientRect(); return [r.width, r.height]; });
+        assert.deepEqual(await buehne(), [390, 844]);
+        await p.setViewportSize({ width: 844, height: 390 });
+        await p.waitForFunction(() => document.querySelector('.qr-fenster svg').getBoundingClientRect().height === 390);
+        assert.deepEqual(await buehne(), [360, 390]);
+        await p.setViewportSize({ width: 390, height: 844 });
+        await p.waitForFunction(() => document.querySelector('.qr-fenster svg').getBoundingClientRect().height === 844);
 
         await p.click('.qr-fenster__code');
         assert.equal(await p.locator('.qr-fenster').count(), 0);
