@@ -46,12 +46,18 @@ export function zurueckMoeglich() {
 
 /** Einmal beim Start: Tiefe führen und die Pfeile bedienen. */
 export function zurueckEinrichten() {
-    if (tiefe() === null) tiefeSetzen(0);
+    if (tiefe() === null) {
+        verlaufStand.neu(0);
+        tiefeSetzen(0);
+    }
     letzte = tiefe() ?? 0;
     window.addEventListener('hashchange', () => {
         const t = tiefe();
         // Ohne Tiefe ist der Eintrag neu, sonst kam man vor oder zurück.
-        if (t === null) tiefeSetzen(letzte + 1);
+        if (t === null) {
+            verlaufStand.neu(letzte + 1);
+            tiefeSetzen(letzte + 1);
+        }
         letzte = tiefe() ?? letzte;
     });
     document.addEventListener('click', (e) => {
@@ -62,3 +68,83 @@ export function zurueckEinrichten() {
         history.back();
     });
 }
+
+// ── Wie eine Seite zuletzt aussah ───────────────────────────────────────
+//
+// Der Router baut jede Seite beim Zurückkommen neu. Was man dort eingestellt
+// hatte (Suchtext, Reiter, gewähltes Haus, Scrollposition), muss deshalb
+// irgendwo stehen. Hier steht es bei dem Eintrag im Verlauf, zu dem es
+// gehört: "Zurück" zeigt die Seite, wie man sie verlassen hat; öffnet man
+// dieselbe Seite über einen Link neu, beginnt sie frisch und oben (Jonas,
+// 22.12.2026). Bis dahin hing die Scrollposition an der Adresse, und ein
+// neuer Besuch landete mitten auf der Seite.
+//
+// Einträge erkennt man an der Tiefe (oben). Sie ist im Verlauf eindeutig:
+// legt man auf Tiefe 3 eine neue Seite an, wirft der Browser die alten ab 3
+// weg – und neu() hier auch.
+//
+// Im sessionStorage, nicht nur im Speicher: das iPhone lädt die App nach
+// einem kurzen Wechsel in eine andere App oft neu.
+//
+// Für Aufgeklapptes, das die ganze Sitzung offen bleiben soll, egal wie man
+// zur Seite kommt, gibt es sitzungsMenge in src/utils.js.
+
+const STAND_SPEICHER = 'opernlog:verlauf';
+// Weiter als so viele Seiten geht niemand zurück.
+const HOECHSTENS = 50;
+
+export function verlaufStandAnlegen(umgebung = globalThis) {
+    let staende = null;   // { [tiefe]: { weg, werte: { [name]: wert } } }
+
+    const alle = () => {
+        if (staende) return staende;
+        try { staende = JSON.parse(umgebung.sessionStorage?.getItem(STAND_SPEICHER) || '{}') || {}; } catch { staende = {}; }
+        return staende;
+    };
+    const sichern = () => {
+        try { umgebung.sessionStorage?.setItem(STAND_SPEICHER, JSON.stringify(staende)); } catch { /* dann nur im Speicher */ }
+    };
+    const entfernen = (weg) => {
+        for (const t of Object.keys(alle())) if (weg(Number(t))) delete staende[t];
+    };
+
+    /** Der Eintrag, auf dem man gerade steht – oder null, wenn er keine Tiefe hat. */
+    function hier() {
+        const tiefe = umgebung.history?.state?.[TIEFE];
+        return Number.isInteger(tiefe) ? { tiefe, weg: umgebung.location?.hash || '#/' } : null;
+    }
+
+    return {
+        hier,
+
+        /** Ein neuer Eintrag auf dieser Tiefe: was dort und darüber lag, gibt es nicht mehr. */
+        neu(tiefe) {
+            entfernen(t => t >= tiefe);
+            sichern();
+        },
+
+        lesen(name, vorgabe = null) {
+            const eintrag = hier();
+            const stand = eintrag && alle()[eintrag.tiefe];
+            return stand && stand.weg === eintrag.weg ? stand.werte[name] ?? vorgabe : vorgabe;
+        },
+
+        /** eintrag: nur nötig, wenn man die Seite schon verlässt (Scrollposition). */
+        merken(name, wert, eintrag = hier()) {
+            if (!eintrag) return;
+            const { tiefe, weg } = eintrag;
+            if (alle()[tiefe]?.weg !== weg) staende[tiefe] = { weg, werte: {} };
+            staende[tiefe].werte[name] = wert;
+            entfernen(t => t <= tiefe - HOECHSTENS);
+            sichern();
+        },
+
+        /** Beim Abmelden. */
+        vergessen() {
+            staende = {};
+            try { umgebung.sessionStorage?.removeItem(STAND_SPEICHER); } catch { /* egal */ }
+        },
+    };
+}
+
+export const verlaufStand = verlaufStandAnlegen();

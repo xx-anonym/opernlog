@@ -9,7 +9,8 @@ import * as sb from '../store/supabase.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { operas } from '../data/operas.js';
 import { StarRating } from '../components/StarRating.js';
-import { visitCredits, passtZurSuche, ausstehendMarke } from '../utils.js';
+import { visitCredits, passtZurSuche, ausstehendMarke, escapeHTML } from '../utils.js';
+import { verlaufStand } from '../components/ZurueckLink.js';
 import { seasonLabel } from '../data/season.js';
 import { gruppiereBesuche, nachNote } from '../data/tagebuch.js';
 
@@ -18,6 +19,9 @@ export function DiaryPage() {
   page.className = 'page page--diary';
 
   const myVisits = store.getVisitsByUser('user-me');
+  // Suche, Jahr und Sortierung bleiben beim Blick auf einen Abend und Zurück
+  // erhalten. Neu geöffnet – auch nach dem Loggen – steht alles da.
+  const gemerkt = verlaufStand.lesen('tagebuch', {});
 
   page.innerHTML = `
     <div class="page-header">
@@ -28,7 +32,7 @@ export function DiaryPage() {
     <div id="diaryFilters" style="display:none">
     <div class="filters">
       <div class="filter-row">
-        <input type="text" class="input search-input" id="diarySearch" placeholder="Oper, Komponist, Haus, Mitwirkende …" />
+        <input type="text" class="input search-input" id="diarySearch" value="${escapeHTML(gemerkt.suche)}" placeholder="Oper, Komponist, Haus, Mitwirkende …" />
         <select class="select" id="diaryYear">
           <option value="">Alle Jahre</option>
         </select>
@@ -71,6 +75,11 @@ export function DiaryPage() {
     opt.textContent = y;
     yearSelect.appendChild(opt);
   });
+  const sortSelect = page.querySelector('#diarySort');
+  const searchInput = page.querySelector('#diarySearch');
+  // Ein Jahr, in dem es keinen Abend mehr gibt, ergibt wieder "Alle Jahre".
+  if (years.includes(Number(gemerkt.jahr))) yearSelect.value = gemerkt.jahr;
+  if (gemerkt.sortierung) sortSelect.value = gemerkt.sortierung;
 
   function renderDiary() {
     const myVisits = store.getVisitsByUser('user-me');
@@ -243,11 +252,13 @@ export function DiaryPage() {
     }
   }
 
-  if (yearSelect) yearSelect.addEventListener('change', renderDiary);
-  const sortSelect = page.querySelector('#diarySort');
-  if (sortSelect) sortSelect.addEventListener('change', renderDiary);
-  const searchInput = page.querySelector('#diarySearch');
-  if (searchInput) searchInput.addEventListener('input', renderDiary);
+  function filterGeaendert() {
+    verlaufStand.merken('tagebuch', { suche: searchInput.value, jahr: yearSelect.value, sortierung: sortSelect.value });
+    renderDiary();
+  }
+  yearSelect.addEventListener('change', filterGeaendert);
+  sortSelect.addEventListener('change', filterGeaendert);
+  searchInput.addEventListener('input', filterGeaendert);
 
   setTimeout(renderDiary, 0);
 

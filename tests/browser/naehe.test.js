@@ -400,6 +400,45 @@ test('zwei Finger auf der Karte halten den Browser vom Scrollen ab, einer nicht'
     } finally { await ctx.close(); }
 });
 
+/** Auf eine Werkseite, dort neu laden, und zurück zu "In der Nähe". */
+async function nachNeuladenZurueck(p) {
+    await p.evaluate(() => { location.hash = '#/opera/tosca'; });
+    await p.waitForSelector('.page--opera-detail');
+    await p.waitForFunction(() => history.state?.opernlogTiefe > 0);
+    await p.reload();
+    await p.waitForSelector('#splash', { state: 'detached', timeout: 15000 });
+    await p.goBack();
+    await p.waitForSelector('#naeheListe .naehe-abend');
+}
+
+test('ein Haus auf der Karte gewählt: nach Zurück noch gewählt, neu geöffnet nicht', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await naehe();
+    const nurDresden = async () => {
+        await p.waitForSelector('.naehe-hausfilter', { timeout: 5000 });
+        assert.deepEqual(await zeilen(p), ['Tosca']);
+    };
+    try {
+        await p.waitForSelector('#naeheKarte .housemap__svg--ausschnitt');
+        await p.dispatchEvent('.housemap__dot--besucht[data-house-id="semperoper"]', 'click');
+        await nurDresden();
+        await p.click('.naehe-abend__werk');
+        await p.waitForSelector('.page--opera-detail');
+        await p.goBack();
+        await nurDresden();
+        await nachNeuladenZurueck(p);
+        await nurDresden();
+
+        // Über das Menü neu geöffnet, steht wieder alles da.
+        await p.evaluate(() => { location.hash = '#/houses'; });
+        await p.waitForSelector('.house-card');
+        await p.evaluate(() => { location.hash = '#/naehe'; });
+        await p.waitForSelector('#naeheListe .naehe-abend');
+        assert.equal(await p.locator('.naehe-hausfilter').count(), 0);
+        assert.deepEqual(await zeilen(p), ['Carmen', 'Tosca']);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
 test('"weitere Abende zeigen", ein Werk geöffnet, zurück: die Liste bleibt lang', { skip: fehltPlaywright }, async () => {
     // Mehr Abende, als die Seite zuerst zeigt (60): siebzig Tage Tosca in Dresden.
     const tage = Array.from({ length: 70 }, (_, i) => `'${iso(i + 1)}'`).join(', ');
@@ -420,6 +459,10 @@ export const spielplan = [
         await p.waitForSelector('#naeheListe .naehe-abend');
         assert.equal(await p.locator('.naehe-abend').count(), 70);
         assert.equal(await p.locator('#naeheMehr').count(), 0);
+
+        // Auch wenn die App zwischendurch neu lädt (iPhone, 22.12.2026).
+        await nachNeuladenZurueck(p);
+        await p.waitForFunction(() => document.querySelectorAll('.naehe-abend').length === 70, null, { timeout: 5000 });
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

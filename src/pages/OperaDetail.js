@@ -4,7 +4,7 @@ import { icon } from '../components/Icon.js';
 import { istAdmin } from '../store/supabase.js';
 import { loeschSchalter } from '../components/KatalogLoeschen.js';
 import { bildAusschnittKnopf } from '../components/BildAusschnitt.js';
-import { coverBackground, escapeHTML, datumKurz, getCachedPosition, sitzungsMenge } from '../utils.js';
+import { coverBackground, escapeHTML, datumKurz, getCachedPosition, sitzungsMenge, aufgeklapptMerken } from '../utils.js';
 import { spielplanBlock, spielplanQuelle, nachStandortOrdnen, hatKommendeTermine } from '../components/SpielplanBlock.js';
 import { werkVerlauf } from '../data/werkVerlauf.js';
 import { composerLink } from './ComposerDetail.js';
@@ -123,6 +123,8 @@ function wunschlisteBeschriftung(drauf) {
 // neu gebaut, sobald die App aus dem Hintergrund zurückkommt oder man von
 // einer Personenseite zurückkehrt; ohne das klappte die Liste dabei zu.
 const offeneTermine = sitzungsMenge('opernlog:offeneTermine');
+// Ebenso "Handlung, Musik & Wissenswertes".
+const offeneWerktexte = sitzungsMenge('opernlog:offeneWerktexte');
 
 export function OperaDetailPage(operaId) {
   const opera = operas.find(o => o.id === operaId);
@@ -401,7 +403,7 @@ async function werkTextEinsetzen(page, opera) {
   if (!reviews) return;
   const teil = (titel, inhalt) => inhalt ? `<p class="werk-text__unter">${titel}</p>${inhalt}` : '';
   reviews.insertAdjacentHTML('beforebegin', `
-    <details class="werk-text">
+    <details class="werk-text" data-merken="${escapeHTML(operaId)}"${offeneWerktexte.has(operaId) ? ' open' : ''}>
       <summary>Handlung, Musik &amp; Wissenswertes</summary>
       <div class="werk-text__innen">
         ${teil('Handlung <span class="werk-text__warnung">verrät das Ende</span>', `<ol class="werk-text__akte">${t.akte.map(a => `
@@ -411,6 +413,7 @@ async function werkTextEinsetzen(page, opera) {
         ${teil('Gut zu wissen', t.wissen.length ? `<ul class="werk-text__wissen">${t.wissen.map(w => `<li>${escapeHTML(w)}</li>`).join('')}</ul>` : '')}
       </div>
     </details>`);
+  aufgeklapptMerken(page.querySelector('.werk-text'), offeneWerktexte);
   stellenMitAufnahmen(page.querySelector('.werk-text__stellen'), operaId, t.stellen);
 }
 

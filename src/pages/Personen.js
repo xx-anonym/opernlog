@@ -16,7 +16,7 @@
 import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
 import { escapeHTML } from '../utils.js';
-import { zurueckLink } from '../components/ZurueckLink.js';
+import { zurueckLink, verlaufStand } from '../components/ZurueckLink.js';
 import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { personen, personAdresse } from '../data/besetzung.js';
@@ -90,6 +90,7 @@ export function PersonenPage() {
         <label class="personen-suche__label" for="personenSuche">Person suchen</label>
         <div class="personen-suche__eingabe">
           <input type="search" class="input personen-suche__feld" id="personenSuche" placeholder="Name, z. B. Anna Netrebko"
+            value="${escapeHTML(verlaufStand.lesen('personenSuche', ''))}"
             autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
             aria-controls="personenTreffer" aria-expanded="false" />
           <button type="button" class="personen-suche__loeschen" id="personenSucheLoeschen" aria-label="Suche löschen" title="Suche löschen" hidden>×</button>
@@ -193,7 +194,11 @@ export function PersonenPage() {
         treffer.innerHTML = `<p class="personen-treffer__anzahl" role="status">${status}</p>${zeilen}`;
     }
 
+    // Bleibt beim Blick auf eine Person und bei Zurück erhalten.
+    const sucheMerken = () => verlaufStand.merken('personenSuche', feld.value);
+
     function suchePlanen() {
+        sucheMerken();
         clearTimeout(suchenUhr);
         if (!feld.value.trim()) { suchen(); return; }
         suchenUhr = setTimeout(suchen, 120);
@@ -202,6 +207,7 @@ export function PersonenPage() {
     function sucheLeeren() {
         clearTimeout(suchenUhr);
         feld.value = '';
+        sucheMerken();
         suchen();
         feld.focus();
     }

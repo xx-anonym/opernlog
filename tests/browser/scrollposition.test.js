@@ -188,3 +188,70 @@ test('die Rückkehr springt sofort, ohne sichtbar durch die Liste zu rollen', { 
             `nach 250 ms erst bei ${frueh} statt ${vorher} – da rollt etwas sichtbar`);
     } finally { await ctx.close(); }
 });
+
+/** Opernwerke bei 1500, von dort auf eine Werkseite. */
+async function gescrolltUndWeiter() {
+    const { ctx, p } = await oeffne(HANDY, '#/operas');
+    await p.waitForSelector('#splash', { state: 'detached', timeout: 15000 });
+    await p.waitForSelector('.opera-card');
+    await p.evaluate(() => window.scrollTo({ top: 1500, left: 0, behavior: 'instant' }));
+    await p.waitForFunction(() => window.scrollY === 1500);
+    await p.evaluate(() => { window.location.hash = '#/opera/tosca'; });
+    await p.waitForSelector('.page--opera-detail');
+    await p.waitForFunction(() => history.state?.opernlogTiefe > 0);
+    return { ctx, p };
+}
+const steht = (p, y) => p.waitForFunction(y => Math.abs(window.scrollY - y) <= 4, y, { timeout: 6000 });
+
+test('lädt die App zwischendurch neu, landet Zurück trotzdem an derselben Stelle', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    // Das iPhone wirft die App im Hintergrund gern aus dem Speicher und lädt
+    // sie beim Zurückkommen neu (22.12.2026).
+    const { ctx, p } = await gescrolltUndWeiter();
+    try {
+        await p.reload();
+        await p.waitForSelector('#splash', { state: 'detached', timeout: 15000 });
+        await p.goBack();
+        await p.waitForSelector('.opera-card');
+        await steht(p, 1500);
+
+        // Und auf der Liste selbst neu geladen, bleibt sie stehen.
+        await p.reload();
+        await p.waitForSelector('.opera-card');
+        await steht(p, 1500);
+    } finally { await ctx.close(); }
+});
+
+test('dieselbe Seite über einen Link neu geöffnet, beginnt oben; Zurück findet die alte Stelle', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p } = await gescrolltUndWeiter();
+    try {
+        await p.evaluate(() => { window.location.hash = '#/operas'; });
+        await p.waitForSelector('.opera-card');
+        await p.waitForTimeout(700);
+        assert.equal(await p.evaluate(() => window.scrollY), 0);
+
+        await p.goBack();
+        await p.waitForSelector('.page--opera-detail');
+        await p.goBack();
+        await p.waitForSelector('.opera-card');
+        await steht(p, 1500);
+    } finally { await ctx.close(); }
+});
+
+test('wer während des Nachladens selbst scrollt, wird nicht zurückgeholt', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    // Die Rückkehr wartet bis zu fünf Sekunden, bis die Seite lang genug ist.
+    const { ctx, p } = await gescrolltUndWeiter();
+    try {
+        // Die Liste ist bei der Rückkehr kürzer als vorher.
+        await p.addStyleTag({ content: '.page--operas { max-height: 1600px; overflow: hidden; }' });
+        await p.goBack();
+        await p.waitForSelector('.opera-card');
+        await p.waitForFunction(() => window.scrollY > 300);
+        const unten = await p.evaluate(() => window.scrollY);
+        assert.ok(unten < 1450, `die Seite ist zu lang zum Prüfen (${unten})`);
+        await p.mouse.move(200, 400);
+        await p.mouse.wheel(0, -200);
+        await p.waitForFunction(u => window.scrollY < u - 100, unten);
+        await p.waitForTimeout(300);
+        assert.ok(await p.evaluate(() => window.scrollY) < unten - 100, 'die Seite sprang zurück');
+    } finally { await ctx.close(); }
+});

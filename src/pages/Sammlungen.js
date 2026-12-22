@@ -9,10 +9,13 @@
 import { icon } from '../components/Icon.js';
 import { eigeneSammlungen, begonnen, sammlungKopf, teilChip } from '../components/SammlungBalken.js';
 import { leerHTML } from '../components/Leer.js';
-import { escapeHTML, getCachedPosition } from '../utils.js';
+import { escapeHTML, getCachedPosition, sitzungsMenge, aufgeklapptMerken } from '../utils.js';
 import { operas } from '../data/operas.js';
 import { kommendeAuffuehrungen, abendeImHaus, terminKurz } from '../data/spielplanAbfrage.js';
-import { zurueckLink } from '../components/ZurueckLink.js';
+import { zurueckLink, verlaufStand } from '../components/ZurueckLink.js';
+
+// Aufgeklappte bleiben beim Blick auf ein Werk oder Haus und Zurück offen.
+const offeneSammlungen = sitzungsMenge('opernlog:offeneSammlungen');
 
 /** Das Nächste zu einem fehlenden Teil, als kurzer Text – oder null. */
 function naechstes(sammlung, teil, position) {
@@ -28,11 +31,11 @@ function naechstes(sammlung, teil, position) {
     return null;
 }
 
-function zeile(stand, offen, position) {
+function zeile(stand, position) {
     const { sammlung } = stand;
     const hinweise = stand.teile.filter(t => !t.erledigt).map(t => naechstes(sammlung, t, position)).filter(Boolean);
     return `
-      <details class="sammlung__zeile" id="sammlung-${escapeHTML(sammlung.id)}"${offen ? ' open' : ''}>
+      <details class="sammlung__zeile" id="sammlung-${escapeHTML(sammlung.id)}" data-merken="${escapeHTML(sammlung.id)}"${offeneSammlungen.has(sammlung.id) ? ' open' : ''}>
         <summary class="sammlung__kopf">${sammlungKopf(stand)}</summary>
         <div class="sammlung__werke">
           ${hinweise.length ? `<p class="sammlung__hinweis"><span class="blindspot__punkt"></span>${escapeHTML(hinweise[0])}</p>` : ''}
@@ -45,6 +48,13 @@ export function SammlungenPage(sprungZu = null) {
     const page = document.createElement('div');
     page.className = 'page page--sammlungen';
     const position = getCachedPosition();
+    // Ein Link zu einer Sammlung klappt sie auf und springt hin – einmal.
+    // Kommt man auf dieselbe Seite zurück, bleibt sie, wie man sie verließ.
+    const springen = !!sprungZu && !verlaufStand.lesen('gesprungen');
+    if (springen) {
+        verlaufStand.merken('gesprungen', true);
+        offeneSammlungen.add(sprungZu);
+    }
 
     // Nur begonnene Sammlungen – "0 von 10" demotiviert. Ausnahme: die eine,
     // zu der ein Link ausdrücklich führt (#/sammlungen/ring).
@@ -59,7 +69,7 @@ export function SammlungenPage(sprungZu = null) {
       </div>
       ${sichtbar.length ? `
       <div class="sammlung">
-        ${sichtbar.map(stand => zeile(stand, stand.sammlung.id === sprungZu, position)).join('')}
+        ${sichtbar.map(stand => zeile(stand, position)).join('')}
       </div>
       ${weitere ? `<p class="sammlung__weitere">${weitere} weitere erscheinen mit dem ersten passenden Abend.</p>` : ''}`
         : leerHTML({
@@ -69,8 +79,10 @@ export function SammlungenPage(sprungZu = null) {
             knopf: { text: 'Abend loggen', href: '#/log' },
         })}`;
 
-    const offen = sprungZu && page.querySelector(`#sammlung-${CSS.escape(sprungZu)}`);
+    aufgeklapptMerken(page, offeneSammlungen);
+
+    const ziel = springen && page.querySelector(`#sammlung-${CSS.escape(sprungZu)}`);
     // Nur so weit wie nötig: steht sie schon im Bild, bleibt die Seite stehen.
-    if (offen) requestAnimationFrame(() => offen.scrollIntoView({ block: 'nearest' }));
+    if (ziel) requestAnimationFrame(() => ziel.scrollIntoView({ block: 'nearest' }));
     return page;
 }

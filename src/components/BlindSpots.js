@@ -17,11 +17,14 @@ import { composerVerlauf } from '../data/composerFarben.js';
 import { kurzname } from '../data/composers.js';
 import { terminKurz, heuteIso, tagePlus } from '../data/spielplanAbfrage.js';
 import { store } from '../store/store.js';
-import { escapeHTML, coverBackground, getCachedPosition } from '../utils.js';
+import { escapeHTML, coverBackground, getCachedPosition, sitzungsMenge, aufgeklapptMerken } from '../utils.js';
 import { icon } from './Icon.js';
 import { runWithFeedback } from './Toast.js';
 
 const SPEICHER = 'opernlog:blindspotsOffen';
+
+// Aufgeklappte Komponisten bleiben beim Blick auf ein Werk und Zurück offen.
+const offeneKomponisten = sitzungsMenge('opernlog:offeneKomponisten');
 
 function warOffen() {
     try {
@@ -90,7 +93,7 @@ function komponistZeile(k) {
         <a class="blindspot__work${f.auffuehrungen.length ? ' blindspot__work--laeuft' : ''}" href="#/opera/${encodeURIComponent(f.opera.id)}"
           ${f.auffuehrungen.length ? 'title="Läuft demnächst"' : ''}>${escapeHTML(f.opera.title)}</a>`).join('');
     return `
-      <details class="sammlung__zeile">
+      <details class="sammlung__zeile" data-merken="${escapeHTML(k.composer)}"${offeneKomponisten.has(k.composer) ? ' open' : ''}>
         <summary class="sammlung__kopf">
           <span class="sammlung__name">${escapeHTML(k.composer)}</span>
           <span class="sammlung__zahl">${k.gesehen}<span> von ${k.gesamt}</span></span>
@@ -156,6 +159,8 @@ export function BlindSpots(visits, seenIds = [], { eingeklappt = false } = {}) {
         el.className = 'luecken blindspots';
         el.innerHTML = inhalt(daten, heute);
     }
+
+    aufgeklapptMerken(el, offeneKomponisten);
 
     el.addEventListener('click', async (e) => {
         const knopf = e.target.closest('button[data-aktion]');

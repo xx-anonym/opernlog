@@ -15,7 +15,7 @@ import { offenesFolgen, folgenVergessen } from './data/folgen.js';
 import { zurueckGesteEinrichten } from './zurueckGeste.js';
 import { entdeckenEinrichten } from './entdecken.js';
 import { haptikEinrichten } from './haptik.js';
-import { zurueckEinrichten } from './components/ZurueckLink.js';
+import { zurueckEinrichten, verlaufStand } from './components/ZurueckLink.js';
 import { ziehenZumAktualisieren } from './ziehenZumAktualisieren.js';
 import { store } from './store/store.js';
 import { isSupabaseConfigured } from './config.js';
@@ -82,6 +82,9 @@ function ungesicherteEingabe() {
         && feld.value !== feld.defaultValue);
 }
 
+// Wer eines davon auslöst, will selbst bestimmen, wo die Seite steht.
+const EINGABEN = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+
 class App {
     constructor() {
         if ('scrollRestoration' in history) {
@@ -89,10 +92,14 @@ class App {
         }
         this.root = document.getElementById('app');
         this._splashStart = Date.now();
-        // Scrollposition je Route, damit die Rückkehr zu einer Liste dort
-        // landet, wo man sie verlassen hat.
-        this._positionen = new Map();
         this._aktuellerHash = null;
+        // Der Eintrag im Verlauf, dessen Seite gerade zu sehen ist. Unter ihm
+        // steht die Scrollposition (verlaufStand), damit die Rückkehr zu
+        // einer Liste dort landet, wo man sie verlassen hat.
+        this._aktuellerEintrag = null;
+        // Wohin gerade noch gescrollt werden soll, solange die Seite dafür zu
+        // kurz ist (stellePositionWiederher).
+        this._positionsZiel = null;
         this.zeigeVersion();
         // "Zurück" schließt ein offenes Fenster, statt die Seite zu verlassen.
         zurueckGesteEinrichten();
@@ -101,6 +108,13 @@ class App {
         haptikEinrichten();
         zurueckEinrichten();
         window.addEventListener(ABGEMELDET, () => this.nachAbmeldung());
+        // Das iPhone lädt die App nach einem Wechsel in eine andere App oft
+        // neu, ohne sich vorher noch einmal zu melden: die Position sichern,
+        // sobald die App in den Hintergrund geht.
+        window.addEventListener('pagehide', () => this.positionSichern());
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') this.positionSichern();
+        });
         this.init();
     }
 
@@ -444,19 +458,20 @@ class App {
      *
      * Die Daten des Kontos hat store.logout() schon geleert. Hier geht, was
      * die Oberfläche selbst sich gemerkt hat: die Leiste (mit dem Punkt für
-     * offene Anfragen), die Scrollpositionen der besuchten Seiten und die
-     * Sperre für den nächsten Abgleich. Was je Konto gemerkt ist
-     * (_einladungGeprueft und Co., istAdmin), gilt für das nächste Konto
-     * ohnehin nicht.
+     * offene Anfragen), der Stand der besuchten Seiten (Scrollposition,
+     * Suchtexte) und die Sperre für den nächsten Abgleich. Was je Konto
+     * gemerkt ist (_einladungGeprueft und Co., istAdmin), gilt für das
+     * nächste Konto ohnehin nicht.
      *
      * pushState statt location.hash: das löst kein hashchange aus, sonst
      * würde die Anmeldung gleich zweimal gezeichnet. Ohne eigenen Zustand,
      * wie ein Wechsel über location.hash auch.
      */
     nachAbmeldung() {
-        clearTimeout(this._positionsLauf);
-        this._positionen.clear();
+        this.positionsLaufBeenden();
+        verlaufStand.vergessen();
         this._aktuellerHash = null;
+        this._aktuellerEintrag = null;
         this._lastRefresh = 0;
         // Meldet sich dasselbe Konto gleich wieder an, soll das Abo wieder
         // in die Datenbank (mitteilungenWachhalten) – store.logout() hat es
@@ -699,18 +714,13 @@ class App {
         // hier einfach ablesen; ein Scroll-Zuhörer wäre dafür nicht nötig.
         const gleicheRoute = hash === this._aktuellerHash;
         const zielPosition = gleicheRoute
-            ? window.scrollY                              // Neuzeichnen derselben Seite
-            : (this._positionen.get(hash) ?? 0);          // Rückkehr oder neue Seite
+            ? this.position()                             // Neuzeichnen derselben Seite
+            : verlaufStand.lesen('position', 0);          // Rückkehr; eine neue Seite hat keine
 
-        if (!gleicheRoute && this._aktuellerHash) {
-            this._positionen.set(this._aktuellerHash, window.scrollY);
-            // Nicht unbegrenzt wachsen lassen. Die ältesten Einträge stehen in
-            // einer Map vorn, die braucht niemand mehr.
-            if (this._positionen.size > 40) {
-                this._positionen.delete(this._positionen.keys().next().value);
-            }
-        }
+        if (!gleicheRoute) this.positionSichern();
+        this.positionsLaufBeenden();
         this._aktuellerHash = hash;
+        this._aktuellerEintrag = verlaufStand.hier();
 
         // Ohne Netz gar nicht erst anbieten, was zwingend ans Netz muss –
         // egal, ob die Sitzung gerade als angemeldet gilt. Ein Formular, das
@@ -1060,7 +1070,7 @@ class App {
      * Dokument und würde abgeschnitten.
      */
     stellePositionWiederher(ziel) {
-        if (this._positionsLauf) clearTimeout(this._positionsLauf);
+        this.positionsLaufBeenden();
 
         // Immer ohne Animation. Für die Seite gilt scroll-behavior: smooth,
         // und das ist beim Wechsel der Ansicht falsch: der Browser scrollt
@@ -1077,17 +1087,39 @@ class App {
             return;
         }
 
+        // Fertig, sobald die Position sitzt. Lädt die Seite noch nach (Feed,
+        // fremdes Profil, alles nach einem Neuladen der App), wartet der Lauf
+        // darauf – höchstens fünf Sekunden, falls sie kürzer geworden ist als
+        // beim Verlassen, und nur, bis jemand selbst scrollt oder tippt.
+        this._positionsZiel = ziel;
+        const beenden = () => this.positionsLaufBeenden();
+        EINGABEN.forEach(art => window.addEventListener(art, beenden, { capture: true, passive: true }));
+        this._eingabenLoesen = () => EINGABEN.forEach(art => window.removeEventListener(art, beenden, { capture: true }));
+
         let versuche = 0;
         const versuch = () => {
             springe(ziel);
             versuche += 1;
-            // Fertig, sobald die Position sitzt – oder nach einer halben
-            // Sekunde, wenn die Seite kürzer geworden ist als beim Verlassen.
-            if (Math.abs(window.scrollY - ziel) > 2 && versuche < 12) {
-                this._positionsLauf = setTimeout(versuch, 40);
-            }
+            if (Math.abs(window.scrollY - ziel) <= 2 || versuche >= 125) beenden();
+            else this._positionsLauf = setTimeout(versuch, 40);
         };
         versuch();
+    }
+
+    /** Wo die Seite steht – oder gleich stehen soll, wenn sie noch nachlädt. */
+    position() {
+        return this._positionsZiel ?? window.scrollY;
+    }
+
+    positionSichern() {
+        if (this._aktuellerEintrag) verlaufStand.merken('position', this.position(), this._aktuellerEintrag);
+    }
+
+    positionsLaufBeenden() {
+        clearTimeout(this._positionsLauf);
+        this._positionsZiel = null;
+        this._eingabenLoesen?.();
+        this._eingabenLoesen = null;
     }
 }
 

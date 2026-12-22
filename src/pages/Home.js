@@ -37,6 +37,7 @@ import { spielplan } from '../data/spielplan.js';
 import { isSupabaseConfigured } from '../config.js';
 import * as sb from '../store/supabase.js';
 import * as feedVorrat from '../feedVorrat.js';
+import { verlaufStand } from '../components/ZurueckLink.js';
 import { tippen } from '../haptik.js';
 import { StarRating } from '../components/StarRating.js';
 import { abendeAmJahrestag, jahrestagText, reviewAuszug } from '../data/jahrestag.js';
@@ -438,7 +439,7 @@ function feedAbschnitt({ leerNach = null } = {}) {
         hinweis.innerHTML = `${icon('globe', { className: 'icon--meta' })}${escapeHTML(stand)} – gerade nicht aktualisierbar`;
         el.appendChild(hinweis);
       }
-      abendListe(el, feed, { mitFotos: true });
+      abendListe(el, feed, { mitFotos: true, merker: 'feedGezeigt' });
       return;
     }
 
@@ -526,7 +527,7 @@ async function gemeinschaft(el) {
     <h3 class="feed-sonst__titel">${icon('globe', { className: 'icon--meta' })}Zuletzt in OpernLog</h3>
     <p class="feed-sonst__zeile">Abende von Leuten, denen du nicht folgst.</p>`;
 
-  abendListe(unter, besuche);
+  abendListe(unter, besuche, { merker: 'feedSonstGezeigt' });
   el.appendChild(unter);
 }
 
@@ -541,8 +542,10 @@ const ABENDE_NACHLADEN = 10;
  *
  * `mitFotos`: die für Freunde freigegebenen Momentaufnahmen dazu – nur im
  * Feed der Freunde; bei Fremden gäbe die Datenbank ohnehin keine heraus.
+ * `merker`: unter diesem Namen steht, wie viele Karten schon zu sehen waren –
+ * nach Zurück und nach einem Neuzeichnen sind es wieder so viele.
  */
-function abendListe(ziel, besuche, { mitFotos = false } = {}) {
+function abendListe(ziel, besuche, { mitFotos = false, merker }) {
   const liste = document.createElement('div');
   liste.className = 'feed-list';
   const mehr = document.createElement('button');
@@ -562,11 +565,14 @@ function abendListe(ziel, besuche, { mitFotos = false } = {}) {
     if (rest > 0) mehr.textContent = `Weitere Abende anzeigen (${rest})`;
     else mehr.remove();
   };
-  mehr.addEventListener('click', () => zeige(ABENDE_NACHLADEN));
+  mehr.addEventListener('click', () => {
+    zeige(ABENDE_NACHLADEN);
+    verlaufStand.merken(merker, gezeigt);
+  });
 
   ziel.appendChild(liste);
   ziel.appendChild(mehr);
-  zeige(ABENDE_SICHTBAR);
+  zeige(Math.max(ABENDE_SICHTBAR, verlaufStand.lesen(merker, 0)));
 }
 
 /**

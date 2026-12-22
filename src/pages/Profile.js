@@ -1,5 +1,5 @@
 // Profile Page – Hybrid (local + cloud)
-import { escapeHTML, kommazahl } from '../utils.js';
+import { escapeHTML, kommazahl, sitzungsMenge, aufgeklapptMerken } from '../utils.js';
 import { icon } from '../components/Icon.js';
 import { runWithFeedback, showToast } from '../components/Toast.js';
 import { store } from '../store/store.js';
@@ -25,9 +25,15 @@ import { composerByName, composers, kurzname } from '../data/composers.js';
 import { lastCompletedSeasonStartYear, seasonsWithVisits } from '../data/season.js';
 import { eigeneSammlungen, begonnen, sammlungKopf, teilChip } from '../components/SammlungBalken.js';
 import { fortschritt } from '../data/sammlungen.js';
-import { zurueckLink } from '../components/ZurueckLink.js';
+import { zurueckLink, verlaufStand } from '../components/ZurueckLink.js';
 import { vorschauTitel } from '../data/abendListe.js';
 import { simulationMerken, neuAufbauen } from '../simulation.js';
+
+// Aufgeklappte Sammlungen in fremden Profilen, je Profil: "<Konto>|<Sammlung>".
+const offeneSammlungen = sitzungsMenge('opernlog:offeneProfilSammlungen');
+
+// Der Reiter, Reviews oder Listen: bleibt beim Blick in eine Liste und Zurück.
+const REITER = 'profilReiter';
 
 /**
  * Die Kachel "Meistbesuchtes Haus". Ist das Haus bekannt, ist sie ein Link
@@ -373,7 +379,7 @@ async function renderCloudProfile(page, userId) {
       </div>
       ` : ''}
 
-      ${fremdeSammlungen(visits, stats?.gesehen)}
+      ${fremdeSammlungen(visits, stats?.gesehen, userId)}
 
       <div class="profile-tabs">
         <button class="tab tab--active" data-cloud-tab="reviews">Reviews (${visits.length})</button>
@@ -401,25 +407,26 @@ async function renderCloudProfile(page, userId) {
       </div>
     `;
 
+    const sammlungen = page.querySelector('.profil-sammlungen');
+    if (sammlungen) aufgeklapptMerken(sammlungen, offeneSammlungen);
+
     // Tab switching logic
     const cloudTabs = page.querySelectorAll('[data-cloud-tab]');
     const tabReviews = page.querySelector('#cloudTabReviews');
     const tabLists = page.querySelector('#cloudTabLists');
 
+    const reiterZeigen = (reiter) => {
+      cloudTabs.forEach(t => t.classList.toggle('tab--active', t.dataset.cloudTab === reiter));
+      tabReviews.style.display = reiter === 'lists' ? 'none' : 'block';
+      tabLists.style.display = reiter === 'lists' ? 'block' : 'none';
+    };
     cloudTabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        cloudTabs.forEach(t => t.classList.remove('tab--active'));
-        tab.classList.add('tab--active');
-        
-        if (tab.dataset.cloudTab === 'reviews') {
-          tabReviews.style.display = 'block';
-          tabLists.style.display = 'none';
-        } else {
-          tabReviews.style.display = 'none';
-          tabLists.style.display = 'block';
-        }
+        verlaufStand.merken(REITER, tab.dataset.cloudTab);
+        reiterZeigen(tab.dataset.cloudTab);
       });
     });
+    reiterZeigen(verlaufStand.lesen(REITER, 'reviews'));
 
     // Friend request / relationship buttons
     const area = page.querySelector('#relationshipArea');
@@ -629,7 +636,7 @@ function sammlungenAbschnitt() {
  * Markierungen, die beide öffentlich sind. Aufklappbar, ohne die Hinweise auf
  * Termine: die gelten dem, der schaut, nicht dem Profil.
  */
-function fremdeSammlungen(visits, gesehen) {
+function fremdeSammlungen(visits, gesehen, userId) {
   const seine = fortschritt(visits, gesehen).filter(begonnen);
   if (!seine.length) return '';
   return `
@@ -638,8 +645,8 @@ function fremdeSammlungen(visits, gesehen) {
         <h2 class="profil-sammlungen__titel">${icon('layers')}Sammlungen</h2>
       </div>
       <div class="sammlung">
-        ${seine.map(stand => `
-        <details class="sammlung__zeile">
+        ${seine.map(stand => ({ stand, kennung: `${userId}|${stand.sammlung.id}` })).map(({ stand, kennung }) => `
+        <details class="sammlung__zeile" data-merken="${escapeHTML(kennung)}"${offeneSammlungen.has(kennung) ? ' open' : ''}>
           <summary class="sammlung__kopf">${sammlungKopf(stand)}</summary>
           <div class="sammlung__werke">${stand.teile.map(t => teilChip(stand.sammlung, t)).join('')}</div>
         </details>`).join('')}
@@ -771,7 +778,7 @@ function renderLocalProfile(page, userId, isMe) {
   if (isMe) setTimeout(() => import('./Einstellungen.js').catch(() => {}), 1500);
 
   // Tab switching
-  let activeTab = 'reviews';
+  let activeTab = verlaufStand.lesen(REITER, 'reviews');
   const tabs = page.querySelectorAll('.tab');
 
   function renderTab() {
@@ -813,6 +820,7 @@ function renderLocalProfile(page, userId, isMe) {
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       activeTab = tab.dataset.tab;
+      verlaufStand.merken(REITER, activeTab);
       renderTab();
     });
   });

@@ -22,17 +22,17 @@ import { kalenderEintrag, kalenderDateiname, kalenderHerunterladen } from '../ka
 import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 import { besetzungZeichen, besetzungZeichenZeigen, besetzungUmschalten } from '../components/AbendBesetzung.js';
 import { vormerkZeichen, vormerkZeichenUmschalten } from '../components/KalenderWahl.js';
-import { zurueckLink } from '../components/ZurueckLink.js';
+import { zurueckLink, verlaufStand } from '../components/ZurueckLink.js';
 
 export { UMKREIS_STUFEN };
 // So viele Abende stehen sofort da; der Rest auf Wunsch.
 const SICHTBAR = 60;
 
-// Ob "weitere Abende zeigen" gerade gedrückt ist. Die Seite wird neu gebaut,
-// wenn man von einem Werk zurückkommt; ohne das stand die Liste dann wieder
-// gekürzt da. Jede Änderung an Umkreis, Zeitraum oder Filter kürzt sie wie
-// bisher.
-let weitereGezeigt = false;
+// Das auf der Karte gewählte Haus und ob "weitere Abende zeigen" gedrückt
+// ist: { haus, alle }. Gilt nur für die Rückkehr zu dieser Seite, etwa von
+// einem Werk; neu geöffnet steht wieder alles da. Jede Änderung an Umkreis,
+// Zeitraum oder Filter kürzt die Liste wie bisher.
+const STAND = 'naehe';
 
 const MERKER = 'opernlog_naehe';
 
@@ -55,6 +55,7 @@ export function NaehePage() {
 
     const orte = orteImKatalog();
     const vorher = gemerkt();
+    const stand = verlaufStand.lesen(STAND, {});
     // Zwei Quellen für den Punkt, von dem aus gemessen wird: eine gewählte
     // Stadt (seit 1.12.2026) oder der Standort des Geräts. Die Stadt geht
     // vor – wer sie wählt, will gerade nicht von dort aus suchen, wo er ist.
@@ -72,11 +73,10 @@ export function NaehePage() {
         nurWunschliste: !!vorher.nurWunschliste,
         nurUngesehen: !!vorher.nurUngesehen,
         karte: vorher.karte !== false,
-        // Ein Haus, auf der Karte angetippt. Nicht gemerkt: beim nächsten
-        // Besuch soll wieder alles dastehen.
-        haus: null,
+        // Ein Haus, auf der Karte angetippt (siehe STAND).
+        haus: stand.haus || null,
     };
-    let alleZeigen = weitereGezeigt;
+    let alleZeigen = !!stand.alle;
     let karte = null;   // die zuletzt gezeichnete Karte, für die Vorschau beim Zoomen
 
     const wunschliste = () => new Set(store.getWishlist()?.items || []);
@@ -251,6 +251,7 @@ export function NaehePage() {
         // Die Besetzung für die Kalenderdateien (nur Häuser, die sie nennen).
         jeHaus.forEach((_, hausId) => ladeHausBesetzung(hausId));
         if (wahl.haus && !jeHaus.has(wahl.haus)) wahl.haus = null;
+        if (page.isConnected) verlaufStand.merken(STAND, { haus: wahl.haus, alle: alleZeigen });
         karteZeichnen(jeHaus);
         if (wahl.haus) abende = abende.filter(a => a.haus.id === wahl.haus);
 
@@ -265,7 +266,6 @@ export function NaehePage() {
             return;
         }
 
-        weitereGezeigt = alleZeigen;
         const gezeigt = alleZeigen ? abende : abende.slice(0, SICHTBAR);
         const merkliste = wunschliste();
         const tage = new Map();

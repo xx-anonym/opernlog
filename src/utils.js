@@ -204,6 +204,21 @@ export function sitzungsMenge(schluessel, speicher = globalThis.sessionStorage) 
     };
 }
 
+/**
+ * Hält in `menge` (sitzungsMenge) fest, welche <details> unter `wurzel`
+ * offen sind. Es zählen nur die mit data-merken="<Kennung>"; `open` setzt
+ * die Seite beim Bauen selbst, wenn die Kennung in der Menge steht.
+ */
+export function aufgeklapptMerken(wurzel, menge) {
+    // toggle steigt nicht auf, deshalb in der Fangphase.
+    wurzel.addEventListener('toggle', (e) => {
+        const kennung = e.target.dataset?.merken;
+        if (!kennung) return;
+        if (e.target.open) menge.add(kennung);
+        else menge.delete(kennung);
+    }, true);
+}
+
 export function escapeHTML(str) {
     if (str == null) return '';
     return String(str)
