@@ -12,6 +12,8 @@ import fs from 'node:fs';
 
 import { FUNKTIONS_MAILS, mailHtml, vorlageModul } from '../werkzeug/mailvorlagen.mjs';
 import { VORLAGEN } from '../../supabase/functions/mail-senden/vorlage.js';
+import { ENTHAELT } from '../../src/data/abende.js';
+import { operas } from '../../src/data/operas.js';
 
 const lies = (pfad) => fs.readFileSync(new URL(`../../${pfad}`, import.meta.url), 'utf8');
 const SQL = lies('supabase/migrations/mail_anfrage_migration.sql')
@@ -245,6 +247,44 @@ test('Monatsmail: nur eingeschaltet, nur bestätigte Adresse, je Monat einmal, a
     }
     assert.match(MONAT, /GRANT EXECUTE ON FUNCTION public\.mail_monat_daten\(UUID\) TO service_role;/);
     assert.match(FUNKTION, /monat: 'mail_monat_daten'/);
+});
+
+// ── Abende statt Einträge (seit 23.12.2026) ──────────────────────────────
+
+const ZAEHLEN = lies('supabase/migrations/abende_zaehlen_migration.sql')
+    .split('\n').map(z => z.replace(/--.*$/, '')).join('\n');
+const zaehlFunktion = name => ZAEHLEN.match(new RegExp(`FUNCTION public\\.${name}\\([\\s\\S]*?\\$\\$;`))[0];
+
+test('Mails und Mitteilung zählen Abende wie die App, mit derselben Liste der Einakter', () => {
+    const helfer = zaehlFunktion('abende_je_haus');
+    const liste = [...helfer.match(/ARRAY\[([\s\S]*?)\]/)[1].matchAll(/'([a-z-]+)'/g)].map(m => m[1]).sort();
+    assert.deepEqual(liste, operas.filter(o => o.acts === 1).map(o => o.id).sort(),
+        'neuer Einakter in operas.js: abende_je_haus() braucht eine neue Fassung in der Datenbank');
+    assert.ok(ZAEHLEN.includes('REVOKE ALL ON FUNCTION public.abende_je_haus(UUID, DATE, DATE) FROM PUBLIC, anon, authenticated;'));
+    for (const name of ['mail_monat_daten', 'mail_saison_daten', 'push_saisonrueckblick']) {
+        const sql = zaehlFunktion(name);
+        assert.match(sql, /public\.abende_je_haus\(/, name);
+        assert.doesNotMatch(sql, /count\(\*\) AS (anzahl|abende)/, name);
+        assert.match(sql, /SECURITY DEFINER\s+SET search_path = ''/, name);
+    }
+});
+
+test('die neuen Fassungen verlieren nichts von dem, was die alten sicherten', () => {
+    const monat = zaehlFunktion('mail_monat_daten');
+    // Il trittico und seine Teile: dieselbe Liste wie in der App.
+    const paare = [...monat.matchAll(/\('([a-z-]+)', '([a-z-]+)'\)/g)].map(m => [m[1], m[2]]);
+    assert.deepEqual(paare, Object.entries(ENTHAELT).flatMap(([ganzes, teile]) => teile.map(t => [ganzes, t])));
+    assert.match(monat, /email_confirmed_at IS NOT NULL/);
+    assert.match(monat, /AND e\.monatsmail/);
+    assert.match(monat, /'token', e\.abmelde_token/);
+    assert.match(zaehlFunktion('mail_saison_daten'), /AND public\.mail_saison_faellig\(p_empfaenger\)/);
+    assert.match(zaehlFunktion('push_saisonrueckblick'), /push_einmal\('saison', r\.user_id \|\| ':' \|\| etikett, r\.user_id, interval '300 days'\)/);
+    for (const f of ['mail_monat_daten(UUID)', 'mail_saison_daten(UUID)', 'push_saisonrueckblick(DATE)']) {
+        assert.ok(ZAEHLEN.includes(`REVOKE ALL ON FUNCTION public.${f} FROM PUBLIC, anon, authenticated;`), f);
+    }
+    for (const f of ['mail_monat_daten(UUID)', 'mail_saison_daten(UUID)']) {
+        assert.ok(ZAEHLEN.includes(`GRANT EXECUTE ON FUNCTION public.${f} TO service_role;`), f);
+    }
 });
 
 const MONAT_AN = lies('supabase/migrations/monatsmail_vorgabe_an_migration.sql')
