@@ -12,7 +12,8 @@
 // darum herum. Auf den Kacheln liegt nichts außer einem kleinen Zeichen an
 // eigenen, für Freunde freigegebenen Fotos. Antippen vergrößert; dort
 // blättert man (Wischen, Pfeiltasten) und schaltet beim eigenen Abend
-// zwischen privat (Standard) und Freunden oder löscht. Im Feed stehen die
+// zwischen privat (Standard) und Freunden oder löscht; zoomen geht dort auch
+// (zwei Finger, Doppeltippen, Mausrad). Im Feed stehen die
 // freigegebenen Fotos als kleines Mosaik aus höchstens drei Kacheln –
 // ebenso auf Werk-, Haus- und Profilseite. Kacheln zeigen die Vorschau (720 px), die Vergrößerung das Foto.
 // Die Fotos liegen nur in der Cloud – ohne Netz steht hier nichts.
@@ -22,10 +23,14 @@ import { icon } from './Icon.js';
 import { showToast, runWithFeedback } from './Toast.js';
 import { store } from '../store/store.js';
 import { escapeHTML } from '../utils.js';
-import { fotoVorbereiten } from '../bild.js';
+import { fotoVorbereiten, zoomen, radFaktor, DOPPELTIPP_ZOOM } from '../bild.js';
 import { simulation } from '../simulation.js';
 
 export const HOECHSTENS_JE_ABEND = 6;
+
+const UNGEZOOMT = { s: 1, x: 0, y: 0 };
+// So lange wartet ein Tippen in der Vergrößerung auf ein zweites.
+const DOPPELTIPP_MS = 260;
 
 // Höchstens so viele Fotos je Kalenderjahr (seit 18.11.2026), außer für
 // "Patreon"-Nutzer (supabase/migrations/fotogrenze_migration.sql). Wer die
@@ -103,21 +108,35 @@ function mosaikHTML(fotos, { eigen = false, feed = false } = {}) {
  * Die Vergrößerung. `holen` liefert die aktuelle Liste (sie kann beim
  * Löschen schrumpfen); `aktionen` gibt es nur beim eigenen Abend:
  * umschalten(foto) und loeschen(foto) – letzteres liefert, ob es geklappt hat.
+ *
+ * Zoomen (seit 22.12.2026): mit zwei Fingern, Doppeltippen bzw. Doppelklick,
+ * Mausrad oder Trackpad, Tasten + − 0. Gezoomt verschiebt ein Finger bzw.
+ * die Maus das Foto, statt zu blättern; Tippen schließt dann nicht.
+ * Die Rechnung steht in src/bild.js.
  */
 function grossAnsicht(holen, start, aktionen = null) {
     let nr = start;
-    let startX = null;
-    let gewischt = false;
+    let z = UNGEZOOMT;
+    const finger = new Map();   // pointerId → { x, y }
+    let basis = null;           // Zustand und Lage der Finger, als sich die Finger zuletzt änderten
+    let erster = null;          // wo der erste Finger aufsetzte, und wie gezoomt da war
+    let zweiFinger = false;
+    let bewegt = false;         // gewischt, verschoben oder gezoomt: der Klick danach ist kein Tippen
+    let tippUhr = 0;
+    let safari = null;          // Zustand zu Beginn einer Safari-Geste (Trackpad am Mac)
     const modal = document.createElement('div');
     modal.className = 'modal modal--active andenken-gross';
     modal.innerHTML = `
       <div class="modal__overlay"></div>
       <div class="andenken-gross__rahmen" role="dialog" aria-label="Foto"></div>`;
     const rahmen = modal.querySelector('.andenken-gross__rahmen');
+    const bild = () => rahmen.querySelector('img');
 
     function zeigen() {
         const fotos = holen();
         const f = fotos[nr];
+        z = UNGEZOOMT;
+        modal.classList.remove('andenken-gross--gezoomt');
         rahmen.innerHTML = `
           <img src="${escapeHTML(f.url || f.vorschauUrl || '')}" alt="" draggable="false">
           ${aktionen || fotos.length > 1 ? `
@@ -136,40 +155,160 @@ function grossAnsicht(holen, start, aktionen = null) {
         zeigen();
     };
     const schliessen = () => {
+        clearTimeout(tippUhr);
         modal.remove();
         document.removeEventListener('keydown', taste);
     };
+
+    // ── Zoomen ──────────────────────────────────────────────────────────
+    function anwenden(neu, weich = false) {
+        const img = bild();
+        if (!img) return;
+        z = neu;
+        const gleiten = weich && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        img.style.transition = gleiten ? 'transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1)' : 'none';
+        img.style.transform = z.s > 1 ? `translate(${z.x}px, ${z.y}px) scale(${z.s})` : '';
+        modal.classList.toggle('andenken-gross--gezoomt', z.s > 1);
+    }
+    // Maße und Mitte des Bildes ungezoomt – aus dem Layout, nicht aus
+    // getBoundingClientRect: das zeigte mitten in einer Animation das
+    // halb verschobene Bild.
+    function mass() {
+        const img = bild();
+        const r = rahmen.getBoundingClientRect();
+        const breite = img?.offsetWidth || 0;
+        const hoehe = img?.offsetHeight || 0;
+        return { breite, hoehe, mitte: { x: r.left + (img?.offsetLeft || 0) + breite / 2, y: r.top + (img?.offsetTop || 0) + hoehe / 2 } };
+    }
+    function zoomAuf(s, von, { nach = von, ab = z, weich = false } = {}) {
+        const m = mass();
+        if (!m.breite) return;
+        anwenden(zoomen(ab, s, { von, nach, ...m }), weich);
+    }
+    const herausZoomen = () => anwenden(UNGEZOOMT, true);
+
     function taste(e) {
         if (e.key === 'Escape') schliessen();
         else if (e.key === 'ArrowRight') blaettern(1);
         else if (e.key === 'ArrowLeft') blaettern(-1);
+        else if (e.key === '+' || e.key === '=') zoomAuf(z.s * 1.5, mass().mitte, { weich: true });
+        else if (e.key === '-') zoomAuf(z.s / 1.5, mass().mitte, { weich: true });
+        else if (e.key === '0') herausZoomen();
     }
     document.addEventListener('keydown', taste);
 
-    // Wischen blättert; der Klick, den die Maus danach noch meldet,
-    // schließt dann nicht. Ein Finger meldet nach dem Wischen oft gar
-    // keinen Klick – deshalb setzt jedes neue Antippen die Sperre zurück.
-    rahmen.addEventListener('pointerdown', (e) => {
-        startX = e.clientX;
-        gewischt = false;
+    // Finger und Maus. Ein Finger wischt ungezoomt zum nächsten Foto und
+    // verschiebt gezoomt; zwei zoomen und verschieben zugleich. Ein Finger
+    // meldet nach dem Wischen oft keinen Klick – deshalb setzt jedes neue
+    // Aufsetzen die Sperre für den Klick zurück.
+    const punkte = () => [...finger.values()];
+    const mitteVon = p => ({ x: p.reduce((a, q) => a + q.x, 0) / p.length, y: p.reduce((a, q) => a + q.y, 0) / p.length });
+    const abstand = p => Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    function neueBasis() {
+        const p = punkte();
+        basis = p.length ? { z, mitte: mitteVon(p), abstand: p.length > 1 ? abstand(p) : 0 } : null;
+    }
+    modal.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.andenken-gross__leiste')) return;
+        if (!finger.size) {
+            bewegt = false;
+            zweiFinger = false;
+            erster = { x: e.clientX, s: z.s };
+        }
+        finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (finger.size > 1) zweiFinger = true;
+        // Die Maus bleibt beim Ziehen dran, auch wenn sie das Fenster verlässt.
+        if (e.pointerType === 'mouse') try { modal.setPointerCapture(e.pointerId); } catch { /* egal */ }
+        neueBasis();
+        modal.classList.toggle('andenken-gross--zieht', z.s > 1);
     });
-    rahmen.addEventListener('pointerup', (e) => {
-        if (startX === null) return;
-        const weg = e.clientX - startX;
-        startX = null;
-        if (Math.abs(weg) < 40) return;
-        gewischt = true;
-        blaettern(weg < 0 ? 1 : -1);
+    modal.addEventListener('pointermove', (e) => {
+        if (!finger.has(e.pointerId) || !basis) return;
+        finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const p = punkte();
+        const mitte = mitteVon(p);
+        if (p.length > 1 && basis.abstand) {
+            bewegt = true;
+            zoomAuf(basis.z.s * abstand(p) / basis.abstand, basis.mitte, { nach: mitte, ab: basis.z });
+        } else if (basis.z.s > 1) {
+            if (Math.hypot(mitte.x - basis.mitte.x, mitte.y - basis.mitte.y) > 6) bewegt = true;
+            zoomAuf(basis.z.s, basis.mitte, { nach: mitte, ab: basis.z });
+        }
+    });
+    function fingerWeg(e, abgebrochen) {
+        if (!finger.delete(e.pointerId)) return;
+        if (finger.size) return neueBasis();
+        basis = null;
+        modal.classList.remove('andenken-gross--zieht');
+        // Wischen blättert – nur ungezoomt und mit einem Finger. Der Klick,
+        // den die Maus danach noch meldet, schließt dann nicht.
+        if (!abgebrochen && !zweiFinger && erster.s === 1 && z.s === 1) {
+            const weg = e.clientX - erster.x;
+            if (Math.abs(weg) >= 40) {
+                bewegt = true;
+                blaettern(weg < 0 ? 1 : -1);
+            }
+        }
+        // Fast ganz herausgezoomt heißt ganz.
+        if (z.s > 1 && z.s < 1.1) herausZoomen();
+    }
+    modal.addEventListener('pointerup', e => fingerWeg(e, false));
+    modal.addEventListener('pointercancel', e => fingerWeg(e, true));
+
+    // Mausrad, und Trackpad in Chrome und Firefox (Mausrad mit Strg).
+    modal.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (safari) return;
+        const punkt = { x: e.clientX, y: e.clientY };
+        zoomAuf(z.s * radFaktor(e), punkt);
+    }, { passive: false });
+    // Safari meldet das Trackpad am Mac als eigene Geste, auf dem iPhone
+    // zusätzlich zu den Fingern – dort nur verhindern, dass die ganze Seite
+    // zoomt; die Finger erledigen es schon.
+    modal.addEventListener('gesturestart', (e) => {
+        e.preventDefault();
+        safari = finger.size ? null : z;
+    });
+    modal.addEventListener('gesturechange', (e) => {
+        e.preventDefault();
+        if (!safari || finger.size) return;
+        const punkt = { x: e.clientX, y: e.clientY };
+        zoomAuf(safari.s * e.scale, punkt, { ab: safari });
+    });
+    modal.addEventListener('gestureend', (e) => {
+        e.preventDefault();
+        safari = null;
     });
 
+    // Einmal tippen schließt, zweimal zoomt hinein bzw. wieder heraus – das
+    // Schließen wartet deshalb einen Augenblick auf ein zweites Tippen.
+    // Gezoomt schließt Tippen nicht: zu leicht geschieht das beim
+    // Verschieben. Die Zurück-Geste klickt auf den Hintergrund
+    // (src/zurueckGeste.js); das schließt sofort.
+    function tippen(e) {
+        if (!e.isTrusted) return schliessen();
+        if (tippUhr) {
+            clearTimeout(tippUhr);
+            tippUhr = 0;
+            const punkt = { x: e.clientX, y: e.clientY };
+            if (z.s > 1) herausZoomen();
+            else zoomAuf(DOPPELTIPP_ZOOM, punkt, { weich: true });
+            return;
+        }
+        tippUhr = setTimeout(() => {
+            tippUhr = 0;
+            if (z.s === 1) schliessen();
+        }, DOPPELTIPP_MS);
+    }
+
     modal.addEventListener('click', async (e) => {
-        if (gewischt) {
-            gewischt = false;
+        if (bewegt) {
+            bewegt = false;
             return;
         }
         const knopf = e.target.closest('.andenken-gross__knopf');
         if (!knopf) {
-            if (!e.target.closest('.andenken-gross__leiste')) schliessen();
+            if (!e.target.closest('.andenken-gross__leiste')) tippen(e);
             return;
         }
         if (knopf.disabled || !aktionen) return;
