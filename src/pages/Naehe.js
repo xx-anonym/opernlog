@@ -7,7 +7,7 @@
 
 import { icon } from '../components/Icon.js';
 import { showToast, showError } from '../components/Toast.js';
-import { escapeHTML, getCachedPosition, requestPosition, standortHinweis } from '../utils.js';
+import { escapeHTML, getCachedPosition, leerbar, requestPosition, standortHinweis } from '../utils.js';
 import { operas } from '../data/operas.js';
 import { store } from '../store/store.js';
 import {
@@ -143,6 +143,7 @@ export function NaehePage() {
     const umkreisWahl = page.querySelector('#naeheUmkreis');
     const zeitraumWahl = page.querySelector('#naeheZeitraum');
     const ortEingabe = page.querySelector('#naeheOrt');
+    leerbar(ortEingabe);
     const ungesehenWahl = page.querySelector('#naeheNurUngesehen');
     const wunschWahl = page.querySelector('#naeheNurWunschliste');
     const alleKnopf = page.querySelector('#naeheAlle');

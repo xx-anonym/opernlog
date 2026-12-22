@@ -9,7 +9,7 @@ import * as sb from '../store/supabase.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { operas } from '../data/operas.js';
 import { StarRating } from '../components/StarRating.js';
-import { visitCredits, passtZurSuche, ausstehendMarke, escapeHTML } from '../utils.js';
+import { visitCredits, passtZurSuche, ausstehendMarke, escapeHTML, leerbar } from '../utils.js';
 import { verlaufStand } from '../components/ZurueckLink.js';
 import { seasonLabel } from '../data/season.js';
 import { gruppiereBesuche, nachNote } from '../data/tagebuch.js';
@@ -77,6 +77,7 @@ export function DiaryPage() {
   });
   const sortSelect = page.querySelector('#diarySort');
   const searchInput = page.querySelector('#diarySearch');
+  leerbar(searchInput);
   // Ein Jahr, in dem es keinen Abend mehr gibt, ergibt wieder "Alle Jahre".
   if (years.includes(Number(gemerkt.jahr))) yearSelect.value = gemerkt.jahr;
   if (gemerkt.sortierung) sortSelect.value = gemerkt.sortierung;

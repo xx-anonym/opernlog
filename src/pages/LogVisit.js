@@ -3,7 +3,7 @@ import { operaHouses, nearestOperaHouse } from '../data/operaHouses.js';
 import { icon } from '../components/Icon.js';
 import { operas } from '../data/operas.js';
 import { store } from '../store/store.js';
-import { escapeHTML, getCachedPosition, requestPosition, requestPositionByIP, visitCredits, passtZurSuche, heuteIso } from '../utils.js';
+import { escapeHTML, getCachedPosition, requestPosition, requestPositionByIP, visitCredits, passtZurSuche, heuteIso, leerbar } from '../utils.js';
 import { showToast, showError, runWithFeedback } from '../components/Toast.js';
 import { andenkenAuswahl } from '../components/Andenken.js';
 import { StarRating } from '../components/StarRating.js';
@@ -133,9 +133,11 @@ export function LogVisitPage(params = {}) {
 
   // Autocomplete for houses
   const houseInput = page.querySelector('#houseInput');
+  leerbar(houseInput);
   const houseList = page.querySelector('#houseList');
   const houseIdInput = page.querySelector('#houseId');
   const operaInput = page.querySelector('#operaInput');
+  leerbar(operaInput);
   const operaList = page.querySelector('#operaList');
   const operaIdInput = page.querySelector('#operaId');
   const dateInput = page.querySelector('#visitDate');

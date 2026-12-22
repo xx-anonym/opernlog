@@ -145,8 +145,7 @@ test('Rollenfilter, Trefferzahl und Tastatur machen die Suche bedienbar', { skip
         assert.equal(await p.evaluate(() => document.activeElement?.id), 'personenSuche');
 
         await p.fill('#personenSuche', 'sopran');
-        await p.waitForSelector('#personenSucheLoeschen:not([hidden])');
-        await p.click('#personenSucheLoeschen');
+        await p.click('#personenSuche + .leerbar__knopf');
         assert.equal(await p.inputValue('#personenSuche'), '');
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }

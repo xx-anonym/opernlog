@@ -11,7 +11,7 @@
 // Die werden nachgeladen; sind sie da, sucht die Auswahl noch einmal.
 
 import { store } from '../store/store.js';
-import { escapeHTML, datumKurz, heuteIso, sterneText } from '../utils.js';
+import { escapeHTML, datumKurz, heuteIso, leerbar, sterneText } from '../utils.js';
 import { eigeneAbende, abendPasst } from '../data/abendListe.js';
 import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 
@@ -65,6 +65,7 @@ export function abendWahl({ istGewaehlt, waehlen }) {
     `;
 
     const suche = el.querySelector('#abendSuche');
+    leerbar(suche);
     const liste = el.querySelector('#abendTreffer');
     const zahl = el.querySelector('#abendTrefferZahl');
     const alle = el.querySelector('#abendAlleBtn');

@@ -2,7 +2,7 @@
 import { operas } from '../data/operas.js';
 import { kurzname } from '../data/composers.js';
 import { icon } from '../components/Icon.js';
-import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl } from '../utils.js';
+import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl, leerbar } from '../utils.js';
 import { store } from '../store/store.js';
 import { BlindSpots } from '../components/BlindSpots.js';
 import { isSupabaseConfigured } from '../config.js';
@@ -213,6 +213,7 @@ export function OperasPage() {
     }
   }
 
+  leerbar(page.querySelector('#operaSearch'));
   page.querySelector('#operaSearch').addEventListener('input', () => { saveFilterState(); renderOperas(); });
   page.querySelector('#operaSort').addEventListener('change', () => { saveFilterState(); renderOperas(); });
   page.querySelector('#languageFilter').addEventListener('change', () => { saveFilterState(); renderOperas(); });

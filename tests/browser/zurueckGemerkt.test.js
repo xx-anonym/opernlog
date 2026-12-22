@@ -134,7 +134,7 @@ test('Personen: der Suchtext und seine Treffer bleiben', OPT, async () => {
             assert.equal(await p.locator('#personenAbschnitte').isVisible(), false);
         });
         // Gelöscht bleibt gelöscht.
-        await p.click('#personenSucheLoeschen');
+        await p.click('#personenSuche + .leerbar__knopf');
         await gehe(p, '#/houses');
         await zurueck(p, '#/personen');
         await p.waitForSelector('#personenSuche');

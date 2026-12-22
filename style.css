@@ -2013,10 +2013,13 @@ h3 {
 
 .search-box {
     position: relative;
+    isolation: isolate;
 }
 
 .search-box__icon {
     position: absolute;
+    z-index: 1;
+    pointer-events: none;
     left: 14px;
     top: 50%;
     transform: translateY(-50%);
@@ -2150,6 +2153,51 @@ h3 {
     display: flex;
     gap: 12px;
     margin-top: 24px;
+}
+
+/* Suchfeld mit × zum Leeren – siehe leerbar() in utils.js. Das × gibt es
+   nur, solange etwas im Feld steht. */
+.leerbar {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.leerbar > input {
+    padding-right: 46px;
+}
+
+.leerbar > input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.leerbar__knopf {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 46px;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 26px/1 var(--font-body);
+    cursor: pointer;
+}
+
+.leerbar__knopf:hover {
+    color: var(--gold);
+}
+
+.leerbar__knopf:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -6px;
+    border-radius: 12px;
+}
+
+.leerbar > input:placeholder-shown + .leerbar__knopf {
+    display: none;
 }
 
 /* Autocomplete */
@@ -7753,37 +7801,8 @@ html.story-offen body {
 /* 16px: kleiner zoomt Safari auf dem iPhone beim Antippen hinein. */
 .personen-suche__feld {
     font-size: max(16px, 1em);
-    padding-right: 46px;
 }
 
-.personen-suche__eingabe {
-    position: relative;
-}
-
-.personen-suche__feld::-webkit-search-cancel-button {
-    -webkit-appearance: none;
-}
-
-.personen-suche__loeschen {
-    position: absolute;
-    top: 50%;
-    right: 6px;
-    width: 36px;
-    height: 36px;
-    transform: translateY(-50%);
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--text-secondary);
-    font: 28px/1 var(--font-body);
-    cursor: pointer;
-}
-
-.personen-suche__loeschen:hover {
-    color: var(--gold);
-}
-
-.personen-suche__loeschen:focus-visible,
 .personen-filter .chip:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 2px;

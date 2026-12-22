@@ -15,7 +15,7 @@
 
 import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
-import { escapeHTML } from '../utils.js';
+import { escapeHTML, leerbar } from '../utils.js';
 import { zurueckLink, verlaufStand } from '../components/ZurueckLink.js';
 import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
@@ -88,13 +88,10 @@ export function PersonenPage() {
       </div>
       <search class="personen-suche">
         <label class="personen-suche__label" for="personenSuche">Person suchen</label>
-        <div class="personen-suche__eingabe">
-          <input type="search" class="input personen-suche__feld" id="personenSuche" placeholder="Name, z. B. Anna Netrebko"
-            value="${escapeHTML(verlaufStand.lesen('personenSuche', ''))}"
-            autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
-            aria-controls="personenTreffer" aria-expanded="false" />
-          <button type="button" class="personen-suche__loeschen" id="personenSucheLoeschen" aria-label="Suche löschen" title="Suche löschen" hidden>×</button>
-        </div>
+        <input type="search" class="input personen-suche__feld" id="personenSuche" placeholder="Name, z. B. Anna Netrebko"
+          value="${escapeHTML(verlaufStand.lesen('personenSuche', ''))}"
+          autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
+          aria-controls="personenTreffer" aria-expanded="false" />
       </search>
       <fieldset class="personen-filter">
         <legend class="personen-filter__titel">Rolle filtern</legend>
@@ -107,7 +104,7 @@ export function PersonenPage() {
       <div id="personenAbschnitte"></div>`;
 
     const feld = page.querySelector('#personenSuche');
-    const loeschen = page.querySelector('#personenSucheLoeschen');
+    leerbar(feld);
     const treffer = page.querySelector('#personenTreffer');
     const abschnitte = page.querySelector('#personenAbschnitte');
     const rollenLeiste = page.querySelector('#personenRollen');
@@ -175,7 +172,6 @@ export function PersonenPage() {
         const q = feld.value.trim();
         abschnitte.hidden = !!q;
         treffer.hidden = !q;
-        loeschen.hidden = !q;
         feld.setAttribute('aria-expanded', String(!!q));
         if (!q) { treffer.innerHTML = ''; return; }
         const liste = personSuchen(q, { index, eigene, rollen: aktiveRollen });
@@ -217,7 +213,6 @@ export function PersonenPage() {
     }
 
     feld.addEventListener('input', suchePlanen);
-    loeschen.addEventListener('click', sucheLeeren);
     feld.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && feld.value) { event.preventDefault(); sucheLeeren(); return; }
         if (event.key === 'ArrowDown') {

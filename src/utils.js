@@ -629,3 +629,35 @@ export function authFehlertext(err) {
     }
     return text;
 }
+
+/**
+ * Setzt ein × in ein Suchfeld, das alles Getippte auf einmal löscht (seit
+ * 23.12.2026, Jonas). Jedes Suchfeld der App bekommt es über diese Funktion.
+ *
+ * Gelöscht wird wie von Hand: mit "input" und "change", damit Trefferlisten
+ * und gemerkte Auswahl mitgehen. Ob das × zu sehen ist, entscheidet allein
+ * das CSS über :placeholder-shown – so stimmt es auch dann, wenn die App das
+ * Feld selbst füllt oder leert. Das Feld braucht dafür einen Platzhalter.
+ *
+ * @param {HTMLInputElement} feld
+ */
+export function leerbar(feld) {
+    const huelle = document.createElement('div');
+    huelle.className = 'leerbar';
+    const knopf = document.createElement('button');
+    knopf.type = 'button';
+    knopf.className = 'leerbar__knopf';
+    knopf.title = 'Eingabe löschen';
+    knopf.setAttribute('aria-label', 'Eingabe löschen');
+    knopf.textContent = '×';
+    // Das Feld behält den Fokus, am Handy bleibt damit die Tastatur offen.
+    knopf.addEventListener('mousedown', (e) => e.preventDefault());
+    knopf.addEventListener('click', () => {
+        feld.value = '';
+        feld.dispatchEvent(new Event('input', { bubbles: true }));
+        feld.dispatchEvent(new Event('change', { bubbles: true }));
+        feld.focus();
+    });
+    feld.replaceWith(huelle);
+    huelle.append(feld, knopf);
+}

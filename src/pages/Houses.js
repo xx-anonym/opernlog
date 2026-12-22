@@ -1,7 +1,7 @@
 // Opera Houses Browse Page
 import { operaHouses } from '../data/operaHouses.js';
 import { icon } from '../components/Icon.js';
-import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl } from '../utils.js';
+import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl, leerbar } from '../utils.js';
 import { store } from '../store/store.js';
 import { HouseMap } from '../components/HouseMap.js';
 import { isSupabaseConfigured } from '../config.js';
@@ -202,6 +202,7 @@ export function HousesPage() {
   }
 
   // Event listeners
+  leerbar(page.querySelector('#houseSearch'));
   page.querySelector('#houseSearch').addEventListener('input', () => { saveFilterState(); renderHouses(); });
   page.querySelector('#besuchtFilter').addEventListener('change', () => { saveFilterState(); renderHouses(); });
   page.querySelector('#houseSort').addEventListener('change', () => { saveFilterState(); renderHouses(); });

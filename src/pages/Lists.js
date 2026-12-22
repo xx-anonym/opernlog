@@ -3,7 +3,7 @@ import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
 import { renderAvatarHTML } from '../data/profileIcons.js';
 import { runWithFeedback } from '../components/Toast.js';
-import { escapeHTML, passtZurSuche } from '../utils.js';
+import { escapeHTML, leerbar, passtZurSuche } from '../utils.js';
 import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { leerHTML } from '../components/Leer.js';
@@ -154,6 +154,7 @@ export function ListsPage() {
 
   // Item search
   const itemSearch = page.querySelector('#listItemSearch');
+  leerbar(itemSearch);
   const itemResults = page.querySelector('#listItemResults');
 
   itemSearch.addEventListener('input', () => {
