@@ -42,8 +42,8 @@ const mitVorschau = f => ({ ...f, vorschau: f.pfad.replace(/\.jpg$/, '-klein.jpg
 // Befreundet heißt: in beide Richtungen gefolgt.
 const FREUNDE = [{ follower_id: UID, following_id: FREMD }, { follower_id: FREMD, following_id: UID }];
 
-async function oeffne(hash, { andenken = [], speicher = {}, bild = null, follows = FREUNDE, adresseFuer = false, breite = 390 } = {}) {
-    const ctx = await browser.newContext({ viewport: { width: breite, height: 900 }, serviceWorkers: 'block' });
+async function oeffne(hash, { andenken = [], speicher = {}, bild = null, follows = FREUNDE, adresseFuer = false, breite = 390, kontext = {} } = {}) {
+    const ctx = await browser.newContext({ viewport: { width: breite, height: 900 }, serviceWorkers: 'block', ...kontext });
     const p = await ctx.newPage();
     const fehler = [];
     p.on('pageerror', e => fehler.push(e.message));
@@ -435,3 +435,180 @@ test('beim Bearbeiten keine Fotoauswahl – die Fotos stehen auf der Seite des A
         assert.equal(await p.locator('.andenken--auswahl').count(), 0);
     } finally { await ctx.close(); }
 });
+
+// ── Zoomen in der Vergrößerung ────────────────────────────────────────
+// Ohne Animation (reducedMotion), damit jede Messung gleich gilt.
+
+/** Faktor und Verschiebung des vergrößerten Fotos, aus seinem transform. */
+async function zoom(p) {
+    const t = await p.$eval('.andenken-gross img', i => i.style.transform);
+    if (!t) return { s: 1, x: 0, y: 0 };
+    const [, x, y, s] = t.match(/translate\((-?[\d.e-]+)px, (-?[\d.e-]+)px\) scale\(([\d.]+)\)/).map(Number);
+    return { s, x, y };
+}
+/** Wo im Foto (0…1 von links und oben) ein Punkt des Bildschirms liegt. */
+async function stelleIm(p, punkt) {
+    const r = await p.locator('.andenken-gross img').boundingBox();
+    return { x: (punkt.x - r.x) / r.width, y: (punkt.y - r.y) / r.height };
+}
+const nahe = (a, b, toleranz = 0.01) => Math.abs(a - b) <= toleranz;
+
+test('zoomen: Doppelklick heran und heraus, gezoomt ziehen statt blättern, Tippen schließt erst ungezoomt', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const drei = [1, 2, 3].map(i => foto(`dddddddd-4444-4000-8000-00000000000${i}`, FREMD, FREMDER_ABEND, true));
+    const { ctx, p, fehler } = await oeffne(`#/visit/${FREMDER_ABEND}`, { andenken: drei, bild: BILD, kontext: { reducedMotion: 'reduce' } });
+    const zahl = () => p.textContent('.andenken-gross__zahl');
+    try {
+        await p.waitForFunction(() => document.querySelectorAll('.andenken__foto').length === 3);
+        await p.click('.andenken__foto:nth-child(2) .andenken__oeffnen');
+        await p.waitForSelector('.andenken-gross img');
+        const r = await p.locator('.andenken-gross img').boundingBox();
+        // Rechts oben ins Foto doppelklicken: dort wird herangezoomt …
+        const punkt = { x: r.x + r.width * 0.75, y: r.y + r.height * 0.25 };
+        await p.mouse.dblclick(punkt.x, punkt.y);
+        assert.equal((await zoom(p)).s, 2.5);
+        // … und was unter der Maus lag, liegt noch dort.
+        const stelle = await stelleIm(p, punkt);
+        assert.ok(nahe(stelle.x, 0.75) && nahe(stelle.y, 0.25), JSON.stringify(stelle));
+        assert.equal(await p.locator('.andenken-gross--gezoomt').count(), 1);
+
+        // Gezoomt: Ziehen verschiebt das Foto, statt zu blättern …
+        const vorher = await zoom(p);
+        await p.mouse.move(punkt.x, punkt.y);
+        await p.mouse.down();
+        await p.mouse.move(punkt.x - 60, punkt.y + 30, { steps: 5 });
+        await p.mouse.up();
+        const nachher = await zoom(p);
+        assert.equal(await zahl(), '2 / 3');
+        assert.ok(nahe(nachher.x - vorher.x, -60, 0.5) && nahe(nachher.y - vorher.y, 30, 0.5), JSON.stringify({ vorher, nachher }));
+        // … aber nie aus dem Bild hinaus.
+        await p.mouse.down();
+        await p.mouse.move(punkt.x + 2000, punkt.y + 2000, { steps: 4 });
+        await p.mouse.up();
+        const rand = await zoom(p);
+        assert.ok(nahe(rand.x, 1.5 * r.width / 2, 0.5) && nahe(rand.y, 1.5 * r.height / 2, 0.5), JSON.stringify(rand));
+
+        // Einmal tippen schließt gezoomt nicht.
+        await p.mouse.click(punkt.x, punkt.y);
+        await p.waitForTimeout(400);
+        assert.equal(await p.locator('.andenken-gross').count(), 1);
+        // Wieder doppelt: heraus, ganz in die Mitte.
+        await p.mouse.dblclick(punkt.x, punkt.y);
+        assert.deepEqual(await zoom(p), { s: 1, x: 0, y: 0 });
+        assert.equal(await p.locator('.andenken-gross--gezoomt').count(), 0);
+        // Ungezoomt wischt Ziehen wieder zum nächsten Foto.
+        await wischen(p);
+        assert.equal(await zahl(), '3 / 3');
+
+        // Ein neues Foto kommt ungezoomt, auch nach den Pfeiltasten.
+        await p.mouse.dblclick(punkt.x, punkt.y);
+        assert.equal((await zoom(p)).s, 2.5);
+        await p.keyboard.press('ArrowLeft');
+        assert.equal(await zahl(), '2 / 3');
+        assert.deepEqual(await zoom(p), { s: 1, x: 0, y: 0 });
+
+        // Ungezoomt schließt ein einfaches Tippen – nach einem Augenblick.
+        await p.click('.andenken-gross img');
+        await p.waitForSelector('.andenken-gross', { state: 'detached' });
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('zoomen: Mausrad um den Zeiger, Tasten + − 0, die Zurück-Geste schließt sofort', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const eins = foto('dddddddd-4444-4000-8000-000000000001', FREMD, FREMDER_ABEND, true);
+    const { ctx, p, fehler } = await oeffne(`#/visit/${FREMDER_ABEND}`, { andenken: [eins], bild: BILD, kontext: { reducedMotion: 'reduce' } });
+    try {
+        await p.click('.andenken__oeffnen');
+        await p.waitForSelector('.andenken-gross img');
+        const r = await p.locator('.andenken-gross img').boundingBox();
+        const punkt = { x: r.x + r.width * 0.3, y: r.y + r.height * 0.6 };
+        await p.mouse.move(punkt.x, punkt.y);
+        await p.mouse.wheel(0, -300);
+        await p.waitForFunction(() => !!document.querySelector('.andenken-gross img').style.transform);
+        const z = await zoom(p);
+        assert.ok(z.s > 1.5 && z.s <= 4, JSON.stringify(z));
+        const stelle = await stelleIm(p, punkt);
+        assert.ok(nahe(stelle.x, 0.3) && nahe(stelle.y, 0.6), JSON.stringify(stelle));
+        // Die Seite dahinter scrollt nicht mit.
+        assert.equal(await p.evaluate(() => window.scrollY), 0);
+        // Weit herausdrehen: ganz heraus, nicht kleiner.
+        await p.mouse.wheel(0, 3000);
+        await p.waitForFunction(() => !document.querySelector('.andenken-gross img').style.transform);
+        assert.deepEqual(await zoom(p), { s: 1, x: 0, y: 0 });
+
+        await p.keyboard.press('+');
+        assert.equal((await zoom(p)).s, 1.5);
+        await p.keyboard.press('+');
+        assert.equal((await zoom(p)).s, 2.25);
+        await p.keyboard.press('-');
+        assert.equal((await zoom(p)).s, 1.5);
+        await p.keyboard.press('0');
+        assert.deepEqual(await zoom(p), { s: 1, x: 0, y: 0 });
+
+        // Zurück (src/zurueckGeste.js) klickt auf den Hintergrund: das schließt
+        // gleich, ohne auf ein zweites Tippen zu warten – auch gezoomt.
+        await p.keyboard.press('+');
+        assert.equal(await p.evaluate(() => {
+            document.querySelector('.andenken-gross .modal__overlay').click();
+            return document.querySelectorAll('.andenken-gross').length;
+        }), 0);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('zoomen mit zwei Fingern: auseinander heran, die Stelle bleibt unter den Fingern; zusammen heraus', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const zwei = [1, 2].map(i => foto(`dddddddd-4444-4000-8000-00000000000${i}`, FREMD, FREMDER_ABEND, true));
+    const { ctx, p, fehler } = await oeffne(`#/visit/${FREMDER_ABEND}`, { andenken: zwei, bild: BILD, kontext: { hasTouch: true, isMobile: true, reducedMotion: 'reduce' } });
+    try {
+        await p.waitForFunction(() => document.querySelectorAll('.andenken__foto').length === 2);
+        await p.tap('.andenken__foto:nth-child(1) .andenken__oeffnen');
+        await p.waitForSelector('.andenken-gross img');
+        assert.equal(await p.textContent('.andenken-gross__zahl'), '1 / 2');
+        const r = await p.locator('.andenken-gross img').boundingBox();
+        const cdp = await ctx.newCDPSession(p);
+        const beruehren = (type, punkte) => cdp.send('Input.dispatchTouchEvent', {
+            type, touchPoints: punkte.map(([x, y], id) => ({ x, y, id })),
+        });
+        // Zwei Finger um eine Stelle links unten im Foto, dann auseinander –
+        // und dabei, wie Finger es tun, ein Stück nach rechts gewandert.
+        const mitte = { x: r.x + r.width * 0.35, y: r.y + r.height * 0.7 };
+        const finger = (d, dx = 0) => [[mitte.x + dx - d, mitte.y], [mitte.x + dx + d, mitte.y]];
+        // Die Finger melden sich einzeln; erst nach beiden steht der Endwert.
+        const bisTransform = muster => p.waitForFunction(m => new RegExp(m).test(document.querySelector('.andenken-gross img').style.transform), muster);
+        await beruehren('touchStart', finger(20));
+        for (const d of [30, 40, 50, 60]) await beruehren('touchMove', finger(d, (d - 20) / 2));
+        await bisTransform('scale\\(3\\)$');
+        const z = await zoom(p);
+        assert.ok(nahe(z.s, 3, 0.01), JSON.stringify(z));
+        // Die Stelle ist mit den Fingern mitgewandert.
+        const stelle = await stelleIm(p, { x: mitte.x + 20, y: mitte.y });
+        assert.ok(nahe(stelle.x, 0.35) && nahe(stelle.y, 0.7), JSON.stringify(stelle));
+        await beruehren('touchEnd', []);
+        // Gezoomt, mit zwei Fingern: kein Blättern, kein Schließen.
+        await p.waitForTimeout(400);
+        assert.equal(await p.textContent('.andenken-gross__zahl'), '1 / 2');
+
+        // Ein Finger verschiebt jetzt, statt zu blättern.
+        await beruehren('touchStart', [[mitte.x, mitte.y]]);
+        await beruehren('touchMove', [[mitte.x - 80, mitte.y]]);
+        await beruehren('touchEnd', []);
+        await p.waitForFunction(x => Math.abs(parseFloat(document.querySelector('.andenken-gross img').style.transform.slice(10)) - x) < 0.5, z.x - 80);
+        assert.ok(nahe((await zoom(p)).x, z.x - 80, 0.5));
+        assert.equal(await p.textContent('.andenken-gross__zahl'), '1 / 2');
+
+        // Zusammenführen: wieder ganz heraus.
+        await beruehren('touchStart', finger(60));
+        for (const d of [40, 20, 10]) await beruehren('touchMove', finger(d));
+        await beruehren('touchEnd', []);
+        await bisTransform('^$');
+        assert.deepEqual(await zoom(p), { s: 1, x: 0, y: 0 });
+        // Ungezoomt wischt ein Finger wieder weiter.
+        await beruehren('touchStart', [[r.x + r.width * 0.8, mitte.y]]);
+        await beruehren('touchMove', [[r.x + r.width * 0.5, mitte.y]]);
+        await beruehren('touchMove', [[r.x + r.width * 0.2, mitte.y]]);
+        await beruehren('touchEnd', []);
+        await p.waitForFunction(() => document.querySelector('.andenken-gross__zahl')?.textContent === '2 / 2');
+        assert.equal(await p.locator('.andenken-gross').count(), 1);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+

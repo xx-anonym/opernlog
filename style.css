@@ -1520,7 +1520,16 @@ h3 {
 
 /* Vergrößert: das ganze Foto auf fast schwarzem, weichgezeichnetem Grund,
    darunter eine gläserne Leiste. Tippen daneben oder aufs Foto schließt,
-   Wischen blättert. */
+   Wischen blättert; zwei Finger, Doppeltippen und Mausrad zoomen
+   (src/components/Andenken.js). Die Gesten gehören ganz der Vergrößerung:
+   kein Scrollen, kein Zoomen der Seite, und das gezoomte Foto darf über den
+   Rand ragen, ohne dass etwas scrollt. (.modal steht weiter unten und
+   setzt overflow-y – daher beide Klassen.) */
+.modal.andenken-gross {
+    overflow: hidden;
+    touch-action: none;
+}
+
 .andenken-gross .modal__overlay {
     background: rgba(5, 6, 8, 0.9);
     -webkit-backdrop-filter: blur(14px);
@@ -1538,7 +1547,17 @@ h3 {
     max-width: 94vw;
     margin: auto;
     cursor: zoom-out;
-    touch-action: pan-y pinch-zoom;
+}
+
+/* Gezoomt: das Foto lässt sich greifen und verschieben. */
+.andenken-gross--gezoomt .andenken-gross__rahmen,
+.andenken-gross--gezoomt .modal__overlay {
+    cursor: grab;
+}
+
+.andenken-gross--zieht .andenken-gross__rahmen,
+.andenken-gross--zieht .modal__overlay {
+    cursor: grabbing;
 }
 
 .andenken-gross__rahmen img {
@@ -1549,7 +1568,14 @@ h3 {
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     user-select: none;
     -webkit-user-drag: none;
+    transform-origin: center;
     animation: andenkenAuf 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Die Leiste bleibt über dem gezoomten Foto bedienbar. */
+.andenken-gross__leiste {
+    position: relative;
+    z-index: 1;
 }
 
 @keyframes andenkenAuf {
