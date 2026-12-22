@@ -35,6 +35,10 @@
 // Umgeschaltet am 18.11.2026 (vorher false: unter der alten Adresse geschah
 // nichts). Wieder auf false, falls die Übergabe klemmt – dann bleibt jeder,
 // wo er ist.
+//
+// Seit 22.12.2026 leitet vercel.json die alte Adresse fest um: die App startet
+// dort nicht mehr, und die Schritte oben laufen nur noch in Fenstern, die
+// schon vorher offen waren. Nimmt man die Umleitung zurück, gilt alles wieder.
 
 export const UMZUG_AKTIV = true;
 

@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/:path((?!sw\\.js$|icons/bimi\\.svg$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "opernlog.vercel.app"
+        }
+      ],
+      "destination": "https://opernlog.de/:path*",
+      "permanent": true
+    },
+    {
       "source": "/person/alvaro-diana-2",
       "destination": "/person/alvaro-diana/",
       "permanent": true

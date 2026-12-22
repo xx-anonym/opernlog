@@ -383,8 +383,14 @@ loggen, bewerten und teilen. Wie Letterboxd, nur für Oper.
   Node-Anwendung behandeln lassen. Was nicht zur App gehört, hält
   `.vercelignore` zurück: ohne sie lag das Datenbankschema samt aller
   RLS-Regeln unter `/supabase/schema.sql` im Netz. `vercel.json` setzt drei
-  Sicherheits-Header und sonst nichts – stünde dort ein `buildCommand`, wäre
-  es keine statische Seite mehr.
+  Sicherheits-Header und leitet Adressen weiter, mehr nicht – stünde dort ein
+  `buildCommand`, wäre es keine statische Seite mehr.
+- **Die alte Adresse** `opernlog.vercel.app` leitet seit 22.12.2026 fest auf
+  dieselbe Stelle unter `opernlog.de` um (308, erste Regel in `vercel.json`).
+  Ausgenommen sind zwei Dateien: `sw.js`, weil ein umgeleiteter Service Worker
+  sich nie mehr aktualisiert – dort räumt er nur noch seine Caches weg und
+  zeigt Mitteilungen –, und `icons/bimi.svg`, weil der DNS-Eintrag
+  `default._bimi.opernlog.de` noch die alte Adresse nennt.
 
 ## Lokal starten
 
@@ -423,7 +429,7 @@ Hand gestartet.
 | `scripts/` | Hilfsskripte am Rande (lokale Supabase-Rückfallebene) |
 | `tests/` | Tests und Katalog-Werkzeuge |
 | `.github/workflows/` | Tests, Katalogprüfung, selbst angelegte Einträge prüfen, Supabase wachhalten, offene Vorschläge melden |
-| `.vercelignore`, `vercel.json` | was Vercel nicht ausliefert, und die Sicherheits-Header |
+| `.vercelignore`, `vercel.json` | was Vercel nicht ausliefert, die Sicherheits-Header und die Weiterleitungen |
 
 ## Version erhöhen
 

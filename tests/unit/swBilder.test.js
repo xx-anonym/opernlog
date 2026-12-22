@@ -41,8 +41,8 @@ function worker({ netz, speicherVoll = false }) {
         delete: async () => true,
     };
     const self = {
-        location: new URL('https://opernlog.vercel.app/sw.js'),
-        registration: { scope: 'https://opernlog.vercel.app/' },
+        location: new URL('https://opernlog.de/sw.js'),
+        registration: { scope: 'https://opernlog.de/' },
         clients: { claim: () => {} },
         addEventListener: (art, f) => { zuhoerer[art] = f; },
         skipWaiting: () => {},
@@ -68,7 +68,7 @@ function worker({ netz, speicherVoll = false }) {
     function eigene(pfad, kopf = {}) {
         let uebernommen = false;
         zuhoerer.fetch({
-            request: { url: `https://opernlog.vercel.app/${pfad}`, method: 'GET', mode: 'no-cors', headers: new Map(Object.entries(kopf)) },
+            request: { url: `https://opernlog.de/${pfad}`, method: 'GET', mode: 'no-cors', headers: new Map(Object.entries(kopf)) },
             respondWith: () => { uebernommen = true; },
         });
         return uebernommen;

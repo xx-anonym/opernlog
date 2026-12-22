@@ -78,11 +78,12 @@ test('vercel.json setzt die Sicherheits-Header, leitet auf die Funktionen und so
     // die beiden Funktionen in api/ dazu (geteilte Abende und Rückblicke) –
     // nur dorthin. Seit 2.12.2026 außerdem dauerhafte Weiterleitungen alter
     // Personenseiten auf ihre neue Adresse (Titel oder ł/ø im Namen) – nur
-    // von /person/ nach /person/.
+    // von /person/ nach /person/. Und seit 22.12.2026 die ganze alte Adresse
+    // opernlog.vercel.app auf opernlog.de (eigener Test unten).
     const config = JSON.parse(lies('vercel.json'));
     assert.deepEqual(Object.keys(config).filter(k => k !== '$schema'), ['redirects', 'headers', 'rewrites']);
     for (const r of config.rewrites) assert.match(r.destination, /^\/api\/[a-z]+\?/, r.destination);
-    for (const r of config.redirects) {
+    for (const r of config.redirects.slice(1)) {
         assert.match(r.source, /^\/person\/[a-z0-9-]+\/?$/, r.source);
         assert.match(r.destination, /^\/person\/[a-z0-9-]+\/$/, r.destination);
     }
@@ -92,6 +93,21 @@ test('vercel.json setzt die Sicherheits-Header, leitet auf die Funktionen und so
         assert.ok(gesetzt.includes(kopf), `${kopf} fehlt`);
     }
     assert.equal(config.headers[0].source, '/(.*)', 'die Header gelten nicht für alle Pfade');
+});
+
+test('opernlog.vercel.app leitet fest auf opernlog.de um, bis auf den Service Worker und das Mail-Logo', () => {
+    // Zuerst, damit auch eine umbenannte Personenseite gleich dort landet.
+    const [r] = JSON.parse(lies('vercel.json')).redirects;
+    assert.deepEqual(r.has, [{ type: 'host', value: 'opernlog.vercel.app' }], 'ohne Host leitete opernlog.de auf sich selbst um');
+    assert.equal(r.destination, 'https://opernlog.de/:path*');
+    assert.equal(r.permanent, true);
+    const trifft = new RegExp(`^${r.source.replace('/:path', '/')}$`);
+    for (const p of ['/', '/index.html', '/oper/tosca/', '/liste/abc/kalender.ics', '/icons/icon-any-192.png', '/src/main.js', '/sw.js.map']) {
+        assert.match(p, trifft);
+    }
+    // sw.js: umgeleitet ließe er sich nie mehr aktualisieren. bimi.svg: der
+    // DNS-Eintrag default._bimi.opernlog.de nennt noch die alte Adresse.
+    for (const p of ['/sw.js', '/icons/bimi.svg']) assert.doesNotMatch(p, trifft);
 });
 
 test('umbenannte Personenseiten leiten auf die neue Adresse weiter, und die gibt es', () => {

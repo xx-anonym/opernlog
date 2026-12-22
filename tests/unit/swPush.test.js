@@ -11,15 +11,16 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const QUELLE = fs.readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
-const URSPRUNG = 'https://opernlog.vercel.app';
+const URSPRUNG = 'https://opernlog.de';
+const ALT = 'https://opernlog.vercel.app';
 
-function worker({ fenster = [] } = {}) {
+function worker({ fenster = [], ursprung = URSPRUNG } = {}) {
     const zuhoerer = {};
     const log = { angezeigt: [], nachrichten: [], geoeffnet: [], fokussiert: 0, abonniert: [] };
     const self = {
-        location: new URL(`${URSPRUNG}/sw.js`),
+        location: new URL(`${ursprung}/sw.js`),
         registration: {
-            scope: `${URSPRUNG}/`,
+            scope: `${ursprung}/`,
             showNotification: async (titel, optionen) => { log.angezeigt.push({ titel, ...optionen }); },
             pushManager: { subscribe: async (o) => { log.abonniert.push(o); return {}; } },
         },
@@ -91,6 +92,16 @@ test('ist sie zu, öffnet sie sich an der Stelle', async () => {
     const w = worker();
     await w.ausloesen('notificationclick', tippen('#/season'));
     assert.deepEqual(w.log.geoeffnet, [`${URSPRUNG}/#/season`]);
+});
+
+test('unter der alten Adresse führt Tippen zu opernlog.de, auch wenn dort noch ein Fenster offen ist', async () => {
+    // Fest umgeleitet seit 22.12.2026; die alten Abos leben weiter.
+    const w = worker({ ursprung: ALT, fenster: [`${ALT}/#/diary`] });
+    await w.ausloesen('push', nachricht({ titel: 'x', url: '#/visit/abc' }));
+    assert.equal(w.log.angezeigt.length, 1);
+    await w.ausloesen('notificationclick', tippen('#/visit/abc'));
+    assert.deepEqual(w.log.geoeffnet, [`${URSPRUNG}/#/visit/abc`]);
+    assert.deepEqual(w.log.nachrichten, []);
 });
 
 test('ein fremdes Ziel wird auch beim Tippen nicht geöffnet', async () => {

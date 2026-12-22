@@ -10,6 +10,14 @@
 // kann. tests/checks/version.test.js hält beide Stellen zusammen.
 const CACHE_NAME = 'opernlog-2026.12.22';
 
+// Unter der alten Adresse leitet vercel.json seit dem 22.12.2026 alles fest
+// auf opernlog.de um, nur diese Datei nicht: ein umgeleiteter Worker lässt
+// sich nicht aktualisieren, und der alte bliebe mit seinem Cache für immer.
+// Dort räumt der Worker nur noch auf und lässt jede Anfrage durch. Er bleibt
+// angemeldet, weil an ihm die Mitteilungen hängen – Tippen öffnet opernlog.de.
+const UMGEZOGEN = self.location.hostname === 'opernlog.vercel.app';
+const NEUE_ADRESSE = 'https://opernlog.de/';
+
 // Getrennter Cache für Bilder: er überlebt eine Versionserhöhung der App-Shell,
 // damit ein Code-Update nicht 175 mühsam geladene Bilder wegwirft.
 //
@@ -218,6 +226,10 @@ const APP_SHELL = [
 // noch keinen Worker, und der nächste Start versucht es neu; bei einem Update
 // bleibt die alte Version samt ihrem Cache in Kraft.
 self.addEventListener('install', (event) => {
+    if (UMGEZOGEN) {
+        self.skipWaiting();
+        return;
+    }
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then((cache) => cache.addAll(APP_SHELL))
@@ -235,7 +247,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) => {
             return Promise.all(
                 keys
-                    .filter((key) => key !== CACHE_NAME && key !== IMAGE_CACHE)
+                    .filter((key) => UMGEZOGEN || (key !== CACHE_NAME && key !== IMAGE_CACHE))
                     .map((key) => caches.delete(key))
             );
         })
@@ -300,6 +312,8 @@ async function holeBild(request) {
 
 // Fetch – network-first with cache fallback
 self.addEventListener('fetch', (event) => {
+    if (UMGEZOGEN) return;
+
     const url = new URL(event.request.url);
 
     // Skip non-GET requests and Supabase/external API calls
@@ -391,6 +405,10 @@ function pushZiel(url) {
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
     const ziel = pushZiel(event.notification.data && event.notification.data.url);
+    if (UMGEZOGEN) {
+        event.waitUntil(self.clients.openWindow(new URL(ziel, NEUE_ADRESSE).href));
+        return;
+    }
     event.waitUntil((async () => {
         const fenster = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
         const offen = fenster.find(f => new URL(f.url).origin === self.location.origin);
