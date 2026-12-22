@@ -365,10 +365,19 @@ test('Story: Meistgehörte Stimmen – die Walze läuft durch alle Stimmen und b
         // Die anderen sieben kommen vor, die meistgehörte erst am Ende.
         assert.deepEqual([...new Set(walze.slice(0, -1))].sort(), ['Anna Netrebko', 'Benjamin Bernheim', 'Elīna Garanča', 'Jonas Kaufmann', 'Luca Salsi', 'Ludovic Tézier', 'Piotr Beczała'].sort());
         // Am Anfang ist ein anderer Name zu sehen, das Ziel noch nicht.
+        // Gemessen auf der Uhr der Animation, nicht der Wanduhr: auf einem
+        // ausgelasteten Rechner beginnt die Walze später, und nach 700 ms
+        // stand dann noch gar kein Name da (CI auf main, 22.12.2026). Also
+        // die Walze selbst auf 0,7 s stellen und im selben Schritt messen.
         const sichtbar = () => p.evaluate(() => [...document.querySelectorAll('.story-walze__name')]
             .filter(n => Number(getComputedStyle(n).opacity) > 0.5).map(n => n.textContent));
-        await p.waitForTimeout(700);
-        const frueh = await sichtbar();
+        const [gestellt, frueh] = await p.evaluate(() => {
+            const walze = document.getAnimations().filter(a => a.effect?.target?.closest?.('.story-walze'));
+            walze.forEach(a => { a.currentTime = 700; });
+            return [walze.length, [...document.querySelectorAll('.story-walze__name')]
+                .filter(n => Number(getComputedStyle(n).opacity) > 0.5).map(n => n.textContent)];
+        });
+        assert.equal(gestellt, walze.length);
         assert.equal(frueh.length, 1, `früh: ${frueh}`);
         assert.notEqual(frueh[0], 'Ulrike Schneider');
         // Danach steht nur noch sie da.
