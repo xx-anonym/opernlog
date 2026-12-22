@@ -12,6 +12,7 @@ import { StarRating } from '../components/StarRating.js';
 import { visitCredits, passtZurSuche, ausstehendMarke, escapeHTML, leerbar } from '../utils.js';
 import { verlaufStand } from '../components/ZurueckLink.js';
 import { seasonLabel } from '../data/season.js';
+import { abendZahl } from '../data/abende.js';
 import { gruppiereBesuche, nachNote } from '../data/tagebuch.js';
 
 export function DiaryPage() {
@@ -87,7 +88,10 @@ export function DiaryPage() {
 
     const subtitle = page.querySelector('#diarySubtitle');
     if (subtitle) {
-      subtitle.textContent = `${myVisits.length} ${myVisits.length === 1 ? 'Besuch' : 'Besuche'} geloggt`;
+      // Zwei Werke an einem Abend sind ein Besuch mit zwei Einträgen.
+      const besuche = abendZahl(myVisits);
+      subtitle.textContent = `${besuche} ${besuche === 1 ? 'Besuch' : 'Besuche'} geloggt`
+        + (besuche < myVisits.length ? ` · ${myVisits.length} Einträge` : '');
     }
 
     if (myVisits.length === 0) {

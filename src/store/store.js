@@ -1,5 +1,6 @@
 // Store – Hybrid: Supabase (Cloud) + localStorage (Offline-Fallback)
 import { seenOperaList } from '../data/seenOperas.js';
+import { abendZahl } from '../data/abende.js';
 import { planZuBesuch } from '../data/geplant.js';
 import { folgenEintrag } from '../data/folgen.js';
 import { favoriten } from '../data/favorites.js';
@@ -1287,7 +1288,7 @@ class Store {
         const houses = new Set(visits.map(v => v.houseId));
 
         return {
-            totalVisits: visits.length,
+            totalVisits: abendZahl(visits),
             avgRating: (visits.reduce((s, v) => s + v.rating, 0) / visits.length).toFixed(1),
             uniqueHouses: houses.size,
             uniqueOperas: werkeGesehen,

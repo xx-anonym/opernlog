@@ -7120,6 +7120,11 @@ html.story-offen body {
     opacity: 0.85;
 }
 
+/* Bricht der Knopf um, dann vor dem Grund und nicht mitten darin. */
+.btn__grund {
+    white-space: nowrap;
+}
+
 .blindspots__done {
     font-size: 0.82rem;
     color: var(--text-muted);

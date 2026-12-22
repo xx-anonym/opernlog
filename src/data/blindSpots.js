@@ -7,6 +7,7 @@
 // keinen Algorithmus, nur den Abgleich.
 
 import { operas } from './operas.js';
+import { abgeleitetGesehen } from './abende.js';
 import { kommendeAuffuehrungen } from './spielplanAbfrage.js';
 
 /**
@@ -59,7 +60,9 @@ export function blindSpots(visits, seenIds = [], { maxKomponisten = 3, maxWerke 
     // sie haben kein Datum, kein Haus und keine Bewertung. Wer acht Werke
     // eines Komponisten markiert und nie bei ihm im Haus war, soll trotzdem
     // als jemand gelten, der ihn kennt – deshalb ein eigener Zähler.
-    for (const id of seenIds || []) {
+    // Ebenso, was sich ergibt: mit Il trittico auch Il tabarro.
+    const direkt = [...(visits || []).map(v => v.operaId), ...(seenIds || [])];
+    for (const id of [...(seenIds || []), ...abgeleitetGesehen(direkt).keys()]) {
         const werk = operas.find(o => o.id === id);
         if (!werk) continue;
 

@@ -852,7 +852,7 @@ function renderLocalProfile(page, userId, isMe) {
           href: `#/opera/${encodeURIComponent(e.opera.id)}`,
           titel: e.opera.title,
           unterzeile: e.opera.composer,
-          rechts: e.abende ? `${e.abende} ${e.abende === 1 ? 'Abend' : 'Abende'}` : 'markiert',
+          rechts: e.abende ? `${e.abende} ${e.abende === 1 ? 'Abend' : 'Abende'}` : e.ueber || 'markiert',
           betont: !e.abende,
         })),
       });

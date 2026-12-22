@@ -6,6 +6,7 @@
 // in den Besuchen, wo "J. Kaufmann" und "Jonas Kaufmann" zwei Personen wären.
 
 import { operas } from '../data/operas.js';
+import { abgeleitetGesehen, abgeleitetText, abendZahl } from '../data/abende.js';
 import { composerByName } from '../data/composers.js';
 import { composers } from '../data/composers.js';
 import { store } from '../store/store.js';
@@ -65,7 +66,9 @@ export function ComposerDetailPage(composerId) {
     // hieße, ihm sein halbes Opernleben nicht anzurechnen.
     const geloggt = new Set(abende.map(v => v.operaId));
     const markiert = new Set(werke.filter(o => !geloggt.has(o.id) && store.isSeenOpera(o.id)).map(o => o.id));
-    const gesehen = geloggt.size + markiert.size;
+    // Mit Il trittico sind auch seine drei Einakter gesehen, und umgekehrt.
+    const abgeleitet = new Map([...abgeleitetGesehen([...geloggt, ...markiert])].filter(([id]) => werkIds.has(id)));
+    const gesehen = geloggt.size + markiert.size + abgeleitet.size;
 
     // Ohne freies Porträt die Initialen im Kreis statt eines leeren Verlaufs.
     //
@@ -103,7 +106,7 @@ export function ComposerDetailPage(composerId) {
           <p class="person-hero__beschreibung composer-hero__kurz">${escapeHTML(komponist.kurz)}</p>
           <div class="person-hero__zahlen">
             ${plakette(`<b>${werke.length}</b> ${werke.length === 1 ? 'Werk' : 'Werke'} im Katalog`)}
-            ${abende.length ? plakette(`<b>${abende.length}</b> ${abende.length === 1 ? 'Abend' : 'Abende'} mit dir`) : ''}
+            ${abende.length ? plakette(`<b>${abendZahl(abende)}</b> ${abendZahl(abende) === 1 ? 'Abend' : 'Abende'} mit dir`) : ''}
             ${schnitt !== null ? plakette(`<b>${note(schnitt)}</b> ★ im Schnitt`) : ''}
           </div>
         </div>
@@ -139,10 +142,12 @@ export function ComposerDetailPage(composerId) {
                   : markiert.has(o.id)
                       ? `<span class="composer-werke__abende composer-werke__abende--markiert"
                                title="Als gesehen markiert, ohne geloggten Abend">${icon('checkCircle', { label: 'Schon gesehen' })}gesehen</span>`
-                      : '';
+                      : abgeleitet.has(o.id)
+                          ? `<span class="composer-werke__abende composer-werke__abende--markiert">${icon('checkCircle', { label: 'Schon gesehen' })}${escapeHTML(abgeleitetText(abgeleitet.get(o.id)))}</span>`
+                          : '';
               const bild = vorschau(o.image, 250);
               return `
-          <li class="composer-werke__eintrag fade-in${eigene || markiert.has(o.id) ? ' composer-werke__eintrag--gesehen' : ''}" style="animation-delay:${einblendVerzoegerung(i)}">
+          <li class="composer-werke__eintrag fade-in${eigene || markiert.has(o.id) || abgeleitet.has(o.id) ? ' composer-werke__eintrag--gesehen' : ''}" style="animation-delay:${einblendVerzoegerung(i)}">
             <a class="composer-werke__zeile" href="#/opera/${o.id}">
               ${bild ? `<img class="composer-werke__plakat" src="${escapeHTML(bild)}" alt="" loading="lazy" decoding="async">` : '<span class="composer-werke__plakat composer-werke__plakat--leer" aria-hidden="true"></span>'}
               <span class="composer-werke__text">

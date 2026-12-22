@@ -194,3 +194,23 @@ test('Opernabend: die Abende je Wochentag, Montag zuerst', () => {
     assert.equal(r.topWeekday.anzahl, 2);
     assert.deepEqual(r.topWeekday.jeTag, [1, 0, 0, 0, 0, 2, 1]);
 });
+
+test('drei Einakter an einem Abend zählen im Rückblick wie ein Abend', () => {
+    // Bis zum 23.12.2026 machte ein einziger Trittico-Abend Puccini zum
+    // Komponisten der Saison, vor zwei Abenden mit Mozart.
+    const teil = (operaId, rolle) => besuch({
+        operaId, houseId: 'semperoper', date: '2026-12-13', rating: 4, conductor: 'Dirigentin A', castList: `Sängerin B (${rolle})`,
+    });
+    const r = buildSeasonReview([
+        besuch({ date: '2026-10-03', rating: 4 }), besuch({ operaId: 'don-giovanni', date: '2026-11-07', rating: 4 }),
+        teil('il-tabarro', 'Giorgetta'), teil('suor-angelica', 'Angelica'), teil('gianni-schicchi', 'Lauretta'),
+    ], 2026);
+    assert.equal(r.visitCount, 3);
+    assert.equal(r.operaCount, 5);
+    assert.equal(r.topHouse.house.id, 'bayerische-staatsoper');
+    assert.deepEqual(r.topComposer, { wert: 'Wolfgang Amadeus Mozart', anzahl: 2 });
+    assert.equal(r.topConductor, null);
+    assert.deepEqual(r.topVoices, []);
+    assert.equal(r.topWeekday.jeTag.reduce((a, b) => a + b, 0), 3);
+    assert.deepEqual(r.haeuserRang.map(h => h.anzahl), [2, 1]);
+});

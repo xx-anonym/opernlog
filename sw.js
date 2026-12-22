@@ -162,6 +162,7 @@ const APP_SHELL = [
     './src/data/hausBesetzung.js',
     './src/data/geplant.js',
     './src/data/abendListe.js',
+    './src/data/abende.js',
     './src/data/folgen.js',
     './src/components/DatenExport.js',
     './src/components/SammlungBalken.js',

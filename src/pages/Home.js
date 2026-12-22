@@ -17,6 +17,7 @@
 // "meistgesehen", fünf Bewertungen für "am besten bewertet"), sonst gewinnt
 // ein einzelner Fünf-Sterne-Abend die Tabelle.
 
+import { abendZahl } from '../data/abende.js';
 import { escapeHTML, getCachedPosition, requestPosition, standortHinweis } from '../utils.js';
 import { icon } from '../components/Icon.js';
 import { erhalteneAnfragen } from '../components/Anfragen.js';
@@ -127,6 +128,8 @@ function kopf(eigene) {
   const zeigeJahr = s.abende ? jahr : seasonStartYear(eigene[0]?.date) ?? jahr;
   const z = s.abende ? s : seasonSummary(eigene, zeigeJahr);
 
+  const gesamt = abendZahl(eigene);
+
   const zahl = (wert, label, ziel) => `
     <a class="feedkopf__zahl" href="${ziel}">
       <span class="feedkopf__wert">${wert}</span>
@@ -145,7 +148,7 @@ function kopf(eigene) {
             ? `${z.abende} <span class="feedkopf__einheit">${z.abende === 1 ? 'Abend' : 'Abende'}</span>`
             : 'Noch kein Abend'}</h1>
           <a class="feedkopf__unterzeile" href="#/diary">
-            ${eigene.length} ${eigene.length === 1 ? 'Abend' : 'Abende'} insgesamt${icon('link', { className: 'icon--meta' })}
+            ${gesamt} ${gesamt === 1 ? 'Abend' : 'Abende'} insgesamt${icon('link', { className: 'icon--meta' })}
           </a>
         </div>
         <a href="#/log" class="btn btn--primary">+ Loggen</a>
@@ -328,8 +331,8 @@ function gefolgteBald(page, eigene) {
 function saisonBanner(page, eigene) {
   if (!isSeasonReviewWindow()) return;
   const startYear = lastCompletedSeasonStartYear();
-  const besuche = visitsInSeason(eigene, startYear);
-  if (!besuche.length) return;
+  const abende = abendZahl(visitsInSeason(eigene, startYear));
+  if (!abende) return;
 
   const banner = document.createElement('a');
   banner.className = 'season-banner fade-in';
@@ -338,7 +341,7 @@ function saisonBanner(page, eigene) {
     <span class="season-banner__kicker">Deine Spielzeit ist zu Ende</span>
     <span class="season-banner__title">Saisonrückblick ${seasonLabel(startYear)}</span>
     <span class="season-banner__note">
-      ${besuche.length} ${besuche.length === 1 ? 'Abend' : 'Abende'} – ansehen ${icon('link')}
+      ${abende} ${abende === 1 ? 'Abend' : 'Abende'} – ansehen ${icon('link')}
     </span>`;
   page.appendChild(banner);
 }

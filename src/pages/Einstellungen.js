@@ -153,7 +153,7 @@ function loeschenBereich(user) {
         const besuche = store.getVisitsByUser('user-me');
         document.body.appendChild(kontoLoeschModal(user?.name || '', {
             abende: besuche.length,
-            markierungen: seenOperaList(besuche, store.getSeenOperas()).filter(e => e.abende === 0).length,
+            markierungen: seenOperaList(besuche, store.getSeenOperas()).filter(e => e.markiert && e.abende === 0).length,
             listen: store.getListsByUser('user-me').length,
         }));
     });

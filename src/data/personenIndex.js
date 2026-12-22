@@ -8,6 +8,7 @@
 // Rein rechnend bis auf ladePersonenIndex(); die Auswahlen sind für Tests
 // ohne Browser gebaut.
 
+import { abendZahl } from './abende.js';
 import { suchFormen } from '../utils.js';
 
 /** Derselbe Mensch, auch wenn ein Haus "Eve-Maud" und ein anderes "Ève-Maud" schreibt. */
@@ -141,7 +142,7 @@ export function wiederZuHoeren(index, eigene, heute, { n = 10, rollen = null } =
         const imIndex = index?.nach?.get(lockererSchluessel(p.name));
         const kommend = kommendeAbende(imIndex, heute).filter(a => rollePasst(a.als, rollen));
         if (!kommend.length) continue;
-        treffer.push({ name: p.name, mitDir: p.abende.length, naechster: kommend[0], weitere: kommend.length - 1 });
+        treffer.push({ name: p.name, mitDir: abendZahl(p.abende.map(a => a.visit)), naechster: kommend[0], weitere: kommend.length - 1 });
     }
     return treffer
         .sort((a, b) => a.naechster.datum.localeCompare(b.naechster.datum) || (b.mitDir - a.mitDir) || a.name.localeCompare(b.name, 'de'))
@@ -154,7 +155,7 @@ export function wiederZuHoeren(index, eigene, heute, { n = 10, rollen = null } =
  */
 export function deineStimmen(eigene, { n = 12, rollen = null } = {}) {
     return [...(eigene?.values?.() || [])]
-        .map(p => ({ name: p.name, abende: p.abende.filter(a => rollePasst(a.als, rollen)).length }))
+        .map(p => ({ name: p.name, abende: abendZahl(p.abende.filter(a => rollePasst(a.als, rollen)).map(a => a.visit)) }))
         .filter(p => p.abende > 0)
         .sort((a, b) => (b.abende - a.abende) || a.name.localeCompare(b.name, 'de'))
         .slice(0, n);
@@ -173,7 +174,7 @@ export function personSuchen(anfrage, { index = null, eigene = null, n = 20, rol
         const passtRolle = !hatRollenfilter || eigeneHatRolle(p, rollen) || indexHatRolle(imIndex, rollen);
         if (!passtSuche(daten.formen, q) || !passtRolle || gesehen.has(daten.schluessel)) continue;
         gesehen.add(daten.schluessel);
-        ergebnis.push({ name: p.name, mitDir: p.abende.length, imIndex, formen: daten.formen });
+        ergebnis.push({ name: p.name, mitDir: abendZahl(p.abende.map(a => a.visit)), imIndex, formen: daten.formen });
     }
     const indexSuche = index?.suche || (index?.personen || []).map(person => ({ person, ...suchDaten(person.name) }));
     for (const { person, schluessel, formen } of indexSuche) {

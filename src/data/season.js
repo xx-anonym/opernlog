@@ -11,6 +11,7 @@ import { operaHouses, distanceKm } from './operaHouses.js';
 import { operas } from './operas.js';
 import { visitCredits } from '../utils.js';
 import { meistgehoerteStimmen, besetzungsNamen } from './besetzung.js';
+import { abendZahl, jeAbend } from './abende.js';
 
 const SEASON_START_MONTH = 8;   // August, 1-basiert
 
@@ -105,7 +106,7 @@ export function seasonSummary(visits, startYear) {
         .filter(n => Number.isFinite(n) && n > 0);
 
     return {
-        abende: besuche.length,
+        abende: abendZahl(besuche),
         haeuser: new Set(besuche.map(v => v.houseId ?? v.house_id).filter(Boolean)).size,
         werke: new Set(besuche.map(v => v.operaId ?? v.opera_id).filter(Boolean)).size,
         schnitt: noten.length ? noten.reduce((s, n) => s + n, 0) / noten.length : null,
@@ -175,8 +176,8 @@ function rangliste(werte) {
 /** Wie viele Abende auf jeden Wochentag fielen, Montag zuerst. */
 function abendeJeWochentag(besuche) {
     const zaehler = [0, 0, 0, 0, 0, 0, 0];
-    for (const v of besuche) {
-        const d = toDate(v.date);
+    for (const datum of jeAbend(besuche, v => v.date)) {
+        const d = toDate(datum);
         if (d) zaehler[(d.getDay() + 6) % 7]++;
     }
     return zaehler;
@@ -199,7 +200,6 @@ export function buildSeasonReview(alleBesuche, startYear) {
 
     const haeuser = besuche.map(v => operaHouses.find(h => h.id === v.houseId)).filter(Boolean);
     const werke = besuche.map(v => operas.find(o => o.id === v.operaId)).filter(Boolean);
-    const credits = besuche.map(v => visitCredits(v));
 
     // Häuser, die vor dieser Spielzeit nie vorkamen
     const frueher = new Set(
@@ -233,18 +233,22 @@ export function buildSeasonReview(alleBesuche, startYear) {
         .map(([id, n]) => ({ opera: operas.find(o => o.id === id), anzahl: n }))
         .filter(w => w.opera);
 
-    const topHaus = haeufigstes(besuche.map(v => v.houseId));
+    // Gezählt wird je Abend, nicht je Werk (abende.js): drei Einakter an
+    // einem Abend machen Puccini nicht zum Komponisten der Saison.
+    const haeuserJeAbend = jeAbend(besuche, v => v.houseId);
+    const komponistenJeAbend = jeAbend(besuche, v => operas.find(o => o.id === v.operaId)?.composer);
+    const topHaus = haeufigstes(haeuserJeAbend);
     // Komponist und Dirigent der Saison erst ab zwei Abenden (Jonas,
     // 15.11.2026) – wie bei den Stimmen: bei einem Abend wäre jeder, der
     // einmal vorkam, "der" der Saison.
     const abZwei = top => (top?.anzahl >= 2 ? top : null);
-    const topKomponist = abZwei(haeufigstes(werke.map(w => w.composer)));
-    const topDirigent = abZwei(haeufigstes(credits.map(c => c.conductor)));
-    const topMonat = haeufigstes(besuche.map(v => {
+    const topKomponist = abZwei(haeufigstes(komponistenJeAbend));
+    const topDirigent = abZwei(haeufigstes(jeAbend(besuche, v => visitCredits(v).conductor)));
+    const topMonat = haeufigstes(jeAbend(besuche, v => {
         const d = toDate(v.date);
         return d ? `${d.getFullYear()}-${d.getMonth()}` : null;
     }));
-    const topWochentag = haeufigstes(besuche.map(v => {
+    const topWochentag = haeufigstes(jeAbend(besuche, v => {
         const d = toDate(v.date);
         return d ? WOCHENTAGE[d.getDay()] : null;
     }));
@@ -262,7 +266,7 @@ export function buildSeasonReview(alleBesuche, startYear) {
         startYear,
         label,
         leer: false,
-        visitCount: besuche.length,
+        visitCount: abendZahl(besuche),
         houseCount: new Set(besuche.map(v => v.houseId)).size,
         cityCount: new Set(haeuser.map(h => h.city)).size,
         operaCount: new Set(besuche.map(v => v.operaId)).size,
@@ -273,13 +277,13 @@ export function buildSeasonReview(alleBesuche, startYear) {
         ratings: bewertungen.filter(n => n > 0),
         // Ranglisten fürs Bild zum Teilen: meiste Abende zuerst, bei
         // Gleichstand das, was in der Spielzeit zuerst kam.
-        haeuserRang: rangliste(besuche.map(v => v.houseId))
+        haeuserRang: rangliste(haeuserJeAbend)
             .map(([id, anzahl]) => ({ house: operaHouses.find(h => h.id === id), anzahl }))
             .filter(x => x.house),
         werkeRang: rangliste(besuche.map(v => v.operaId))
             .map(([id, anzahl]) => ({ opera: operas.find(o => o.id === id), anzahl }))
             .filter(x => x.opera),
-        komponistenRang: rangliste(werke.map(w => w.composer)).map(([wert, anzahl]) => ({ wert, anzahl })),
+        komponistenRang: rangliste(komponistenJeAbend).map(([wert, anzahl]) => ({ wert, anzahl })),
         bestVisit: bester
             ? {
                 visit: bester,

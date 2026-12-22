@@ -4,7 +4,8 @@
 // Googles Abruf brach dabei ab: im Fehlerprotokoll stand "Skript ließ sich
 // nicht laden", nur von Googlebot und Googles Vorschau. Seitdem lädt main.js
 // die meisten Seiten erst beim Aufruf (SEITEN_MODULE). Diese Prüfung merkt,
-// wenn ein statischer Import das wieder aufbläht.
+// wenn ein statischer Import das wieder aufbläht. 66 statt 65 seit dem
+// 23.12.2026: abende.js musste eine eigene Datei sein (Begründung dort).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,10 +30,10 @@ function startModule() {
     return gesehen;
 }
 
-test('der Start bleibt schlank: höchstens 65 Module und 1 MB', () => {
+test('der Start bleibt schlank: höchstens 66 Module und 1 MB', () => {
     const module = startModule();
     const groesse = [...module.values()].reduce((a, b) => a + b, 0);
-    assert.ok(module.size <= 65, `${module.size} Module beim Start`);
+    assert.ok(module.size <= 66, `${module.size} Module beim Start`);
     assert.ok(groesse <= 1024 * 1024, `${Math.round(groesse / 1024)} KB beim Start`);
 });
 

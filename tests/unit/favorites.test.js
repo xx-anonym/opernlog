@@ -85,3 +85,13 @@ test('unbewertete Abende ziehen den Schnitt nicht auf null', () => {
     assert.equal(k.abende, 2);
     assert.equal(k.schnitt, 4);
 });
+
+test('drei Einakter an einem Abend zählen für Haus und Komponist einmal', () => {
+    const teil = operaId => ({ operaId, houseId: 'semperoper', date: '2026-12-13', rating: 5 });
+    const mozart = date => ({ operaId: 'zauberflote', houseId: 'bayerische-staatsoper', date, rating: 4 });
+    const besuche = [teil('il-tabarro'), teil('suor-angelica'), teil('gianni-schicchi'), mozart('2026-10-03'), mozart('2026-11-07')];
+    assert.deepEqual([topHouse(besuche).house.id, topHouse(besuche).besuche], ['bayerische-staatsoper', 2]);
+    assert.deepEqual([topComposer(besuche).composer, topComposer(besuche).abende], ['Wolfgang Amadeus Mozart', 2]);
+    // Der Schnitt bleibt der aller Einträge.
+    assert.equal(topComposer(besuche.slice(0, 3)).schnitt, 5);
+});

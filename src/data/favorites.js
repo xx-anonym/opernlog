@@ -11,6 +11,7 @@
 
 import { operas } from './operas.js';
 import { operaHouses } from './operaHouses.js';
+import { jeAbend } from './abende.js';
 
 // Besuche kommen aus der Cloud in snake_case und aus dem lokalen Speicher in
 // camelCase – dieselbe Doppelung wie bei den Mitwirkenden (siehe visitCredits).
@@ -25,10 +26,8 @@ const hausId = (v) => v?.houseId ?? v?.house_id ?? null;
  */
 export function topHouse(visits = []) {
     const zaehler = new Map();
-    for (const v of visits || []) {
-        const id = hausId(v);
-        if (!id) continue;
-        zaehler.set(id, (zaehler.get(id) || 0) + 1);
+    for (const id of jeAbend(visits, hausId)) {
+        if (id) zaehler.set(id, (zaehler.get(id) || 0) + 1);
     }
 
     const beste = [...zaehler.entries()]
@@ -79,9 +78,12 @@ export function topComposer(visits = []) {
             e = { composer: werk.composer, abende: 0, summe: 0, bewertet: 0 };
             zaehler.set(werk.composer, e);
         }
-        e.abende += 1;
         const note = Number(v.rating);
         if (Number.isFinite(note)) { e.summe += note; e.bewertet += 1; }
+    }
+
+    for (const composer of jeAbend(visits, v => operas.find(o => o.id === werkId(v))?.composer)) {
+        if (composer) zaehler.get(composer).abende += 1;
     }
 
     const beste = [...zaehler.values()]

@@ -14,6 +14,7 @@
 // Dirigent und Regie stehen in eigenen Feldern und zählen auf der
 // Personenseite mit: wer einmal dirigiert und einmal singt, ist eine Person.
 
+import { abendZahl } from './abende.js';
 import { visitCredits } from '../utils.js';
 
 /**
@@ -116,7 +117,7 @@ export function meistgehoerteStimmen(besuche, n = 3) {
     return [...personen(buehne).values()]
         .map(p => ({
             name: p.name,
-            anzahl: p.abende.length,
+            anzahl: abendZahl(p.abende.map(a => a.visit)),
             rollen: [...new Set(p.abende.flatMap(a => a.als).filter(Boolean))],
         }))
         .filter(p => p.anzahl >= 2)
@@ -132,7 +133,7 @@ export function meistgehoerteStimmen(besuche, n = 3) {
 export function besetzungsNamen(besuche) {
     const buehne = (besuche || []).map(v => ({ ...v, conductor: '', director: '' }));
     return [...personen(buehne).values()]
-        .map(p => ({ name: p.name, anzahl: p.abende.length }))
+        .map(p => ({ name: p.name, anzahl: abendZahl(p.abende.map(a => a.visit)) }))
         .sort((a, b) => (b.anzahl - a.anzahl) || a.name.localeCompare(b.name, 'de'));
 }
 

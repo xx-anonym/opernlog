@@ -9,6 +9,7 @@ import { icon } from '../components/Icon.js';
 import { showToast, showError } from '../components/Toast.js';
 import { escapeHTML, getCachedPosition, leerbar, requestPosition, standortHinweis } from '../utils.js';
 import { operas } from '../data/operas.js';
+import { gesehenIds } from '../data/seenOperas.js';
 import { store } from '../store/store.js';
 import {
     abendeInDerNaehe, heuteIso, terminMitWochentag, zeitText,
@@ -80,11 +81,7 @@ export function NaehePage() {
     let karte = null;   // die zuletzt gezeichnete Karte, für die Vorschau beim Zoomen
 
     const wunschliste = () => new Set(store.getWishlist()?.items || []);
-    // Geloggte Werke und die als gesehen markierten.
-    const gesehen = () => new Set([
-        ...store.getVisitsByUser('user-me').map(v => v.operaId),
-        ...store.getSeenOperas(),
-    ]);
+    const gesehen = () => gesehenIds(store.getVisitsByUser('user-me'), store.getSeenOperas());
     const standortWaehlen = () => { position = wahl.ort ? { lat: wahl.ort.lat, lon: wahl.ort.lon } : gps; };
     standortWaehlen();
 

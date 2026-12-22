@@ -1,6 +1,7 @@
 // ── Supabase Client & Backend-Funktionen ─────────────────
 import { SUPABASE_URL, SUPABASE_ANON_KEY, isSupabaseConfigured } from '../config.js';
 import { passkeyVermerken } from '../passkey.js';
+import { abgeleitetGesehen, abendZahl } from '../data/abende.js';
 import { simulation, simulationVergessen, simulierteSitzung, SIMULATION_NUR_LESEN } from '../simulation.js';
 
 let supabaseClient = null;
@@ -970,11 +971,12 @@ export async function updateVisitCloud(visitId, updates) {
 }
 
 /**
- * Wie viele Besuche jeder Nutzer in einem Zeitraum geloggt hat.
+ * Wie viele Abende jeder Nutzer in einem Zeitraum geloggt hat.
  *
  * Gezählt wird im Browser: PostgREST kann ohne eigene Datenbankfunktion nicht
- * gruppieren. Geladen wird deshalb nur die Nutzerkennung je Besuch und nur für
- * den angefragten Zeitraum – nicht die ganze Tabelle. Sollte die App einmal
+ * gruppieren. Geladen wird deshalb nur, was zum Zählen der Abende nötig ist
+ * (Nutzer, Werk, Haus, Tag; siehe abende.js), und nur für den angefragten
+ * Zeitraum – nicht die ganze Tabelle. Sollte die App einmal
  * deutlich größer werden, gehört das in eine Funktion mit GROUP BY.
  *
  * @returns {Promise<Map<string, number>>}
@@ -982,16 +984,17 @@ export async function updateVisitCloud(visitId, updates) {
 export async function getSeasonVisitCounts(vonISO, bisISO) {
     const sb = getSupabase();
     const data = unwrap(await sb.from('visits')
-        .select('user_id')
+        .select('user_id, opera_id, house_id, date')
         .gte('date', vonISO)
         .lte('date', bisISO), 'Saisonvergleich laden');
 
-    const zaehler = new Map();
+    const jeNutzer = new Map();
     (data || []).forEach(v => {
         if (!v.user_id) return;
-        zaehler.set(v.user_id, (zaehler.get(v.user_id) || 0) + 1);
+        if (!jeNutzer.has(v.user_id)) jeNutzer.set(v.user_id, []);
+        jeNutzer.get(v.user_id).push(v);
     });
-    return zaehler;
+    return new Map([...jeNutzer].map(([id, besuche]) => [id, abendZahl(besuche)]));
 }
 
 export async function deleteVisitCloud(visitId) {
@@ -1223,11 +1226,12 @@ export async function getUserStatsCloud(userId) {
     const v = unwrap(visits, 'Statistiken des Nutzers laden') || [];
     const gesehen = (unwrap(markiert, 'Gesehene Werke des Nutzers laden') || []).map(r => r.opera_id);
     const houses = new Set(v.map(x => x.house_id));
-    const operas = new Set([...v.map(x => x.opera_id), ...gesehen]);
+    const direkt = [...v.map(x => x.opera_id), ...gesehen];
+    const operas = new Set([...direkt, ...abgeleitetGesehen(direkt).keys()]);
     const avgRating = v.length ? (v.reduce((s, x) => s + parseFloat(x.rating), 0) / v.length) : 0;
 
     return {
-        totalVisits: v.length,
+        totalVisits: abendZahl(v),
         uniqueHouses: houses.size,
         uniqueOperas: operas.size,
         averageRating: avgRating,

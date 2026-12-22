@@ -13,6 +13,7 @@
 
 import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
+import { abendZahl } from '../data/abende.js';
 import { personen, personSchluessel, initialen } from '../data/besetzung.js';
 import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
@@ -62,7 +63,10 @@ export function PersonDetailPage(param) {
     page.className = 'page page--person-detail';
 
     // Wie oft in welcher Funktion – für die Plaketten unter dem Namen.
-    const zaehle = was => abende.filter(a => was(a.als)).length;
+    // Mehrere Einakter an einem Abend sind ein Abend, auch wenn unten jeder
+    // Eintrag steht.
+    const zaehle = was => abendZahl(abende.filter(a => was(a.als)).map(a => a.visit));
+    const gesamt = zaehle(() => true);
     const buehne = zaehle(als => als.some(x => x !== 'Dirigat' && x !== 'Regie') || !als.length);
     const pult = zaehle(als => als.includes('Dirigat'));
     const regie = zaehle(als => als.includes('Regie'));
@@ -80,11 +84,11 @@ export function PersonDetailPage(param) {
           <h1 class="person-hero__name">${escapeHTML(anzeigeName)}</h1>
           <p class="person-hero__beschreibung" hidden></p>
           <div class="person-hero__zahlen">
-            ${abende.length ? plakette(`<b>${abende.length}</b> ${abende.length === 1 ? 'Abend' : 'Abende'} mit dir`) : ''}
+            ${abende.length ? plakette(`<b>${gesamt}</b> ${gesamt === 1 ? 'Abend' : 'Abende'} mit dir`) : ''}
             ${buehne && (pult || regie) ? plakette(`${mal(buehne)} auf der Bühne`) : ''}
             ${pult ? plakette(`${mal(pult)} am Pult`) : ''}
             ${regie ? plakette(`${mal(regie)} Regie`) : ''}
-            ${zeitraum && abende.length > 1 ? plakette(escapeHTML(zeitraum)) : ''}
+            ${zeitraum && gesamt > 1 ? plakette(escapeHTML(zeitraum)) : ''}
           </div>
           ${anzeigeName ? folgenKnopf(store.folgtPerson(anzeigeName)) : ''}
         </div>
@@ -94,7 +98,7 @@ export function PersonDetailPage(param) {
       <div class="detail-body">
         ${abende.length ? `
         <h2 class="person-abende__titel">Deine Abende</h2>
-        <p class="person-abende__unter">${mal(abende.length)} an ${haeuser} ${haeuser === 1 ? 'Haus' : 'Häusern'}</p>
+        <p class="person-abende__unter">${mal(gesamt)} an ${haeuser} ${haeuser === 1 ? 'Haus' : 'Häusern'}</p>
         <ul class="person-abende">
           ${abende.map((a, i) => {
               const v = a.visit;

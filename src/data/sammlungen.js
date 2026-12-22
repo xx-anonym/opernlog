@@ -24,6 +24,7 @@
 // Quelle ihn nicht nennt. Das Formular zeigt vor dem Speichern, wohin er
 // kommt (sammlungenFuer()).
 
+import { ENTHAELT } from './abende.js';
 import { operas } from './operas.js';
 import { operaHouses } from './operaHouses.js';
 
@@ -153,14 +154,8 @@ export function merkmalWerte(sammlung) {
     return typeof sammlung.werte === 'function' ? sammlung.werte() : sammlung.werte;
 }
 
-/**
- * Werke, die einen ganzen Abend aus anderen Werken bilden: wer sie gesehen
- * hat, hat jeden Teil gesehen. Il trittico steht als eigener Eintrag in der
- * Datenbank, seine drei Einakter im Repo.
- */
-export const ENTHAELT = {
-    'il-trittico': ['il-tabarro', 'suor-angelica', 'gianni-schicchi'],
-};
+// Il trittico und seine drei Einakter – die Regel steht bei "gesehen".
+export { ENTHAELT };
 
 const katalogVon = art => (art === 'werke' ? operas : operaHouses);
 

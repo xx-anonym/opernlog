@@ -5,6 +5,7 @@
 // Haus kennt man aus dem Tagebuch oder gar nicht.
 
 import { operaHouses } from './operaHouses.js';
+import { jeAbend } from './abende.js';
 
 /**
  * @param {Array} visits  eigene Besuche
@@ -12,9 +13,8 @@ import { operaHouses } from './operaHouses.js';
  */
 export function visitedHouseList(visits = []) {
     const zaehler = new Map();
-    for (const v of visits || []) {
-        if (!v?.houseId) continue;
-        zaehler.set(v.houseId, (zaehler.get(v.houseId) || 0) + 1);
+    for (const id of jeAbend(visits, v => v?.houseId)) {
+        if (id) zaehler.set(id, (zaehler.get(id) || 0) + 1);
     }
 
     return [...zaehler.entries()]

@@ -1,5 +1,6 @@
 // Opera Detail Page
 import { operas } from '../data/operas.js';
+import { seenOperaList } from '../data/seenOperas.js';
 import { icon } from '../components/Icon.js';
 import { istAdmin } from '../store/supabase.js';
 import { loeschSchalter } from '../components/KatalogLoeschen.js';
@@ -140,6 +141,10 @@ export function OperaDetailPage(operaId) {
 
   const color = composerFarbe(opera.composer);
 
+  // Mit Il trittico sind seine drei Einakter gesehen, und umgekehrt.
+  const gesehenUeber = seenOperaList(store.getVisitsByUser('user-me') || [], store.getSeenOperas())
+    .find(e => e.opera.id === opera.id)?.ueber;
+
   page.innerHTML = `
     <div class="detail-hero" style="${coverBackground(opera.image, `linear-gradient(135deg, ${color}, #14181c)`, 'rgba(0,0,0,0.25), rgba(20,24,28,0.95)', opera.bildAusschnitt)}">
       ${zurueckLink('#/operas')}
@@ -172,6 +177,11 @@ export function OperaDetailPage(operaId) {
             <span class="btn btn--seen-static"
               title="Ergibt sich aus deinem geloggten Besuch – dafür braucht es keine Markierung">
               ${icon('checkCircle')} Gesehen · geloggt
+            </span>
+          ` : gesehenUeber ? `
+            <span class="btn btn--seen-static"
+              title="Ergibt sich aus dem, was du gesehen hast – dafür braucht es keine Markierung">
+              ${icon('checkCircle')} <span>${gesehenUeber === 'alle Teile' ? 'Alle Teile gesehen' : `Gesehen <span class="btn__grund">${escapeHTML(gesehenUeber)}</span>`}</span>
             </span>
           ` : `
             <button id="seenToggle" class="btn ${store.isSeenOpera(opera.id) ? 'btn--seen-active' : 'btn--outline'}"
