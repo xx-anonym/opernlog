@@ -53,11 +53,10 @@ export async function einladungQrZeigen(knopf) {
       <button type="button" class="qr-fenster__zu" aria-label="Schließen">✕</button>`;
     fenster.dataset.link = adresse;
 
-    // In der Größe des Fensters gezeichnet, nach dem Drehen also neu. Am
-    // Rechner bleibt die Bühne ein Hochformat in der Mitte.
+    // In der Größe des Fensters gezeichnet, nach dem Drehen also neu.
     const zeichnen = () => {
         const hoehe = fenster.clientHeight || window.innerHeight;
-        const breite = Math.min(fenster.clientWidth || window.innerWidth, Math.max(360, Math.round(hoehe * .72)));
+        const breite = fenster.clientWidth || window.innerWidth;
         fenster.querySelector('.qr-fenster__code').innerHTML = qrBuehne(adresse, { breite, hoehe, titel: 'QR-Code der Einladung' });
     };
 

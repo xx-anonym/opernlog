@@ -8466,7 +8466,6 @@ html.story-offen body {
 
 .qr-fenster__code svg {
     display: block;
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
 }
 
 .qr-fenster__text {
@@ -8485,6 +8484,17 @@ html.story-offen body {
     font-family: var(--font-display);
     font-size: 34px;
     line-height: 1.2;
+}
+
+@media (max-height: 720px) {
+    .qr-fenster__text {
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        font-size: 14px;
+    }
+
+    .qr-fenster__text strong {
+        font-size: 26px;
+    }
 }
 
 /* Handy quer: der Code füllt die Höhe, für Text ist kein Platz. */

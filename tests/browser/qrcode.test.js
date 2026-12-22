@@ -60,7 +60,7 @@ test('auch als Bühnenbild liest sich der Einladungs-Code, in jeder Fenstergrö�
     // (src/components/QrBuehne.js). Klein gerechnet, als stünde das andere
     // Handy eine Armlänge entfernt.
     const link = 'https://opernlog.de/#/invite/AB12CD34';
-    const groessen = [[390, 844], [375, 600], [320, 568], [360, 390], [576, 800], [820, 1180]];
+    const groessen = [[390, 844], [375, 600], [320, 568], [844, 390], [820, 1180], [1024, 768], [1280, 720], [1440, 800], [1920, 960]];
     const p = await browser.newPage();
     try {
         await p.goto(`${server.url}/404.html`);

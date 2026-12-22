@@ -1,6 +1,7 @@
 // Der Einladungs-Code als Bühnenbild (seit 22.12.2026, Jonas).
 //
-// Roter Vorhang, heller Prospekt, Dirigent und Publikum – gezeichnet als SVG
+// Roter Vorhang, heller Prospekt, Dirigent und Publikum, am Rechner auch die
+// Logen – gezeichnet als SVG
 // in genau der Größe des Fensters, damit der Code auf jedem Gerät so groß wie
 // möglich bleibt. Reine Rechnung ohne DOM, wie qrcode.js.
 //
@@ -58,17 +59,17 @@ function quaste(x, y, s) {
 }
 
 /** Seitlicher Vorhang: neben dem Code schmal, oben und am Boden breiter. */
-function vorhang(w, seite, { oben, schmal, breit, band, boden }) {
+function vorhang(w, seite, { oben, schmal, breit, fuss, band, boden }) {
     const weite = (y) => y < band
         ? schmal + (breit - schmal) * Math.pow(1 - Math.max(0, y - oben) / (band - oben), 5)
-        : schmal + (breit * .62 - schmal) * Math.sin(Math.min(1, (y - band) / (boden - band) * 1.1) * Math.PI / 2);
+        : schmal + (fuss - schmal) * Math.sin(Math.min(1, (y - band) / (boden - band) * 1.1) * Math.PI / 2);
     const X = (x) => (seite < 0 ? x : w - x);
     const linie = (u) => { const p = []; for (let y = oben; y < boden + 12; y += 12) p.push([X(weite(Math.min(y, boden)) * u), Math.min(y, boden)]); return p; };
     const rand = linie(0).reverse();
     let aus = `<polyline points="${linie(1).map(p => p.map(f).join(',')).join(' ')}" fill="none" stroke="#5a2408" stroke-width="7" opacity=".16"/>`;
     // Vom breitesten zum schmalsten übereinander: so gibt es keine Nähte.
-    const streifen = 30;
-    for (let i = streifen; i > 0; i--) aus += vieleck([...linie(i / streifen), ...rand], samt(falte(i / streifen * 4 + .1, 1.5) + .14 * i / streifen));
+    const falten = Math.max(4, Math.round(schmal / 26)), streifen = falten * 7;
+    for (let i = streifen; i > 0; i--) aus += vieleck([...linie(i / streifen), ...rand], samt(falte(i / streifen * falten + .1, 1.5) + .14 * i / streifen));
     const b = weite(band) + 2;
     return aus + `<path d="M${f(X(-2))} ${f(band - 9)}Q${f(X(b * .6))} ${f(band + 5)} ${f(X(b))} ${f(band - 5)}V${f(band + 6)}Q${f(X(b * .6))} ${f(band + 16)} ${f(X(-2))} ${f(band + 3)}Z" fill="url(#qb-gold)" stroke="#6d4f17"/>`
         + quaste(X(b * .6), band + 13, .62);
@@ -106,15 +107,54 @@ function publikum(w, y, s, abstand, versatz, dunkel, licht, frei = 0) {
     return aus;
 }
 
-function dirigent(x, y, s) {
+function dirigent(x, y, s, podest) {
     const form = `<path stroke="none" d="M-27 24C-22 14-12 10-8 7V-4H8V7C12 10 22 14 27 24C33 44 26 58 27 74L33 128H-33L-27 74C-26 58-33 44-27 24Z"/><ellipse stroke="none" cy="-17" rx="14.5" ry="18"/>`
         + `<path fill="none" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" d="M-20 23C-36 24-50 16-56 4L-74-30M20 23C38 26 54 20 62 8L82-16"/>`;
-    return `<g transform="translate(${f(x)} ${f(y)}) scale(${s})"><rect x="-74" y="122" width="148" height="90" rx="4" fill="#2a0a12" stroke="#c39a45" stroke-width="3"/>${mitLicht(form, '#1b060c', '#e0a052')}`
+    return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(s * 100) / 100})">${podest ? '<rect x="-74" y="122" width="148" height="90" rx="4" fill="#2a0a12" stroke="#c39a45" stroke-width="3"/>' : ''}${mitLicht(form, '#1b060c', '#e0a052')}`
         + `<path d="M-11 3Q0 9 11 3" fill="none" stroke="#f6e3c0" stroke-width="3"/><path d="M82-17L122-52" stroke="#fff3cf" stroke-width="3" stroke-linecap="round"/></g>`;
+}
+
+/** Eine Loge: Bogen mit Vorhang, zwei Gäste, davor die Brüstung. */
+function loge(b, h, nr) {
+    const r = b * .42, bogen = `M${f(-r)} ${f(h * .7)}V${f(h * .3)}Q${f(-r)} ${f(h * .07)} 0 ${f(h * .07)}T${f(r)} ${f(h * .3)}V${f(h * .7)}Z`;
+    const gast = (x, k, i) => `<g transform="translate(${f(x)} ${f(h * (.46 - k * .03))}) scale(${f(Math.min(b, h * 1.15) / 400 * k * 1000) / 1000})">${mitLicht(`<g stroke="none"><path d="M-62 130C-62 62-40 50-15 44L-13 24H13L15 44C40 50 62 62 62 130Z"/><ellipse rx="23.5" ry="29"/>${FRISUREN[i]}</g>`, '#1c060c', '#b9803f')}</g>`;
+    const stoff = (d) => `<path d="M${f(d * r)} ${f(h * .7)}V${f(h * .1)}Q${f(d * r * .2)} ${f(h * .14)} ${f(d * r * .5)} ${f(h * .3)}Q${f(d * r * .9)} ${f(h * .42)} ${f(d * r * .78)} ${f(h * .7)}Z" fill="${samt(.62)}"/><path d="M${f(d * r * .9)} ${f(h * .7)}V${f(h * .24)}" stroke="${samt(.25)}" stroke-width="${f(b * .025)}"/>`;
+    const gaeste = nr ? gast(-b * .15, 1.08, 0) + gast(b * .13, .98, 6) : gast(-b * .13, .98, 1) + gast(b * .15, 1.06, 4);
+    return `<clipPath id="qb-bogen-${nr}"><path d="${bogen}"/></clipPath><path d="${bogen}" fill="url(#qb-loge)"/><g clip-path="url(#qb-bogen-${nr})">${gaeste}${stoff(-1)}${stoff(1)}</g>
+      <path d="${bogen}" fill="none" stroke="#5f4413" stroke-width="7"/><path d="${bogen}" fill="none" stroke="url(#qb-gold)" stroke-width="4.5"/>
+      <rect x="${f(-b / 2)}" y="${f(h * .68)}" width="${f(b)}" height="${f(h * .3)}" fill="url(#qb-rot)"/>
+      ${[-.3, 0, .3].map(x => `<rect x="${f(b * (x - .12))}" y="${f(h * .755)}" width="${f(b * .24)}" height="${f(h * .14)}" rx="4" fill="none" stroke="#c39a45" stroke-width="1.6"/><circle cx="${f(b * x)}" cy="${f(h * .825)}" r="${f(Math.min(b, h) * .022)}" fill="url(#qb-gold)"/>`).join('')}
+      <rect x="${f(-b / 2)}" y="${f(h * .665)}" width="${f(b)}" height="8" fill="url(#qb-gold)" stroke="#5f4413" stroke-width=".8"/><rect x="${f(-b / 2)}" y="${f(h * .96)}" width="${f(b)}" height="6" fill="url(#qb-gold)" stroke="#5f4413" stroke-width=".8"/>`;
+}
+
+const perlen = (d, abstand) => [['#6b4c15', 11], ['#f3d98f', 8]].map(([farbe, dicke]) => `<path d="${d}" stroke="${farbe}" stroke-width="${dicke}" stroke-linecap="round" stroke-dasharray="0 ${abstand}"/>`).join('');
+
+/** Im Querformat: Säulen, Gebälk und die Logen links und rechts der Bühne. */
+function seitenwaende(w, h, { rand, kopf, unten, saeule }) {
+    const wand = rand - saeule;
+    const spalten = wand < 84 ? 0 : Math.max(1, Math.round(wand / 190));
+    const raenge = unten - kopf < 420 ? 2 : 3;
+    const b = wand / (spalten || 1), hoch = (unten - kopf) / raenge;
+    let logen = '', saeulen = '';
+    for (let s = 0; s < spalten; s++) for (let r = 0; r < raenge; r++) for (const x of [(s + .5) * b, w - (s + .5) * b]) {
+        logen += `<use href="#qb-loge-${(s + r + (x > w / 2 ? 1 : 0)) % 2}" x="${f(x)}" y="${f(kopf + r * hoch)}"/>`;
+    }
+    for (const x of [rand - saeule / 2, w - rand + saeule / 2]) {
+        const l = x - saeule / 2;
+        saeulen += `<rect x="${f(l)}" width="${saeule}" height="${f(unten)}" fill="url(#qb-saeule)" stroke="#5f4413"/><rect x="${f(l + 11)}" width="${saeule - 22}" height="${f(unten)}" fill="url(#qb-rot)" stroke="#6b4c15" stroke-width="2"/>`
+            + perlen(`M${f(x)} ${kopf + 34}V${f(unten - 44)}`, 21)
+            + `<rect x="${f(l - 7)}" y="${kopf}" width="${saeule + 14}" height="16" rx="4" fill="url(#qb-gold)" stroke="#5f4413"/><rect x="${f(l - 9)}" y="${f(unten - 34)}" width="${saeule + 18}" height="58" rx="3" fill="url(#qb-gold)" stroke="#5f4413"/><rect x="${f(l)}" y="${f(unten - 24)}" width="${saeule}" height="38" rx="2" fill="url(#qb-rot)" stroke="#6b4c15" stroke-width="2"/>`;
+    }
+    return `<defs>${[0, 1].map(nr => `<g id="qb-loge-${nr}">${loge(b, hoch, nr)}</g>`).join('')}</defs>
+      ${[0, w - rand].map(x => `<rect x="${f(x)}" width="${f(rand)}" height="${f(unten + 24)}" fill="url(#qb-wand)"/>`).join('')}${logen}${saeulen}
+      <rect width="${w}" height="${kopf}" fill="url(#qb-gold)" stroke="#5f4413"/><rect y="6" width="${w}" height="${kopf - 12}" fill="#6a1323"/>${perlen(`M${f(w / 2 % 21)} ${kopf / 2}H${w}`, 21)}`;
 }
 
 /**
  * Das ganze Bühnenbild mit dem Code.
+ *
+ * Hochkant füllt die Bühne das Fenster. Ist es breiter als hoch, bleibt die
+ * Bühne etwa quadratisch, und links und rechts sitzt das Publikum in Logen.
  *
  * @param {string} text          was im Code steht
  * @param {object} o
@@ -125,44 +165,60 @@ function dirigent(x, y, s) {
 export function qrBuehne(text, { breite: w, hoehe: h, titel = '' }) {
     const raster = qrRaster(text, 'H');
     const niedrig = h < 520;                       // Handy quer: nur Vorhang und Code
-    const q = Math.min(w * .74, h * (niedrig ? .68 : .47));
-    const m = q / raster.length;
-    const x0 = (w - q) / 2;
+    const saeule = niedrig ? 30 : 42;
+    const quer = w > h * 1.08 + 2 * saeule;
+    const b = quer ? Math.round(h * 1.08) : w;     // Breite der Bühnenöffnung
+    const rand = (w - b) / 2;
+    const kopf = quer ? (niedrig ? 22 : 26) : 0;   // Gebälk über der Bühne
 
-    const oben = niedrig ? h * .1 : grenze(h * .135, 70, 130);
-    const rest = h - (oben + q + 9 * m) - (niedrig ? 0 : 250);
-    const y0 = oben + 4.2 * m + Math.max(0, rest) * .4;
-    const boden = y0 + q + 4.2 * m;
-    const rampe = niedrig ? h + 20 : boden + grenze(h * .06, 34, 60);
-    const seitlich = Math.max(10, x0 - 3.2 * m);
-    const s = grenze(w / 620, .62, .9);
+    const q = Math.min(b * .74, h * (niedrig ? .68 : quer ? .48 : .47));
+    const m = q / raster.length;
+    const x0 = (b - q) / 2;
+
+    const oben = niedrig ? h * .1 : grenze(h * (quer ? .12 : .135), 70, 130);
+    const rest = h - (kopf + oben + q + 9 * m) - (niedrig ? 0 : quer ? 190 : 250);
+    const y0 = kopf + oben + (niedrig && quer ? 3.2 : 4.2) * m + Math.max(0, rest) * .4;
+    const boden = y0 + q + (niedrig && quer ? 3.2 : 4.2) * m;
+    const rampe = niedrig ? h + 20 : boden + grenze(h * (quer ? .05 : .06), 30, 60);
+    const seitlich = Math.max(10, x0 - (quer ? 4.2 : 3.2) * m);
+    const s = quer ? grenze((h - rampe) / 190, .5, 1) : grenze(b / 620, .62, .9);
+    const knapp = h - rampe < 190;
 
     let dielen = '', lampen = '';
-    for (let i = -9; i <= 9; i++) dielen += `<path d="M${f(w / 2 + i * w / 15)} ${f(boden)}L${f(w / 2 + i * w / 10)} ${f(rampe)}"/>`;
-    const lampenZahl = Math.floor(w / 46);
+    for (let i = -9; i <= 9; i++) dielen += `<path d="M${f(b / 2 + i * b / 15)} ${f(boden)}L${f(b / 2 + i * b / 10)} ${f(rampe)}"/>`;
+    const lampenZahl = Math.floor(b / 46);
     for (let i = 0; i < lampenZahl; i++) {
-        const x = (i + .5) * w / lampenZahl;
+        const x = (i + .5) * b / lampenZahl;
         lampen += `<circle cx="${f(x)}" cy="${f(rampe - 6)}" r="26" fill="url(#qb-lampe)"/><path d="M${f(x - 9)} ${f(rampe)}A9 10 0 0 1 ${f(x + 9)} ${f(rampe)}Z" fill="url(#qb-gold)" stroke="#5f4413"/>`;
     }
-    const saal = niedrig ? '' : `<rect y="${f(rampe)}" width="${w}" height="${f(h - rampe + 1)}" fill="url(#qb-saal)"/>
-      ${lampen}<rect y="${f(rampe)}" width="${w}" height="5" fill="url(#qb-gold)"/><rect y="${f(rampe + 5)}" width="${w}" height="15" fill="#6a1323"/><rect y="${f(rampe + 20)}" width="${w}" height="3" fill="url(#qb-gold)"/>
-      ${dirigent(w / 2, rampe - 12 * s, s * .82)}
-      ${publikum(w, rampe + 78 * s, f(s * 6) / 10, 78 * s, 6, '#2b0a12', '#c78a45', 34 * s)}${h - rampe < 190 ? '' : publikum(w, rampe + 124 * s, f(s * 8) / 10, 104 * s, 40 * s, '#1c060c', '#8d5a30')}
-      <rect y="${f(rampe + (h - rampe < 190 ? 34 : 60))}" width="${w}" height="${f(h - rampe)}" fill="url(#qb-unten)"/>`;
+    const rampenband = niedrig ? '' : `${lampen}<rect y="${f(rampe)}" width="${b}" height="5" fill="url(#qb-gold)"/><rect y="${f(rampe + 5)}" width="${b}" height="15" fill="#6a1323"/><rect y="${f(rampe + 20)}" width="${b}" height="3" fill="url(#qb-gold)"/>`;
+    // Das Publikum sitzt über die ganze Breite, von der Mitte aus gezählt.
+    // Im Querformat bleibt die Mitte frei: dort steht der Schriftzug.
+    const reihe = (abstand, versatz) => (w / 2 + versatz) % abstand - abstand * .5;
+    const saal = niedrig ? '' : `<rect y="${f(rampe + 23)}" width="${w}" height="${f(Math.max(0, h - rampe - 22))}" fill="url(#qb-saal)"/>
+      ${dirigent(w / 2, rampe - 12 * s, s * .82, !quer)}
+      ${publikum(w, rampe + 78 * s, f(s * 6) / 10, 78 * s, reihe(78 * s, 0), '#2b0a12', '#c78a45', quer ? 118 : 34 * s)}${knapp ? '' : publikum(w, rampe + 124 * s, f(s * 8) / 10, 104 * s, reihe(104 * s, 30 * s), '#1c060c', '#8d5a30')}
+      <rect y="${f(rampe + (quer ? 78 * s : knapp ? 34 : 60))}" width="${w}" height="${f(h - rampe)}" fill="url(#qb-unten)"/>`;
     const t = titel ? `<title>${titel.replace(/[<&>"]/g, c => `&#${c.charCodeAt(0)};`)}</title>` : '';
 
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">${t}<defs>
       <linearGradient id="qb-gold" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fbe9ae"/><stop offset=".4" stop-color="#dcb657"/><stop offset=".7" stop-color="#a97b28"/><stop offset="1" stop-color="#e8c970"/></linearGradient>
+      <linearGradient id="qb-saeule"><stop stop-color="#a97b28"/><stop offset=".12" stop-color="#fbe9ae"/><stop offset=".25" stop-color="#c0923a"/><stop offset=".75" stop-color="#dcb657"/><stop offset=".9" stop-color="#fbe9ae"/><stop offset="1" stop-color="#8f6720"/></linearGradient>
+      <linearGradient id="qb-rot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7d1828"/><stop offset="1" stop-color="#4a0c18"/></linearGradient>
+      <linearGradient id="qb-wand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2a0810"/><stop offset="1" stop-color="#4a0d19"/></linearGradient>
+      <radialGradient id="qb-loge" cx=".5" cy=".55" r=".7"><stop stop-color="#a8622c"/><stop offset=".5" stop-color="#5c2416"/><stop offset="1" stop-color="#1c060c"/></radialGradient>
       <linearGradient id="qb-code" gradientUnits="userSpaceOnUse" x1="${f(x0)}" y1="${f(y0)}" x2="${f(x0 + q * .35)}" y2="${f(y0 + q)}"><stop stop-color="#7d1626"/><stop offset=".55" stop-color="#560e1b"/><stop offset="1" stop-color="#2f0710"/></linearGradient>
-      <radialGradient id="qb-licht" gradientUnits="userSpaceOnUse" cx="${f(w / 2)}" cy="${f(y0 + q / 2)}" r="${f(q * 1.1)}"><stop stop-color="#fffefa"/><stop offset=".62" stop-color="#fff6e0"/><stop offset="1" stop-color="#efc88a"/></radialGradient>
+      <radialGradient id="qb-licht" gradientUnits="userSpaceOnUse" cx="${f(b / 2)}" cy="${f(y0 + q / 2)}" r="${f(q * 1.1)}"><stop stop-color="#fffefa"/><stop offset=".62" stop-color="#fff6e0"/><stop offset="1" stop-color="#efc88a"/></radialGradient>
       <linearGradient id="qb-boden" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c98d52"/><stop offset="1" stop-color="#7d4523"/></linearGradient>
       <linearGradient id="qb-saal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a0d19"/><stop offset="1" stop-color="#1a050a"/></linearGradient>
       <linearGradient id="qb-unten" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#150409" stop-opacity="0"/><stop offset=".4" stop-color="#150409"/><stop offset="1" stop-color="#0f0306"/></linearGradient>
       <radialGradient id="qb-lampe"><stop stop-color="#fff4c8" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd98a" stop-opacity=".4"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="${w}" height="${h}" fill="url(#qb-licht)"/>
-    <rect y="${f(boden)}" width="${w}" height="${f(Math.max(0, rampe - boden))}" fill="url(#qb-boden)"/><g stroke="#3a1a0d" opacity=".5">${dielen}</g>
+    <g transform="translate(${f(rand)} 0)">
+    <rect width="${b}" height="${h}" fill="url(#qb-licht)"/>
+    <rect y="${f(boden)}" width="${b}" height="${f(Math.max(0, rampe - boden))}" fill="url(#qb-boden)"/><g stroke="#3a1a0d" opacity=".5">${dielen}</g>
     ${code(raster, x0, y0, m)}
-    ${[-1, 1].map(seite => vorhang(w, seite, { oben: 0, schmal: seitlich, breit: seitlich + w * .2, band: y0 + q * .92, boden: Math.min(h, rampe - 2) })).join('')}
-    ${schabracke(w, oben)}${saal}</svg>`;
+    ${[-1, 1].map(seite => vorhang(b, seite, { oben: kopf, schmal: seitlich, breit: seitlich + b * (quer ? .12 : .2), fuss: quer ? seitlich + b * .07 : (seitlich + b * .2) * .62, band: y0 + q * .92, boden: Math.min(h, rampe - 2) })).join('')}
+    <g transform="translate(0 ${kopf})">${schabracke(b, oben)}</g>${rampenband}</g>
+    ${quer ? seitenwaende(w, h, { rand, kopf, unten: niedrig ? h : rampe, saeule }) : ''}${saal}</svg>`;
 }

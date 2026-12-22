@@ -128,7 +128,7 @@ test('der QR-Knopf zeigt die Einladung bildschirmfüllend; Antippen schließt', 
         assert.deepEqual(await buehne(), [390, 844]);
         await p.setViewportSize({ width: 844, height: 390 });
         await p.waitForFunction(() => document.querySelector('.qr-fenster svg').getBoundingClientRect().height === 390);
-        assert.deepEqual(await buehne(), [360, 390]);
+        assert.deepEqual(await buehne(), [844, 390]);
         await p.setViewportSize({ width: 390, height: 844 });
         await p.waitForFunction(() => document.querySelector('.qr-fenster svg').getBoundingClientRect().height === 844);
 
