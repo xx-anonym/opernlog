@@ -36,6 +36,23 @@ test('sitemap.xml ist gültig und nennt nur Adressen unter opernlog.de, ohne #',
     }
 });
 
+// Seit 23.12.2026 der Tag, an dem sich der Inhalt der Seite zuletzt geändert
+// hat (aenderungsTage in seiten-erzeugen.mjs). Vorher stand überall derselbe.
+test('sitemap.xml nennt je Seite ein eigenes Änderungsdatum, keines in der Zukunft', () => {
+    const eintraege = [...lies('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => ({
+        adresse: m[1].match(/<loc>([^<]+)<\/loc>/)[1],
+        tag: m[1].match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? null,
+    }));
+    const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+    for (const { adresse, tag } of eintraege) {
+        // Die Startseite ist die App: ohne Datum, statt eines geratenen.
+        if (adresse === 'https://opernlog.de/') { assert.equal(tag, null); continue; }
+        assert.match(tag || '', /^\d{4}-\d{2}-\d{2}$/, adresse);
+        assert.ok(tag <= heute, `${adresse}: ${tag} liegt in der Zukunft`);
+    }
+    assert.ok(new Set(eintraege.map(e => e.tag).filter(Boolean)).size > 1, 'alle Seiten tragen dasselbe Datum');
+});
+
 test('weder robots.txt noch sitemap.xml noch das Vorschaubild sind von der Auslieferung ausgeschlossen', () => {
     const muster = lies('.vercelignore').split('\n').map(z => z.trim()).filter(z => z && !z.startsWith('#'));
     for (const datei of ['robots.txt', 'sitemap.xml', 'icons/vorschau.png', 'icons/vorschau-quadrat.png']) {

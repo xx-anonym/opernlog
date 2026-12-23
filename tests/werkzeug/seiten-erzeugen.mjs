@@ -27,6 +27,9 @@
 //
 // Die Seiten tragen die Adresse opernlog.de als canonical. Unter
 // opernlog.vercel.app sagt vercel.json Suchmaschinen "nicht aufnehmen".
+//
+// In der Sitemap steht je Seite der Tag, an dem sich ihr Inhalt zuletzt
+// geändert hat (siehe aenderungsTage).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -861,12 +864,7 @@ export function seitenErzeugen({ werke = operas, haeuser = operaHouses, komponis
 
     // In die Sitemap nur Seiten, die ihre eigene Hauptadresse sind.
     const anderswo = new Set([...staedte].filter(([, liste]) => stadtMitEinemHaus(liste)).map(([stadt]) => `${ORDNER.stadt}/${stadtId(stadt)}/index.html`));
-    const adressen = [`${SEITE}/`, ...[...seiten.keys()].filter(p => !anderswo.has(p)).map(p => `${SEITE}/${p.replace(/index\.html$/, '')}`)];
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${adressen.map(a => `  <url>\n    <loc>${maske(a)}</loc>\n    <lastmod>${stand}</lastmod>\n  </url>`).join('\n')}
-</urlset>
-`;
+    const inSitemap = [...seiten.keys()].filter(p => !anderswo.has(p));
     // Für die App (Bereich "Personen", seit 1.12.2026): wer wann wo auftritt,
     // nur Kommendes, knapp als Zeilen [Datum, Werk, Haus, als]. Keine Seite,
     // deshalb nicht in der Sitemap.
@@ -885,15 +883,77 @@ ${adressen.map(a => `  <url>\n    <loc>${maske(a)}</loc>\n    <lastmod>${stand}<
             // ("Drei Knaben: Tölzer Knabenchor") – in der App sind sie keine Person.
             .filter(p => p.abende.length && !ENSEMBLE.test(p.name)),
     };
-    return { seiten, sitemap, personenIndex };
+    return { seiten, inSitemap, personenIndex, heute };
 }
 
 /** Name eines Chors oder Orchesters statt eines Menschen. */
 // Nicht "Melchor": ein Vorname.
 export const ENSEMBLE = /(?<!mel)chor(e?s)?\b|s[äa]ngerknaben|singknaben|orchester|philharmoni|statisterie|opernballett|tanzsch[üu]ler/i;
 
+// ── Sitemap ───────────────────────────────────────────────────────────────
+//
+// Bis 23.12.2026 trug jede der 2873 Adressen dasselbe Datum, den Stand des
+// Spielplans – auch wenn sich die Seite seither geändert hatte oder seit
+// Wochen gleich war. Google richtet sich nur nach <lastmod>, wenn es
+// nachprüfbar stimmt, und zählt als Änderung: Haupttext, Strukturdaten und
+// Verweise, nicht aber Beiwerk wie ein Datum im Fuß.
+// https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+
+const seitenAdresse = (pfad) => `${SEITE}/${pfad.replace(/index\.html$/, '')}`;
+
+/**
+ * Was an einer Seite Inhalt ist: Titel, Beschreibung, Strukturdaten und der
+ * Artikel – ohne den Rahmen (Kopf, Fuß, Skript) und ohne die Zeile "Stand
+ * des Spielplans", die sich mit jedem Lauf ändert.
+ */
+export function inhaltsKern(html) {
+    const teil = (muster) => String(html).match(muster)?.[0] || '';
+    return [
+        teil(/<title>[\s\S]*?<\/title>/),
+        teil(/<meta name="description"[^>]*>/),
+        teil(/<script type="application\/ld\+json">[\s\S]*?<\/script>/),
+        teil(/<article>[\s\S]*<\/article>/),
+    ].join('\n').replace(/<p class="klein">Stand(?: des Spielplans)?: [^<]*<\/p>/g, '');
+}
+
+/** Die Tage aus einer vorhandenen Sitemap: Map Adresse → "2026-12-21". */
+export function tageAus(sitemap) {
+    return new Map([...String(sitemap || '').matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map(m => [m[1], m[2]]));
+}
+
+/**
+ * Wann sich jede Seite zuletzt geändert hat: gleicher Inhalt behält seinen
+ * Tag aus der bisherigen Sitemap, geänderte und neue Seiten bekommen heute.
+ * alteSeite(pfad) gibt das bisherige HTML zurück oder null.
+ */
+export function aenderungsTage({ seiten, inSitemap, alteSeite, alteTage, heute }) {
+    return new Map(inSitemap.map(pfad => {
+        const bisher = alteTage.get(seitenAdresse(pfad));
+        const alt = bisher ? alteSeite(pfad) : null;
+        return [pfad, alt !== null && inhaltsKern(alt) === inhaltsKern(seiten.get(pfad)) ? bisher : heute];
+    }));
+}
+
+/**
+ * Die sitemap.xml aus Map Pfad → Tag. Die Startseite steht ohne Datum da: sie
+ * ist die App selbst, ein Tag ihrer letzten Änderung wäre geraten.
+ */
+export function sitemapAus(tage) {
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SEITE}/</loc>
+  </url>
+${[...tage].map(([pfad, tag]) => `  <url>\n    <loc>${maske(seitenAdresse(pfad))}</loc>\n    <lastmod>${tag}</lastmod>\n  </url>`).join('\n')}
+</urlset>
+`;
+}
+
 /** Schreibt alles; vorher werden die alten Seiten entfernt (ein Werk kann verschwinden). */
-export function seitenSchreiben({ seiten, sitemap, personenIndex }, wurzel = WURZEL) {
+export function seitenSchreiben({ seiten, inSitemap, personenIndex, heute }, wurzel = WURZEL) {
+    // Erst vergleichen, dann löschen.
+    const lesen = (pfad) => { const datei = path.join(wurzel, pfad); return fs.existsSync(datei) ? fs.readFileSync(datei, 'utf8') : null; };
+    const sitemap = sitemapAus(aenderungsTage({ seiten, inSitemap, alteSeite: lesen, alteTage: tageAus(lesen('sitemap.xml')), heute }));
     for (const ordner of Object.values(ORDNER)) fs.rmSync(path.join(wurzel, ordner), { recursive: true, force: true });
     for (const [pfad, html] of seiten) {
         const ziel = path.join(wurzel, pfad);
