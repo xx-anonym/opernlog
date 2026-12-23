@@ -632,7 +632,10 @@ export function authFehlertext(err) {
 
 /**
  * Setzt ein × in ein Suchfeld, das alles Getippte auf einmal löscht (seit
- * 23.12.2026, Jonas). Jedes Suchfeld der App bekommt es über diese Funktion.
+ * 23.12.2026, Jonas). Jedes Suchfeld der App bekommt es über diese Funktion,
+ * dazu Dirigent und Regie beim Loggen – die mit suche: false, denn ihr Text
+ * wird gespeichert und darf beim Neuladen nach einem Update nicht
+ * verlorengehen (neuladenKostetEtwas in main.js).
  *
  * Gelöscht wird wie von Hand: mit "input" und "change", damit Trefferlisten
  * und gemerkte Auswahl mitgehen. Ob das × zu sehen ist, entscheidet allein
@@ -640,10 +643,11 @@ export function authFehlertext(err) {
  * Feld selbst füllt oder leert. Das Feld braucht dafür einen Platzhalter.
  *
  * @param {HTMLInputElement} feld
+ * @param {{suche?: boolean}} [optionen]
  */
-export function leerbar(feld) {
+export function leerbar(feld, { suche = true } = {}) {
     const huelle = document.createElement('div');
-    huelle.className = 'leerbar';
+    huelle.className = suche ? 'leerbar leerbar--suche' : 'leerbar';
     const knopf = document.createElement('button');
     knopf.type = 'button';
     knopf.className = 'leerbar__knopf';

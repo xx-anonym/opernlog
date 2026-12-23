@@ -126,6 +126,19 @@ test('mit angefangenem Text bleibt die Seite stehen, und ein Hinweis bietet das 
     } finally { await ctx.close(); }
 });
 
+test('auch ein eingetippter Dirigent ist angefangener Text, trotz ×', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await offeneApp('#/log');
+    try {
+        await p.click('#mitwirkendeBlock > summary');
+        await p.fill('#conductorInput', 'Anna Muster');
+        await update(p);
+        await gehe(p, '#/diary');
+        await p.waitForSelector('.toast__aktion');
+        assert.equal(await p.inputValue('#conductorInput'), 'Anna Muster');
+        assert.equal(await starts(p), 1);
+    } finally { await ctx.close(); }
+});
+
 test('ein Haus, das die App beim Loggen selbst vorschlägt, ist kein angefangener Text', { skip: fehltPlaywright }, async () => {
     const { ctx, p } = await offeneApp('#/log');
     try {

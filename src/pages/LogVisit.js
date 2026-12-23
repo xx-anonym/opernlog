@@ -254,6 +254,8 @@ export function LogVisitPage(params = {}) {
   const mitwirkendeBlock = page.querySelector('#mitwirkendeBlock');
   const conductorFeld = page.querySelector('#conductorInput');
   const directorFeld = page.querySelector('#directorInput');
+  leerbar(conductorFeld, { suche: false });
+  leerbar(directorFeld, { suche: false });
   const castFeld = page.querySelector('#castInput');
   const mitwirkendeCache = new Map(); // "haus|werk|datum" -> { andere: Einträge anderer, haus: Angabe des Hauses }
   let mitwirkendeSchluessel = '';

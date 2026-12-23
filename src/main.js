@@ -92,7 +92,7 @@ function ungesicherteEingabe(zaehlt = () => true) {
  */
 function neuladenKostetEtwas() {
     return store.schreibtGerade() || ungesicherteEingabe(feld =>
-        !feld.closest('.leerbar')
+        !feld.closest('.leerbar--suche')
         && !feld.closest('.auth-page')
         && !feld.form?.querySelector('[type="submit"]:disabled'));
 }

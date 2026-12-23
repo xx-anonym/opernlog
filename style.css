@@ -2155,8 +2155,8 @@ h3 {
     margin-top: 24px;
 }
 
-/* Suchfeld mit × zum Leeren – siehe leerbar() in utils.js. Das × gibt es
-   nur, solange etwas im Feld steht. */
+/* Feld mit × zum Leeren – siehe leerbar() in utils.js. Das × gibt es nur,
+   solange etwas im Feld steht. */
 .leerbar {
     position: relative;
     display: flex;

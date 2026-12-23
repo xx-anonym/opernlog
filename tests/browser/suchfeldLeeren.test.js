@@ -24,7 +24,7 @@ after(async () => {
 
 const UID = '11111111-1111-1111-1111-111111111111';
 const BESUCHE = [
-    { id: 'aaaaaaaa-1111-4000-8000-000000000001', user_id: UID, opera_id: 'tosca', house_id: 'semperoper', date: '2026-03-01', rating: 5 },
+    { id: 'aaaaaaaa-1111-4000-8000-000000000001', user_id: UID, opera_id: 'tosca', house_id: 'semperoper', date: '2026-03-01', rating: 5, conductor: 'Kirill Petrenko', director: 'Barrie Kosky' },
     { id: 'aaaaaaaa-1111-4000-8000-000000000002', user_id: UID, opera_id: 'aida', house_id: 'semperoper', date: '2026-04-01', rating: 4 },
 ];
 
@@ -100,6 +100,47 @@ test('Loggen: das × nimmt auch das gewählte Haus und Werk zurück', { skip: fe
             await p.click(kreuz(feld));
             assert.deepEqual([await p.inputValue(feld), await p.inputValue(id)], ['', '']);
         }
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Loggen: das × leert Dirigent und Regie und bringt die eigenen Vorschläge zurück', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await oeffne('#/log');
+    try {
+        await p.click('#mitwirkendeBlock > summary');
+        for (const [feld, liste, name] of [
+            ['#conductorInput', '#conductorList', 'Kirill Petrenko'],
+            ['#directorInput', '#directorList', 'Barrie Kosky'],
+        ]) {
+            await leeren(p, feld, 'xyz');
+            // Wie beim Antippen des leeren Felds: die Namen aus dem Tagebuch.
+            assert.equal(await p.locator(`${liste} .autocomplete__item`).allInnerTexts().then(t => t.join()), name);
+            await p.locator(`${liste} .autocomplete__item`).click();
+            assert.equal(await p.inputValue(feld), name);
+            assert.equal(await p.isVisible(kreuz(feld)), true, `${feld}: kein × nach der Auswahl`);
+        }
+        // Das eine × rührt das andere Feld nicht an.
+        await p.click(kreuz('#conductorInput'));
+        assert.deepEqual([await p.inputValue('#conductorInput'), await p.inputValue('#directorInput')], ['', 'Barrie Kosky']);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('Bearbeiten: ein mit × geleerter Dirigent ist nach dem Speichern weg, die Regie bleibt', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await oeffne(`#/log?edit=${BESUCHE[0].id}`);
+    try {
+        await p.waitForSelector('#conductorInput');
+        assert.equal(await p.inputValue('#conductorInput'), 'Kirill Petrenko');
+        await p.click(kreuz('#conductorInput'));
+        await p.click('#logForm [type="submit"]');
+        await p.waitForFunction(() => !location.hash.startsWith('#/log'));
+        const gespeichert = await p.evaluate(async (id) => {
+            const { store } = await import('/src/store/store.js');
+            const { visitCredits } = await import('/src/utils.js');
+            const c = visitCredits(store.getVisitsByUser('user-me').find(v => v.id === id));
+            return [c.conductor, c.director];
+        }, BESUCHE[0].id);
+        assert.deepEqual(gespeichert, ['', 'Barrie Kosky']);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
