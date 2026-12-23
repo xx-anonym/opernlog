@@ -122,6 +122,40 @@ h3 {
 .bild figcaption { margin-top: 6px; font-size: 12px; color: var(--sehr-leise); }
 .bild figcaption a { color: var(--sehr-leise); }
 
+/* Hausseiten auf dem Handy: gesucht wird der Spielplan darunter. */
+@media (max-width: 699px) { .bild--flach img { max-height: 170px; } }
+
+/* Mit oder ohne Konto auf diesem Gerät (KONTO_SKRIPT in seiten-erzeugen.mjs). */
+html:not(.konto) .mit-konto, .konto .ohne-konto { display: none; }
+
+/* Oben steht der große Knopf im Kasten, deshalb in der Leiste nur "Anmelden";
+   ist er weggescrollt, kommt dort "Kostenlos starten" (seiten/einstieg.js). */
+.kopf--oben .knopf--start, .kopf:not(.kopf--oben) .knopf--still { display: none; }
+.knopf.knopf--still { background: none; border-color: transparent; color: var(--gold-hell); padding-right: 4px; }
+.knopf.knopf--still:hover { background: none; text-decoration: underline; }
+
+/* Wofür OpernLog gut ist, für Leute von der Suchmaschine. */
+.einstieg {
+    display: grid;
+    gap: 12px;
+    margin: 14px 0 18px;
+    padding: 14px 18px 12px;
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    border-radius: 14px;
+    background: radial-gradient(120% 160% at 0 0, rgba(139, 26, 43, 0.55), rgba(61, 10, 21, 0.55));
+}
+.einstieg p { margin: 0; }
+.einstieg .einstieg__titel { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 700; line-height: 1.25; color: #fff; }
+.einstieg .einstieg__text { margin-top: 4px; font-size: 16px; line-height: 1.5; }
+.einstieg__los { display: grid; gap: 6px; justify-items: center; }
+.einstieg__klein { font-size: 13px; color: var(--leise); }
+.knopf.knopf--gold { width: 100%; padding: 12px 22px; text-align: center; background: linear-gradient(135deg, var(--gold-hell), var(--gold)); color: #2a0a10; }
+.knopf.knopf--gold:hover { background: var(--gold-hell); }
+@media (min-width: 700px) {
+    .einstieg { grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: 18px 24px; }
+    .knopf.knopf--gold { width: auto; }
+}
+
 .fakten {
     display: grid;
     grid-template-columns: max-content 1fr;
@@ -146,6 +180,19 @@ h3 {
 .termine a { text-decoration: none; }
 .termine a:hover, .liste a:hover { text-decoration: underline; }
 .liste a { text-decoration: none; }
+
+/* "Vormerken" rechts neben dem Datum. */
+.termine .vormerken {
+    float: right;
+    margin: 2px 0 6px 8px;
+    padding: 7px 12px;
+    border: 1px solid rgba(201, 168, 76, 0.55);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.termine .vormerken:hover { background: rgba(201, 168, 76, 0.12); text-decoration: none; }
 
 .ort, .anzahl { color: var(--leise); font-size: 15px; }
 .anzahl::before { content: '· '; }

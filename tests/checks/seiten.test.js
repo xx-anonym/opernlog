@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 import { operas } from '../../src/data/operas.js';
 import { operaHouses } from '../../src/data/operaHouses.js';
+import { SUPABASE_URL } from '../../src/config.js';
 import { uhrzeiten, land, termineAb, ORDNER } from '../werkzeug/seiten-erzeugen.mjs';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -126,10 +127,10 @@ test('der Knopf in die App steht in der mitlaufenden Leiste oben, auf jeder Seit
     assert.match(css, /\.kopf \{[^}]*position: sticky;[^}]*top: 0;/);
     for (const p of ALLE) {
         const html = lies(p);
-        const kopf = html.match(/<header class="kopf">([\s\S]*?)<\/header>/)?.[1] || '';
-        assert.match(kopf, /<a class="knopf knopf--kopf" href="\/(#\/(opera|house|composer|person)\/[^"]+|#\/houses)?">In OpernLog öffnen<\/a>/, p);
+        const kopf = html.match(/<header class="kopf(?: kopf--oben)?">([\s\S]*?)<\/header>/)?.[1] || '';
+        assert.match(kopf, /<a class="knopf knopf--kopf mit-konto" href="\/(#\/(opera|house|composer|person)\/[^"]+|#\/houses)?">In OpernLog öffnen<\/a>/, p);
     }
-    assert.match(lies('oper/tosca/index.html'), /class="knopf knopf--kopf" href="\/#\/opera\/tosca"/);
+    assert.match(lies('oper/tosca/index.html'), /class="knopf knopf--kopf mit-konto" href="\/#\/opera\/tosca"/);
 });
 
 test('jeder Termin nennt das Haus als Ensemble (performer), aber keine erfundenen Preise', () => {
@@ -238,6 +239,45 @@ test('Hausseiten: "Spielplan & Programm" mit Spielzeit, die Stadt nur, wenn sie 
     assert.equal(spielzeit('2099-09-01'), '2099/00');
     assert.match(lies('haus/oper-frankfurt/index.html'), /<title>Oper Frankfurt: Spielplan &amp; Programm \d{4}\/\d{2} \| OpernLog<\/title>/);
     assert.match(lies('haus/mecklenburgisches-staatstheater/index.html'), /<title>Mecklenburgisches Staatstheater Schwerin: Spielplan/);
+});
+
+// Seit 23.12.2026: Fremde von der Suchmaschine sehen, wofür OpernLog gut ist,
+// und merken einen Termin direkt vor (Jonas, nach Vorschau).
+test('Haus-, Werk- und Stadtseiten: Kasten für Leute ohne Konto, "Vormerken" an jedem Termin', async () => {
+    const { abendAusWeg } = await import('../../src/data/geplant.js');
+    const { inhaltsKern } = await import('../werkzeug/seiten-erzeugen.mjs');
+    const mit = ALLE.filter(p => /^(haus|oper|stadt)\/.+\/index\.html$/.test(p));
+    assert.ok(mit.length > 200);
+    for (const p of mit) {
+        const html = lies(p);
+        assert.equal(html.match(/<div class="einstieg ohne-konto" data-nosnippet>/g)?.length, 1, `${p}: Kasten`);
+        assert.match(html, /<header class="kopf kopf--oben">/, p);
+        const termine = [...html.matchAll(/<li data-datum="([^"]+)">([\s\S]*?)<\/li>/g)];
+        for (const [, datum, zeile] of termine) {
+            const abend = abendAusWeg(zeile.match(/<a class="vormerken" href="\/#\/vormerken\/([^"]+)" rel="nofollow" aria-label="[^"]+ vormerken">Vormerken<\/a>/)?.[1]);
+            assert.ok(abend, `${p}: ${datum} lässt sich nicht vormerken`);
+            assert.equal(abend.datum, datum, p);
+            assert.ok(fs.existsSync(path.join(WURZEL, 'oper', abend.operaId, 'index.html')), `${p}: Werk ${abend.operaId}`);
+            assert.ok(fs.existsSync(path.join(WURZEL, 'haus', abend.houseId, 'index.html')), `${p}: Haus ${abend.houseId}`);
+            const beginn = zeile.match(/<time datetime="[^"T]+T([^"]+)"/)?.[1];
+            assert.equal(abend.zeit?.split('-')[0].padStart(5, '0'), beginn, `${p}: ${datum} Uhrzeit`);
+        }
+        // Beides steht überall gleich und zählt nicht als Änderung der Seite.
+        assert.doesNotMatch(inhaltsKern(html), /einstieg|Vormerken|Operntagebuch starten/, p);
+    }
+    for (const p of ALLE.filter(x => /^(person|komponist)\//.test(x)).slice(0, 50)) {
+        assert.doesNotMatch(lies(p), /class="einstieg|class="vormerken"|kopf--oben/, p);
+        assert.match(lies(p), /data-registrieren>Kostenlos starten<\/a>/, p);
+    }
+});
+
+test('ob jemand angemeldet ist, lesen die Seiten dort, wo die App es ablegt', () => {
+    const schluessel = `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
+    for (const p of ['haus/semperoper/index.html', 'oper/tosca/index.html', 'person/index.html']) {
+        assert.ok(lies(p).includes(`localStorage.getItem('${schluessel}')`), p);
+        assert.ok(lies(p).includes('<script defer src="/seiten/einstieg.js"></script>'), p);
+    }
+    assert.ok(fs.existsSync(path.join(WURZEL, 'seiten/einstieg.js')));
 });
 
 // Seit 23.12.2026: gesucht wird oft mit Monat oder Jahr, und eine einzige

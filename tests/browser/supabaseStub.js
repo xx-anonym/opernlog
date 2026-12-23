@@ -37,7 +37,7 @@ window.__funktionGerufen = [];
 
 // Fuer das Admin-Katalogformular.
 window.__istAdmin = !!window.__istAdminVorgabe;      // steht der Testnutzer in admins?
-window.__katalog = { catalog_operas: [], catalog_houses: [], catalog_composers: [] };
+window.__katalog = { catalog_operas: [], catalog_houses: [], catalog_composers: [], ...window.__katalogVorgabe };
 window.__angelegt = [];         // { tabelle, zeile } je INSERT
 window.__insertFehler = null;   // gesetzt: jedes INSERT scheitert damit
 window.__verweise = { besuche: 0, markierungen: 0, listen: 0 };  // was am Eintrag haengt
@@ -93,7 +93,8 @@ window.__adminAbfragen = 0;
 // Schreiben wirkt erst mit der Freigabe. __angehalten zaehlt, was wartet.
 // Freigabe statt fester Wartezeit: unter Last dauern Klicks im Test
 // sekundenlang, und eine feste Luecke war dann schon wieder zu.
-window.__anhalten = {};
+// Schon beim Start: __anhaltenVorgabe per addInitScript.
+window.__anhalten = window.__anhaltenVorgabe || {};
 window.__angehalten = 0;
 let wartende = [];
 window.__freigeben = () => { const w = wartende; wartende = []; w.forEach(weiter => weiter()); };

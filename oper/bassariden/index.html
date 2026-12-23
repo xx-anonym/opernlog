@@ -20,11 +20,14 @@
   <link rel="stylesheet" href="/fonts/schriften.css">
   <link rel="stylesheet" href="/seiten/stil.css">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpernLog","item":"https://opernlog.de/"},{"@type":"ListItem","position":2,"name":"Opern","item":"https://opernlog.de/oper/"},{"@type":"ListItem","position":3,"name":"Die Bassariden","item":"https://opernlog.de/oper/bassariden/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Worum geht es in Die Bassariden?","acceptedAnswer":{"@type":"Answer","text":"Theben in mythischer Zeit. König Pentheus will Ordnung und Vernunft und verbietet den rauschhaften Kult des Gottes Dionysos. Doch ein geheimnisvoller Fremder zieht das Volk und selbst die Mutter des Königs ins Gebirge. Henzes Oper nach den „Bakchen“ des Euripides."}},{"@type":"Question","name":"Wie lange dauert Die Bassariden?","acceptedAnswer":{"@type":"Answer","text":"Die Bassariden dauert ca. 2½ Std. ohne Pausen. Mit Pausen kommt je nach Haus und Inszenierung etwas hinzu."}},{"@type":"Question","name":"Wie viele Akte hat Die Bassariden?","acceptedAnswer":{"@type":"Answer","text":"Die Bassariden hat einen Akt; die Musik ist von Hans Werner Henze, das Libretto von W. H. Auden & Chester Kallman."}},{"@type":"Question","name":"Wann wurde Die Bassariden uraufgeführt?","acceptedAnswer":{"@type":"Answer","text":"Die Uraufführung war am 6. August 1966 (Großes Festspielhaus, Salzburg)."}}]}]</script>
+  <script>try { if (JSON.parse(localStorage.getItem('sb-gqdblqymteclmdlushox-auth-token')).user) document.documentElement.className = 'konto'; } catch (e) {}</script>
 </head>
 <body>
-  <header class="kopf">
+  <header class="kopf kopf--oben">
     <a class="marke" href="/">OpernLog</a>
-    <a class="knopf knopf--kopf" href="/#/opera/bassariden">In OpernLog öffnen</a>
+    <a class="knopf knopf--kopf knopf--still ohne-konto" href="/#/auth">Anmelden</a>
+    <a class="knopf knopf--kopf knopf--start ohne-konto" href="/#/auth" data-registrieren>Kostenlos starten</a>
+    <a class="knopf knopf--kopf mit-konto" href="/#/opera/bassariden">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
@@ -34,6 +37,16 @@
       <p class="unterzeile">Opera seria von Hans Werner Henze</p>
       <ul class="steckbrief"><li>ca. 2½ Std. ohne Pausen</li><li>1 Akt</li><li>Deutsch/Englisch</li><li>Uraufführung 1966, Salzburg</li></ul>
       <p class="anriss">Theben in mythischer Zeit. König Pentheus will Ordnung und Vernunft und verbietet den rauschhaften Kult des Gottes Dionysos. Doch ein geheimnisvoller Fremder zieht das Volk und selbst die Mutter des Königs ins Gebirge. Henzes Oper nach den „Bakchen“ des Euripides.</p>
+      <div class="einstieg ohne-konto" data-nosnippet>
+        <div>
+          <p class="einstieg__titel">Gehst du bald in die Oper?</p>
+          <p class="einstieg__text">Merk dir den Abend vor und halte danach fest, wer gesungen hat und wie es war.</p>
+        </div>
+        <div class="einstieg__los">
+          <a class="knopf knopf--gold" href="/#/auth" data-registrieren>Operntagebuch starten</a>
+          <p class="einstieg__klein">Kostenlos · ohne Werbung · ohne Passwort</p>
+        </div>
+      </div>
       <section>
         <h2>Die Handlung</h2>
         <ol class="akte">
@@ -69,7 +82,7 @@
       </figure>
       <dl class="fakten"><dt>Musik</dt><dd><a href="https://opernlog.de/komponist/hans-werner-henze/">Hans Werner Henze</a></dd><dt>Libretto</dt><dd>W. H. Auden &amp; Chester Kallman</dd><dt>Uraufführung</dt><dd>6. August 1966, Großes Festspielhaus, Salzburg</dd><dt>Sprache</dt><dd>Deutsch/Englisch</dd><dt>Akte</dt><dd>1</dd></dl>
     </article>
-    <p class="weiter"><a class="knopf" href="/#/opera/bassariden">In OpernLog öffnen</a></p>
+    <p class="weiter"><a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="/#/opera/bassariden">In OpernLog öffnen</a></p>
     <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
@@ -96,6 +109,7 @@
       document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
+  <script defer src="/seiten/einstieg.js"></script>
   <script defer src="/analytik.js"></script>
 </body>
 </html>

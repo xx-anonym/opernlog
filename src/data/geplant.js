@@ -48,3 +48,60 @@ export function wannText(datum, heute) {
     if (Math.abs(d) < 7) return `am ${WOCHENTAGE[t.getDay()]}`;
     return `am ${t.getDate()}. ${MONATE[t.getMonth()]}`;
 }
+
+// ── Vormerken von einer öffentlichen Seite aus ──────────────────────────
+//
+// Seit 23.12.2026 steht auf /haus/…, /oper/… und /stadt/… an jedem Termin
+// "Vormerken" (tests/werkzeug/seiten-erzeugen.mjs). Der Verweis führt auf
+// #/vormerken/<Werk>/<Haus>/<Datum>/<Uhrzeit>. main.js merkt sich den Abend
+// auf dem Gerät und schickt Fremde zur Anmeldung; eingetragen wird er, sobald
+// jemand angemeldet ist, egal auf welcher Seite er ankommt – wie bei
+// Einladungen und beim Folgen (src/data/folgen.js).
+
+export const VORMERKEN_OFFEN = 'opernlog:vormerken';
+export const VORMERKEN_OFFEN_TAGE = 7;
+
+const KENNUNG = /^[\w-]{1,80}$/;
+const DATUM = /^\d{4}-\d{2}-\d{2}$/;
+const UHRZEIT = /^\d{1,2}:\d{2}(-\d{1,2}:\d{2})?$/;
+
+/** Nur, was wie ein Abend aussieht: der Verweis kann von überall kommen. */
+function alsAbend({ operaId, houseId, datum, zeit } = {}) {
+    if (!KENNUNG.test(operaId || '') || !KENNUNG.test(houseId || '') || !DATUM.test(datum || '')) return null;
+    if (Number.isNaN(tag(datum).getTime())) return null;
+    return { operaId, houseId, datum, zeit: UHRZEIT.test(zeit || '') ? zeit : null };
+}
+
+/** Der Abend aus "tosca/semperoper/2027-01-02/19:00-22:30" – oder null. */
+export function abendAusWeg(weg) {
+    try {
+        const [operaId, houseId, datum, zeit] = String(weg || '').split('/').map(decodeURIComponent);
+        return alsAbend({ operaId, houseId, datum, zeit });
+    } catch {
+        return null;
+    }
+}
+
+export function vormerkungMerken(abend, { umgebung = globalThis, jetzt = Date.now() } = {}) {
+    try { umgebung.localStorage?.setItem(VORMERKEN_OFFEN, JSON.stringify({ ...abend, seit: jetzt })); } catch { /* ohne Speicher: nach der Anmeldung neu tippen */ }
+}
+
+export function vormerkungVergessen({ umgebung = globalThis } = {}) {
+    try { umgebung.localStorage?.removeItem(VORMERKEN_OFFEN); } catch { /* egal */ }
+}
+
+/** Der wartende Abend: höchstens sieben Tage lang, und nur, solange er nicht vorbei ist. */
+export function offeneVormerkung(heute, { umgebung = globalThis, jetzt = Date.now() } = {}) {
+    try {
+        const wert = JSON.parse(umgebung.localStorage?.getItem(VORMERKEN_OFFEN) || 'null');
+        if (!wert) return null;
+        const abend = alsAbend(wert);
+        if (!abend || abend.datum < heute || !(jetzt - Number(wert.seit) < VORMERKEN_OFFEN_TAGE * 86400000)) {
+            vormerkungVergessen({ umgebung });
+            return null;
+        }
+        return abend;
+    } catch {
+        return null;
+    }
+}

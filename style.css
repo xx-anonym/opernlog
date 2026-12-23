@@ -3667,15 +3667,44 @@ h3 {
     border-radius: 10px;
     background: transparent;
     color: var(--text-muted);
+    font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
 }
 
+/* Weiß auf Rot: dunkle Schrift war hier kaum zu lesen (1,9 : 1). */
 .auth-tab--active {
     background: var(--accent);
-    color: var(--bg);
+    color: #fff;
+}
+
+/* Der Abend, der auf der öffentlichen Seite vorgemerkt wurde (Auth.js). */
+.auth-vorhaben {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid rgba(201, 168, 76, 0.45);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    background: rgba(139, 26, 43, 0.28);
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.auth-vorhaben__kopf {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.auth-vorhaben strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: #fff;
 }
 
 .auth-form {

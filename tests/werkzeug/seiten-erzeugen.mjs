@@ -33,6 +33,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { SUPABASE_URL } from '../../src/config.js';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { operas } from '../../src/data/operas.js';
@@ -100,17 +101,51 @@ const appAdresse = { werk: id => `/#/opera/${id}`, haus: id => `/#/house/${id}`,
 /** "muenchen" aus "München" – die Adresse der Stadtseite. */
 export const stadtId = (stadt) => idVorschlag(stadt);
 
-function bildTeil(url, alt) {
+function bildTeil(url, alt, klasse = 'bild') {
     if (!url) return '';
     const n = BILDNACHWEISE[dateinameAus(url)];
     const nachweis = n
         ? `<a href="${maske(n.seite)}" rel="nofollow noopener" target="_blank">${maske(nachweisZeile(n))}</a>`
         : `<a href="https://commons.wikimedia.org/wiki/File:${maske(encodeURIComponent(dateinameAus(url) || ''))}" rel="nofollow noopener" target="_blank">Bild: Wikimedia Commons</a>`;
     return `
-      <figure class="bild">
+      <figure class="${klasse}">
         <img src="${maske(url)}" alt="${maske(alt)}" width="500" loading="lazy" decoding="async">
         <figcaption>${nachweis}</figcaption>
       </figure>`;
+}
+
+// ── Vom Suchtreffer in die App ────────────────────────────────────────────
+//
+// Seit 23.12.2026 (Jonas, nach Vorschau): in zwei Wochen kamen rund 340
+// Besucher über Suchmaschinen auf diese Seiten, aber fast niemand legte ein
+// Konto an. "In OpernLog öffnen" sagte Fremden nichts. Haus-, Werk- und
+// Stadtseiten haben deshalb oben einen Kasten, der sagt, wofür OpernLog gut
+// ist, und an jedem Termin "Vormerken" (src/data/geplant.js).
+//
+// Wer auf dem Gerät angemeldet ist, sieht das nicht, sondern wie bisher "In
+// OpernLog öffnen": das kleine Skript im Kopf setzt die Klasse "konto", bevor
+// etwas zu sehen ist, den Rest macht seiten/stil.css (.mit-konto, .ohne-konto).
+const SITZUNG = `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
+const KONTO_SKRIPT = `<script>try { if (JSON.parse(localStorage.getItem('${SITZUNG}')).user) document.documentElement.className = 'konto'; } catch (e) {}</script>`;
+
+// data-nosnippet: der Kasten steht auf jeder Seite gleich und soll in keinem
+// Suchtreffer als Beschreibung auftauchen.
+const einstieg = `
+      <div class="einstieg ohne-konto" data-nosnippet>
+        <div>
+          <p class="einstieg__titel">Gehst du bald in die Oper?</p>
+          <p class="einstieg__text">Merk dir den Abend vor und halte danach fest, wer gesungen hat und wie es war.</p>
+        </div>
+        <div class="einstieg__los">
+          <a class="knopf knopf--gold" href="/#/auth" data-registrieren>Operntagebuch starten</a>
+          <p class="einstieg__klein">Kostenlos · ohne Werbung · ohne Passwort</p>
+        </div>
+      </div>`;
+
+/** "Vormerken" an einem Termin; der Weg wird von abendAusWeg() gelesen. */
+function vormerkKnopf(t, { werk, haus }) {
+    const weg = [werk.id, haus.id, t.datum].map(encodeURIComponent).join('/') + (t.zeit ? `/${maske(t.zeit)}` : '');
+    return `<a class="vormerken" href="/#/vormerken/${weg}" rel="nofollow" aria-label="${maske(`${werk.title} am ${datumText(t.datum)} vormerken`)}">Vormerken</a>`;
 }
 
 // ── Gerüst ────────────────────────────────────────────────────────────────
@@ -133,7 +168,7 @@ function brotkrumen(art, name = null, url = null) {
 // knopf: was der Knopf unter dem Inhalt sagt. Personenseiten laden seit
 // 4.12.2026 zum Folgen ein – dafür braucht es ein Konto, und genau dort ist
 // der Knopf in der App.
-function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen = null, kanonisch = url, knopf = 'In OpernLog öffnen' }) {
+function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen = null, kanonisch = url, knopf = 'In OpernLog öffnen', mitEinstieg = false }) {
     if (krumen) daten = [krumen, ...daten];
     const ld = daten.length
         ? `\n  <script type="application/ld+json">${JSON.stringify(daten.length === 1 ? daten[0] : daten).replace(/</g, '\\u003c')}</script>`
@@ -159,16 +194,19 @@ function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/schriften.css">
   <link rel="stylesheet" href="/seiten/stil.css">${ld}
+  ${KONTO_SKRIPT}
 </head>
 <body>
-  <header class="kopf">
-    <a class="marke" href="/">OpernLog</a>
-    <a class="knopf knopf--kopf" href="${maske(app)}">In OpernLog öffnen</a>
+  <header class="kopf${mitEinstieg ? ' kopf--oben' : ''}">
+    <a class="marke" href="/">OpernLog</a>${mitEinstieg ? `
+    <a class="knopf knopf--kopf knopf--still ohne-konto" href="/#/auth">Anmelden</a>` : ''}
+    <a class="knopf knopf--kopf knopf--start ohne-konto" href="/#/auth" data-registrieren>Kostenlos starten</a>
+    <a class="knopf knopf--kopf mit-konto" href="${maske(app)}">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
 ${inhalt}
-    <p class="weiter"><a class="knopf" href="${maske(app)}">${maske(knopf)}</a></p>
+    <p class="weiter">${mitEinstieg ? `<a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="${maske(app)}">${maske(knopf)}</a>` : `<a class="knopf" href="${maske(app)}">${maske(knopf)}</a>`}</p>
     <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
@@ -195,6 +233,7 @@ ${inhalt}
       document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
+  <script defer src="/seiten/einstieg.js"></script>
   <script defer src="/analytik.js"></script>
 </body>
 </html>
@@ -302,7 +341,7 @@ function terminZeile(t, { werk, haus }, zeigen) {
             ? `<a href="${adresse('werk', werk.id)}">${maske(werk.title)}</a> <span class="ort">${maske(haus.name)}</span>`
             : `<a href="${adresse('werk', werk.id)}">${maske(werk.title)}</a>${werk.composer ? ` <span class="ort">${maske(werk.composer)}</span>` : ''}`;
     const { beginn } = uhrzeiten(t.zeit);
-    return `          <li data-datum="${t.datum}"><time datetime="${t.datum}${beginn ? `T${beginn.padStart(5, '0')}` : ''}">${datumText(t.datum)}${t.zeit ? ` · ${maske(t.zeit.replace('-', '–'))}` : ''}</time> ${was} <a class="karten" href="${maske(t.url)}" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a>${besetzungTeil(t.besetzung)}</li>`;
+    return `          <li data-datum="${t.datum}">${vormerkKnopf(t, { werk, haus })}<time datetime="${t.datum}${beginn ? `T${beginn.padStart(5, '0')}` : ''}">${datumText(t.datum)}${t.zeit ? ` · ${maske(t.zeit.replace('-', '–'))}` : ''}</time> ${was} <a class="karten" href="${maske(t.url)}" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a>${besetzungTeil(t.besetzung)}</li>`;
 }
 
 const personLink = (name) => `<a href="${adresse('person', personId(name))}">${maske(name)}</a>`;
@@ -512,6 +551,7 @@ ${fragen.map(f => `        <details><summary>${maske(f.frage)}</summary><p>${mas
         url: adresse('werk', werk.id),
         bild: werk.image,
         app: appAdresse.werk(werk.id),
+        mitEinstieg: true,
         krumen: brotkrumen('werk', werk.title, adresse('werk', werk.id)),
         daten: [
             ...(fragen.length ? [{
@@ -526,12 +566,12 @@ ${fragen.map(f => `        <details><summary>${maske(f.frage)}</summary><p>${mas
         inhalt: teile ? `
     <article>
       <h1>${maske(werk.title)}</h1>
-      ${unterzeile}${teile.oben}${teile.handlung}${termineTeil}${teile.wissen}${fragenTeil}${bildTeil(werk.image, werk.title)}
+      ${unterzeile}${teile.oben}${einstieg}${teile.handlung}${termineTeil}${teile.wissen}${fragenTeil}${bildTeil(werk.image, werk.title)}
       ${zeilen ? `<dl class="fakten">${zeilen}</dl>` : ''}
     </article>` : `
     <article>
       <h1>${maske(werk.title)}</h1>
-      ${unterzeile}${bildTeil(werk.image, werk.title)}
+      ${unterzeile}${einstieg}${bildTeil(werk.image, werk.title)}
       ${werk.description ? `<p>${maske(werk.description)}</p>` : ''}
       ${zeilen ? `<dl class="fakten">${zeilen}</dl>` : ''}${termineTeil}
     </article>`,
@@ -582,6 +622,7 @@ export function hausSeite(haus, { termine, werke, stand, mitStadt = false }) {
         url: adresse('haus', haus.id),
         bild: haus.imageUrl,
         app: appAdresse.haus(haus.id),
+        mitEinstieg: true,
         krumen: brotkrumen('haus', haus.name, adresse('haus', haus.id)),
         daten: [{
             '@context': 'https://schema.org',
@@ -595,10 +636,11 @@ export function hausSeite(haus, { termine, werke, stand, mitStadt = false }) {
         inhalt: `
     <article>
       <h1>${maske(haus.name)}</h1>
-      <p class="unterzeile">${maske(ortText(haus))}</p>${bildTeil(haus.imageUrl, haus.name)}
-      ${haus.description ? `<p>${maske(haus.description)}</p>` : ''}
-      <dl class="fakten">${zeilen}</dl>${termineTeil}${mitStadt ? `
+      <p class="unterzeile">${maske(ortText(haus))}</p>${einstieg}${bildTeil(haus.imageUrl, haus.name, 'bild bild--flach')}${termineTeil}${mitStadt ? `
       <p><a href="${adresse('stadt', stadtId(haus.city))}">Alle Opernabende in ${maske(haus.city)}</a></p>` : ''}
+      <h2>Über das Haus</h2>
+      ${haus.description ? `<p>${maske(haus.description)}</p>` : ''}
+      <dl class="fakten">${zeilen}</dl>
     </article>`,
     });
 }
@@ -634,12 +676,13 @@ export function stadtSeite(stadt, { haeuser, termine, werke, stand }) {
         kanonisch: stadtMitEinemHaus(haeuser) ? adresse('haus', haeuser[0].id) : adresse('stadt', stadtId(stadt)),
         bild: haeuser.find(h => h.imageUrl)?.imageUrl,
         app: appAdresse.stadt(),
+        mitEinstieg: true,
         krumen: brotkrumen('stadt', stadt, adresse('stadt', stadtId(stadt))),
         daten: meine.slice(0, 50).map(t => ereignis(t, werke.get(t.werk), hausMap.get(t.haus))),
         inhalt: `
     <article>
       <h1>Oper in ${maske(stadt)}</h1>
-      <p class="unterzeile">${maske(ortText(haeuser[0]))}</p>
+      <p class="unterzeile">${maske(ortText(haeuser[0]))}</p>${einstieg}
       <p>${meine.length
         ? `${meine.length} ${meine.length === 1 ? 'Opernabend' : 'Opernabende'} mit ${werkZahl} ${werkZahl === 1 ? 'Werk' : 'Werken'} ${haeuser.length === 1 ? 'am' : 'an'} ${haeuser.length === 1 ? '' : `${haeuser.length} Häusern: `}${haeuser.map(h => `<a href="${adresse('haus', h.id)}">${maske(h.name)}</a>`).join(', ')}.`
         : `Gerade kennt OpernLog keine Opernabende in ${maske(stadt)}.`}</p>
@@ -944,7 +987,10 @@ export function inhaltsKern(html) {
         teil(/<meta name="description"[^>]*>/),
         teil(/<script type="application\/ld\+json">[\s\S]*?<\/script>/),
         teil(/<article>[\s\S]*<\/article>/),
-    ].join('\n').replace(/<p class="klein">Stand(?: des Spielplans)?: [^<]*<\/p>/g, '');
+    ].join('\n').replace(/<p class="klein">Stand(?: des Spielplans)?: [^<]*<\/p>/g, '')
+        // Kasten und "Vormerken" stehen überall gleich – kein Inhalt der Seite.
+        .replace(/\s*<div class="einstieg[\s\S]*?<\/div>\s*<\/div>/g, '')
+        .replace(/<a class="vormerken"[^>]*>[^<]*<\/a>/g, '');
 }
 
 /** Die Tage aus einer vorhandenen Sitemap: Map Adresse → "2026-12-21". */

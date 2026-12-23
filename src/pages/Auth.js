@@ -13,6 +13,10 @@ import { passkeyAnmeldungAnbieten, passkeyVermerken, passkeyFehlertext } from '.
 import { googleKnopfEinsetzen } from '../googleKnopf.js';
 import { icon } from '../components/Icon.js';
 import { authFehlertext, escapeHTML, ohneKonto } from '../utils.js';
+import { operas } from '../data/operas.js';
+import { operaHouses } from '../data/operaHouses.js';
+import { offeneVormerkung } from '../data/geplant.js';
+import { heuteIso, terminMitWochentag, zeitText } from '../data/spielplanAbfrage.js';
 
 // ── E-Mail-Validierung ──────────────────────────────────
 const BLOCKED_DOMAINS = [
@@ -44,11 +48,30 @@ function validateEmail(email) {
   return { valid: true, error: null };
 }
 
+/**
+ * Wer auf einer öffentlichen Seite "Vormerken" getippt hat, sieht hier noch
+ * einmal den Abend: dafür ist das Konto da (Jonas, 23.12.2026).
+ */
+function vorhabenTeil(abend) {
+  const werk = abend && operas.find(o => o.id === abend.operaId);
+  const haus = abend && operaHouses.find(h => h.id === abend.houseId);
+  if (!werk || !haus) return '';
+  const zeit = zeitText(abend.zeit);
+  return `
+      <div class="auth-vorhaben" id="authVorhaben">
+        <span class="auth-vorhaben__kopf">Noch ein Schritt zum Vormerken</span>
+        <strong>${escapeHTML(werk.title)}</strong>
+        <span>${escapeHTML(haus.name)}</span>
+        <span>${terminMitWochentag(abend.datum)}${zeit ? ` · ${escapeHTML(zeit)} Uhr` : ''}</span>
+      </div>`;
+}
+
 export function AuthPage(onSuccess) {
   const page = document.createElement('div');
   page.className = 'page auth-page fade-in';
 
   const configured = isSupabaseConfigured();
+  const vorhaben = offeneVormerkung(heuteIso());
 
   page.innerHTML = `
     <div class="auth-container">
@@ -62,7 +85,7 @@ export function AuthPage(onSuccess) {
         <div class="auth-notice">
           <p>${icon('alert', { className: 'icon--meta' })}Supabase ist nicht konfiguriert. Bitte trage die Credentials in <code>src/config.js</code> ein.</p>
         </div>
-      ` : `
+      ` : `${vorhabenTeil(vorhaben)}
         <div class="auth-tabs">
           <button class="auth-tab auth-tab--active" data-tab="login">Anmelden</button>
           <button class="auth-tab" data-tab="register">Registrieren</button>
@@ -458,11 +481,12 @@ export function AuthPage(onSuccess) {
   const nochOffen = codeOffen();
   if (nochOffen) zeigeCodeSchritt(nochOffen);
   else {
-    // Von "Kostenlos starten" auf der Werbeseite (components/Landing.js):
-    // gleich beim Registrieren beginnen. Einmalig.
+    // Von "Kostenlos starten" auf der Werbeseite (components/Landing.js) oder
+    // einer öffentlichen Seite (seiten/einstieg.js): gleich beim Registrieren
+    // beginnen. Einmalig. Ebenso, wenn ein Abend zum Vormerken wartet.
     let tab = null;
     try { tab = sessionStorage.getItem('opernlog:authTab'); sessionStorage.removeItem('opernlog:authTab'); } catch { /* egal */ }
-    if (tab === 'register') page.querySelector('.auth-tab[data-tab="register"]')?.click();
+    if (tab === 'register' || vorhaben) page.querySelector('.auth-tab[data-tab="register"]')?.click();
   }
 
   return page;

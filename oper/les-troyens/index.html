@@ -20,11 +20,14 @@
   <link rel="stylesheet" href="/fonts/schriften.css">
   <link rel="stylesheet" href="/seiten/stil.css">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpernLog","item":"https://opernlog.de/"},{"@type":"ListItem","position":2,"name":"Opern","item":"https://opernlog.de/oper/"},{"@type":"ListItem","position":3,"name":"Les Troyens","item":"https://opernlog.de/oper/les-troyens/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Worum geht es in Les Troyens?","acceptedAnswer":{"@type":"Answer","text":"Troja fällt durch die List mit dem hölzernen Pferd, nur Äneas entkommt. In Karthago verliebt er sich in die Königin Dido – doch die Götter rufen ihn nach Italien. Berlioz’ gewaltiges Opernepos nach Vergils „Aeneis“."}},{"@type":"Question","name":"Wie lange dauert Les Troyens?","acceptedAnswer":{"@type":"Answer","text":"Les Troyens dauert ca. 4 Std. ohne Pausen. Mit Pausen kommt je nach Haus und Inszenierung etwas hinzu."}},{"@type":"Question","name":"Wie viele Akte hat Les Troyens?","acceptedAnswer":{"@type":"Answer","text":"Les Troyens hat 5 Akte; die Musik ist von Hector Berlioz, das Libretto von Hector Berlioz."}},{"@type":"Question","name":"Wann wurde Les Troyens uraufgeführt?","acceptedAnswer":{"@type":"Answer","text":"Die Uraufführung war am 6. Dezember 1890 (Hoftheater, Karlsruhe)."}},{"@type":"Question","name":"Welche Arien und Stellen aus Les Troyens sind bekannt?","acceptedAnswer":{"@type":"Answer","text":"Zum Beispiel „Nuit d’ivresse et d’extase infinie“ (Dido und Äneas), „Inutiles regrets“ (Äneas), „Adieu und fière cité“ (Dido)."}}]}]</script>
+  <script>try { if (JSON.parse(localStorage.getItem('sb-gqdblqymteclmdlushox-auth-token')).user) document.documentElement.className = 'konto'; } catch (e) {}</script>
 </head>
 <body>
-  <header class="kopf">
+  <header class="kopf kopf--oben">
     <a class="marke" href="/">OpernLog</a>
-    <a class="knopf knopf--kopf" href="/#/opera/les-troyens">In OpernLog öffnen</a>
+    <a class="knopf knopf--kopf knopf--still ohne-konto" href="/#/auth">Anmelden</a>
+    <a class="knopf knopf--kopf knopf--start ohne-konto" href="/#/auth" data-registrieren>Kostenlos starten</a>
+    <a class="knopf knopf--kopf mit-konto" href="/#/opera/les-troyens">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
@@ -34,6 +37,16 @@
       <p class="unterzeile">Grand opéra von Hector Berlioz</p>
       <ul class="steckbrief"><li>ca. 4 Std. ohne Pausen</li><li>5 Akte</li><li>Französisch</li><li>Uraufführung 1890, Karlsruhe</li></ul>
       <p class="anriss">Troja fällt durch die List mit dem hölzernen Pferd, nur Äneas entkommt. In Karthago verliebt er sich in die Königin Dido – doch die Götter rufen ihn nach Italien. Berlioz’ gewaltiges Opernepos nach Vergils „Aeneis“.</p>
+      <div class="einstieg ohne-konto" data-nosnippet>
+        <div>
+          <p class="einstieg__titel">Gehst du bald in die Oper?</p>
+          <p class="einstieg__text">Merk dir den Abend vor und halte danach fest, wer gesungen hat und wie es war.</p>
+        </div>
+        <div class="einstieg__los">
+          <a class="knopf knopf--gold" href="/#/auth" data-registrieren>Operntagebuch starten</a>
+          <p class="einstieg__klein">Kostenlos · ohne Werbung · ohne Passwort</p>
+        </div>
+      </div>
       <section>
         <h2>Die Handlung</h2>
         <ol class="akte">
@@ -81,7 +94,7 @@
       </figure>
       <dl class="fakten"><dt>Musik</dt><dd><a href="https://opernlog.de/komponist/hector-berlioz/">Hector Berlioz</a></dd><dt>Libretto</dt><dd>Hector Berlioz</dd><dt>Uraufführung</dt><dd>6. Dezember 1890, Hoftheater, Karlsruhe</dd><dt>Sprache</dt><dd>Französisch</dd><dt>Akte</dt><dd>5</dd></dl>
     </article>
-    <p class="weiter"><a class="knopf" href="/#/opera/les-troyens">In OpernLog öffnen</a></p>
+    <p class="weiter"><a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="/#/opera/les-troyens">In OpernLog öffnen</a></p>
     <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
@@ -108,6 +121,7 @@
       document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
+  <script defer src="/seiten/einstieg.js"></script>
   <script defer src="/analytik.js"></script>
 </body>
 </html>

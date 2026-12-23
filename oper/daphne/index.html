@@ -20,11 +20,14 @@
   <link rel="stylesheet" href="/fonts/schriften.css">
   <link rel="stylesheet" href="/seiten/stil.css">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpernLog","item":"https://opernlog.de/"},{"@type":"ListItem","position":2,"name":"Opern","item":"https://opernlog.de/oper/"},{"@type":"ListItem","position":3,"name":"Daphne","item":"https://opernlog.de/oper/daphne/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Worum geht es in Daphne?","acceptedAnswer":{"@type":"Answer","text":"Die junge Daphne liebt die Natur, die Bäume und das Licht – aber keinen Mann. Der Hirte Leukippos wirbt vergeblich um sie, dann der Gott Apollo selbst. Aus Eifersucht tötet Apollo den Rivalen und verwandelt Daphne in einen Lorbeerbaum. Eine „bukolische Tragödie“ nach Ovid."}},{"@type":"Question","name":"Wie lange dauert Daphne?","acceptedAnswer":{"@type":"Answer","text":"Daphne dauert ca. 1¾ Std. ohne Pausen. Mit Pausen kommt je nach Haus und Inszenierung etwas hinzu."}},{"@type":"Question","name":"Wie viele Akte hat Daphne?","acceptedAnswer":{"@type":"Answer","text":"Daphne hat einen Akt; die Musik ist von Richard Strauss, das Libretto von Joseph Gregor."}},{"@type":"Question","name":"Wann wurde Daphne uraufgeführt?","acceptedAnswer":{"@type":"Answer","text":"Die Uraufführung war am 15. Oktober 1938 (Staatsoper (Semperoper), Dresden)."}},{"@type":"Question","name":"Welche Arien und Stellen aus Daphne sind bekannt?","acceptedAnswer":{"@type":"Answer","text":"Zum Beispiel „O bleib und geliebter Tag“ (Daphne)."}}]}]</script>
+  <script>try { if (JSON.parse(localStorage.getItem('sb-gqdblqymteclmdlushox-auth-token')).user) document.documentElement.className = 'konto'; } catch (e) {}</script>
 </head>
 <body>
-  <header class="kopf">
+  <header class="kopf kopf--oben">
     <a class="marke" href="/">OpernLog</a>
-    <a class="knopf knopf--kopf" href="/#/opera/daphne">In OpernLog öffnen</a>
+    <a class="knopf knopf--kopf knopf--still ohne-konto" href="/#/auth">Anmelden</a>
+    <a class="knopf knopf--kopf knopf--start ohne-konto" href="/#/auth" data-registrieren>Kostenlos starten</a>
+    <a class="knopf knopf--kopf mit-konto" href="/#/opera/daphne">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
@@ -34,6 +37,16 @@
       <p class="unterzeile">Bukolische Tragödie von Richard Strauss</p>
       <ul class="steckbrief"><li>ca. 1¾ Std. ohne Pausen</li><li>1 Akt</li><li>Deutsch</li><li>Uraufführung 1938, Dresden</li></ul>
       <p class="anriss">Die junge Daphne liebt die Natur, die Bäume und das Licht – aber keinen Mann. Der Hirte Leukippos wirbt vergeblich um sie, dann der Gott Apollo selbst. Aus Eifersucht tötet Apollo den Rivalen und verwandelt Daphne in einen Lorbeerbaum. Eine „bukolische Tragödie“ nach Ovid.</p>
+      <div class="einstieg ohne-konto" data-nosnippet>
+        <div>
+          <p class="einstieg__titel">Gehst du bald in die Oper?</p>
+          <p class="einstieg__text">Merk dir den Abend vor und halte danach fest, wer gesungen hat und wie es war.</p>
+        </div>
+        <div class="einstieg__los">
+          <a class="knopf knopf--gold" href="/#/auth" data-registrieren>Operntagebuch starten</a>
+          <p class="einstieg__klein">Kostenlos · ohne Werbung · ohne Passwort</p>
+        </div>
+      </div>
       <section>
         <h2>Die Handlung</h2>
         <ol class="akte">
@@ -70,7 +83,7 @@
       </figure>
       <dl class="fakten"><dt>Musik</dt><dd><a href="https://opernlog.de/komponist/richard-strauss/">Richard Strauss</a></dd><dt>Libretto</dt><dd>Joseph Gregor</dd><dt>Uraufführung</dt><dd>15. Oktober 1938, Staatsoper (Semperoper), Dresden</dd><dt>Sprache</dt><dd>Deutsch</dd><dt>Akte</dt><dd>1</dd></dl>
     </article>
-    <p class="weiter"><a class="knopf" href="/#/opera/daphne">In OpernLog öffnen</a></p>
+    <p class="weiter"><a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="/#/opera/daphne">In OpernLog öffnen</a></p>
     <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
@@ -97,6 +110,7 @@
       document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
+  <script defer src="/seiten/einstieg.js"></script>
   <script defer src="/analytik.js"></script>
 </body>
 </html>

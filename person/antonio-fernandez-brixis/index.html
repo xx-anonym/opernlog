@@ -20,11 +20,13 @@
   <link rel="stylesheet" href="/fonts/schriften.css">
   <link rel="stylesheet" href="/seiten/stil.css">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpernLog","item":"https://opernlog.de/"},{"@type":"ListItem","position":2,"name":"Mitwirkende","item":"https://opernlog.de/person/"},{"@type":"ListItem","position":3,"name":"Antonio Fernandez Brixis","item":"https://opernlog.de/person/antonio-fernandez-brixis/"}]},{"@context":"https://schema.org","@type":"Person","name":"Antonio Fernandez Brixis","url":"https://opernlog.de/person/antonio-fernandez-brixis/"},{"@context":"https://schema.org","@type":"Event","name":"La Bohème – Staatsoper Hannover","startDate":"2026-12-27T16:00:00+01:00","endDate":"2026-12-27T18:15:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"PerformingArtsTheater","name":"Staatsoper Hannover","address":{"@type":"PostalAddress","addressLocality":"Hannover","addressCountry":"DE"}},"organizer":{"@type":"Organization","name":"Staatsoper Hannover","url":"https://staatstheater-hannover.de/de_DE/programm/la-boheme.1397722"},"performer":[{"@type":"PerformingGroup","name":"Staatsoper Hannover"},{"@type":"Person","name":"Masaru Kumakura","url":"https://opernlog.de/person/masaru-kumakura/"},{"@type":"Person","name":"Kiandra Howarth","url":"https://opernlog.de/person/kiandra-howarth/"},{"@type":"Person","name":"Marie-Pierre Roy","url":"https://opernlog.de/person/marie-pierre-roy/"},{"@type":"Person","name":"SeungJick Kim","url":"https://opernlog.de/person/seungjick-kim/"},{"@type":"Person","name":"Matteo Guerzè","url":"https://opernlog.de/person/matteo-guerze/"},{"@type":"Person","name":"Juhyeon Kim","url":"https://opernlog.de/person/juhyeon-kim/"},{"@type":"Person","name":"Antonio Fernandez Brixis","url":"https://opernlog.de/person/antonio-fernandez-brixis/"},{"@type":"Person","name":"Yannick Spanier","url":"https://opernlog.de/person/yannick-spanier/"},{"@type":"Person","name":"Frank Schneiders","url":"https://opernlog.de/person/frank-schneiders/"},{"@type":"Person","name":"Frank Schneiders","url":"https://opernlog.de/person/frank-schneiders/"},{"@type":"Person","name":"Jae Wook Yoo","url":"https://opernlog.de/person/jae-wook-yoo/"},{"@type":"Person","name":"Won Wien Shim","url":"https://opernlog.de/person/won-wien-shim/"},{"@type":"Person","name":"Simon Wittkowsky","url":"https://opernlog.de/person/simon-wittkowsky/"}],"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/La_Boheme_poster_by_Hohenstein.PNG/500px-La_Boheme_poster_by_Hohenstein.PNG","description":"La Bohème von Giacomo Puccini am Staatsoper Hannover, Hannover.","url":"https://staatstheater-hannover.de/de_DE/programm/la-boheme.1397722","offers":{"@type":"Offer","url":"https://staatstheater-hannover.de/de_DE/programm/la-boheme.1397722","availability":"https://schema.org/InStock"}}]</script>
+  <script>try { if (JSON.parse(localStorage.getItem('sb-gqdblqymteclmdlushox-auth-token')).user) document.documentElement.className = 'konto'; } catch (e) {}</script>
 </head>
 <body>
   <header class="kopf">
     <a class="marke" href="/">OpernLog</a>
-    <a class="knopf knopf--kopf" href="/#/person/Antonio%20Fernandez%20Brixis">In OpernLog öffnen</a>
+    <a class="knopf knopf--kopf knopf--start ohne-konto" href="/#/auth" data-registrieren>Kostenlos starten</a>
+    <a class="knopf knopf--kopf mit-konto" href="/#/person/Antonio%20Fernandez%20Brixis">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
@@ -68,6 +70,7 @@
       document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
+  <script defer src="/seiten/einstieg.js"></script>
   <script defer src="/analytik.js"></script>
 </body>
 </html>

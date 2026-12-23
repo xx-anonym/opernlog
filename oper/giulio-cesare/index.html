@@ -20,11 +20,14 @@
   <link rel="stylesheet" href="/fonts/schriften.css">
   <link rel="stylesheet" href="/seiten/stil.css">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpernLog","item":"https://opernlog.de/"},{"@type":"ListItem","position":2,"name":"Opern","item":"https://opernlog.de/oper/"},{"@type":"ListItem","position":3,"name":"Giulio Cesare in Egitto","item":"https://opernlog.de/oper/giulio-cesare/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Worum geht es in Giulio Cesare in Egitto?","acceptedAnswer":{"@type":"Answer","text":"Ägypten, 48 vor Christus. Julius Cäsar verfolgt seinen Rivalen Pompeius bis an den Nil, doch der junge König Ptolemäus lässt Pompeius ermorden. Cäsar verliebt sich in Ptolemäus’ Schwester Kleopatra, die um den Thron kämpft. Eine der erfolgreichsten Opern Händels und heute eine seiner meistgespielten."}},{"@type":"Question","name":"Wie lange dauert Giulio Cesare in Egitto?","acceptedAnswer":{"@type":"Answer","text":"Giulio Cesare in Egitto dauert ca. 3½ Std. ohne Pausen. Mit Pausen kommt je nach Haus und Inszenierung etwas hinzu."}},{"@type":"Question","name":"Wie viele Akte hat Giulio Cesare in Egitto?","acceptedAnswer":{"@type":"Answer","text":"Giulio Cesare in Egitto hat 3 Akte; die Musik ist von Georg Friedrich Händel, das Libretto von Nicola Francesco Haym."}},{"@type":"Question","name":"Wann wurde Giulio Cesare in Egitto uraufgeführt?","acceptedAnswer":{"@type":"Answer","text":"Die Uraufführung war am 20. Februar 1724 (King’s Theatre, London)."}},{"@type":"Question","name":"Welche Arien und Stellen aus Giulio Cesare in Egitto sind bekannt?","acceptedAnswer":{"@type":"Answer","text":"Zum Beispiel „Va tacito e nascosto“ (Cäsar), „Svegliatevi nel core“ (Sesto), „V’adoro, pupille“ (Kleopatra) und „Piangerò la sorte mia“ (Kleopatra)."}}]}]</script>
+  <script>try { if (JSON.parse(localStorage.getItem('sb-gqdblqymteclmdlushox-auth-token')).user) document.documentElement.className = 'konto'; } catch (e) {}</script>
 </head>
 <body>
-  <header class="kopf">
+  <header class="kopf kopf--oben">
     <a class="marke" href="/">OpernLog</a>
-    <a class="knopf knopf--kopf" href="/#/opera/giulio-cesare">In OpernLog öffnen</a>
+    <a class="knopf knopf--kopf knopf--still ohne-konto" href="/#/auth">Anmelden</a>
+    <a class="knopf knopf--kopf knopf--start ohne-konto" href="/#/auth" data-registrieren>Kostenlos starten</a>
+    <a class="knopf knopf--kopf mit-konto" href="/#/opera/giulio-cesare">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
@@ -34,6 +37,16 @@
       <p class="unterzeile">Opera seria von Georg Friedrich Händel</p>
       <ul class="steckbrief"><li>ca. 3½ Std. ohne Pausen</li><li>3 Akte</li><li>Italienisch</li><li>Uraufführung 1724, London</li></ul>
       <p class="anriss">Ägypten, 48 vor Christus. Julius Cäsar verfolgt seinen Rivalen Pompeius bis an den Nil, doch der junge König Ptolemäus lässt Pompeius ermorden. Cäsar verliebt sich in Ptolemäus’ Schwester Kleopatra, die um den Thron kämpft. Eine der erfolgreichsten Opern Händels und heute eine seiner meistgespielten.</p>
+      <div class="einstieg ohne-konto" data-nosnippet>
+        <div>
+          <p class="einstieg__titel">Gehst du bald in die Oper?</p>
+          <p class="einstieg__text">Merk dir den Abend vor und halte danach fest, wer gesungen hat und wie es war.</p>
+        </div>
+        <div class="einstieg__los">
+          <a class="knopf knopf--gold" href="/#/auth" data-registrieren>Operntagebuch starten</a>
+          <p class="einstieg__klein">Kostenlos · ohne Werbung · ohne Passwort</p>
+        </div>
+      </div>
       <section>
         <h2>Die Handlung</h2>
         <ol class="akte">
@@ -77,7 +90,7 @@
       </figure>
       <dl class="fakten"><dt>Musik</dt><dd><a href="https://opernlog.de/komponist/georg-friedrich-handel/">Georg Friedrich Händel</a></dd><dt>Libretto</dt><dd>Nicola Francesco Haym</dd><dt>Uraufführung</dt><dd>20. Februar 1724, King’s Theatre, London</dd><dt>Sprache</dt><dd>Italienisch</dd><dt>Akte</dt><dd>3</dd></dl>
     </article>
-    <p class="weiter"><a class="knopf" href="/#/opera/giulio-cesare">In OpernLog öffnen</a></p>
+    <p class="weiter"><a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="/#/opera/giulio-cesare">In OpernLog öffnen</a></p>
     <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
@@ -104,6 +117,7 @@
       document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
+  <script defer src="/seiten/einstieg.js"></script>
   <script defer src="/analytik.js"></script>
 </body>
 </html>

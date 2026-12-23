@@ -12,6 +12,10 @@ import { willkommenFenster } from './components/Willkommen.js';
 import { willkommenFaellig } from './willkommen.js';
 import { offeneEinladung, einladungVergessen, endgueltigGescheitert } from './einladung.js';
 import { offenesFolgen, folgenVergessen } from './data/folgen.js';
+import { abendAusWeg, vormerkungMerken, offeneVormerkung, vormerkungVergessen } from './data/geplant.js';
+import { operas } from './data/operas.js';
+import { operaHouses } from './data/operaHouses.js';
+import { heuteIso, terminMitWochentag } from './data/spielplanAbfrage.js';
 import { zurueckGesteEinrichten } from './zurueckGeste.js';
 import { entdeckenEinrichten } from './entdecken.js';
 import { haptikEinrichten } from './haptik.js';
@@ -264,7 +268,14 @@ class App {
                 .then(({ werke, haeuser, komponisten }) => {
                     // Nur neu zeichnen, wenn die Oberfläche schon steht –
                     // sonst baut init() sie gleich ohnehin.
-                    if ((werke || haeuser || komponisten) && this._layoutGebaut) this.route();
+                    // Nicht die Anmeldung: wer von einer öffentlichen Seite
+                    // kommt, tippt dort vielleicht schon. Nur wenn der
+                    // vorgemerkte Abend dort noch fehlt, weil sein Werk eben
+                    // erst dazukam, lohnt es sich.
+                    if (!(werke || haeuser || komponisten) || !this._layoutGebaut) return;
+                    if (this.currentPath() === 'auth' && (ungesicherteEingabe()
+                        || !offeneVormerkung(heuteIso()) || document.getElementById('authVorhaben'))) return;
+                    this.route();
                 })
                 .catch(e => console.error('[App] Katalogzusatz nicht geladen', e));
 
@@ -738,6 +749,18 @@ class App {
         const [path, ...rest] = fullPath.split('/');
         const param = rest.join('/');
 
+        // "Vormerken" auf einer öffentlichen Seite (src/data/geplant.js): den
+        // Abend merken und weiter, ohne neuen Eintrag im Verlauf – angemeldet
+        // auf die Startseite, sonst zur Anmeldung. Eingetragen wird er in
+        // vielleichtVormerkungNachholen().
+        if (path === 'vormerken') {
+            const abend = simulation() ? null : abendAusWeg(param);
+            if (abend) vormerkungMerken(abend);
+            const fremd = isSupabaseConfigured() && !store.isCloud && !store.isOfflineWithLocalUser;
+            history.replaceState(history.state, '', abend && fremd ? '#/auth' : '#/');
+            return this.route();
+        }
+
         // Die Seite ist noch nicht geladen (SEITEN_MODULE): erst holen, dann
         // noch einmal – solange niemand inzwischen woandershin gegangen ist.
         // Bis dahin bleibt die alte Seite stehen, statt kurz leer zu werden.
@@ -960,6 +983,7 @@ class App {
         document.body.classList.toggle('mit-landing', page.classList.contains('landing'));
         this.vielleichtEinladungEinloesen(path);
         this.vielleichtFolgenNachholen(path);
+        this.vielleichtVormerkungNachholen(path);
         this.vielleichtWillkommenZeigen(path);
         this.vielleichtNachMitteilungenFragen(path);
         this.mitteilungenWachhalten();
@@ -986,6 +1010,36 @@ class App {
             showToast(`Du folgst jetzt ${name}.`);
             if (['person', 'personen'].includes(this.currentPath()) && !ungesicherteEingabe()) this.route();
         }).catch((e) => console.warn('[Folgen] nicht nachgeholt', e));
+    }
+
+    /**
+     * Der Abend, den jemand auf einer öffentlichen Seite vorgemerkt hat
+     * (src/data/geplant.js), kommt auf die Startseite, sobald er angemeldet
+     * ist. Erst wenn die eigenen Abende aus der Cloud da sind: vorher wäre
+     * nicht zu sehen, ob er dort schon steht. Klappt es nicht, wartet er bis
+     * zum nächsten Seitenaufruf.
+     */
+    vielleichtVormerkungNachholen(path) {
+        if (simulation()) return;
+        if (!store.isCloud || store.isOffline || !store.abgeglichen || path === 'auth') return;
+        const profil = store._profile;
+        if (!profil?.id || this._vormerkungGeprueft === profil.id) return;
+        const abend = offeneVormerkung(heuteIso());
+        if (!abend) return;
+        // Vom Admin ergänzte Werke und Häuser kommen etwas später in den
+        // Katalog; danach wird neu gezeichnet und hier noch einmal gefragt.
+        const werk = operas.find(o => o.id === abend.operaId);
+        if (!werk || !operaHouses.some(h => h.id === abend.houseId)) return;
+        this._vormerkungGeprueft = profil.id;
+        const schonDa = !!store.planFuer(abend.operaId, abend.houseId, abend.datum);
+        store.vormerken(abend).then(() => {
+            vormerkungVergessen();
+            showToast(`${schonDa ? 'Schon vorgemerkt' : 'Vorgemerkt'}: ${werk.title}, ${terminMitWochentag(abend.datum)}`);
+            if (!schonDa && ['', 'home'].includes(this.currentPath()) && !ungesicherteEingabe()) this.route();
+        }).catch((e) => {
+            console.warn('[Vormerken] nicht nachgeholt', e);
+            showError('Vormerken hat nicht geklappt – beim nächsten Öffnen versucht es die App noch einmal.', { melden: false });
+        });
     }
 
     /**

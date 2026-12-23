@@ -20,11 +20,14 @@
   <link rel="stylesheet" href="/fonts/schriften.css">
   <link rel="stylesheet" href="/seiten/stil.css">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpernLog","item":"https://opernlog.de/"},{"@type":"ListItem","position":2,"name":"Häuser","item":"https://opernlog.de/haus/"},{"@type":"ListItem","position":3,"name":"Schlosstheater Schönbrunn","item":"https://opernlog.de/haus/schlosstheater-schoenbrunn/"}]},{"@context":"https://schema.org","@type":"PerformingArtsTheater","name":"Schlosstheater Schönbrunn","url":"https://opernlog.de/haus/schlosstheater-schoenbrunn/","address":{"@type":"PostalAddress","addressLocality":"Wien","addressCountry":"AT"},"geo":{"@type":"GeoCoordinates","latitude":48.1846,"longitude":16.3122},"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Sch%C3%B6nbrunner_Schlosstheater.jpg/500px-Sch%C3%B6nbrunner_Schlosstheater.jpg"}]</script>
+  <script>try { if (JSON.parse(localStorage.getItem('sb-gqdblqymteclmdlushox-auth-token')).user) document.documentElement.className = 'konto'; } catch (e) {}</script>
 </head>
 <body>
-  <header class="kopf">
+  <header class="kopf kopf--oben">
     <a class="marke" href="/">OpernLog</a>
-    <a class="knopf knopf--kopf" href="/#/house/schlosstheater-schoenbrunn">In OpernLog öffnen</a>
+    <a class="knopf knopf--kopf knopf--still ohne-konto" href="/#/auth">Anmelden</a>
+    <a class="knopf knopf--kopf knopf--start ohne-konto" href="/#/auth" data-registrieren>Kostenlos starten</a>
+    <a class="knopf knopf--kopf mit-konto" href="/#/house/schlosstheater-schoenbrunn">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
   <main>
@@ -32,16 +35,27 @@
     <article>
       <h1>Schlosstheater Schönbrunn</h1>
       <p class="unterzeile">Wien, Österreich</p>
-      <figure class="bild">
+      <div class="einstieg ohne-konto" data-nosnippet>
+        <div>
+          <p class="einstieg__titel">Gehst du bald in die Oper?</p>
+          <p class="einstieg__text">Merk dir den Abend vor und halte danach fest, wer gesungen hat und wie es war.</p>
+        </div>
+        <div class="einstieg__los">
+          <a class="knopf knopf--gold" href="/#/auth" data-registrieren>Operntagebuch starten</a>
+          <p class="einstieg__klein">Kostenlos · ohne Werbung · ohne Passwort</p>
+        </div>
+      </div>
+      <figure class="bild bild--flach">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Sch%C3%B6nbrunner_Schlosstheater.jpg/500px-Sch%C3%B6nbrunner_Schlosstheater.jpg" alt="Schlosstheater Schönbrunn" width="500" loading="lazy" decoding="async">
         <figcaption><a href="https://commons.wikimedia.org/wiki/File:Sch%C3%B6nbrunner_Schlosstheater.jpg" rel="nofollow noopener" target="_blank">Bild: C. Cossa · CC BY-SA 3.0 at</a></figcaption>
       </figure>
-      <p>Barockes Hoftheater im Schloss Schönbrunn, von Maria Theresia eröffnet – heute Bühne der Musikuniversität und kleiner Opernproduktionen.</p>
-      <dl class="fakten"><dt>Ort</dt><dd>Wien, Österreich</dd><dt>Gegründet</dt><dd>1747</dd><dt>Plätze</dt><dd>220</dd></dl>
       <p class="klein">Gerade kennt OpernLog keine Termine dieses Hauses.</p>
       <p><a href="https://opernlog.de/stadt/wien/">Alle Opernabende in Wien</a></p>
+      <h2>Über das Haus</h2>
+      <p>Barockes Hoftheater im Schloss Schönbrunn, von Maria Theresia eröffnet – heute Bühne der Musikuniversität und kleiner Opernproduktionen.</p>
+      <dl class="fakten"><dt>Ort</dt><dd>Wien, Österreich</dd><dt>Gegründet</dt><dd>1747</dd><dt>Plätze</dt><dd>220</dd></dl>
     </article>
-    <p class="weiter"><a class="knopf" href="/#/house/schlosstheater-schoenbrunn">In OpernLog öffnen</a></p>
+    <p class="weiter"><a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="/#/house/schlosstheater-schoenbrunn">In OpernLog öffnen</a></p>
     <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
@@ -68,6 +82,7 @@
       document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
+  <script defer src="/seiten/einstieg.js"></script>
   <script defer src="/analytik.js"></script>
 </body>
 </html>
