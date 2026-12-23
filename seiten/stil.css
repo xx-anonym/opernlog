@@ -94,7 +94,21 @@ h2 {
     color: var(--gold-hell);
 }
 
+h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    margin: 28px 0 4px;
+    color: #fff;
+}
+
 .unterzeile { margin: 0 0 18px; color: var(--leise); }
+
+/* Hausseiten: zu jedem Monat des Spielplans. Beim Springen bleibt die
+   Überschrift unter der mitlaufenden Leiste sichtbar. */
+.monate { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.monate a { padding: 8px 14px; border: 1px solid var(--linie); border-radius: 999px; font-size: 15px; background: var(--karte); text-decoration: none; }
+.monate a:hover { border-color: var(--gold); }
+[data-termine][id] { scroll-margin-top: calc(92px + env(safe-area-inset-top)); }
 
 .bild { margin: 18px 0; }
 .bild img {

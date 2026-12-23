@@ -102,3 +102,45 @@ test('Seite für Google: Vergangenes fällt weg, Termine rücken auf fünf nach'
         assert.ok(dann.vorn + dann.hinten < heute.vorn + heute.hinten);
     } finally { await ctx.close(); }
 });
+
+test('Hausseite: der Verweis springt zum Monat, ein vergangener Monat fällt samt Verweis weg', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const p = await ctx.newPage();
+    try {
+        // Vor allen Terminen: dann steht alles da, was in der Datei steht.
+        await p.clock.install({ time: new Date('2026-01-01T12:00:00') });
+        await p.goto(`${server.url}/haus/wiener-staatsoper/index.html`);
+        const stand = () => p.evaluate(() => ({
+            verweise: [...document.querySelectorAll('.monate a')].map(a => a.getAttribute('href').slice(1)),
+            monate: [...document.querySelectorAll('[data-termine][id]')].map(s => s.id),
+            erster: document.querySelector('li[data-datum]')?.dataset.datum,
+            tage: [...document.querySelectorAll('li[data-datum]')].map(l => l.dataset.datum),
+        }));
+        const alles = await stand();
+        assert.ok(alles.monate.length >= 3, 'zu wenige Monate zum Prüfen');
+        assert.deepEqual(alles.verweise, alles.monate);
+
+        // Die Überschrift steht unter der mitlaufenden Leiste, nicht dahinter.
+        await p.click(`.monate a[href="#${alles.monate[1]}"]`);
+        const lage = await p.evaluate(id => ({
+            titel: document.querySelector(`#${id} h3`).getBoundingClientRect().top,
+            leiste: document.querySelector('.kopf').getBoundingClientRect().bottom,
+        }), alles.monate[1]);
+        assert.ok(lage.titel >= lage.leiste && lage.titel < lage.leiste + 60, JSON.stringify(lage));
+
+        // Am ersten Termin des zweiten Monats ist der erste Monat vorbei.
+        const zweiter = alles.tage.find(d => d.slice(0, 7) !== alles.erster.slice(0, 7));
+        await p.clock.setSystemTime(new Date(`${zweiter}T12:00:00`));
+        await p.reload();
+        const dann = await stand();
+        assert.deepEqual(dann.monate, alles.monate.slice(1));
+        assert.deepEqual(dann.verweise, dann.monate);
+        assert.equal(dann.erster, zweiter);
+
+        // Ist alles vorbei, bleibt kein leerer Spielplan stehen.
+        await p.clock.setSystemTime(new Date('2030-01-01T12:00:00'));
+        await p.reload();
+        assert.equal(await p.locator('[data-termine], .monate').count(), 0);
+        assert.equal(await p.locator('h1').count(), 1);
+    } finally { await ctx.close(); }
+});

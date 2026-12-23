@@ -67,6 +67,8 @@
         else mehr.querySelector('[data-anzahl]').textContent = hinten.children.length;
       });
       document.querySelectorAll('[data-termine]').forEach(function (el) { if (!el.querySelector('[data-datum]')) el.remove(); });
+      // Ist ein Monat ganz vorbei, führt auch kein Verweis mehr dorthin.
+      document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
   <script defer src="/analytik.js"></script>

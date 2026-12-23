@@ -40,16 +40,35 @@
       <dl class="fakten"><dt>Ort</dt><dd>Bremerhaven, Bremen</dd><dt>Gegründet</dt><dd>1911</dd><dt>Plätze</dt><dd>460</dd></dl>
       <section data-termine>
         <h2>Spielplan: Oper</h2>
+        <nav class="monate" aria-label="Zu einem Monat springen"><a href="#dezember-2026">Dezember 2026</a> <a href="#januar-2027">Januar 2027</a> <a href="#februar-2027">Februar</a> <a href="#maerz-2027">März</a></nav>
+        <section data-termine id="dezember-2026">
+        <h3>Dezember 2026</h3>
         <ul class="termine">
           <li data-datum="2026-12-12"><time datetime="2026-12-12T19:30">Sa, 12.12.2026 · 19:30</time> <a href="https://opernlog.de/oper/verkaufte-braut/">Die verkaufte Braut</a> <span class="ort">Bedřich Smetana</span> <a class="karten" href="https://stadttheaterbremerhaven.de/die-verkaufte-braut/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
           <li data-datum="2026-12-18"><time datetime="2026-12-18T19:30">Fr, 18.12.2026 · 19:30</time> <a href="https://opernlog.de/oper/verkaufte-braut/">Die verkaufte Braut</a> <span class="ort">Bedřich Smetana</span> <a class="karten" href="https://stadttheaterbremerhaven.de/die-verkaufte-braut/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
+        </ul>
+        </section>
+        <section data-termine id="januar-2027">
+        <h3>Januar 2027</h3>
+        <ul class="termine">
           <li data-datum="2027-01-07"><time datetime="2027-01-07T19:30">Do, 07.01.2027 · 19:30</time> <a href="https://opernlog.de/oper/verkaufte-braut/">Die verkaufte Braut</a> <span class="ort">Bedřich Smetana</span> <a class="karten" href="https://stadttheaterbremerhaven.de/die-verkaufte-braut/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
+        </ul>
+        </section>
+        <section data-termine id="februar-2027">
+        <h3>Februar 2027</h3>
+        <ul class="termine">
           <li data-datum="2027-02-13"><time datetime="2027-02-13T19:30">Sa, 13.02.2027 · 19:30</time> <a href="https://opernlog.de/oper/samson-dalila/">Samson et Dalila</a> <span class="ort">Camille Saint-Saëns</span> <a class="karten" href="https://stadttheaterbremerhaven.de/samson-et-dalila/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
           <li data-datum="2027-02-19"><time datetime="2027-02-19T19:30">Fr, 19.02.2027 · 19:30</time> <a href="https://opernlog.de/oper/samson-dalila/">Samson et Dalila</a> <span class="ort">Camille Saint-Saëns</span> <a class="karten" href="https://stadttheaterbremerhaven.de/samson-et-dalila/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
           <li data-datum="2027-02-27"><time datetime="2027-02-27T19:30">Sa, 27.02.2027 · 19:30</time> <a href="https://opernlog.de/oper/samson-dalila/">Samson et Dalila</a> <span class="ort">Camille Saint-Saëns</span> <a class="karten" href="https://stadttheaterbremerhaven.de/samson-et-dalila/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
+        </ul>
+        </section>
+        <section data-termine id="maerz-2027">
+        <h3>März 2027</h3>
+        <ul class="termine">
           <li data-datum="2027-03-11"><time datetime="2027-03-11T19:30">Do, 11.03.2027 · 19:30</time> <a href="https://opernlog.de/oper/samson-dalila/">Samson et Dalila</a> <span class="ort">Camille Saint-Saëns</span> <a class="karten" href="https://stadttheaterbremerhaven.de/samson-et-dalila/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
           <li data-datum="2027-03-20"><time datetime="2027-03-20T19:30">Sa, 20.03.2027 · 19:30</time> <a href="https://opernlog.de/oper/samson-dalila/">Samson et Dalila</a> <span class="ort">Camille Saint-Saëns</span> <a class="karten" href="https://stadttheaterbremerhaven.de/samson-et-dalila/" rel="nofollow noopener" target="_blank">Karten &amp; Infos</a></li>
         </ul>
+        </section>
         <p class="klein">Stand: 3. Dezember 2026. Maßgeblich ist die Seite des Hauses.</p>
       </section>
     </article>
@@ -76,6 +95,8 @@
         else mehr.querySelector('[data-anzahl]').textContent = hinten.children.length;
       });
       document.querySelectorAll('[data-termine]').forEach(function (el) { if (!el.querySelector('[data-datum]')) el.remove(); });
+      // Ist ein Monat ganz vorbei, führt auch kein Verweis mehr dorthin.
+      document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
   <script defer src="/analytik.js"></script>

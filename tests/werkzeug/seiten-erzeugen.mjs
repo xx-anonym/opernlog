@@ -191,6 +191,8 @@ ${inhalt}
         else mehr.querySelector('[data-anzahl]').textContent = hinten.children.length;
       });
       document.querySelectorAll('[data-termine]').forEach(function (el) { if (!el.querySelector('[data-datum]')) el.remove(); });
+      // Ist ein Monat ganz vorbei, führt auch kein Verweis mehr dorthin.
+      document.querySelectorAll('.monate a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
     })();
   </script>
   <script defer src="/analytik.js"></script>
@@ -328,6 +330,48 @@ const datumLang = (d) => {
     const [j, m, t] = String(d).split('-').map(Number);
     return m ? `${t}. ${MONATSNAME[m - 1]} ${j}` : String(j);
 };
+
+/** Termine nach Monaten: [["2026-12", [...]], …], in der Reihenfolge der Liste. */
+function nachMonaten(termine) {
+    const monate = new Map();
+    for (const t of termine) {
+        const m = t.datum.slice(0, 7);
+        monate.set(m, [...(monate.get(m) || []), t]);
+    }
+    return [...monate];
+}
+
+/** "Dezember 2026" */
+const monatName = (m) => `${MONAT[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
+/** "dezember-2026", "maerz-2027" – die Sprungmarke eines Monats. */
+const monatId = (m) => idVorschlag(monatName(m));
+
+// Ab so vielen Monaten stehen über dem Spielplan eines Hauses Verweise zu
+// jedem Monat; bei ein, zwei Monaten ist alles auch so gleich zu sehen.
+export const MONATE_ZUM_SPRINGEN = 3;
+
+/**
+ * Der Spielplan eines Hauses nach Monaten (seit 23.12.2026). Vorher eine
+ * einzige Liste, bei der Wiener Staatsoper 131 Zeilen. Gesucht wird oft mit
+ * Monat oder Jahr ("spielplan oper köln 2027", Search Console, 23.12.2026).
+ */
+function hausTermine(meine, zeile, stand) {
+    const monate = nachMonaten(meine);
+    // Das Jahr nur, wo es wechselt: "Dezember 2026 · Januar 2027 · Februar".
+    const kurz = (m, i) => (i && monate[i - 1][0].slice(0, 4) === m.slice(0, 4) ? monatName(m).split(' ')[0] : monatName(m));
+    return `
+      <section data-termine>
+        <h2>Spielplan: Oper</h2>${monate.length >= MONATE_ZUM_SPRINGEN ? `
+        <nav class="monate" aria-label="Zu einem Monat springen">${monate.map(([m], i) => `<a href="#${monatId(m)}">${kurz(m, i)}</a>`).join(' ')}</nav>` : ''}
+${monate.map(([m, liste]) => `        <section data-termine id="${monatId(m)}">
+        <h3>${monatName(m)}</h3>
+        <ul class="termine">
+${liste.map(zeile).join('\n')}
+        </ul>
+        </section>`).join('\n')}
+        <p class="klein">Stand: ${standText(stand)}. Maßgeblich ist die Seite des Hauses.</p>
+      </section>`;
+}
 
 /** Die Termine eines Werks: die nächsten offen, der Rest eingeklappt. */
 function werkTermine(meine, werk, haeuser, stand) {
@@ -523,14 +567,7 @@ export function hausSeite(haus, { termine, werke, stand, mitStadt = false }) {
         haus.capacity && `<dt>Plätze</dt><dd>${maske(Number(haus.capacity).toLocaleString('de-DE'))}</dd>`,
     ].filter(Boolean).join('');
     const termineTeil = meine.length
-        ? `
-      <section data-termine>
-        <h2>Spielplan: Oper</h2>
-        <ul class="termine">
-${meine.map(t => terminZeile(t, { werk: werke.get(t.werk), haus }, 'werk')).join('\n')}
-        </ul>
-        <p class="klein">Stand: ${standText(stand)}. Maßgeblich ist die Seite des Hauses.</p>
-      </section>`
+        ? hausTermine(meine, t => terminZeile(t, { werk: werke.get(t.werk), haus }, 'werk'), stand)
         : `
       <p class="klein">Gerade kennt OpernLog keine Termine dieses Hauses.</p>`;
     return seite({
@@ -586,12 +623,6 @@ export function stadtSeite(stadt, { haeuser, termine, werke, stand }) {
     const hausMap = new Map(haeuser.map(h => [h.id, h]));
     const meine = termine.filter(t => ids.has(t.haus) && werke.has(t.werk));
     const werkZahl = new Set(meine.map(t => t.werk)).size;
-    const monate = new Map();
-    for (const t of meine) {
-        const m = t.datum.slice(0, 7);
-        monate.set(m, [...(monate.get(m) || []), t]);
-    }
-    const monatName = (m) => `${MONAT[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
     const namen = haeuser.map(h => h.name);
     const hausText = namen.length === 1 ? namen[0] : `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}`;
     return seite({
@@ -612,7 +643,7 @@ export function stadtSeite(stadt, { haeuser, termine, werke, stand }) {
       <p>${meine.length
         ? `${meine.length} ${meine.length === 1 ? 'Opernabend' : 'Opernabende'} mit ${werkZahl} ${werkZahl === 1 ? 'Werk' : 'Werken'} ${haeuser.length === 1 ? 'am' : 'an'} ${haeuser.length === 1 ? '' : `${haeuser.length} Häusern: `}${haeuser.map(h => `<a href="${adresse('haus', h.id)}">${maske(h.name)}</a>`).join(', ')}.`
         : `Gerade kennt OpernLog keine Opernabende in ${maske(stadt)}.`}</p>
-${[...monate].map(([m, liste]) => `      <section data-termine>
+${nachMonaten(meine).map(([m, liste]) => `      <section data-termine>
         <h2>${monatName(m)}</h2>
         <ul class="termine">
 ${liste.map(t => terminZeile(t, { werk: werke.get(t.werk), haus: hausMap.get(t.haus) }, haeuser.length > 1 ? 'beides' : 'werk')).join('\n')}

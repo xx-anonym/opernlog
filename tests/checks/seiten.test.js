@@ -240,6 +240,37 @@ test('Hausseiten: "Spielplan & Programm" mit Spielzeit, die Stadt nur, wenn sie 
     assert.match(lies('haus/mecklenburgisches-staatstheater/index.html'), /<title>Mecklenburgisches Staatstheater Schwerin: Spielplan/);
 });
 
+// Seit 23.12.2026: gesucht wird oft mit Monat oder Jahr, und eine einzige
+// Liste war bei großen Häusern über 100 Zeilen lang.
+test('Hausseiten: Termine nach Monaten, ab drei Monaten mit Verweisen dorthin', async () => {
+    const { hausSeite, termineAb, MONATE_ZUM_SPRINGEN } = await import('../werkzeug/seiten-erzeugen.mjs');
+    const haus = operaHouses.find(h => h.id === 'semperoper');
+    const werke = new Map(operas.map(w => [w.id, w]));
+    const bauen = (termine) => hausSeite(haus, { termine: termineAb('2026-12-01', [{ werk: 'tosca', haus: 'semperoper', url: 'https://example.org/tosca', termine }]), werke, stand: '2026-12-01' });
+    const drei = bauen(['2026-12-05', '2026-12-31', '2027-01-02', '2027-03-07']);
+    assert.deepEqual([...drei.matchAll(/<section data-termine id="([^"]+)">\s*<h3>([^<]+)<\/h3>/g)].map(m => [m[1], m[2]]),
+        [['dezember-2026', 'Dezember 2026'], ['januar-2027', 'Januar 2027'], ['maerz-2027', 'März 2027']]);
+    // Das Jahr steht nur dort, wo es wechselt.
+    assert.deepEqual([...drei.match(/<nav class="monate"[\s\S]*?<\/nav>/)[0].matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]),
+        [['dezember-2026', 'Dezember 2026'], ['januar-2027', 'Januar 2027'], ['maerz-2027', 'März']]);
+    assert.doesNotMatch(bauen(['2026-12-05', '2027-01-02']), /class="monate"/);
+
+    // Und auf jeder Hausseite im Repo.
+    for (const p of ALLE.filter(x => /^haus\/.+\/index\.html$/.test(x))) {
+        const html = lies(p);
+        const abschnitte = [...html.matchAll(/<section data-termine id="([^"]+)">([\s\S]*?)<\/section>/g)];
+        const alle = [...html.matchAll(/<li data-datum="([^"]+)">/g)].map(m => m[1]);
+        const monate = [...new Set(alle.map(d => d.slice(0, 7)))];
+        assert.equal(abschnitte.length, monate.length, `${p}: ein Abschnitt je Monat`);
+        abschnitte.forEach(([, , teil], i) => {
+            for (const [, d] of teil.matchAll(/<li data-datum="([^"]+)">/g)) assert.equal(d.slice(0, 7), monate[i], `${p}: ${d} im falschen Monat`);
+        });
+        assert.equal(abschnitte.reduce((n, [, , teil]) => n + (teil.match(/<li data-datum/g) || []).length, 0), alle.length, `${p}: ein Termin ohne Monat`);
+        const ziele = [...(html.match(/<nav class="monate"[\s\S]*?<\/nav>/)?.[0] || '').matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
+        assert.deepEqual(ziele, monate.length >= MONATE_ZUM_SPRINGEN ? abschnitte.map(a => a[1]) : [], `${p}: Verweise und Monate`);
+    }
+});
+
 // Seit 27.11.2026: eine Personenseite bleibt, wenn ihr letzter Abend vorbei
 // ist – mit den vergangenen Abenden aus den Besetzungsdateien. Sonst hinterließe
 // jede Woche Dutzende "nicht gefunden" bei Google.
