@@ -74,13 +74,33 @@ const seitenFehlen = (path) => (SEITEN_MODULE[path] || []).filter(n => !(`${n}Pa
  * Steht irgendwo Text, den jemand selbst eingegeben hat? Verglichen wird mit
  * dem Anfangswert des Felds: ein vorbelegter Name zählt nicht, eine
  * angefangene Eingabe schon – auch in einem offenen Fenster.
+ * @param {(feld: HTMLElement) => boolean} [zaehlt]  welche Felder zählen
  */
-function ungesicherteEingabe() {
+function ungesicherteEingabe(zaehlt = () => true) {
     return [...document.querySelectorAll('input, textarea')].some(feld =>
         !['hidden', 'checkbox', 'radio', 'button', 'submit'].includes(feld.type)
         && feld.value.trim() !== ''
-        && feld.value !== feld.defaultValue);
+        && feld.value !== feld.defaultValue
+        && zaehlt(feld));
 }
+
+/**
+ * Ginge beim Neuladen etwas verloren? Nicht mitgezählt werden Suchfelder
+ * (leerbar() in utils.js; das Haus beim Loggen füllt die App sogar selbst
+ * aus), die Anmeldung und Formulare, die gerade abgeschickt sind: ihr Knopf
+ * ist dann gesperrt, und solange noch geschrieben wird, sagt es der Store.
+ */
+function neuladenKostetEtwas() {
+    return store.schreibtGerade() || ungesicherteEingabe(feld =>
+        !feld.closest('.leerbar')
+        && !feld.closest('.auth-page')
+        && !feld.form?.querySelector('[type="submit"]:disabled'));
+}
+
+// Wann diese App sich zuletzt selbst neu geladen hat (nachUpdateNeuLaden).
+// Hilft das Neuladen nicht, käme sonst eine Schleife heraus.
+const NEU_GELADEN = 'opernlog:neuGeladen';
+const NEU_LADEN_PAUSE = 10 * 60 * 1000;
 
 // Wer eines davon auslöst, will selbst bestimmen, wo die Seite steht.
 const EINGABEN = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -650,6 +670,45 @@ class App {
         return isSupabaseConfigured() && !store.isCloud && GESCHUETZT.includes(path) && !store.isOfflineWithLocalUser;
     }
 
+    /**
+     * War die App schon offen, als eine neue Fassung herauskam, liegen ihre
+     * Startmodule noch in der alten im Speicher. Eine Seite, die erst jetzt
+     * geladen wird, ist dagegen neu – fehlt ihr dort etwas, geht sie nicht
+     * auf (SyntaxError beim Import, 23.12.2026: 8 von 11 Seiten). Abhilfe ist
+     * nur ein Neuladen, und das macht die App selbst.
+     *
+     * Ginge dabei etwas verloren, bleibt die alte Seite stehen, und ein
+     * Hinweis bietet das Neuladen an. Die Adresse geht dann auf die alte
+     * Seite zurück: ein zweites Tippen auf denselben Link löst sonst kein
+     * hashchange mehr aus.
+     *
+     * @param {string} ziel  der Weg, der sich nicht öffnen ließ
+     * @returns {boolean}  false: gerade erst neu geladen, daran liegt es nicht
+     */
+    nachUpdateNeuLaden(ziel) {
+        // Schon dabei, oder inzwischen auf einer anderen Seite.
+        if (this._laedtNeu || (window.location.hash || '#/') !== ziel) return true;
+        try {
+            if (Date.now() - Number(sessionStorage.getItem(NEU_GELADEN) || 0) < NEU_LADEN_PAUSE) return false;
+        } catch { return false; }
+
+        const neuLaden = () => {
+            // Ohne den Vermerk kein Neuladen: er verhindert die Schleife.
+            try { sessionStorage.setItem(NEU_GELADEN, String(Date.now())); } catch { return false; }
+            this._laedtNeu = true;
+            history.replaceState(history.state, '', ziel);
+            window.location.reload();
+            return true;
+        };
+        if (!this._aktuellerHash || !neuladenKostetEtwas()) return neuLaden();
+
+        history.replaceState(history.state, '', this._aktuellerHash);
+        showToast('OpernLog wurde aktualisiert. Speichere erst, was noch offen ist, und lade dann neu.', 'info', {
+            aktion: { text: 'Neu laden', ausfuehren: neuLaden },
+        });
+        return true;
+    }
+
     route(nachLaden = false) {
         // Das Menü schließt beim Seitenwechsel – gleich zu Beginn, nicht erst,
         // wenn die Seite steht: sonst klappte ein Menü, das man öffnet,
@@ -691,9 +750,18 @@ class App {
         const fehlen = this.zurAnmeldung(path) ? [] : seitenFehlen(path);
         if (fehlen.length) {
             Promise.all(fehlen.map(seiteLaden)).then(() => {
-                if ((window.location.hash || '#/') === hash) this.route(true);
+                if ((window.location.hash || '#/') !== hash) return;
+                try {
+                    this.route(true);
+                } catch (e) {
+                    // Eben erst geladen und schon gescheitert: auch das kann
+                    // an alten Dateien im Speicher liegen. Sonst ist es ein
+                    // gewöhnlicher Fehler und geht ins Fehlerprotokoll.
+                    if (!this.nachUpdateNeuLaden(hash)) throw e;
+                }
             }, (e) => {
                 console.error('[Seite laden]', path, e);
+                if (e?.name === 'SyntaxError' && this.nachUpdateNeuLaden(hash)) return;
                 showError('Die Seite ließ sich nicht laden – bitte prüfe die Verbindung und lade neu.', { melden: false });
             });
             return;

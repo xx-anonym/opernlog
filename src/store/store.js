@@ -181,8 +181,9 @@ class Store {
     // aktuell auszugeben.
     syncError = null;
 
-    // Je Bereich (listen, besuche, gesehen, geplant): wie viele Schreibzugriffe
-    // abgeschlossen und wie viele noch unterwegs sind. Siehe _schreiben().
+    // Je Bereich (listen, besuche, gesehen, geplant, andenken): wie viele
+    // Schreibzugriffe abgeschlossen und wie viele noch unterwegs sind. Siehe
+    // _schreiben().
     _aenderungen = {};
 
     _zaehler(bereich) {
@@ -204,6 +205,11 @@ class Store {
             z.laufend--;
             z.fertig++;
         }
+    }
+
+    /** Ist gerade etwas auf dem Weg in die Cloud? Ein Neuladen bräche es ab. */
+    schreibtGerade() {
+        return Object.values(this._aenderungen).some(z => z.laufend > 0);
     }
 
     /**
@@ -1185,7 +1191,7 @@ class Store {
     /** foto: vorbereitet von fotoVorbereiten() in src/bild.js */
     async andenkenHinzufuegen(visitId, foto) {
         this._kontoNoetig();
-        return sb.addAndenkenCloud(visitId, neueKennung(), foto);
+        return this._schreiben('andenken', () => sb.addAndenkenCloud(visitId, neueKennung(), foto));
     }
 
     /**
