@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, leipzigAbende, sammelwerk, karlsruheTeile, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, leipzigAbende, sammelwerk, karlsruheTeile, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, nuernbergZiele, nuernbergAbend, nuernbergLesen, robotsRegel, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -1086,4 +1086,99 @@ test('Staatstheater Darmstadt: Namen je Zeitstempel, zwei Vorstellungen an einem
     assert.deepEqual(darmstadtAbende(nurTeam, ['peter-grimes'])[0].werke, { 'peter-grimes': { dirigent: 'Daniel Cohen', regie: 'Karsten Wiegand' } });
     assert.deepEqual(darmstadtAbende('<p>keine Besetzung</p>', ['salome']), []);
     assert.ok(LESER['staatstheater-darmstadt'] && HAEUSER_MIT_BESETZUNG.includes('staatstheater-darmstadt'));
+});
+
+// Staatstheater Nürnberg: die Seite eines Abends, gekürzt (Stand 24.12.2026).
+const NBG_TEAM = (aufgabe, ...namen) => `<section class="col-xs-12 row">
+    <p class="col-xs-12 col-sm-3">${aufgabe}</p>
+    <p class="col-xs-12 col-sm-9 link">${namen.map(n => `<a href="kuenstler/x" target="_blank">${n}</a>`).join(', ')}</p></section>`;
+const NBG_ZEILE = (rolle, ...namen) => `<section class="flex-columns flex-columns-2">
+    <p class="link">
+        ${namen.map(n => `<a href="kuenstler/x" target="_blank">${n}</a>`).join(', ')}
+    </p>
+    <p>${rolle}</p></section>`;
+const nbgSeite = (datum, zeilen) => `<p>Regie: Andreas Baesler</p><section class="cp_stueck_stammbesetzung row">
+    ${NBG_TEAM('Musikalische Leitung', 'Jan Croonenbroeck')}${NBG_TEAM('Regie', 'Andreas Baesler')}${NBG_TEAM('Dramaturgie', 'Kai Weßler', 'Wiebke Hetmanek')}</section>
+    <!-- Tagesaktuelle Besetzung --><section class="section-large besetzung"><h4 class="h4">
+        Besetzung am ${datum}           </h4><div class="textcolumns">${zeilen}</div></section>
+    <!-- Weitere Termine --><section class="section-large dates margin-top-large">${NBG_ZEILE('Gretel', 'Falsche Gretel')}</section>`;
+
+test('Staatstheater Nürnberg: Abendbesetzung mit Tagesdirigat, Regie aus dem Team, Stern, Chor und Kinder weg', () => {
+    const seite = nbgSeite('19.12.2026', NBG_ZEILE('Tagesaktuelle Dirigat', 'Björn Huestege') + NBG_ZEILE('Peter', 'Jochen Kupfer')
+        + NBG_ZEILE('Hänsel', 'Corinna Scheurle', 'Sara Šetar') + NBG_ZEILE('Sandmännchen / Taumännchen', 'Gaja Napast*')
+        + NBG_ZEILE('Orchester', ' Staatsphilharmonie Nürnberg') + NBG_ZEILE('Kinderchor', ' Kinderopernchor des Staatstheater Nürnberg')
+        + NBG_ZEILE('Kinderstatisterie', ' Kinderstatisterie') + NBG_ZEILE('Ein Hirt', 'Ein Kind'));
+    assert.deepEqual(nuernbergAbend(seite), { datum: '2026-12-19', abend: {
+        // Das Dirigat dieses Abends, nicht die Musikalische Leitung der Produktion.
+        dirigent: 'Björn Huestege', regie: 'Andreas Baesler',
+        // Zwei Namen für eine Partie: noch offen.
+        besetzung: [{ rolle: 'Peter', name: 'Jochen Kupfer' }, { rolle: 'Sandmännchen / Taumännchen', name: 'Gaja Napast' }],
+    } });
+    // Noch keine Abendbesetzung: kein Abend, auch wenn das Team schon dasteht.
+    assert.equal(nuernbergAbend(NBG_TEAM('Musikalische Leitung', 'Jan Croonenbroeck')), null);
+    assert.equal(nuernbergAbend(nbgSeite('19.12.2026', '')), null);
+});
+
+const NBG_PLAN = [
+    { werk: 'haensel-gretel', haus: 'staatstheater-nuernberg', url: 'https://example.org/spielplan-26-27/haensel-und-gretel/19-12-2026/1800', termine: ['2026-12-19', '2026-12-28', '2026-12-30'], zeiten: { '2026-12-19': '18:00-20:20', '2026-12-28': '18:00-20:20', '2026-12-30': '15:00-17:20' } },
+    { werk: 'tosca', haus: 'staatstheater-nuernberg', url: 'https://example.org/spielplan-26-27/tosca/19-06-2027/1900', termine: ['2027-06-19', '2027-06-27', '2027-07-03'], zeiten: { '2027-06-19': '19:00-21:30', '2027-06-27': '19:00' } },
+];
+
+test('Staatstheater Nürnberg: wenige Seiten je Lauf – nahe Abende immer, ferne nur bis sie gelesen sind', () => {
+    const adressen = (alt, optionen) => nuernbergZiele(NBG_PLAN, alt, '2026-12-28', optionen).map(z => z.url.split('/spielplan-26-27/')[1]);
+    // Vergangenes und Abende ohne bekannten Beginn (3.7.) haben keine Adresse.
+    assert.deepEqual(adressen({}), ['haensel-und-gretel/28-12-2026/1800', 'haensel-und-gretel/30-12-2026/1500', 'tosca/19-06-2027/1900', 'tosca/27-06-2027/1900']);
+    assert.deepEqual(adressen({ 'haensel-gretel|2026-12-28': {}, 'tosca|2027-06-19': {} }), ['haensel-und-gretel/28-12-2026/1800', 'haensel-und-gretel/30-12-2026/1500', 'tosca/27-06-2027/1900']);
+    assert.equal(adressen({}, { hoechstens: 2 }).length, 2);
+});
+
+test('Staatstheater Nürnberg: nur auf GitHub, mit langen Pausen, und bei der ersten Sperre ist Schluss', async () => {
+    const antwort = (status, text = '') => ({ ok: status === 200, status, text: async () => text });
+    const lauf = async (seiten, robots = antwort(404)) => {
+        const gefragt = [], pausen = [];
+        const ergebnis = await nuernbergLesen({
+            heute: '2026-12-28', eintraege: NBG_PLAN, github: 'true', warten: async ms => { pausen.push(ms); },
+            abruf: async url => {
+                if (url.endsWith('/robots.txt')) return robots;
+                gefragt.push(url);
+                const s = seiten[gefragt.length - 1];
+                if (s instanceof Error) throw s;
+                return s;
+            },
+        }).catch(e => e);
+        return { ergebnis, gefragt, pausen };
+    };
+    const abend = (datum) => antwort(200, nbgSeite(datum, NBG_ZEILE('Peter', 'Jochen Kupfer')));
+
+    // 404 überspringt nur den Abend; eine Seite mit anderem Datum zählt nicht.
+    const gut = await lauf([abend('28.12.2026'), antwort(404), abend('18.06.2027'), abend('27.06.2027')]);
+    assert.deepEqual(Object.keys(gut.ergebnis.abende), ['haensel-gretel|2026-12-28', 'tosca|2027-06-27']);
+    assert.equal(gut.ergebnis.abende['haensel-gretel|2026-12-28'].zeit, '18:00');
+    assert.ok(gut.pausen.length === 4 && gut.pausen.every(ms => ms >= 10000));
+
+    // Gesperrt nach dem ersten Abend: aufhören, das Gelesene behalten.
+    for (const sperre of [antwort(403), antwort(429), new Error('ECONNRESET')]) {
+        const { ergebnis, gefragt } = await lauf([abend('28.12.2026'), sperre, abend('19.06.2027')]);
+        assert.deepEqual(Object.keys(ergebnis.abende), ['haensel-gretel|2026-12-28']);
+        assert.equal(gefragt.length, 2);
+    }
+    // Von Anfang an gesperrt: ein Fehler, damit das Haus seine alte Datei behält.
+    const zu = await lauf([new Error('ECONNRESET')]);
+    assert.ok(zu.ergebnis instanceof Error);
+    assert.equal(zu.gefragt.length, 1);
+    // Robots.txt verbietet es, oder antwortet nicht: keine einzige Seite.
+    assert.equal((await lauf([], antwort(200, 'User-agent: *\nDisallow: /spielplan'))).gefragt.length, 0);
+    assert.ok((await lauf([], antwort(503))).ergebnis instanceof Error);
+
+    await assert.rejects(nuernbergLesen({ heute: '2026-12-28', eintraege: NBG_PLAN, github: '', abruf: async () => assert.fail('kein Abruf') }), /nur auf GitHub/);
+});
+
+test('robots.txt: Regeln für alle, der längste Eintrag gilt, Pause aus Crawl-delay', () => {
+    const text = 'User-agent: AndererBot\nDisallow: /\n\nUser-agent: *\nCrawl-delay: 20\nDisallow: /intern/ # Kommentar\nDisallow: /*?sparte=\nAllow: /intern/offen\nDisallow:';
+    assert.deepEqual(robotsRegel(text, '/spielplan-26-27/tosca'), { erlaubt: true, pause: 20 });
+    assert.equal(robotsRegel(text, '/intern/x').erlaubt, false);
+    assert.equal(robotsRegel(text, '/intern/offen/x').erlaubt, true);
+    assert.equal(robotsRegel(text, '/spielplan?sparte=1').erlaubt, false);
+    assert.equal(robotsRegel('User-agent: *\nDisallow: /', '/x').erlaubt, false);
+    assert.deepEqual(robotsRegel('', '/x'), { erlaubt: true, pause: 0 });
 });

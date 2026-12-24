@@ -174,6 +174,12 @@
 // Besetzung der ganzen Serie, jeden Namen mit den Zeitstempeln der Abende, an
 // denen er singt (data-termine). Siehe darmstadtAbende().
 //
+// Staatstheater Nürnberg (seit 24.12.2026): Jeder Abend hat seine eigene Seite
+// (…/haensel-und-gretel/19-12-2026/1800) mit "Besetzung am 19.12.2026". Das
+// Haus sperrt den eigenen Anschluss nach einem Lauf stundenlang; deshalb liest
+// nur der GitHub-Lauf, wenige Seiten je Woche mit langen Pausen, und er hört
+// bei der ersten Sperre auf. Siehe nuernbergZiele() und nuernbergAbend().
+//
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
 //     "abende": { "eugen-onegin|2026-11-28": { "zeit": "19:00",
@@ -363,6 +369,9 @@ export function zusammenfuehren(alt = {}, neu = {}, heute) {
 }
 
 const pause = (ms) => new Promise(fertig => setTimeout(fertig, ms));
+
+/** Ein Haus antwortet nicht: auf GitHub als Hinweis auf der Seite des Laufs, sonst in der Konsole. */
+const melden = (text) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${text.replace(/\s+/g, ' ')}` : text);
 
 // ── Schreibweisen von Namen ─────────────────────────────────────────────
 //
@@ -3303,6 +3312,129 @@ async function darmstadtLesen() {
     return { abende, seiten: abrufe };
 }
 
+// ── Staatstheater Nürnberg ──────────────────────────────────────────────
+//
+// Jede Vorstellung hat ihre eigene Adresse mit Datum und Beginn; beides kennt
+// der Spielplan der App, eine Übersichtsseite braucht der Leser also nicht.
+//
+// Zurückhaltend, weil das Haus automatische Läufe sperrt (September und
+// November 2026, bis über 11 Stunden) und der monatliche Spielplan-Lauf die
+// Seiten ebenfalls braucht: höchstens NBG_SEITEN Abende je Lauf, zehn Sekunden
+// Pause, Schluss bei der ersten Sperre.
+
+const NBG_SEITEN = 15;
+const NBG_NAH_TAGE = 28;
+const NBG_PAUSE = 10;
+const NBG_DIRIGAT = /^(tagesaktuelle[sr]?\s+)?(dirigat|dirigent(in)?|musikalische leitung)$/i;
+const NBG_OHNE = /chor\b|orchester|statisterie|komparserie|\bknaben?\b|\bkind(er)?\b|\bmädchen\b|^(ein )?hirte?$/i;
+
+/**
+ * Die Abende, deren Seite dieser Lauf liest: [{ werk, datum, zeit, url }].
+ * Zuerst die nahen (Umbesetzungen), dann die noch nie gelesenen nach Datum.
+ */
+export function nuernbergZiele(eintraege, alt = {}, heute, { hoechstens = NBG_SEITEN, nahTage = NBG_NAH_TAGE } = {}) {
+    const nah = new Date(Date.parse(`${heute}T00:00:00Z`) + nahTage * 864e5).toISOString().slice(0, 10);
+    const ziele = [];
+    for (const e of eintraege) {
+        const stueck = String(e.url || '').replace(/\/\d{2}-\d{2}-\d{4}\/\d{4}\/?$/, '');
+        for (const datum of e.termine || []) {
+            const zeit = String(e.zeiten?.[datum] || '').match(/^(\d{2}):(\d{2})/);
+            if (datum < heute || !stueck || !zeit) continue;
+            if (datum > nah && alt[`${e.werk}|${datum}`]) continue;
+            ziele.push({ werk: e.werk, datum, zeit: `${zeit[1]}:${zeit[2]}`, url: `${stueck}/${datum.split('-').reverse().join('-')}/${zeit[1]}${zeit[2]}` });
+        }
+    }
+    return ziele.sort((a, b) => a.datum.localeCompare(b.datum) || a.werk.localeCompare(b.werk)).slice(0, hoechstens);
+}
+
+/** Die Besetzung auf der Seite eines Abends: { datum, abend } – oder null ohne "Besetzung am …". */
+export function nuernbergAbend(html) {
+    const text = String(html ?? '').replace(/<!--[\s\S]*?-->/g, '');
+    const d = text.match(/>\s*Besetzung am (\d{2})\.(\d{2})\.(\d{4})\s*</);
+    if (!d) return null;
+    // Das Leitungsteam steht davor, als Paare aus Aufgabe und Namen.
+    const team = [...text.slice(0, d.index).matchAll(/<p class="col-xs-12 col-sm-3">([\s\S]*?)<\/p>\s*<p class="col-xs-12 col-sm-9[^"]*">([\s\S]*?)<\/p>/g)]
+        .map(([, aufgabe, wer]) => ({ rolle: reinerText(aufgabe), namen: nuernbergNamen(wer) }));
+    // Die Abendbesetzung: erst der Name, dann die Partie. Danach folgen die weiteren Termine.
+    const block = text.slice(d.index).split(/<section class="section-large dates/)[0];
+    const zeilen = [...block.matchAll(/<section class="flex-columns flex-columns-2">\s*<p[^>]*>([\s\S]*?)<\/p>\s*<p[^>]*>([\s\S]*?)<\/p>/g)]
+        .map(([, wer, rolle]) => ({ rolle: reinerText(rolle), namen: nuernbergNamen(wer) }));
+    const dirigent = zeilen.filter(z => NBG_DIRIGAT.test(z.rolle)).flatMap(z => z.namen);
+    const regie = team.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen);
+    // Mehrere Namen für eine Partie heißt: für den Abend noch offen.
+    const besetzung = zeilen
+        .filter(z => z.rolle && z.namen.length === 1 && !NBG_DIRIGAT.test(z.rolle) && !GRUPPE.test(z.rolle) && !NBG_OHNE.test(z.rolle))
+        .map(z => ({ rolle: z.rolle, name: z.namen[0] }));
+    const abend = {};
+    if (dirigent.length === 1) abend.dirigent = dirigent[0];
+    if (regie.length) abend.regie = regie.join(', ');
+    if (besetzung.length) abend.besetzung = besetzung;
+    if (!abend.dirigent && !abend.besetzung) return null;
+    return { datum: `${d[3]}-${d[2]}-${d[1]}`, abend };
+}
+
+/** Namen einer Zeile, verlinkt oder nicht; "Gaja Napast*" (Opernstudio) ohne Stern. */
+function nuernbergNamen(html) {
+    const verlinkt = [...String(html ?? '').matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(m => reinerText(m[1]));
+    return (verlinkt.length ? verlinkt : reinerText(html).split(/\s*[,/|]\s*/)).map(n => n.replace(/\*+/g, '').trim()).filter(Boolean);
+}
+
+/**
+ * Was robots.txt allen Programmen für einen Pfad erlaubt: { erlaubt, pause }
+ * (pause in Sekunden, aus Crawl-delay). Der längste passende Eintrag gilt.
+ */
+export function robotsRegel(text, pfad) {
+    let gilt = false, imKopf = false, pause = 0, beste = { laenge: -1, erlaubt: true };
+    for (const zeile of String(text ?? '').split(/\r?\n/)) {
+        const m = zeile.replace(/#.*/, '').match(/^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i);
+        if (!m) continue;
+        const feld = m[1].toLowerCase(), wert = m[2];
+        if (feld === 'user-agent') { gilt = (imKopf && gilt) || wert === '*'; imKopf = true; continue; }
+        imKopf = false;
+        if (!gilt) continue;
+        if (feld === 'crawl-delay') pause = Math.max(pause, Number(wert) || 0);
+        if ((feld !== 'disallow' && feld !== 'allow') || !wert) continue;
+        const muster = new RegExp('^' + wert.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*'));
+        const erlaubt = feld === 'allow';
+        if (muster.test(pfad) && (wert.length > beste.laenge || (wert.length === beste.laenge && erlaubt))) beste = { laenge: wert.length, erlaubt };
+    }
+    return { erlaubt: beste.erlaubt, pause };
+}
+
+/** Liest die Ziele nacheinander. 404 heißt nur: diesen Abend gibt es so nicht mehr. Alles andere beendet den Lauf. */
+export async function nuernbergLesen({ alt = {}, heute, eintraege = spielplan.filter(e => e.haus === 'staatstheater-nuernberg'), abruf = (...a) => fetch(...a), warten = pause, github = process.env.GITHUB_ACTIONS } = {}) {
+    if (!github) throw new Error('nur auf GitHub: Nürnberg sperrt den eigenen Anschluss nach einem Lauf stundenlang');
+    const ziele = nuernbergZiele(eintraege, alt, heute);
+    const abende = {};
+    if (!ziele.length) return { abende, seiten: 0 };
+    const holen = (url) => abruf(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' }, signal: AbortSignal.timeout(30000) });
+    // Ohne Antwort auf robots.txt gar nicht erst anfangen; 404 heißt: keine Regeln.
+    const r = await holen(new URL('/robots.txt', ziele[0].url).href);
+    if (!r.ok && r.status !== 404) throw new Error(`robots.txt: HTTP ${r.status}`);
+    const regeln = r.ok ? await r.text() : '';
+    let seiten = 1;
+    for (const z of ziele) {
+        const regel = robotsRegel(regeln, new URL(z.url).pathname);
+        if (!regel.erlaubt) { console.warn(`${z.url}: robots.txt erlaubt das nicht`); continue; }
+        await warten(Math.max(NBG_PAUSE, regel.pause) * 1000);
+        try {
+            seiten++;
+            const s = await holen(z.url);
+            if (s.status === 404) { console.warn(`${z.url}: HTTP 404`); continue; }
+            if (!s.ok) throw new Error(`HTTP ${s.status}`);
+            const a = nuernbergAbend(await s.text());
+            // Nur wenn die Seite wirklich diesen Abend meint.
+            if (a?.datum === z.datum) abende[`${z.werk}|${z.datum}`] = { zeit: z.zeit, ...a.abend };
+        } catch (e) {
+            // Eine Sperre: aufhören, das bisher Gelesene behalten.
+            if (!Object.keys(abende).length) throw e;
+            melden(`${z.url}: ${e.cause?.code || e.message} – Lauf für Nürnberg beendet`);
+            break;
+        }
+    }
+    return { abende, seiten };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -3342,6 +3474,7 @@ export const LESER = {
     'theater-wuppertal': { lesen: wuppertalLesen, quelle: 'https://www.oper-wuppertal.de/programm/alle-stuecke' },
     'musiktheater-linz': { lesen: linzLesen, quelle: 'https://www.landestheater-linz.at/stuecke' },
     'staatstheater-darmstadt': { lesen: darmstadtLesen, quelle: 'https://www.staatstheater-darmstadt.de/spielplan/' },
+    'staatstheater-nuernberg': { lesen: nuernbergLesen, quelle: 'https://staatstheater-nuernberg.de/spielplan-26-27', nurGithub: true },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -3351,25 +3484,28 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const gewaehlt = process.argv.slice(2).filter(a => !a.startsWith('--'));
     const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
     let fehler = 0;
+    // Ein Tippfehler in der Haus-ID soll nicht wie ein leerer Lauf aussehen.
+    for (const id of gewaehlt.filter(id => !LESER[id])) { melden(`${id}: kein Haus mit Besetzungsdaten`); fehler++; }
     const ordner = path.join(WURZEL, ORDNER);
     // Alle Häuser, auch die nicht neu gelesenen: das Angleichen gilt für alle.
     const dateien = Object.fromEntries(fs.existsSync(ordner)
         ? fs.readdirSync(ordner).filter(f => f.endsWith('.json')).map(f => [f.replace(/\.json$/, ''), JSON.parse(fs.readFileSync(path.join(ordner, f), 'utf8'))])
         : []);
-    for (const [haus, { lesen, quelle, lokal = false }] of Object.entries(LESER)) {
+    for (const [haus, { lesen, quelle, lokal = false, nurGithub = false }] of Object.entries(LESER)) {
         // Die Bayerische Staatsoper lässt nur Abrufe vom eigenen Rechner zu.
         // Ohne eine ausdrücklich genannte Haus-ID bleibt sie daher aus dem
         // automatischen GitHub-Lauf heraus.
-        if (nurAngleichen || (gewaehlt.length ? !gewaehlt.includes(haus) : lokal)) continue;
+        // Nürnberg umgekehrt: Ein Lauf auf dem eigenen Rechner lässt es aus.
+        if (nurAngleichen || (gewaehlt.length ? !gewaehlt.includes(haus) : lokal || (nurGithub && !process.env.GITHUB_ACTIONS))) continue;
         const alt = dateien[haus]?.abende || {};
         try {
-            const { abende, seiten } = await lesen();
+            const { abende, seiten } = await lesen({ alt, heute });
             const datei = { haus, stand: heute, quelle, abende: zusammenfuehren(alt, abende, heute) };
             console.log(`${haus}: ${seiten} Seiten, ${Object.keys(abende).length} Opernabende mit Mitwirkenden gelesen, ${Object.keys(datei.abende).length} in der Datei.`);
             if (Object.keys(datei.abende).length) dateien[haus] = datei;
         } catch (e) {
             // Ein Haus, das gerade nicht antwortet, behält seine alte Datei.
-            console.error(`${haus}: ${e.message}`);
+            melden(`${haus}: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ''}`);
             fehler++;
         }
     }

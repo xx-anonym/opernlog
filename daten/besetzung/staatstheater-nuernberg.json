@@ -1,0 +1,38 @@
+{
+ "haus": "staatstheater-nuernberg",
+ "stand": "2026-12-24",
+ "quelle": "https://staatstheater-nuernberg.de/spielplan-26-27",
+ "abende": {
+  "haensel-gretel|2026-12-19": {
+   "zeit": "18:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Andreas Baesler",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Jochen Kupfer"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Grüter"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Gaja Napast"
+    }
+   ]
+  }
+ }
+}

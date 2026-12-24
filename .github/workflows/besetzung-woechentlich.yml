@@ -23,7 +23,15 @@ on:
   schedule:
     # Montags 03:30 UTC – nachts, nach dem Wochenende mit den meisten Vorstellungen.
     - cron: '30 3 * * 1'
+  # Von Hand, auf Wunsch für ein einzelnes Haus (seit 24.12.2026): so bekommt
+  # ein neues Haus seine Daten gleich, ohne die anderen noch einmal zu fragen.
   workflow_dispatch:
+    inputs:
+      haus:
+        description: 'Nur dieses Haus lesen, z. B. staatstheater-nuernberg (leer: alle)'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: besetzung-lauf
@@ -54,7 +62,10 @@ jobs:
       - name: Besetzung lesen
         # Auch wenn ein Haus scheitert: was gelesen ist, soll ins Repo.
         continue-on-error: true
-        run: node tests/werkzeug/besetzung-lesen.mjs
+        # Die Eingabe über env, nicht direkt in den Befehl.
+        env:
+          HAUS: ${{ inputs.haus }}
+        run: node tests/werkzeug/besetzung-lesen.mjs ${HAUS:+"$HAUS"}
 
       - name: Datei prüfen
         run: node --test tests/unit/hausBesetzung.test.js
@@ -73,13 +84,16 @@ jobs:
         run: node --test tests/checks/kalenderDateien.test.js
 
       # Für das Wochenbild: ein Browser, der die Seite als PNG abfotografiert.
+      # Beim Lauf für ein einzelnes Haus bleibt das Bild, wie es ist.
       - name: Playwright einrichten
+        if: ${{ !inputs.haus }}
         working-directory: tests/browser
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
       - name: Wochenbild
+        if: ${{ !inputs.haus }}
         # Ohne Bild bleiben Besetzung und Seiten trotzdem nicht liegen.
         continue-on-error: true
         run: node tests/werkzeug/wochenbild.mjs
