@@ -27,7 +27,7 @@ import { VERSION } from './version.js';
 import { ABGEMELDET, nachDemAbmelden } from './utils.js';
 import { showError, showToast } from './components/Toast.js';
 import { ladeKatalogZusatz } from './data/katalogZusatz.js';
-import { getSession, getSupabase, getFeedCloud, waitForInitialSession, isProfileComplete, getKatalogZusatzCloud, fehlerMelden, acceptInvite } from './store/supabase.js';
+import { getSession, getSupabase, getFeedCloud, waitForInitialSession, isProfileComplete, getKatalogZusatzCloud, fehlerMelden, acceptInvite, istVerbindungsfehler } from './store/supabase.js';
 import { fehlerprotokollEinrichten } from './fehlerprotokoll.js';
 import { umzugSchritt, umzugZiel, umzugEinloesen, istAlteAdresse, UMZUG_MITTEILUNGEN } from './umzug.js';
 import { umzugHinweisFenster } from './components/UmzugHinweis.js';
@@ -872,6 +872,11 @@ class App {
         // Clear content
         this.content.innerHTML = '';
 
+        // Der Browser meldet Netz, aber es kommt nichts durch (Funkloch, WLAN
+        // ohne Internet): dann merkt es erst die Abfrage der Seite. Sie
+        // bekommt den Hinweis von hier, bei anderen Fehlern null.
+        const ohneNetz = (e) => (istVerbindungsfehler(e) ? this.offlineHinweis(path, params) : null);
+
         let page;
 
         switch (path) {
@@ -931,7 +936,7 @@ class App {
                 page = SEITEN_GELADEN.VisitDetailPage(param);
                 break;
             case 'profile':
-                page = SEITEN_GELADEN.ProfilePage(param || 'user-me');
+                page = SEITEN_GELADEN.ProfilePage(param || 'user-me', { ohneNetz });
                 break;
             case 'lists':
                 page = SEITEN_GELADEN.ListsPage();
@@ -950,7 +955,7 @@ class App {
                 break;
             }
             case 'community':
-                page = SEITEN_GELADEN.CommunityPage();
+                page = SEITEN_GELADEN.CommunityPage({ ohneNetz });
                 break;
             case 'naehe':
                 page = SEITEN_GELADEN.NaehePage();

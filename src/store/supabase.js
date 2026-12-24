@@ -181,8 +181,19 @@ export async function simulationBeendenCloud(nutzerId) {
 function isTransient(cause) {
     const code = cause?.code;
     if (code === 'PGRST303' || code === 'PGRST301') return true;
-    return /issued at future|jwt expired|failed to fetch|networkerror|network error|timeout|temporarily unavailable/i
-        .test(String(cause?.message || ''));
+    return istVerbindungsfehler(cause)
+        || /issued at future|jwt expired|timeout|temporarily unavailable/i.test(String(cause?.message || ''));
+}
+
+/**
+ * Kam die Anfrage gar nicht erst durch? Jeder Browser sagt das anders: Chrome
+ * "Failed to fetch", Firefox "NetworkError", Safari "Load failed". Safaris
+ * Wortlaut fehlte bis 25.12.2026 – auf dem iPhone wurde deshalb kein
+ * gescheitertes Lesen wiederholt, und in Meldungen fehlte "Keine Verbindung
+ * zum Server".
+ */
+export function istVerbindungsfehler(e) {
+    return /failed to fetch|networkerror|network error|load failed/i.test(String(e?.message || ''));
 }
 
 // Verständliche Entsprechung zur technischen Meldung. Die Rohmeldung bleibt in
@@ -205,7 +216,7 @@ function userMessage(cause) {
         return 'Für dieses Jahr sind alle Fotos vergeben.';
     if (code === '23505' || /duplicate key/i.test(msg))
         return 'Das gibt es bereits.';
-    if (/failed to fetch|networkerror|network error/i.test(msg))
+    if (istVerbindungsfehler(cause))
         return 'Keine Verbindung zum Server.';
     return null;
 }

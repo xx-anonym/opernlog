@@ -8,7 +8,7 @@
 //
 // Von Hand nachgeführt, weil ein klassischer Worker kein ES-Modul importieren
 // kann. tests/checks/version.test.js hält beide Stellen zusammen.
-const CACHE_NAME = 'opernlog-2026.12.24';
+const CACHE_NAME = 'opernlog-2026.12.25';
 
 // Unter der alten Adresse leitet vercel.json seit dem 22.12.2026 alles fest
 // auf opernlog.de um, nur diese Datei nicht: ein umgeleiteter Worker lässt

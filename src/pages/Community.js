@@ -15,7 +15,12 @@ import { erhalteneAnfragen, gesendeteAnfragen } from '../components/Anfragen.js'
 // "Freunde einladen". Dafür stehen die offenen Anfragen jetzt oben – auch die
 // gesendeten, die vorher nirgends zu sehen waren.
 
-export function CommunityPage() {
+/**
+ * @param {object} [o]
+ * @param {(e: Error) => (HTMLElement|null)} [o.ohneNetz]  Hinweis bei einem
+ *   Verbindungsfehler, von main.js
+ */
+export function CommunityPage({ ohneNetz } = {}) {
   const page = document.createElement('div');
   page.className = 'page page--community';
 
@@ -137,6 +142,11 @@ export function CommunityPage() {
           content.appendChild(grid);
         }
       } catch (err) {
+        const hinweis = ohneNetz?.(err);
+        if (hinweis) {
+          page.replaceWith(hinweis);
+          return;
+        }
         content.innerHTML = `<div class="empty-state"><p>Fehler beim Laden: ${escapeHTML(err.message)}</p></div>`;
       }
     } else {

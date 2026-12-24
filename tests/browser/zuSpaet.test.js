@@ -86,6 +86,47 @@ test('ohne Netz: ein Tipp auf den Globus startet das Spiel aus dem Service Worke
     } finally { await ctx.close(); }
 });
 
+// Jonas, 24.12.2026: Safari auf dem Mac, WLAN aus – die Seite zeigte "Fehler
+// beim Laden: Gefolgte laden: TypeError: Load failed" statt des Hinweises,
+// weil der Browser weiter Netz meldete.
+for (const [seite, tabelle, hash] of [
+    ['Freunde', 'follows', '#/community'],
+    ['fremdes Profil', 'profiles', '#/profile/22222222-2222-2222-2222-222222222222'],
+]) {
+    test(`Netz gemeldet, aber nichts kommt durch (${seite}): Hinweis mit Globus statt Rohmeldung`, { skip: fehltPlaywright }, async () => {
+        const { ctx, p, fehler } = await oeffne('#/operas');
+        try {
+            await p.waitForFunction(() => import('/src/store/store.js').then(m => m.store.isCloud));
+            await p.evaluate(([t, h]) => { window.__lesefehler = { [t]: 'TypeError: Load failed' }; location.hash = h; }, [tabelle, hash]);
+            assert.equal(await p.evaluate(() => navigator.onLine), true);
+            await p.click('.offline-hinweis__titel .icon', { timeout: 15000 });
+            await p.waitForSelector('.zuspaet__los');
+            await p.click('.zuspaet__zu');
+            await p.waitForSelector('.zuspaet', { state: 'detached' });
+            assert.doesNotMatch(await p.locator('main').innerText(), /Load failed|Fehler beim Laden/);
+
+            // Ist das Netz wieder da, geht die Seite beim nächsten Aufruf auf.
+            await p.evaluate(() => { window.__lesefehler = {}; location.hash = '#/operas'; });
+            await p.waitForSelector('.offline-hinweis', { state: 'detached' });
+            await p.evaluate(h => { location.hash = h; }, hash);
+            await p.waitForSelector(hash === '#/community' ? '.community-actions' : '.page--profile h1');
+            assert.equal(await p.locator('.offline-hinweis').count(), 0);
+            assert.deepEqual(fehler, []);
+        } finally { await ctx.close(); }
+    });
+}
+
+test('ein Fehler des Servers ist kein fehlendes Netz: dann steht die Meldung da', { skip: fehltPlaywright }, async () => {
+    const { ctx, p } = await oeffne('#/operas');
+    try {
+        await p.waitForFunction(() => import('/src/store/store.js').then(m => m.store.isCloud));
+        await p.evaluate(() => { window.__lesefehler = { follows: 'permission denied <b>x</b>' }; location.hash = '#/community'; });
+        await p.waitForSelector('.page--community .empty-state');
+        assert.match(await p.locator('.page--community').innerText(), /Fehler beim Laden: .*permission denied <b>x<\/b>/);
+        assert.equal(await p.locator('.offline-hinweis').count(), 0);
+    } finally { await ctx.close(); }
+});
+
 test('Leertaste und Tippen springen, die Seite dahinter rollt nicht', { skip: fehltPlaywright }, async () => {
     const { ctx, p, fehler } = await oeffne('#/operas', { viewport: { width: 1280, height: 800 } });
     try {
@@ -144,6 +185,8 @@ test('der Ton ist anfangs aus; der Knopf schaltet ihn um, und das Gerät merkt e
     try {
         await p.evaluate(() => {
             const Echt = window.AudioContext;
+            // Gibt es nur in Safari; dort entscheidet type über den Stummschalter.
+            Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true });
             window.__kontexte = [];
             window.AudioContext = class extends Echt { constructor(...a) { super(...a); window.__kontexte.push(this); this.toene = 0; } createOscillator() { this.toene++; return super.createOscillator(); } };
         });
@@ -153,10 +196,12 @@ test('der Ton ist anfangs aus; der Knopf schaltet ihn um, und das Gerät merkt e
         await freieBahn(p);
         await p.waitForTimeout(200);
         assert.equal(await p.evaluate(() => window.__kontexte.length), 0, 'ohne Ton entsteht kein AudioContext');
+        assert.equal(await p.evaluate(() => navigator.audioSession.type), 'auto');
 
         await p.click('.zuspaet__ton');
         assert.equal(await p.getAttribute('.zuspaet__ton', 'aria-pressed'), 'true');
         await p.waitForFunction(() => window.__kontexte[0]?.toene > 10);
+        assert.equal(await p.evaluate(() => navigator.audioSession.type), 'playback', 'spielt auch bei stummem iPhone');
         // Die Leertaste springt danach wieder, statt den Ton umzuschalten.
         await p.keyboard.down('Space');
         await p.waitForFunction(() => window.__spiel.spiel().y > 20);
@@ -165,6 +210,7 @@ test('der Ton ist anfangs aus; der Knopf schaltet ihn um, und das Gerät merkt e
 
         await p.click('.zuspaet__zu');
         await p.waitForFunction(() => window.__kontexte[0].state === 'closed');
+        await p.waitForFunction(() => navigator.audioSession.type === 'auto');
         await direkt(p);
         assert.equal(await p.getAttribute('.zuspaet__ton', 'aria-pressed'), 'true', 'nicht gemerkt');
         await p.click('.zuspaet__ton');

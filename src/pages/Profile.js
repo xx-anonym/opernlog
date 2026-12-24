@@ -194,7 +194,13 @@ function renderGroupedVisits(visitsArray, container) {
   fotosAnKarten(paare);
 }
 
-export function ProfilePage(userId) {
+/**
+ * @param {string} userId
+ * @param {object} [o]
+ * @param {(e: Error) => (HTMLElement|null)} [o.ohneNetz]  Hinweis bei einem
+ *   Verbindungsfehler, von main.js
+ */
+export function ProfilePage(userId, { ohneNetz } = {}) {
   const page = document.createElement('div');
   page.className = 'page page--profile';
 
@@ -202,7 +208,7 @@ export function ProfilePage(userId) {
 
   if (store.isCloud && !isMe) {
     // Cloud mode: load remote profile
-    renderCloudProfile(page, userId);
+    renderCloudProfile(page, userId, ohneNetz);
   } else {
     // Local mode or own profile
     renderLocalProfile(page, userId, isMe);
@@ -276,7 +282,7 @@ async function simulationsKnopf(stelle, user) {
   });
 }
 
-async function renderCloudProfile(page, userId) {
+async function renderCloudProfile(page, userId, ohneNetz) {
   page.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> Lade Profil...</div>';
 
   try {
@@ -605,7 +611,12 @@ async function renderCloudProfile(page, userId) {
     const visitsContainer = page.querySelector('#cloudVisits');
     renderGroupedVisits(visits, visitsContainer);
   } catch (err) {
-    page.innerHTML = `<div class="empty-state">Fehler beim Laden: ${err.message}</div>`;
+    const hinweis = ohneNetz?.(err);
+    if (hinweis) {
+      page.replaceWith(hinweis);
+      return;
+    }
+    page.innerHTML = `<div class="empty-state">Fehler beim Laden: ${escapeHTML(err.message)}</div>`;
   }
 }
 
