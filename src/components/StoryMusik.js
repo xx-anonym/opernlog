@@ -8,11 +8,14 @@
 //
 // Die Lautstärke läuft über Web Audio (GainNode): auf dem iPhone lässt sich
 // die Lautstärke eines <audio> nicht setzen, Ein- und Ausblenden ginge sonst
-// nicht. Die Audio-Sitzung ist "ambient", wie bei Instagram: der
-// Stummschalter des iPhones gilt, und Musik anderer Apps läuft weiter.
+// nicht. Seit 25.12.2026 spielt sie auch bei stumm geschaltetem iPhone
+// (Jonas: "soll immer an sein"): die Audio-Sitzung ist "playback" statt wie
+// vorher "ambient". Musik anderer Apps hält dafür an.
 
 const SCHLUESSEL = 'opernlog_story_ton';
 const LAUT = 0.8;
+
+let zuletzt = null;   // die jüngste Story; nur sie gibt die Audio-Sitzung wieder frei
 
 /** Ob der Ton an ist. Ohne Speicher (privates Fenster): an. */
 export function tonAn() {
@@ -55,8 +58,8 @@ export function storyMusik(ort, datei) {
     }
 
     const sitzung = navigator.audioSession;
-    const sitzungVorher = sitzung?.type;
-    try { if (sitzung) sitzung.type = 'ambient'; } catch { /* ältere Browser */ }
+    const ich = {};
+    zuletzt = ich;
 
     let an = tonAn();
     let angehalten = false;
@@ -73,6 +76,9 @@ export function storyMusik(ort, datei) {
     function spielen(sekunden) {
         clearTimeout(pausenTimer);
         if (!an || angehalten || audio.ended) return;
+        // Erst beim Spielen: wer den Ton abgeschaltet hat, dessen Musik aus
+        // einer anderen App soll weiterlaufen.
+        try { if (sitzung) sitzung.type = 'playback'; } catch { /* ältere Browser */ }
         ctx?.resume().catch(() => {});
         // Lehnt der Browser ab, läuft die Story eben ohne Ton.
         audio.play()?.catch(() => {});
@@ -80,9 +86,13 @@ export function storyMusik(ort, datei) {
     }
 
     function stoppen(sekunden) {
-        blende(0, sekunden);
         clearTimeout(pausenTimer);
-        pausenTimer = setTimeout(() => audio.pause(), lautstaerke ? sekunden * 1000 : 0);
+        if (!sekunden || !lautstaerke) {
+            audio.pause();
+            return;
+        }
+        blende(0, sekunden);
+        pausenTimer = setTimeout(() => audio.pause(), sekunden * 1000);
     }
 
     spielen(2.5);
@@ -93,7 +103,9 @@ export function storyMusik(ort, datei) {
         /** Gedrückthalten oder im Hintergrund */
         anhalten(ja) {
             angehalten = ja;
-            if (ja) stoppen(0.25);
+            // Im Hintergrund sofort: mit "playback" spielte das iPhone sonst
+            // weiter, und Zeitgeber laufen dort nicht verlässlich.
+            if (ja) stoppen(document.hidden ? 0 : 0.25);
             else spielen(0.5);
         },
         /** Der Ton-Knopf; gibt zurück, ob der Ton jetzt an ist. */
@@ -113,7 +125,7 @@ export function storyMusik(ort, datei) {
             setTimeout(() => {
                 audio.remove();
                 ctx?.close().catch(() => {});
-                try { if (sitzung && sitzungVorher) sitzung.type = sitzungVorher; } catch { /* egal */ }
+                try { if (sitzung && zuletzt === ich) sitzung.type = 'auto'; } catch { /* egal */ }
             }, 900);
         },
     };

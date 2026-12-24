@@ -139,8 +139,11 @@ export function zuSpaetTon() {
         if (!ctx) {
             const Kontext = window.AudioContext || window.webkitAudioContext;
             if (!Kontext) return false;
+            // Wie in der Story (StoryMusik.js) auch bei stumm geschaltetem
+            // iPhone: der Ton ist anfangs aus, und wer ihn einschaltet, will
+            // ihn hören (Jonas, 24.12.2026). Musik anderer Apps hält dafür an.
             try {
-                if (sitzung) sitzung.type = 'ambient';
+                if (sitzung) sitzung.type = 'playback';
             } catch { /* ältere Browser */ }
             try {
                 ctx = new Kontext();

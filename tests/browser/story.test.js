@@ -236,6 +236,43 @@ const musikLaeuft = p => p.waitForFunction(() => {
 }, null, { timeout: 10000 });
 const musikSteht = p => p.waitForFunction(() => document.querySelector('.story__musik')?.paused === true, null, { timeout: 5000 });
 
+// navigator.audioSession gibt es nur in Safari; type entscheidet dort, ob der
+// Stummschalter des iPhones gilt. "playback" heißt: er gilt nicht.
+const mitAudioSitzung = p => p.evaluate(() => Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true }));
+const sitzung = p => p.evaluate(() => navigator.audioSession.type);
+
+test('Story: spielt auch bei stummem iPhone, im Hintergrund ist sofort Ruhe', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await rueckblick();
+    try {
+        await mitAudioSitzung(p);
+        await p.evaluate(() => localStorage.setItem('opernlog_story_ton', 'aus'));
+        await p.click('#storyBtn');
+        await p.waitForSelector('.story__ton');
+        assert.equal(await sitzung(p), 'auto', 'mit abgeschaltetem Ton bleibt Musik anderer Apps ungestört');
+        await p.click('.story__ton');
+        await musikLaeuft(p);
+        assert.equal(await sitzung(p), 'playback');
+
+        // Schließen und gleich wieder öffnen: die alte Story gibt die Sitzung
+        // nach 900 ms nicht mehr frei, die neue braucht sie.
+        await p.keyboard.press('Escape');
+        await p.click('#storyBtn');
+        await p.waitForTimeout(1200);
+        assert.equal(await sitzung(p), 'playback');
+
+        const stumm = await p.evaluate(() => {
+            Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+            Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+            document.dispatchEvent(new Event('visibilitychange'));
+            return document.querySelector('.story .story__musik').paused;
+        });
+        assert.equal(stumm, true);
+        await p.keyboard.press('Escape');
+        await p.waitForFunction(() => navigator.audioSession.type === 'auto');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
 test('Story: Musik läuft, hält beim Halten an, der Ton-Knopf schaltet sie ab – auch beim nächsten Mal', { skip: fehltPlaywright, timeout: 90000 }, async () => {
     const { ctx, p, fehler } = await rueckblick();
     try {
