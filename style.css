@@ -8608,6 +8608,18 @@ html.story-offen body {
     margin-top: 24px;
 }
 
+/* Lässt sich schnell antippen, ohne dass Safari hineinzoomt oder Text markiert. */
+.einstellungen__version {
+    width: fit-content;
+    margin: 4px auto 0;
+    padding: 8px 16px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
 .anfragen-einstellung .konto-abschnitt__titel {
     cursor: pointer;
 }

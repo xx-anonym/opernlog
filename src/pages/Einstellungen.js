@@ -22,6 +22,7 @@ import { mitteilungenBereich } from '../components/Mitteilungen.js';
 import { mailBereich, monatsmailBereich } from '../components/MailEinstellungen.js';
 import { passkeysMoeglich } from '../passkey.js';
 import { seenOperaList } from '../data/seenOperas.js';
+import { VERSION } from '../version.js';
 
 const ANFRAGEN_WAHL = [
     ['everyone', 'Jeder kann anfragen'],
@@ -90,8 +91,28 @@ export function EinstellungenPage() {
       <a class="rechtstext-link" href="#/datenschutz">Datenschutz</a>
       <a class="rechtstext-link" href="#/bildnachweise">Bildnachweise</a>`;
     ziel.appendChild(links);
+    ziel.appendChild(versionsZeile());
 
     return page;
+}
+
+/**
+ * Die Versionsnummer, klein unter allem. Fünfmal kurz nacheinander angetippt
+ * öffnet sie das versteckte Laufspiel (src/spiel/ZuSpaet.js).
+ */
+function versionsZeile() {
+    const zeile = document.createElement('p');
+    zeile.className = 'einstellungen__version';
+    zeile.textContent = `Version ${VERSION}`;
+    let tipps = [];
+    zeile.addEventListener('click', () => {
+        const jetzt = Date.now();
+        tipps = [...tipps.filter(t => jetzt - t < 3000), jetzt];
+        if (tipps.length < 5) return;
+        tipps = [];
+        import('../spiel/ZuSpaet.js').then(m => m.zuSpaetOeffnen()).catch(() => {});
+    });
+    return zeile;
 }
 
 /** Wer Freundschaftsanfragen schicken darf – gespeichert, sobald gewählt. */

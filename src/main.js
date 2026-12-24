@@ -657,6 +657,11 @@ class App {
             <p class="text-muted">Dein Tagebuch, dein Profil und der Katalog sind auch ohne Netz da.</p>
             <a class="btn btn--primary" href="#/diary">Zum Tagebuch</a>
         `;
+        // Versteckt: ein Tipp auf den Globus startet ein kleines Laufspiel, wie
+        // das Dino-Spiel in Chrome. Es liegt im Service Worker bereit.
+        box.querySelector('.offline-hinweis__titel').addEventListener('click', () => {
+            import('./spiel/ZuSpaet.js').then(m => m.zuSpaetOeffnen()).catch(() => {});
+        });
         return box;
     }
 
