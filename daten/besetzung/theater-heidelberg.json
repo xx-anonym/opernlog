@@ -1,0 +1,507 @@
+{
+ "haus": "theater-heidelberg",
+ "stand": "2026-12-24",
+ "quelle": "https://www.theaterheidelberg.de/spielplan/",
+ "abende": {
+  "tosca|2026-10-24": {
+   "zeit": "19:30",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Xiangnan Yao"
+    }
+   ]
+  },
+  "tosca|2026-10-26": {
+   "zeit": "19:30",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Marcos Lima"
+    }
+   ]
+  },
+  "tosca|2026-10-30": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Xiangnan Yao"
+    }
+   ]
+  },
+  "tosca|2026-11-02": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Indrė Pelakauskaitė"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Johannes Schwarz"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Marcos Lima"
+    }
+   ]
+  },
+  "tosca|2026-11-08": {
+   "zeit": "19:00",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Indrė Pelakauskaitė"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Alejandro Lárraga Schleske"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Xiangnan Yao"
+    }
+   ]
+  },
+  "tosca|2026-11-10": {
+   "zeit": "19:30",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Indrė Pelakauskaitė"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Johannes Schwarz"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Marcos Lima"
+    }
+   ]
+  },
+  "tosca|2026-11-15": {
+   "zeit": "15:00",
+   "dirigent": "Dietger Holm",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Xiangnan Yao"
+    }
+   ]
+  },
+  "tosca|2026-11-28": {
+   "zeit": "19:30",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Johannes Schwarz"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Marcos Lima"
+    }
+   ]
+  },
+  "tosca|2026-11-30": {
+   "zeit": "19:30",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Xiangnan Yao"
+    }
+   ]
+  },
+  "tosca|2026-12-06": {
+   "zeit": "19:00",
+   "dirigent": "Dietger Holm",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Giorgos Kanaris"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Marcos Lima"
+    }
+   ]
+  },
+  "tosca|2026-12-25": {
+   "zeit": "19:00",
+   "dirigent": "Dietger Holm",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Indrė Pelakauskaitė"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Jaesung Kim"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Johannes Schwarz"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Xiangnan Yao"
+    }
+   ]
+  },
+  "tosca|2027-04-04": {
+   "zeit": "19:00",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Johannes Schwarz"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Marcos Lima"
+    }
+   ]
+  },
+  "tosca|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Mino Marani",
+   "regie": "Paul-Georg Dittrich",
+   "besetzung": [
+    {
+     "rolle": "Tosca",
+     "name": "Signe Heiberg"
+    },
+    {
+     "rolle": "Mario Cavaradossi",
+     "name": "Kwonsoo Jeon"
+    },
+    {
+     "rolle": "Baron Scarpia",
+     "name": "Johannes Schwarz"
+    },
+    {
+     "rolle": "Spoletta",
+     "name": "Matthew Peña"
+    },
+    {
+     "rolle": "Cesare Angelotti",
+     "name": "Wilfried Staber"
+    },
+    {
+     "rolle": "Mesner",
+     "name": "Jasper Lampe"
+    },
+    {
+     "rolle": "Sciarrone / Schließer",
+     "name": "Xiangnan Yao"
+    }
+   ]
+  },
+  "rake-progress|2027-04-16": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  },
+  "rake-progress|2027-04-18": {
+   "zeit": "19:00",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  },
+  "rake-progress|2027-06-03": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  },
+  "rake-progress|2027-06-07": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  },
+  "rake-progress|2027-06-13": {
+   "zeit": "19:00",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  },
+  "freischuetz|2027-06-18": {
+   "zeit": "20:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Tristan Braun"
+  },
+  "rake-progress|2027-06-22": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  },
+  "rake-progress|2027-07-01": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  },
+  "rake-progress|2027-07-09": {
+   "zeit": "19:30",
+   "dirigent": "Dietger Holm",
+   "regie": "Friederike Blum"
+  }
+ }
+}

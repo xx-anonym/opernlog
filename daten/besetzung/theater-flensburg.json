@@ -1,0 +1,1382 @@
+{
+ "haus": "theater-flensburg",
+ "stand": "2026-12-24",
+ "quelle": "https://www.sh-landestheater.de/spielplan/index.html",
+ "abende": {
+  "la-boheme|2026-11-21": {
+   "zeit": "19:00",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2026-11-24": {
+   "zeit": "19:30",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2026-11-27": {
+   "zeit": "20:00",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2026-11-29": {
+   "zeit": "18:00",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2026-12-11": {
+   "zeit": "19:30",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2026-12-16": {
+   "zeit": "19:30",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2026-12-18": {
+   "zeit": "19:30",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2026-12-26": {
+   "zeit": "18:00",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2027-01-16": {
+   "zeit": "19:00",
+   "dirigent": "Harish Shankar",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2027-02-06": {
+   "zeit": "19:00",
+   "dirigent": "Harish Shankar",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2027-03-03": {
+   "zeit": "19:30",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "la-boheme|2027-03-07": {
+   "zeit": "18:00",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Clara Kalus",
+   "besetzung": [
+    {
+     "rolle": "Rodolfo, Dichter",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Schaunard, Musiker",
+     "name": "Christian Oldenburg"
+    },
+    {
+     "rolle": "Marcello, Maler",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Colline, Philosoph",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Mimi",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Musetta",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Benoît / Alcindoro",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Parpignol",
+     "name": "Vitalii Liskovetskyi"
+    },
+    {
+     "rolle": "Sergeant der Zollwache",
+     "name": "Dmitri Metkin"
+    },
+    {
+     "rolle": "Zollwächter",
+     "name": "Kwiheon Ko"
+    },
+    {
+     "rolle": "Eine Stimme",
+     "name": "Marika Schultze"
+    }
+   ]
+  },
+  "jenufa|2027-03-20": {
+   "zeit": "19:00",
+   "dirigent": "Harish Shankar",
+   "regie": "Hendrik Müller",
+   "besetzung": [
+    {
+     "rolle": "Die alte Buryja",
+     "name": "Itziar Lesaka"
+    },
+    {
+     "rolle": "Laca Klemen",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Stewa Buryja",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Die Küsterin Buryja",
+     "name": "Vera Semieniuk"
+    },
+    {
+     "rolle": "Jenufa",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Altgesell",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Dorfrichter",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Seine Frau",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Karolka",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Schäferin",
+     "name": "Alma Samimi"
+    },
+    {
+     "rolle": "Barena",
+     "name": "Ah-Young Yoon"
+    },
+    {
+     "rolle": "Jano",
+     "name": "Anna Avdalyan"
+    }
+   ]
+  },
+  "jenufa|2027-03-31": {
+   "zeit": "19:30",
+   "dirigent": "Harish Shankar",
+   "regie": "Hendrik Müller",
+   "besetzung": [
+    {
+     "rolle": "Die alte Buryja",
+     "name": "Itziar Lesaka"
+    },
+    {
+     "rolle": "Laca Klemen",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Stewa Buryja",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Die Küsterin Buryja",
+     "name": "Vera Semieniuk"
+    },
+    {
+     "rolle": "Jenufa",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Altgesell",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Dorfrichter",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Seine Frau",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Karolka",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Schäferin",
+     "name": "Alma Samimi"
+    },
+    {
+     "rolle": "Barena",
+     "name": "Ah-Young Yoon"
+    },
+    {
+     "rolle": "Jano",
+     "name": "Anna Avdalyan"
+    }
+   ]
+  },
+  "jenufa|2027-04-18": {
+   "zeit": "16:00",
+   "dirigent": "Harish Shankar",
+   "regie": "Hendrik Müller",
+   "besetzung": [
+    {
+     "rolle": "Die alte Buryja",
+     "name": "Itziar Lesaka"
+    },
+    {
+     "rolle": "Laca Klemen",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Stewa Buryja",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Die Küsterin Buryja",
+     "name": "Vera Semieniuk"
+    },
+    {
+     "rolle": "Jenufa",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Altgesell",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Dorfrichter",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Seine Frau",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Karolka",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Schäferin",
+     "name": "Alma Samimi"
+    },
+    {
+     "rolle": "Barena",
+     "name": "Ah-Young Yoon"
+    },
+    {
+     "rolle": "Jano",
+     "name": "Anna Avdalyan"
+    }
+   ]
+  },
+  "jenufa|2027-04-28": {
+   "zeit": "19:30",
+   "dirigent": "Harish Shankar",
+   "regie": "Hendrik Müller",
+   "besetzung": [
+    {
+     "rolle": "Die alte Buryja",
+     "name": "Itziar Lesaka"
+    },
+    {
+     "rolle": "Laca Klemen",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Stewa Buryja",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Die Küsterin Buryja",
+     "name": "Vera Semieniuk"
+    },
+    {
+     "rolle": "Jenufa",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Altgesell",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Dorfrichter",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Seine Frau",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Karolka",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Schäferin",
+     "name": "Alma Samimi"
+    },
+    {
+     "rolle": "Barena",
+     "name": "Ah-Young Yoon"
+    },
+    {
+     "rolle": "Jano",
+     "name": "Anna Avdalyan"
+    }
+   ]
+  },
+  "freischuetz|2027-05-22": {
+   "zeit": "19:00",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "freischuetz|2027-05-25": {
+   "zeit": "19:30",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "jenufa|2027-06-09": {
+   "zeit": "19:30",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Hendrik Müller",
+   "besetzung": [
+    {
+     "rolle": "Die alte Buryja",
+     "name": "Itziar Lesaka"
+    },
+    {
+     "rolle": "Laca Klemen",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Stewa Buryja",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Die Küsterin Buryja",
+     "name": "Vera Semieniuk"
+    },
+    {
+     "rolle": "Jenufa",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Altgesell",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Dorfrichter",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Seine Frau",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Karolka",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Schäferin",
+     "name": "Alma Samimi"
+    },
+    {
+     "rolle": "Barena",
+     "name": "Ah-Young Yoon"
+    },
+    {
+     "rolle": "Jano",
+     "name": "Anna Avdalyan"
+    }
+   ]
+  },
+  "freischuetz|2027-06-13": {
+   "zeit": "16:00",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "jenufa|2027-06-15": {
+   "zeit": "19:30",
+   "regie": "Hendrik Müller",
+   "besetzung": [
+    {
+     "rolle": "Die alte Buryja",
+     "name": "Itziar Lesaka"
+    },
+    {
+     "rolle": "Laca Klemen",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Stewa Buryja",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Die Küsterin Buryja",
+     "name": "Vera Semieniuk"
+    },
+    {
+     "rolle": "Jenufa",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Altgesell",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Dorfrichter",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Seine Frau",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Karolka",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Schäferin",
+     "name": "Alma Samimi"
+    },
+    {
+     "rolle": "Barena",
+     "name": "Ah-Young Yoon"
+    },
+    {
+     "rolle": "Jano",
+     "name": "Anna Avdalyan"
+    }
+   ]
+  },
+  "freischuetz|2027-06-17": {
+   "zeit": "19:30",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "freischuetz|2027-06-20": {
+   "zeit": "18:00",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "freischuetz|2027-06-24": {
+   "zeit": "19:30",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "freischuetz|2027-06-26": {
+   "zeit": "19:00",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "freischuetz|2027-07-03": {
+   "zeit": "19:00",
+   "dirigent": "Jooan Mun",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "freischuetz|2027-07-07": {
+   "zeit": "19:30",
+   "dirigent": "Jooan Mun",
+   "regie": "Maximilian Eisenacher",
+   "besetzung": [
+    {
+     "rolle": "Vier Brautjungfern",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Ottokar, böhmischer Fürst",
+     "name": "Philipp Franke"
+    },
+    {
+     "rolle": "Kuno, fürstlicher Erbförster",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Agatha, seine Tochter",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Ännchen, eine junge Verwandte",
+     "name": "Anna Avdalyan"
+    },
+    {
+     "rolle": "Kaspar, erster Jägerbursche",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Max, zweiter Jägerbursche",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Quirin Scholz"
+    },
+    {
+     "rolle": "Kilian, ein reicher Bauer",
+     "name": "Mikkel Skorpen"
+    }
+   ]
+  },
+  "jenufa|2027-07-09": {
+   "zeit": "19:30",
+   "dirigent": "Sergi Roca Bru",
+   "regie": "Hendrik Müller",
+   "besetzung": [
+    {
+     "rolle": "Die alte Buryja",
+     "name": "Itziar Lesaka"
+    },
+    {
+     "rolle": "Laca Klemen",
+     "name": "Christian Alexander Müller"
+    },
+    {
+     "rolle": "Stewa Buryja",
+     "name": "Dritan Angoni"
+    },
+    {
+     "rolle": "Die Küsterin Buryja",
+     "name": "Vera Semieniuk"
+    },
+    {
+     "rolle": "Jenufa",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Altgesell",
+     "name": "Mikołaj Bońkowski"
+    },
+    {
+     "rolle": "Dorfrichter",
+     "name": "Kai-Moritz von Blanckenburg"
+    },
+    {
+     "rolle": "Seine Frau",
+     "name": "Sarah Kuffner"
+    },
+    {
+     "rolle": "Karolka",
+     "name": "Małgorzata Rocławska"
+    },
+    {
+     "rolle": "Schäferin",
+     "name": "Alma Samimi"
+    },
+    {
+     "rolle": "Barena",
+     "name": "Ah-Young Yoon"
+    },
+    {
+     "rolle": "Jano",
+     "name": "Anna Avdalyan"
+    }
+   ]
+  }
+ }
+}

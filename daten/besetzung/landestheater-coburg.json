@@ -1,0 +1,568 @@
+{
+ "haus": "landestheater-coburg",
+ "stand": "2026-12-24",
+ "quelle": "https://www.landestheater-coburg.de/spielplan",
+ "abende": {
+  "la-traviata|2026-10-31": {
+   "zeit": "19:30",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2026-11-05": {
+   "zeit": "19:30",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2026-11-27": {
+   "zeit": "19:30",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2026-12-11": {
+   "zeit": "19:30",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2026-12-25": {
+   "zeit": "19:30",
+   "dirigent": "David Preil",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "David Preil",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2027-03-03": {
+   "zeit": "19:30",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2027-03-14": {
+   "zeit": "18:00",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2027-03-27": {
+   "zeit": "19:30",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2027-04-04": {
+   "zeit": "15:00",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  },
+  "la-traviata|2027-04-13": {
+   "zeit": "19:30",
+   "dirigent": "Tommaso Turchetta",
+   "regie": "Philipp Kochheim",
+   "besetzung": [
+    {
+     "rolle": "Violetta Valery",
+     "name": "Maryna Zubko"
+    },
+    {
+     "rolle": "Flora Bervoix",
+     "name": "Emily Lorini"
+    },
+    {
+     "rolle": "Alfredo Germont",
+     "name": "Jaeil Kim"
+    },
+    {
+     "rolle": "Giorgio Germont",
+     "name": "Daniel Carison"
+    },
+    {
+     "rolle": "Gastone",
+     "name": "Dirk Mestmacher"
+    },
+    {
+     "rolle": "Barone Douphol",
+     "name": "Martin Trepl"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Jinwook Jeong"
+    },
+    {
+     "rolle": "Dottore Grenvil",
+     "name": "Bartosz Araszkiewicz"
+    },
+    {
+     "rolle": "Giuseppe",
+     "name": "Marino Polanco"
+    },
+    {
+     "rolle": "Ein Diener Floras",
+     "name": "Augusto Garcia"
+    },
+    {
+     "rolle": "Ein Dienstmann",
+     "name": "Nils Tavella"
+    }
+   ]
+  }
+ }
+}

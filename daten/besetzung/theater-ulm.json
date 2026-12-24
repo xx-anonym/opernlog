@@ -1,0 +1,931 @@
+{
+ "haus": "theater-ulm",
+ "stand": "2026-12-24",
+ "quelle": "https://www.theater-ulm.de/spielplan",
+ "abende": {
+  "cosi-fan-tutte|2026-12-18": {
+   "zeit": "19:30",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2026-12-20": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2026-12-23": {
+   "zeit": "20:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2026-12-27": {
+   "zeit": "15:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-01-02": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-01-16": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-01-21": {
+   "zeit": "20:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-05": {
+   "zeit": "19:30",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-07": {
+   "zeit": "19:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-02-12": {
+   "zeit": "20:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-14": {
+   "zeit": "15:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-18": {
+   "zeit": "20:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-20": {
+   "zeit": "19:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-24": {
+   "zeit": "20:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-02-27": {
+   "zeit": "19:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-03-05": {
+   "zeit": "20:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "eugen-onegin|2027-03-12": {
+   "zeit": "20:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-03-14": {
+   "zeit": "15:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-03-21": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "cosi-fan-tutte|2027-04-02": {
+   "zeit": "20:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Fiordiligi",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Dorabella",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Guglielmo",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Ferrando",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Despina",
+     "name": "Maria Rosendorfsky"
+    },
+    {
+     "rolle": "Don Alfonso",
+     "name": "Martin Gäbler"
+    }
+   ]
+  },
+  "eugen-onegin|2027-04-16": {
+   "zeit": "20:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-04-18": {
+   "zeit": "15:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-04-23": {
+   "zeit": "20:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  },
+  "eugen-onegin|2027-05-08": {
+   "zeit": "19:00",
+   "dirigent": "Felix Bender",
+   "regie": "Benjamin Künzel",
+   "besetzung": [
+    {
+     "rolle": "Madame Larina",
+     "name": "Maria Wester"
+    },
+    {
+     "rolle": "Tatjana",
+     "name": "Iida Antola"
+    },
+    {
+     "rolle": "Olga",
+     "name": "Lana Maletić"
+    },
+    {
+     "rolle": "Filipjewna",
+     "name": "Alyce Daubenspeck"
+    },
+    {
+     "rolle": "Eugen Onegin",
+     "name": "Dae-Hee Shin"
+    },
+    {
+     "rolle": "Lensky",
+     "name": "Markus Francke"
+    },
+    {
+     "rolle": "Fürst Gremin",
+     "name": "Milcho Borovinov"
+    },
+    {
+     "rolle": "Monsieur Triquet",
+     "name": "Joshua Spink"
+    },
+    {
+     "rolle": "Hauptmann / Zaretsky",
+     "name": "Young-Jun Ha"
+    },
+    {
+     "rolle": "Vorsänger",
+     "name": "Héctor Ángel García Blasco"
+    }
+   ]
+  }
+ }
+}

@@ -180,6 +180,13 @@
 // nur der GitHub-Lauf, wenige Seiten je Woche mit langen Pausen, und er hört
 // bei der ersten Sperre auf. Siehe nuernbergZiele() und nuernbergAbend().
 //
+// Theater Ulm, Schleswig-Holsteinisches Landestheater (Flensburg),
+// Nordharzer Städtebundtheater, Theater Hagen, Theater Heidelberg und
+// Landestheater Coburg (seit 24.12.2026): eine Besetzung je Produktion.
+// Heidelberg nennt zu jedem wechselnden Namen alle Abende, Flensburg die
+// kommenden, Coburg die des zweiten Dirigenten; Umbesetzungen einzelner
+// Abende stehen sonst nirgends. Siehe serienAbende().
+//
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
 //     "abende": { "eugen-onegin|2026-11-28": { "zeit": "19:00",
@@ -3444,6 +3451,204 @@ export async function nuernbergLesen({ alt = {}, heute, eintraege = spielplan.fi
     return { abende, seiten };
 }
 
+// ── Häuser mit einer Besetzung je Produktion ────────────────────────────
+//
+// Ulm, Flensburg, Halberstadt/Quedlinburg, Hagen, Heidelberg und Coburg
+// (seit 24.12.2026). Jede Stückseite nennt die Besetzung der ganzen Serie;
+// wer nur an einzelnen Abenden dabei ist, hat seine Termine dabei. Die
+// Termine selbst kommen aus dem Spielplan der App. Je Haus übersetzt eine
+// kleine Funktion die Seite in { team, rollen } aus { aufgabe, text }, der
+// Rest ist für alle gleich.
+
+const SERIE_DIRIGAT = /^(musikalische (gesamt)?leitung|nacht?dirigat|dirigat|dirigentin|dirigent)$/i;
+const SERIE_TEAM = /assistenz|hospitanz|einstudierung|repetit|inspizienz|soufflage|übertitel|spielleitung|coaching|pädagog/i;
+const SERIE_KIND = /knaben?\b|\bkind(er)?\b|^(ein |das )?mädchen$|^(ein |der )?(junge|hirte?)$/i;
+
+/**
+ * "Anna Muster (6.11., 21.11.) / Eva Beispiel" → die Namen mit ihren Terminen,
+ * als "2026-11-06" oder, ohne Jahr, als "11-06". `offen`: die Angabe ist eine
+ * Spanne oder Ausnahme ("ab 5.2.", "außer am 3.3."), die sich so nicht lesen lässt.
+ */
+export function mitwirkende(text) {
+    return String(text ?? '').split(/\s*[/,]\s*(?=\p{Lu})/u).map(teil => {
+        const [, name, rest] = teil.trim().match(/^([^(\d]*)([\s\S]*)$/);
+        const daten = [...rest.matchAll(/(\d{1,2})\.\s?(\d{1,2})\.(\d{4}|\d{2}(?!\d))?/g)]
+            .map(([, t, m, j]) => `${j ? `${j.padStart(4, '20')}-` : ''}${m.padStart(2, '0')}-${t.padStart(2, '0')}`);
+        return { name: name.trim(), daten, offen: /(^|[\s(])(au(ß|ss)er|nicht|ab|bis|vom)\s/i.test(rest) };
+    }).filter(m => m.name);
+}
+
+/** Wer an diesem Abend: Namen mit diesem Termin gehen vor, sonst wer als Einziger keine Termine hat. */
+function werAmAbend(namen, datum) {
+    if (namen.some(m => m.offen)) return null;
+    const da = [...new Set(namen.filter(m => m.daten.some(d => datum.endsWith(d))).map(m => m.name))];
+    if (da.length) return da.length === 1 ? da[0] : null;
+    const immer = [...new Set(namen.filter(m => !m.daten.length).map(m => m.name))];
+    return immer.length === 1 ? immer[0] : null;
+}
+
+/** Die Abende einer Serie: [{ datum, abend }]. */
+export function serienAbende({ team = [], rollen = [] } = {}, termine = [], zeiten = {}) {
+    // Heidelberg nennt unter "Vorstellungsdirigat" jeden Abend; sonst zählen
+    // musikalische Leitung und Nachdirigat zusammen – ohne Termine bleibt offen, wer dirigiert.
+    const genau = team.filter(z => /^vorstellungsdirigat$/i.test(z.aufgabe));
+    const dirigat = (genau.length ? genau : team.filter(z => SERIE_DIRIGAT.test(z.aufgabe))).flatMap(z => mitwirkende(z.text));
+    const regie = [...new Set(team.filter(z => REGIE.test(z.aufgabe)).flatMap(z => mitwirkende(z.text)).map(m => m.name))];
+    // Dieselbe Rolle zweimal in der Liste ist eine Doppelbesetzung.
+    const jeRolle = new Map();
+    for (const { aufgabe, text } of rollen) {
+        if (!/\p{L}/u.test(aufgabe) || [GRUPPE, TEAM_ROLLE, SERIE_TEAM, SERIE_KIND, SERIE_DIRIGAT, REGIE].some(r => r.test(aufgabe))) continue;
+        const rolle = aufgabe.replace(/^\p{Ll}/u, b => b.toLocaleUpperCase('de'));
+        jeRolle.set(rolle, [...(jeRolle.get(rolle) || []), ...mitwirkende(text)]);
+    }
+    return termine.map(datum => {
+        const abend = {};
+        const zeit = String(zeiten[datum] || '').match(/^\d{1,2}:\d{2}/)?.[0];
+        if (zeit) abend.zeit = zeit.padStart(5, '0');
+        const dirigent = werAmAbend(dirigat, datum);
+        if (dirigent) abend.dirigent = dirigent;
+        if (regie.length) abend.regie = regie.join(', ');
+        const besetzung = [...jeRolle].map(([rolle, namen]) => ({ rolle, name: werAmAbend(namen, datum) })).filter(b => b.name);
+        if (besetzung.length) abend.besetzung = besetzung;
+        return abend.dirigent || abend.besetzung ? { datum, abend } : null;
+    }).filter(Boolean);
+}
+
+/** Alle Stückseiten eines solchen Hauses; `lesen(html, werk)` liefert { team, rollen }. */
+export const serienLeser = (haus, lesen) => async ({ alt = {}, heute, eintraege = spielplan, abruf = (...a) => fetch(...a), warten = pause } = {}) => {
+    const abende = {};
+    const stuecke = eintraege.filter(e => e.haus === haus && e.url);
+    const seiten = [...new Set(stuecke.map(e => e.url))];
+    for (const [i, url] of seiten.entries()) {
+        if (i) await warten(1500);
+        const r = await abruf(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (!r.ok) { melden(`${url}: HTTP ${r.status}`); continue; }
+        const html = await r.text();
+        for (const e of stuecke.filter(e => e.url === url)) {
+            for (const { datum, abend } of serienAbende(lesen(html, e.werk), e.termine, e.zeiten || {})) {
+                const schluessel = `${e.werk}|${datum}`;
+                // Ein gespielter Abend behält, was damals dastand: Wechselt
+                // die Besetzung später, gilt das nur für die folgenden Abende.
+                if (!(datum < heute && alt[schluessel])) abende[schluessel] = abend;
+            }
+        }
+    }
+    return { abende, seiten: seiten.length };
+};
+
+/** Eine Zeile ohne Aufgabe setzt die vorige fort. */
+const mitFortsetzung = (zeilen) => zeilen.reduce((alle, z) => {
+    if (z.aufgabe) alle.push({ ...z });
+    else if (alle.length && z.text) alle.at(-1).text += ` / ${z.text}`;
+    return alle;
+}, []);
+
+/**
+ * Theater Ulm: links das Team ("<p>Regie</p>", darunter die Namen), unter
+ * "Besetzung" je Rolle eine Zeile, bei Doppelbesetzung mit mehreren Namen
+ * untereinander und ohne Termine.
+ */
+export function ulmProduktion(html) {
+    const seite = String(html ?? '').replace(/<!--[\s\S]*?-->/g, '');
+    const [vorn, hinten = ''] = seite.split(/<h2[^>]*>\s*Besetzung\s*<\/h2>/);
+    return {
+        team: mitFortsetzung(vorn.split(/<p class="[^"]*\bfont-thin\b[^"]*"[^>]*>/).slice(1).map(stueck => {
+            const [aufgabe, rest = ''] = stueck.split('</div>')[0].split('</p>');
+            return { aufgabe: reinerText(aufgabe), text: [...rest.matchAll(/<(a|span)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m => reinerText(m[2])).join(' / ') };
+        })),
+        rollen: hinten.split('</section>')[0].split(/<div class="grid grid-cols-1\b[^>]*>/).slice(1).map(zeile => ({
+            aufgabe: reinerText(zeile.match(/<span\b[^>]*>([\s\S]*?)<\/span>/)?.[1]),
+            text: zeile.split(/<div class="[^"]*\bflex-col gap-1 py-4\b[^"]*"[^>]*>/).slice(1).map(n => reinerText(n.split('</div>')[0])).join(' / '),
+        })),
+    };
+}
+
+/**
+ * Schleswig-Holsteinisches Landestheater (Flensburg): Zeilen "Rolle: Name"
+ * unter "Leitung" und "Mit". Die Termine eines Namens stehen im Hinweisfeld
+ * von "(Termine)", nur mit Tag und Monat und nur die kommenden. Wer neben
+ * solchen Namen ohne Termine dasteht, ist an keinem davon dabei.
+ */
+export function flensburgProduktion(html) {
+    const [leitung, mit = ''] = (String(html ?? '').split(/<h3[^>]*>\s*Leitung\s*<\/h3>/)[1] ?? '').split(/<h3[^>]*>\s*Mit\s*<\/h3>/);
+    const zeilen = (teil) => teil.split('<span class="fw-bold">').slice(1).map(stueck => {
+        const [aufgabe, ...rest] = stueck.split('</div>')[0].split('</span>');
+        const namen = reinerText(rest.join('</span>').replace(/<a\b[^>]*\bdata-bs-content="([^"]*)"[^>]*>/g, ' ($1) ')).split(' / ');
+        const datiert = namen.filter(n => /\d/.test(n));
+        return { aufgabe: reinerText(aufgabe).replace(/:$/, '').trim(), text: (datiert.length ? datiert : namen).join(' / ') };
+    });
+    return { team: zeilen(leitung), rollen: zeilen(mit) };
+}
+
+/** Nordharzer Städtebundtheater: "credit-role"/"credit-persons" und "cast-role"/"cast-persons". */
+export function harzProduktion(html) {
+    const zeilen = (art) => [...String(html ?? '').matchAll(new RegExp(`class="play-detail__${art}-role">([\\s\\S]*?)</span>[\\s\\S]*?class="play-detail__${art}-persons">([\\s\\S]*?)</span>`, 'g'))]
+        .map(([, aufgabe, namen]) => ({
+            aufgabe: reinerText(aufgabe),
+            text: [...namen.matchAll(/<strong>([\s\S]*?)<\/strong>/g)].map(m => reinerText(m[1])).join(' / '),
+        }));
+    return { team: zeilen('credit'), rollen: zeilen('cast') };
+}
+
+/**
+ * Theater Hagen: zwei Listen, links das Team, rechts die Rollen. Eine Zeile
+ * ohne Rolle setzt die vorige fort. Teilen sich zwei Werke den Abend, steht
+ * vor jedem Teil eine Zeile ohne Namen: "Mit (Cavalleria Rusticana)".
+ */
+export function hagenProduktion(html, werk, verzeichnis = werkVerzeichnis()) {
+    const listen = [...String(html ?? '').matchAll(/<ul class="actors">([\s\S]*?)<\/ul>/g)].map(([, liste]) => {
+        let teil = null;
+        return mitFortsetzung([...liste.matchAll(/<span class="role">([\s\S]*?)<\/span>\s*<span class="actor">([\s\S]*?)<\/li>/g)]
+            .map(([, rolle, name]) => ({ aufgabe: reinerText(rolle), text: reinerText(name) })))
+            .map(z => {
+                if (!z.text) teil = verzeichnis.get(titelSchluessel(z.aufgabe.match(/\(([^)]*)\)/)?.[1] ?? z.aufgabe))?.id ?? teil;
+                return { ...z, teil };
+            });
+    });
+    return { team: listen[0] || [], rollen: listen.slice(1).flat().filter(z => !z.teil || !werk || z.teil === werk) };
+}
+
+/**
+ * Theater Heidelberg: Zeilen aus Rolle und Namen unter "Besetzung" und
+ * "Team"; bei jedem wechselnden Namen stehen alle seine Abende mit Jahr.
+ */
+export function heidelbergProduktion(html) {
+    const [besetzung, team = ''] = String(html ?? '').split(/<h3>\s*Team\s*<\/h3>/);
+    const zeilen = (teil) => teil.split(/<div class="preview-pople-list__role[^>]*>/).slice(1).map(stueck => {
+        const [aufgabe, rest = ''] = stueck.split(/<div class="preview-pople-list__names">/);
+        return {
+            aufgabe: reinerText(aufgabe),
+            text: rest.split(/<\/div>\s*<\/div>/)[0].split('<span class="preview-pople-list__name">').slice(1).map(n => reinerText(n).replace(/\s*\/\s*$/, '')).join(' / '),
+        };
+    });
+    return { team: zeilen(team), rollen: zeilen(besetzung) };
+}
+
+/**
+ * Landestheater Coburg: im Team erst der Name, dann in Klammern die Aufgabe,
+ * dann, wenn nötig, die Termine ("David Preil (Dirigat) 25.12.2026 und
+ * 05.02.2027"). Die Rollen stehen als Kacheln: Name, darunter die Rolle.
+ */
+export function coburgProduktion(html) {
+    const [vorn, hinten = ''] = String(html ?? '').split('id="section-ensemble"');
+    const team = [];
+    for (const [, eintrag] of vorn.matchAll(/<li class="text-table-entry">([\s\S]*?)<\/li>/g)) {
+        const teile = reinerText(eintrag).split(/\(([^)]*)\)/);
+        // Name, Aufgabe, Termine + nächster Name, Aufgabe, …
+        for (let i = 0; i + 1 < teile.length; i += 2) {
+            const name = teile[i].match(/\p{Lu}[^\d]*$/u)?.[0].trim() ?? '';
+            const nachher = teile[i + 2] ?? '';
+            const naechster = i + 3 < teile.length ? nachher.match(/\p{Lu}[^\d]*$/u)?.index ?? nachher.length : nachher.length;
+            if (name) team.push({ aufgabe: teile[i + 1].trim(), text: `${name} (${nachher.slice(0, naechster).trim()})` });
+        }
+    }
+    const rollen = [...(hinten.split('</section>').slice(0, 3).join('')).matchAll(/<div class="teaser-text b1">([\s\S]*?)<\/div>\s*<div class="[^"]*\bb3\b[^"]*">([\s\S]*?)<\/div>/g)].map(([, name, rolle]) => {
+        const r = reinerText(rolle);
+        return { aufgabe: r.replace(/\s*\([^)]*\d[^)]*\)\s*$/, ''), text: `${reinerText(name)} (${r.match(/\(([^)]*\d[^)]*)\)\s*$/)?.[1] ?? ''})` };
+    });
+    return { team, rollen };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -3484,6 +3689,12 @@ export const LESER = {
     'musiktheater-linz': { lesen: linzLesen, quelle: 'https://www.landestheater-linz.at/stuecke' },
     'staatstheater-darmstadt': { lesen: darmstadtLesen, quelle: 'https://www.staatstheater-darmstadt.de/spielplan/' },
     'staatstheater-nuernberg': { lesen: nuernbergLesen, quelle: 'https://staatstheater-nuernberg.de/spielplan-26-27', nurGithub: true },
+    'theater-ulm': { lesen: serienLeser('theater-ulm', ulmProduktion), quelle: 'https://www.theater-ulm.de/spielplan' },
+    'theater-flensburg': { lesen: serienLeser('theater-flensburg', flensburgProduktion), quelle: 'https://www.sh-landestheater.de/spielplan/index.html' },
+    'nordharzer-staedtebundtheater': { lesen: serienLeser('nordharzer-staedtebundtheater', harzProduktion), quelle: 'https://www.harztheater.de/spielplan' },
+    'theater-hagen': { lesen: serienLeser('theater-hagen', hagenProduktion), quelle: 'https://www.theaterhagen.de/kalender/alle-termine/' },
+    'theater-heidelberg': { lesen: serienLeser('theater-heidelberg', heidelbergProduktion), quelle: 'https://www.theaterheidelberg.de/spielplan/' },
+    'landestheater-coburg': { lesen: serienLeser('landestheater-coburg', coburgProduktion), quelle: 'https://www.landestheater-coburg.de/spielplan' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

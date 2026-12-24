@@ -1,0 +1,1244 @@
+{
+ "haus": "nordharzer-staedtebundtheater",
+ "stand": "2026-12-24",
+ "quelle": "https://www.harztheater.de/spielplan",
+ "abende": {
+  "barbiere|2026-10-10": {
+   "zeit": "18:00",
+   "dirigent": "Harutyun Muradyan",
+   "regie": "Stephanie Schimmer",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Regina Pätzer"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Bettina Pierags"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Fiorillo",
+     "name": "Thomas Kiunke"
+    },
+    {
+     "rolle": "Ambrosio",
+     "name": "Volker Jaremko"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "ring-siegfried|2026-10-12": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "barbiere|2026-10-18": {
+   "zeit": "18:00",
+   "dirigent": "Harutyun Muradyan",
+   "regie": "Stephanie Schimmer",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Regina Pätzer"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Bettina Pierags"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Fiorillo",
+     "name": "Thomas Kiunke"
+    },
+    {
+     "rolle": "Ambrosio",
+     "name": "Volker Jaremko"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "ring-siegfried|2026-10-28": {
+   "zeit": "18:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-07": {
+   "zeit": "17:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-12": {
+   "zeit": "18:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-18": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "barbiere|2026-11-20": {
+   "zeit": "19:30",
+   "dirigent": "Harutyun Muradyan",
+   "regie": "Stephanie Schimmer",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Regina Pätzer"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Bettina Pierags"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Fiorillo",
+     "name": "Thomas Kiunke"
+    },
+    {
+     "rolle": "Ambrosio",
+     "name": "Volker Jaremko"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "ring-siegfried|2026-11-22": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "barbiere|2026-12-05": {
+   "zeit": "19:30",
+   "dirigent": "Harutyun Muradyan",
+   "regie": "Stephanie Schimmer",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Regina Pätzer"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Bettina Pierags"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Fiorillo",
+     "name": "Thomas Kiunke"
+    },
+    {
+     "rolle": "Ambrosio",
+     "name": "Volker Jaremko"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "ring-siegfried|2026-12-09": {
+   "zeit": "19:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "ring-siegfried|2026-12-18": {
+   "zeit": "18:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "barbiere|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Harutyun Muradyan",
+   "regie": "Stephanie Schimmer",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Regina Pätzer"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Bettina Pierags"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Fiorillo",
+     "name": "Thomas Kiunke"
+    },
+    {
+     "rolle": "Ambrosio",
+     "name": "Volker Jaremko"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "ring-siegfried|2027-01-16": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "barbiere|2027-02-11": {
+   "zeit": "15:00",
+   "dirigent": "Harutyun Muradyan",
+   "regie": "Stephanie Schimmer",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Regina Pätzer"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Bettina Pierags"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Fiorillo",
+     "name": "Thomas Kiunke"
+    },
+    {
+     "rolle": "Ambrosio",
+     "name": "Volker Jaremko"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "ring-siegfried|2027-02-13": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "barbiere|2027-02-21": {
+   "zeit": "16:00",
+   "dirigent": "Harutyun Muradyan",
+   "regie": "Stephanie Schimmer",
+   "besetzung": [
+    {
+     "rolle": "Graf Almaviva",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Doktor Bartolo",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Rosina",
+     "name": "Regina Pätzer"
+    },
+    {
+     "rolle": "Don Basilio",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Berta",
+     "name": "Bettina Pierags"
+    },
+    {
+     "rolle": "Figaro",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Fiorillo",
+     "name": "Thomas Kiunke"
+    },
+    {
+     "rolle": "Ambrosio",
+     "name": "Volker Jaremko"
+    },
+    {
+     "rolle": "Ein Offizier",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "ring-siegfried|2027-03-07": {
+   "zeit": "17:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Marco Misgaiski",
+   "besetzung": [
+    {
+     "rolle": "Siegfried",
+     "name": "Tobias Amadeus Schöner"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Francisco Huerta"
+    },
+    {
+     "rolle": "Der Wanderer",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Gerlind Schröder"
+    },
+    {
+     "rolle": "Brünnhilde",
+     "name": "Peggy Steiner"
+    },
+    {
+     "rolle": "Ein Waldvogel",
+     "name": "Bénédicte Hilbert"
+    }
+   ]
+  },
+  "freischuetz|2027-03-13": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-03-14": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-04-02": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-04-08": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-04-11": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-04-16": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-04-18": {
+   "zeit": "16:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-04-24": {
+   "zeit": "18:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-04-29": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-05-02": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-05-17": {
+   "zeit": "18:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-06-05": {
+   "zeit": "19:30",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  },
+  "freischuetz|2027-06-13": {
+   "zeit": "15:00",
+   "dirigent": "Johannes Rieger",
+   "regie": "Susanne Knapp",
+   "besetzung": [
+    {
+     "rolle": "Ottokar",
+     "name": "Michael Rapke"
+    },
+    {
+     "rolle": "Kuno",
+     "name": "Samuel Berlad"
+    },
+    {
+     "rolle": "Agathe",
+     "name": "Jessey-Joy Spronk"
+    },
+    {
+     "rolle": "Ännchen",
+     "name": "Bénédicte Hilbert"
+    },
+    {
+     "rolle": "Kaspar",
+     "name": "Juha Koskela"
+    },
+    {
+     "rolle": "Max",
+     "name": "Max An"
+    },
+    {
+     "rolle": "Ein Eremit",
+     "name": "Gijs Nijkamp"
+    },
+    {
+     "rolle": "Kilian",
+     "name": "Se Jun Park"
+    }
+   ]
+  }
+ }
+}

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, leipzigAbende, sammelwerk, karlsruheTeile, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, nuernbergZiele, nuernbergAbend, nuernbergLesen, robotsRegel, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, leipzigAbende, sammelwerk, karlsruheTeile, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, nuernbergZiele, nuernbergAbend, nuernbergLesen, robotsRegel, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER, mitwirkende, serienAbende, serienLeser, ulmProduktion, flensburgProduktion, harzProduktion, hagenProduktion, heidelbergProduktion, coburgProduktion } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -1189,4 +1189,113 @@ test('robots.txt: Regeln für alle, der längste Eintrag gilt, Pause aus Crawl-d
     assert.equal(robotsRegel(text, '/spielplan?sparte=1').erlaubt, false);
     assert.equal(robotsRegel('User-agent: *\nDisallow: /', '/x').erlaubt, false);
     assert.deepEqual(robotsRegel('', '/x'), { erlaubt: true, pause: 0 });
+});
+
+// ── Häuser mit einer Besetzung je Produktion (24.12.2026) ───────────────
+
+const kurz = (abende) => Object.fromEntries(abende.map(({ datum, abend }) => [datum, [abend.dirigent, ...(abend.besetzung || []).map(b => `${b.rolle}: ${b.name}`)]]));
+
+test('Besetzung je Produktion: wer Termine hat, geht vor; ohne Termine nur, wer allein übrig ist', () => {
+    assert.deepEqual(mitwirkende('Anna Muster (6.11., 21.11.2026) / Eva Beispiel'), [
+        { name: 'Anna Muster', daten: ['11-06', '2026-11-21'], offen: false },
+        { name: 'Eva Beispiel', daten: [], offen: false },
+    ]);
+    const abende = serienAbende({
+        team: [{ aufgabe: 'Musikalische Leitung', text: 'Erste Hand' }, { aufgabe: 'Dirigat', text: 'Zweite Hand (3.1.2027)' }, { aufgabe: 'Regie', text: 'A B' }, { aufgabe: 'Regieassistenz', text: 'C D' }],
+        rollen: [
+            { aufgabe: 'Mimì', text: 'Anna Muster (3.1.) / Eva Beispiel' },
+            { aufgabe: 'Musetta', text: 'Ina Eins / Uta Zwei' },
+            { aufgabe: 'Rodolfo', text: 'Max Eins (3.1.) / Udo Zwei (3.1.)' },
+            { aufgabe: 'Marcello', text: 'Jan Eins (ab 5.1.) / Kai Zwei' },
+            { aufgabe: 'ein Zöllner', text: 'Tom Drei' },
+            { aufgabe: 'Ein Kind', text: 'Lea Klein' }, { aufgabe: 'Zweiter Knabe', text: 'Leo Klein' },
+            { aufgabe: 'Musikalische Assistenz', text: 'E F' }, { aufgabe: 'Opernchor', text: '' }, { aufgabe: '', text: 'Statisterie' },
+        ],
+    }, ['2027-01-03', '2027-01-09'], { '2027-01-03': '18:00-20:30' });
+    assert.deepEqual(abende, [
+        { datum: '2027-01-03', abend: { zeit: '18:00', dirigent: 'Zweite Hand', regie: 'A B', besetzung: [{ rolle: 'Mimì', name: 'Anna Muster' }, { rolle: 'Ein Zöllner', name: 'Tom Drei' }] } },
+        { datum: '2027-01-09', abend: { dirigent: 'Erste Hand', regie: 'A B', besetzung: [{ rolle: 'Mimì', name: 'Eva Beispiel' }, { rolle: 'Ein Zöllner', name: 'Tom Drei' }] } },
+    ]);
+    // Nur eine Regie ist noch kein Abend.
+    assert.deepEqual(serienAbende({ team: [{ aufgabe: 'Regie', text: 'A B' }] }, ['2027-01-03']), []);
+});
+
+test('Besetzung je Produktion: ein gespielter Abend behält, was damals dastand', async () => {
+    const eintraege = [{ werk: 'tosca', haus: 'x', url: 'https://example.org/tosca', termine: ['2026-12-01', '2026-12-02', '2027-01-05'] }, { werk: 'aida', haus: 'x', url: 'https://example.org/aida', termine: ['2027-01-06'] }];
+    const lesen = serienLeser('x', () => ({ team: [{ aufgabe: 'Dirigat', text: 'Neue Hand' }] }));
+    const pausen = [];
+    const { abende, seiten } = await lesen({
+        eintraege, heute: '2026-12-24', warten: async ms => { pausen.push(ms); }, alt: { 'tosca|2026-12-01': { dirigent: 'Alte Hand' }, 'tosca|2027-01-05': { dirigent: 'Alte Hand' } },
+        abruf: async url => ({ ok: !url.endsWith('aida'), status: 404, text: async () => '' }),
+    });
+    assert.deepEqual(Object.keys(abende), ['tosca|2026-12-02', 'tosca|2027-01-05']);
+    assert.equal(seiten, 2);
+    assert.deepEqual(pausen, [1500]);
+});
+
+test('Theater Ulm: Nachdirigat ohne Termine lässt das Pult offen, zwei Namen in einer Rolle auch', () => {
+    const team = (aufgabe, ...namen) => namen.map((n, i) => `<div data-v-1><p class="m-0 text-lg font-thin leading-[1.4]" data-v-1>${i ? '' : aufgabe}</p><a href="/x" class="text-lg font-bold">${n}</a></div>`).join('');
+    const rolle = (name, ...namen) => `<div class="grid grid-cols-1 gap-1 border-b" data-v-1><span class="pt-4 text-lg">${name}</span><div class="flex flex-col"><!--[-->${namen.map(n => `<div class="flex flex-col gap-1 py-4"><a href="/x">${n}</a><!----></div>`).join('')}<!--]--></div></div>`;
+    const seite = (nach) => `${team('Musikalische Leitung', 'GMD Felix Bender')}${team('Regie', 'David Bösch')}${nach}${team('Musikalische Einstudierung', 'A B', 'C D')}
+        <h2 class="section-heading">Besetzung</h2><div class="border-t-2">${rolle('Fiordiligi', 'Iida Antola')}${rolle('Tenor', 'Joshua Spink', 'Markus Francke')}</div><div class="flex py-4"><p>Opernchor des Theaters Ulm</p></div></section><h2>Termine</h2>`;
+    assert.deepEqual(kurz(serienAbende(ulmProduktion(seite('')), ['2027-01-02'])), { '2027-01-02': ['GMD Felix Bender', 'Fiordiligi: Iida Antola'] });
+    assert.deepEqual(kurz(serienAbende(ulmProduktion(seite(team('Nachtdirigat', 'Nikolai Petersen'))), ['2027-01-02'])), { '2027-01-02': [undefined, 'Fiordiligi: Iida Antola'] });
+    assert.equal(ulmProduktion(seite('')).team.at(-1).text, 'A B / C D');
+});
+
+test('Flensburg: Termine aus dem Hinweisfeld; ohne Termine neben Namen mit Terminen heißt: an keinem davon', () => {
+    const name = (n, ...daten) => `<span class="text-nowrap">${n}</span>${daten.length ? `<span> <a tabindex="0" class="fw-bold text-secondary" data-bs-content="\n ${daten.join('\n | ')}\n">(Termine)</a></span>` : ''}`;
+    const zeile = (rolle, ...namen) => `<div class=" "><span class="fw-bold">${rolle}</span>\n<span>\n${namen.join(' /\n')}\n</span>\n</div>`;
+    const html = `<h2>Besetzung</h2><h3 class="fs-3 mb-4">Leitung</h3>${zeile('Musikalische Leitung:', name('Harish Shankar', '16.01.', '06.02.'), name('Sergi Roca Bru', '26.12.', '06.02.'))}${zeile('Inszenierung:', name('Clara Kalus'))}
+        <h3 class="fs-3 mb-4">Mit</h3>${zeile('Rodolfo, Dichter:', name('Dritan Angoni'))}${zeile('Mimi:', name('Małgorzata Rocławska', '26.12.'), name('Frühere Mimi'))}${zeile('', '<span class="text-nowrap">Opernchor</span>, <span class="text-nowrap">Statisterie</span>')}`;
+    assert.deepEqual(kurz(serienAbende(flensburgProduktion(html), ['2026-12-18', '2026-12-26', '2027-01-16', '2027-02-06'])), {
+        '2026-12-18': [undefined, 'Rodolfo, Dichter: Dritan Angoni'],
+        '2026-12-26': ['Sergi Roca Bru', 'Rodolfo, Dichter: Dritan Angoni', 'Mimi: Małgorzata Rocławska'],
+        '2027-01-16': ['Harish Shankar', 'Rodolfo, Dichter: Dritan Angoni'],
+        '2027-02-06': [undefined, 'Rodolfo, Dichter: Dritan Angoni'],   // beide genannt: offen
+    });
+});
+
+test('Nordharzer Städtebundtheater: Team und Rollen je Produktion, Orchester und Chor fallen weg', () => {
+    const zeile = (art, rolle, ...namen) => `<p><span class="play-detail__${art}-role">${rolle}</span><br/><span class="play-detail__${art}-persons">${namen.map(n => `<strong><a href="/x">${n} </a></strong>`).join('')}</span></p>`;
+    const html = zeile('credit', 'Musikalische Leitung', 'Harutyun Muradyan') + zeile('credit', 'Inszenierung', 'Stephanie Schimmer') + zeile('credit', 'Ausstattung', 'Davide Raiola')
+        + zeile('cast', 'Berta', 'KS Bettina Pierags') + zeile('cast', 'Samiel', 'N.N.') + zeile('cast', 'Figaro', 'A B', 'C D') + zeile('cast', 'Orchester', 'Harzer Sinfoniker') + zeile('cast', 'Vier Brautjungfern', '');
+    const [{ datum, abend }] = serienAbende(harzProduktion(html), ['2027-01-08']);
+    assert.deepEqual(abendeOhnePlatzhalter({ [datum]: abend }), { '2027-01-08': { dirigent: 'Harutyun Muradyan', regie: 'Stephanie Schimmer', besetzung: [{ rolle: 'Berta', name: 'Bettina Pierags' }] } });
+});
+
+test('Theater Hagen: Cavalleria und Pagliacci teilen eine Seite, jedes Werk bekommt seine Rollen', () => {
+    const zeile = (rolle, name = '') => `<li><span class="role">${rolle}</span><span class="actor">${name}<span class="isActor"></span></span></li>`;
+    const html = `<ul class="actors">${zeile('Musikalische Leitung', 'Sebastian Lang-Lessing')}${zeile('Inszenierung', 'Pamela Recinella')}${zeile('Kinderchor', 'Caroline Piffka')}${zeile('Mitarbeit Regie', 'Mareike Teichgräber')}</ul>
+        <ul class="actors">${zeile('Mit (Cavalleria Rusticana)')}${zeile('Santuzza', 'Serenad Uyar')}${zeile('__________')}${zeile('Mit (I Pagliacci)')}${zeile('Nedda', 'Serenad Uyar')}${zeile('Artist*innen', 'A B')}${zeile('', 'C D')}${zeile('__________', 'Chor des Theaters Hagen')}</ul>`;
+    const abende = (werk) => serienAbende(hagenProduktion(html, werk), ['2026-12-27']);
+    assert.deepEqual(kurz(abende('cavalleria-rusticana')), { '2026-12-27': ['Sebastian Lang-Lessing', 'Santuzza: Serenad Uyar'] });
+    assert.deepEqual(kurz(abende('pagliacci')), { '2026-12-27': ['Sebastian Lang-Lessing', 'Nedda: Serenad Uyar'] });
+    assert.equal(abende('pagliacci')[0].abend.regie, 'Pamela Recinella');
+});
+
+test('Theater Heidelberg: jeder Name mit seinen Abenden, das Vorstellungsdirigat geht vor', () => {
+    const name = (n, ...daten) => `<span class="preview-pople-list__name"><a href="/x">${n}</a>${daten.length ? ` <span class="preview-person-playtimes"><span>(${daten.length} Termine)</span><div class="tooltip"><p>Am</p>${daten.map(d => `<p>${d}</p>`).join('')}</div></span>` : ''}</span>`;
+    const zeile = (rolle, ...namen) => `<div class="preview-pople-list"><div class="preview-pople-list__role js-uppercase">\n${rolle} </div><div class="preview-pople-list__names">${namen.join('\n/\n')}\n</div>\n</div>`;
+    const html = `<h3>Besetzung</h3>${zeile('Tosca', name('Signe Heiberg', '24.10.2026', '6.12.2026'), name('Indrė Pelakauskaitė', '25.12.2026'))}${zeile('Mesner', name('Jasper Lampe'))}${zeile('Ein Hirtenknabe', name('Lykka Bork'))}
+        <h3>Team</h3>${zeile('Musikalische Leitung', name('Mino Marani'))}${zeile('Regie', name('Paul-Georg Dittrich'))}${zeile('Vorstellungsdirigat', name('Mino Marani', '24.10.2026'), name('Dietger Holm', '25.12.2026'))}<footer>Theaterstraße 10, 69117 Heidelberg</footer>`;
+    assert.deepEqual(kurz(serienAbende(heidelbergProduktion(html), ['2026-10-24', '2026-12-25', '2027-04-04'])), {
+        '2026-10-24': ['Mino Marani', 'Tosca: Signe Heiberg', 'Mesner: Jasper Lampe'],
+        '2026-12-25': ['Dietger Holm', 'Tosca: Indrė Pelakauskaitė', 'Mesner: Jasper Lampe'],
+        '2027-04-04': [undefined, 'Mesner: Jasper Lampe'],
+    });
+});
+
+test('Landestheater Coburg: erst der Name, dann die Aufgabe, dann die Termine', () => {
+    const li = (inhalt) => `<li class="text-table-entry">\n${inhalt}\n</li>`;
+    const kachel = (name, rolle) => `<div>\n<div class="teaser-text b1">${name}</div>\n<div class="margin-top-5 b3">${rolle}</div>\n</div>`;
+    const html = `<ul>${li('<p><a href="/x">Tommaso Turchetta</a> <br>(Musikalische Leitung)<br><br><a href="/y">David Preil</a><br>(Dirigat)<br>25.12.2026 und 05.02.2027</p><p></p>')}${li('<p>Philipp Kochheim</p>\n<p>(Inszenierung)</p>')}${li('<p>Chor des Landestheaters Coburg</p>')}</ul></section>
+        <section id="section-ensemble"><h2>Ensemble</h2></section><section>${kachel('Maryna Zubko', 'Violetta Valery')}${kachel('Kora Pavelić', 'Annina')}${kachel('Adriana Mileto', 'Annina')}</section>`;
+    const abende = serienAbende(coburgProduktion(html), ['2026-12-11', '2026-12-25', '2027-02-05']);
+    assert.deepEqual(kurz(abende), {
+        '2026-12-11': ['Tommaso Turchetta', 'Violetta Valery: Maryna Zubko'],
+        '2026-12-25': ['David Preil', 'Violetta Valery: Maryna Zubko'],
+        '2027-02-05': ['David Preil', 'Violetta Valery: Maryna Zubko'],
+    });
+    assert.equal(abende[0].abend.regie, 'Philipp Kochheim');
 });

@@ -1,0 +1,815 @@
+{
+ "haus": "theater-hagen",
+ "stand": "2026-12-24",
+ "quelle": "https://www.theaterhagen.de/kalender/alle-termine/",
+ "abende": {
+  "cavalleria-rusticana|2026-10-03": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2026-10-03": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-10-18": {
+   "zeit": "15:00",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2026-10-18": {
+   "zeit": "15:00",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-11-13": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2026-11-13": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "fledermaus|2026-12-05": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  },
+  "fledermaus|2026-12-13": {
+   "zeit": "15:00",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2026-12-18": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2026-12-27": {
+   "zeit": "18:00",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2026-12-27": {
+   "zeit": "18:00",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "fledermaus|2026-12-31": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  },
+  "fledermaus|2027-01-14": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-16": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2027-01-16": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "fledermaus|2027-01-28": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2027-01-30": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "fledermaus|2027-02-06": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  },
+  "cavalleria-rusticana|2027-02-14": {
+   "zeit": "15:00",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Santuzza",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Turiddu",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Alfio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Lola",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Lucia",
+     "name": "Gundula Hintz"
+    }
+   ]
+  },
+  "pagliacci|2027-02-14": {
+   "zeit": "15:00",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Pamela Recinella",
+   "besetzung": [
+    {
+     "rolle": "Nedda",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Canio",
+     "name": "Aldo di Toro"
+    },
+    {
+     "rolle": "Tonio",
+     "name": "Insu Hwang"
+    },
+    {
+     "rolle": "Silvio",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Peppe",
+     "name": "Anton Kuzenok"
+    }
+   ]
+  },
+  "fledermaus|2027-03-06": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  },
+  "fledermaus|2027-05-08": {
+   "zeit": "19:30",
+   "dirigent": "Sebastian Lang-Lessing",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Gabriel von Eisenstein",
+     "name": "Daniel Schliewa"
+    },
+    {
+     "rolle": "Rosalinde",
+     "name": "Serenad Uyar"
+    },
+    {
+     "rolle": "Adele",
+     "name": "Nike Tiecke"
+    },
+    {
+     "rolle": "Dr. Falke, Notar",
+     "name": "Manos Kia"
+    },
+    {
+     "rolle": "Dr. Blind, Advokat",
+     "name": "Richard van Gemert"
+    },
+    {
+     "rolle": "Frank, Gefängnisdirektor",
+     "name": "Kenneth Mattice"
+    },
+    {
+     "rolle": "Prinz Orlofsky",
+     "name": "Hyejun Melania Kwon"
+    },
+    {
+     "rolle": "Alfred, Sänger",
+     "name": "Anton Kuzenok"
+    },
+    {
+     "rolle": "Frosch, Gerichtsdiener",
+     "name": "Vidina Popov"
+    },
+    {
+     "rolle": "Ida, Adeles Schwester",
+     "name": "Elizabeth Pilon"
+    }
+   ]
+  }
+ }
+}

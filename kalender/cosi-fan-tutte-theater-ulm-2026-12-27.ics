@@ -31,9 +31,12 @@ GEO:48.3966;9.9925
 X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=70;X-APPLE-REFERENCEFR
  AME=1;X-TITLE="Theater Ulm, Deutschland":geo:48.3966,9.9925
 URL:https://www.theater-ulm.de/spielplan/stuecke/cosi-fan-tutte
-DESCRIPTION:Wolfgang Amadeus Mozart: Così fan tutte\nTermine und Karten: h
- ttps://www.theater-ulm.de/spielplan/stuecke/cosi-fan-tutte\nDas Ende ist g
- eschätzt (3 Stunden).\nAus OpernLog – maßgeblich ist die Seite des Hau
- ses.
+DESCRIPTION:Wolfgang Amadeus Mozart: Così fan tutte\nRegie: David Bösch\n
+ Fiordiligi: Iida Antola\nDorabella: Lana Maletić\nGuglielmo: Dae-Hee Shin
+ \nFerrando: Joshua Spink\nDespina: Maria Rosendorfsky\nDon Alfonso: Martin
+  Gäbler\nBesetzung laut Haus\, Änderungen vorbehalten.\nTermine und Kart
+ en: https://www.theater-ulm.de/spielplan/stuecke/cosi-fan-tutte\nDas Ende 
+ ist geschätzt (3 Stunden).\nAus OpernLog – maßgeblich ist die Seite de
+ s Hauses.
 END:VEVENT
 END:VCALENDAR

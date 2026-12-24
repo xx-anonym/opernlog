@@ -360,6 +360,22 @@
         "2026-12-31"
       ],
       "grund": "Der Spielplan nennt an diesen Tagen keine Così; die Daten kamen aus einem anderen Eintrag (Monatslauf 3.12.2026)"
+    },
+    {
+      "haus": "theater-ulm",
+      "werk": "eugen-onegin",
+      "termine": [
+        "2027-01-24"
+      ],
+      "grund": "„Matinée: Eugen Onegin – Näher dran!“ im Hauptfoyer, keine Vorstellung (24.12.2026)"
+    },
+    {
+      "haus": "nordharzer-staedtebundtheater",
+      "werk": "freischuetz",
+      "termine": [
+        "2027-03-16"
+      ],
+      "grund": "„Rampenlicht #spezial“ in der Kreisvolkshochschule Quedlinburg, Eintritt frei, keine Vorstellung (24.12.2026)"
     }
   ],
   "adressen": [
