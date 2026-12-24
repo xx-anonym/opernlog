@@ -8,6 +8,7 @@ import { besetzungLesen, personAdresse } from '../data/besetzung.js';
 import { store } from '../store/store.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { operas } from '../data/operas.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import * as sb from '../store/supabase.js';
 import { isSupabaseConfigured } from '../config.js';
 import { tippen } from '../haptik.js';
@@ -123,7 +124,7 @@ export function ReviewCard(visit, options = {}) {
     ` : ''}
     ${showHouse && house ? `
       <div class="review-card__house" data-action="house" data-house-id="${house.id}">
-        ${icon('pin', { className: 'icon--meta' })}${house.name}, ${house.city}
+        ${icon('pin', { className: 'icon--meta' })}${hausMitStadt(house)}
       </div>
     ` : ''}
     ${credits.any && !compact ? `

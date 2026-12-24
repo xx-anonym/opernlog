@@ -49,6 +49,18 @@ export function wannText(datum, heute) {
     return `am ${t.getDate()}. ${MONATE[t.getMonth()]}`;
 }
 
+/**
+ * Wie bald ein vorgemerkter Abend ist (seit 24.12.2026): "Heute Abend" (ab
+ * 17 Uhr, sonst "Heute"), "Morgen", "In 5 Tagen". Später als in zwei Wochen
+ * nichts: "In 73 Tagen" hilft niemandem, da sagt das Datum mehr.
+ */
+export function baldText(datum, heute, zeit = null) {
+    const d = tageZwischen(heute, datum);
+    if (d === 0) return String(zeit || '') >= '17' ? 'Heute Abend' : 'Heute';
+    if (d === 1) return 'Morgen';
+    return d > 1 && d <= 14 ? `In ${d} Tagen` : '';
+}
+
 // ── Vormerken von einer öffentlichen Seite aus ──────────────────────────
 //
 // Seit 23.12.2026 steht auf /haus/…, /oper/… und /stadt/… an jedem Termin

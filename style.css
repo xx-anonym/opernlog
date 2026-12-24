@@ -2098,6 +2098,17 @@ h3 {
     appearance: none;
 }
 
+/* Der Pfeil, den appearance: none wegnimmt. Bewusst kein base-select: die
+ * Auswahl selbst soll die des Telefons bleiben (auf dem iPhone das Rad). */
+.select,
+select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ab' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 34px;
+}
+
 .select:focus {
     outline: none;
     border-color: var(--gold);
@@ -10700,4 +10711,107 @@ body.mit-landing.mit-installhinweis { padding-top: 0; }
 
 .abbestellen__weiter {
     margin-top: 28px;
+}
+
+/* Kleine Details vom 24.12.2026 ------------------------------------------- */
+
+/* Vorgemerkt: "Heute Abend", "Morgen", "In 5 Tagen". */
+.demnaechst__bald {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Stempel für runde Abende, im Tagebuch und auf der Seite des Abends. */
+.abend-stempel {
+    flex-shrink: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    outline: 1px solid rgba(201, 168, 76, 0.45);
+    outline-offset: -5px;
+    color: var(--gold);
+    line-height: 1;
+    transform: rotate(-9deg);
+}
+
+.abend-stempel__zahl {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.abend-stempel__wort {
+    margin-top: 2px;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* "Zum 3. Mal Tosca" unter dem Haus. */
+.abend-rang {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 2px 0 12px;
+}
+
+.abend-rang__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.abend-rang__text strong {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.abend-rang__text a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.abend-rang .abend-stempel {
+    margin-left: auto;
+}
+
+/* "Dein angefangener Eintrag ist wieder da." über dem Formular. */
+.log-entwurf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 4px 4px 4px 14px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 10px;
+    background: rgba(201, 168, 76, 0.1);
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-wrap: balance;
+}
+
+.log-entwurf__weg {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    color: var(--gold);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .diary-entry .abend-stempel { order: 3; }
 }

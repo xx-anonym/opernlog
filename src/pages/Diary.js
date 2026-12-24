@@ -9,10 +9,13 @@ import * as sb from '../store/supabase.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { operas } from '../data/operas.js';
 import { StarRating } from '../components/StarRating.js';
+import { abendStempel } from '../components/AbendStempel.js';
 import { visitCredits, passtZurSuche, ausstehendMarke, escapeHTML, leerbar } from '../utils.js';
 import { verlaufStand } from '../components/ZurueckLink.js';
 import { seasonLabel } from '../data/season.js';
 import { abendZahl } from '../data/abende.js';
+import { rundeAbende } from '../data/abendRang.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import { gruppiereBesuche, nachNote } from '../data/tagebuch.js';
 
 export function DiaryPage() {
@@ -34,10 +37,10 @@ export function DiaryPage() {
     <div class="filters">
       <div class="filter-row">
         <input type="text" class="input search-input" id="diarySearch" value="${escapeHTML(gemerkt.suche)}" placeholder="Oper, Komponist, Haus, Mitwirkende …" />
-        <select class="select" id="diaryYear">
+        <select class="select" id="diaryYear" aria-label="Jahr">
           <option value="">Alle Jahre</option>
         </select>
-        <select class="select" id="diarySort">
+        <select class="select" id="diarySort" aria-label="Sortierung">
           <option value="date-desc">Neueste zuerst</option>
           <option value="date-asc">Älteste zuerst</option>
           <option value="rating-desc">Beste Bewertung zuerst</option>
@@ -155,6 +158,8 @@ export function DiaryPage() {
     // stehen über den Blöcken die Noten, nicht die Monate. Warum, steht in
     // src/data/tagebuch.js.
     const gruppen = gruppiereBesuche(filtered, sort);
+    // Aus allen Abenden, nicht aus den gefilterten: der 10. bleibt der 10.
+    const runde = rundeAbende(myVisits);
 
     const monatsNamen = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun',
       'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
@@ -206,9 +211,10 @@ export function DiaryPage() {
           <div class="diary-entry__color" style="background: linear-gradient(135deg, ${house ? house.color : '#8b1a2b'}, #14181c)"></div>
           <div class="diary-entry__info">
             <div class="diary-entry__title">${opera ? opera.title : 'Unbekannt'}</div>
-            <div class="diary-entry__house">${house ? `${house.name}, ${house.city}` : 'Unbekannt'}</div>
+            <div class="diary-entry__house">${house ? hausMitStadt(house) : 'Unbekannt'}</div>
             ${ausstehendMarke(visit)}
           </div>
+          ${runde.has(String(visit.id)) ? abendStempel(runde.get(String(visit.id))) : ''}
           <div class="diary-entry__rating" id="rating-${visit.id}"></div>
           ${visit.review ? `<div class="diary-entry__review-icon" title="Review geschrieben">${icon('note')}</div>` : ''}
           <div class="diary-entry__actions">
@@ -253,7 +259,11 @@ export function DiaryPage() {
     });
 
     if (filtered.length === 0) {
-      content.innerHTML = '<div class="empty-state">Keine Einträge für diesen Zeitraum.</div>';
+      // Ein Jahr allein ist nie leer: zur Wahl stehen nur Jahre mit Abenden.
+      const gesucht = page.querySelector('#diarySearch').value.trim();
+      content.innerHTML = `<div class="empty-state">${gesucht
+        ? `Kein Abend${yearFilter ? ` aus ${escapeHTML(yearFilter)}` : ''} passt zu „${escapeHTML(gesucht)}“.`
+        : 'Keine Einträge für diesen Zeitraum.'}</div>`;
     }
   }
 

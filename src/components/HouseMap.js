@@ -14,6 +14,7 @@
 
 import { operaHouses } from '../data/operaHouses.js';
 import { LAENDER } from '../data/landkarte.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import { escapeHTML } from '../utils.js';
 
 const MIT_KOORDINATEN = operaHouses.filter(
@@ -76,7 +77,7 @@ export function HouseMap(besuchteIds = [], haeuser = MIT_KOORDINATEN, optionen =
         hinweis = (n, gesamt) => gesamt === 0
             ? 'Keine Opernhäuser für diese Auswahl'
             : n ? 'Punkt antippen, um zum Haus zu springen' : 'Noch kein Haus besucht',
-        punktText = h => `${h.name} – ${h.city}`,
+        punktText = h => hausMitStadt(h, ' – '),
         position = null,
         radiusKm = null,
         gewicht = null,

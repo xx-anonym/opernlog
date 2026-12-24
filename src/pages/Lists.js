@@ -6,6 +6,7 @@ import { runWithFeedback } from '../components/Toast.js';
 import { escapeHTML, leerbar, passtZurSuche } from '../utils.js';
 import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import { leerHTML } from '../components/Leer.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 import { abendWahl } from '../components/AbendWahl.js';
@@ -176,7 +177,7 @@ export function ListsPage() {
     matches.forEach(item => {
       const el = document.createElement('div');
       el.className = 'autocomplete__item';
-      el.textContent = `${item.title || item.name}${item.composer ? ` – ${item.composer}` : ''}${item.city ? ` (${item.city})` : ''}`;
+      el.textContent = item.title ? `${item.title}${item.composer ? ` – ${item.composer}` : ''}` : hausMitStadt(item, '()');
       el.addEventListener('click', () => {
         selectedItems.push(item.id);
         renderSelectedItems();

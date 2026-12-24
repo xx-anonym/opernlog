@@ -16,6 +16,7 @@ import { blindeFlecken } from '../data/blindSpots.js';
 import { composerVerlauf } from '../data/composerFarben.js';
 import { kurzname } from '../data/composers.js';
 import { terminKurz, heuteIso, tagePlus } from '../data/spielplanAbfrage.js';
+import { stadtDazu } from '../data/hausOrt.js';
 import { store } from '../store/store.js';
 import { escapeHTML, coverBackground, getCachedPosition, sitzungsMenge, aufgeklapptMerken } from '../utils.js';
 import { icon } from './Icon.js';
@@ -61,7 +62,7 @@ function gelegenheit(g, heute) {
     const o = g.opera;
     const [erste, ...weitere] = g.auffuehrungen;
     const mehrereTermine = erste.termine.length > 1;
-    const ort = [erste.haus.city, erste.km !== null ? `${erste.km} km` : null].filter(Boolean).join(' · ');
+    const ort = [stadtDazu(erste.haus), erste.km !== null ? `${erste.km} km` : null].filter(Boolean).join(' · ');
     const aktionen = store.hatKonto ? `
         <div class="gelegenheit__aktionen">
           ${wunschKnopf(o.id)}

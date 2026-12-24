@@ -12,6 +12,7 @@
 // der Funktion.
 
 import { operas } from '../data/operas.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import { operaHouses } from '../data/operaHouses.js';
 import { abendZahl } from '../data/abende.js';
 import { personen, personSchluessel, initialen } from '../data/besetzung.js';
@@ -115,7 +116,7 @@ export function PersonDetailPage(param) {
               <span class="person-abende__datum"><b>${escapeHTML(String(tag || '').replace(/\.$/, ''))}</b><span>${escapeHTML(rest.join(' '))}</span></span>
               <span class="person-abende__text">
                 <span class="person-abende__werk">${escapeHTML(werk?.title || 'Unbekanntes Werk')}</span>
-                <span class="person-abende__haus">${escapeHTML([haus?.name, haus?.city].filter(Boolean).join(' · '))}</span>
+                <span class="person-abende__haus">${escapeHTML(hausMitStadt(haus, ' · '))}</span>
                 ${sterne ? `<span class="person-abende__sterne" aria-label="${escapeHTML(String(v.rating))} von 5 Sternen">${sterne}</span>` : ''}
               </span>
               ${als ? `<span class="person-abende__als">${escapeHTML(als)}</span>` : ''}
@@ -224,7 +225,7 @@ function termineZeigen(ziel, name) {
               <span class="person-abende__datum"><b>${escapeHTML(String(tag || '').replace(/\.$/, ''))}</b><span>${escapeHTML(rest.join(' '))}</span></span>
               <span class="person-abende__text">
                 <a class="person-abende__werk person-abende__ganz" ${ziel}>${escapeHTML(werk?.title || a.werk)}</a>
-                <span class="person-abende__haus">${escapeHTML([haus?.name, haus?.city].filter(Boolean).join(' · '))}</span>
+                <span class="person-abende__haus">${escapeHTML(hausMitStadt(haus, ' · '))}</span>
               </span>
               ${a.als ? `<a class="person-abende__als" href="${werkSeite}">${escapeHTML(alsText(a.als.split(/,\s*/)))}</a>` : ''}
             </div>

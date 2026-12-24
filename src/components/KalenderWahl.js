@@ -12,6 +12,7 @@
 import { icon } from './Icon.js';
 import { showToast, runWithFeedback } from './Toast.js';
 import { store } from '../store/store.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import { escapeHTML } from '../utils.js';
 import { spielplan } from '../data/spielplan.js';
 import { operas } from '../data/operas.js';
@@ -38,7 +39,7 @@ export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteI
       <div class="modal__overlay"></div>
       <div class="modal__content" role="dialog" aria-labelledby="kalenderWahlTitel">
         <h2 class="modal__title" id="kalenderWahlTitel">${icon('calendar')}Termine</h2>
-        <p class="kalender-wahl__was">${escapeHTML(werk.title)} · ${escapeHTML(haus.name)}, ${escapeHTML(haus.city || '')}</p>
+        <p class="kalender-wahl__was">${escapeHTML(werk.title)} · ${escapeHTML(hausMitStadt(haus))}</p>
         <div class="kalender-wahl__liste">
           ${termine.map(t => `
             <div class="kalender-wahl__zeile">

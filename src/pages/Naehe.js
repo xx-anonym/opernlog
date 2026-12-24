@@ -10,6 +10,7 @@ import { showToast, showError } from '../components/Toast.js';
 import { escapeHTML, getCachedPosition, leerbar, requestPosition, standortHinweis } from '../utils.js';
 import { operas } from '../data/operas.js';
 import { gesehenIds } from '../data/seenOperas.js';
+import { hausMitStadt, stadtDazu } from '../data/hausOrt.js';
 import { store } from '../store/store.js';
 import {
     abendeInDerNaehe, heuteIso, terminMitWochentag, zeitText,
@@ -160,6 +161,15 @@ export function NaehePage() {
         page.querySelector('.naehe-umkreis').classList.toggle('naehe-umkreis--alle', alle || !position);
     }
     zeitraumWahl.querySelector(`input[value="${wahl.zeitraum}"]`).checked = true;
+    // Am Handy ist die Reihe breiter als der Schirm: der gewählte Knopf rückt
+    // in die Mitte. Nur die Reihe rollt, nie die Seite (kein scrollIntoView).
+    const zeitraumZeigen = (behavior) => {
+        const reihe = zeitraumWahl.querySelector('.naehe-zeitraum__knoepfe');
+        const knopf = zeitraumWahl.querySelector('input:checked')?.closest('.naehe-zeitraum__knopf');
+        if (knopf) reihe.scrollTo({ left: knopf.offsetLeft - reihe.offsetLeft - (reihe.clientWidth - knopf.offsetWidth) / 2, behavior });
+    };
+    // Erst wenn die Seite hängt, hat die Reihe eine Breite.
+    requestAnimationFrame(() => zeitraumZeigen('instant'));
     wunschWahl.checked = wahl.nurWunschliste;
     ungesehenWahl.checked = wahl.nurUngesehen;
     ortEingabe.value = wahl.ort?.name || '';
@@ -308,7 +318,7 @@ export function NaehePage() {
             hinweis: n => !n ? 'Im gewählten Zeitraum steht hier nichts.'
                 : position && beruehrbar() ? 'Mit zwei Fingern zoomen ändert den Umkreis. Punkt antippen: nur dieses Haus.'
                 : 'Punkt antippen: nur dieses Haus',
-            punktText: h => `${h.name} – ${h.city}${jeHaus.has(h.id) ? ` · ${abendeText(jeHaus.get(h.id))}` : ''}`,
+            punktText: h => `${hausMitStadt(h, ' – ')}${jeHaus.has(h.id) ? ` · ${abendeText(jeHaus.get(h.id))}` : ''}`,
             position,
             radiusKm: position ? wahl.umkreis : null,
             // Häuser mit mehr Abenden bekommen größere Punkte.
@@ -479,6 +489,7 @@ export function NaehePage() {
     });
     zeitraumWahl.addEventListener('change', (e) => {
         wahl.zeitraum = e.target.value;
+        zeitraumZeigen(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
         merken(wahl);
         alleZeigen = false;
         zeichnen();
@@ -531,7 +542,7 @@ function abendZeile(a, aufWunschliste) {
         <div class="naehe-abend__was">
           <a class="naehe-abend__werk" href="#/opera/${escapeHTML(a.werk)}">${aufWunschliste
             ? `<span class="naehe-abend__stern" title="Auf deiner Wunschliste">${icon('star', { filled: true })}</span>` : ''}${escapeHTML(werk.title)}</a>
-          <span class="naehe-abend__wo">${haus} · ${escapeHTML(a.haus.city || '')}${a.km !== null ? ` · ${a.km} km` : ''}</span>
+          <span class="naehe-abend__wo">${[haus, escapeHTML(stadtDazu(a.haus)), a.km !== null ? `${a.km} km` : ''].filter(Boolean).join(' · ')}</span>
         </div>
         ${besetzungZeichen(werk, a.haus, a.datum)}
         ${vormerkZeichen(werk, a.haus, a.datum)}

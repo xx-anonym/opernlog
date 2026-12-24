@@ -32,7 +32,8 @@ import { operaHouses, distanceKm } from '../data/operaHouses.js';
 import { gefolgteInDerNaehe, alsKurz } from '../data/folgen.js';
 import { ladePersonenIndex } from '../data/personenIndex.js';
 import { personAdresse, personen, personSchluessel, initialen } from '../data/besetzung.js';
-import { kommendePlaene, offenePlaene, wannText } from '../data/geplant.js';
+import { hausMitStadt } from '../data/hausOrt.js';
+import { kommendePlaene, offenePlaene, wannText, baldText } from '../data/geplant.js';
 import { heuteIso, terminMitWochentag, zeitText, abendeInDerNaehe, tagePlus } from '../data/spielplanAbfrage.js';
 import { spielplan } from '../data/spielplan.js';
 import { isSupabaseConfigured } from '../config.js';
@@ -148,7 +149,7 @@ function kopf(eigene) {
             ? `${z.abende} <span class="feedkopf__einheit">${z.abende === 1 ? 'Abend' : 'Abende'}</span>`
             : 'Noch kein Abend'}</h1>
           <a class="feedkopf__unterzeile" href="#/diary">
-            ${gesamt} ${gesamt === 1 ? 'Abend' : 'Abende'} insgesamt${icon('link', { className: 'icon--meta' })}
+            ${gesamt} ${gesamt === 1 ? 'Abend' : 'Abende'} insgesamt${icon('chevronRight', { className: 'icon--meta' })}
           </a>
         </div>
         <a href="#/log" class="btn btn--primary">+ Loggen</a>
@@ -217,10 +218,17 @@ function geplanteAbende(page, eigene) {
         const w = werk(plan.operaId), h = haus(plan.houseId);
         if (!w || !h) return '';
         const zeit = zeitText(plan.zeit);
+        const bald = baldText(plan.datum, heute, plan.zeit);
+        // Am Tag selbst genügt "Heute Abend", das Datum sagt dann nichts mehr.
+        const wann = [
+          bald && `<span class="demnaechst__bald">${bald}</span>`,
+          plan.datum !== heute && escapeHTML(terminMitWochentag(plan.datum, heute)),
+          zeit && escapeHTML(zeit),
+        ].filter(Boolean);
         return `
       <li class="demnaechst__zeile" data-plan="${escapeHTML(plan.id)}">
         <a class="demnaechst__link" href="#/opera/${encodeURIComponent(w.id)}">
-          <span class="demnaechst__wann">${escapeHTML(terminMitWochentag(plan.datum, heute))}${zeit ? ` · ${escapeHTML(zeit)}` : ''}</span>
+          <span class="demnaechst__wann">${wann.join(' · ')}</span>
           <span class="demnaechst__was"><strong>${escapeHTML(w.title)}</strong> · ${escapeHTML(h.name)}</span>
         </a>
         <button type="button" class="demnaechst__weg" aria-label="${escapeHTML(`Vormerkung entfernen: ${w.title}`)}" title="Vormerkung entfernen">✕</button>
@@ -341,7 +349,7 @@ function saisonBanner(page, eigene) {
     <span class="season-banner__kicker">Deine Spielzeit ist zu Ende</span>
     <span class="season-banner__title">Saisonrückblick ${seasonLabel(startYear)}</span>
     <span class="season-banner__note">
-      ${abende} ${abende === 1 ? 'Abend' : 'Abende'} – ansehen ${icon('link')}
+      ${abende} ${abende === 1 ? 'Abend' : 'Abende'} – ansehen ${icon('chevronRight')}
     </span>`;
   page.appendChild(banner);
 }
@@ -359,8 +367,7 @@ function jahrestag(page, eigene) {
     if (!w) continue;
     const h = operaHouses.find(x => x.id === visit.houseId);
     const auszug = reviewAuszug(visit.review);
-    // "Oper Leipzig · Leipzig" sagt die Stadt zweimal.
-    const ort = h && (h.name.includes(h.city) ? h.name : `${h.name} · ${h.city}`);
+    const ort = hausMitStadt(h, ' · ');
     const el = document.createElement('a');
     el.className = 'jahrestag fade-in';
     el.href = `#/visit/${encodeURIComponent(visit.id)}`;

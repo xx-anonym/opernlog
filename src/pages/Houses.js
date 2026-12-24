@@ -2,6 +2,7 @@
 import { operaHouses } from '../data/operaHouses.js';
 import { icon } from '../components/Icon.js';
 import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl, leerbar } from '../utils.js';
+import { showToast, showError } from '../components/Toast.js';
 import { store } from '../store/store.js';
 import { HouseMap } from '../components/HouseMap.js';
 import { isSupabaseConfigured } from '../config.js';
@@ -42,12 +43,12 @@ export function HousesPage() {
       </div>
       <div class="filter-chips" id="stateFilter"></div>
       <div class="sort-controls">
-        <select class="select" id="besuchtFilter">
-          <option value=""${savedBesucht === '' ? ' selected' : ''}>Alles</option>
+        <select class="select" id="besuchtFilter" aria-label="Besichtigt">
+          <option value=""${savedBesucht === '' ? ' selected' : ''}>Alle Häuser</option>
           <option value="besucht"${savedBesucht === 'besucht' ? ' selected' : ''}>Schon besichtigt</option>
           <option value="offen"${savedBesucht === 'offen' ? ' selected' : ''}>Noch nicht besichtigt</option>
         </select>
-        <select class="select" id="houseSort">
+        <select class="select" id="houseSort" aria-label="Sortierung">
           <option value="name"${savedSort === 'name' ? ' selected' : ''}>Name A–Z</option>
           <option value="city"${savedSort === 'city' ? ' selected' : ''}>Stadt A–Z</option>
           <option value="capacity-desc"${savedSort === 'capacity-desc' ? ' selected' : ''}>Kapazität ↓</option>
@@ -224,7 +225,13 @@ export function HousesPage() {
     }
 
     if (!store.isCloud) {
-      alert('Bitte logge dich ein, um einen Vorschlag zu machen.');
+      // Angemeldet, aber ohne Netz: die Anmeldung hülfe nicht weiter.
+      if (store.hatKonto) {
+        showError('Vorschläge brauchen eine Verbindung.', { melden: false });
+        return;
+      }
+      showToast('Für einen Vorschlag brauchst du ein Konto. Melde dich an oder registriere dich.');
+      window.location.hash = '#/auth';
       return;
     }
 
@@ -293,7 +300,7 @@ export function HousesPage() {
               modal.querySelector('.close-modal').addEventListener('click', () => modal.remove());
               modal.querySelector('.modal__overlay').addEventListener('click', () => modal.remove());
             } catch (err) {
-              alert('Fehler beim Senden: ' + err.message);
+              showError(`Der Vorschlag ließ sich nicht senden – ${err.userMessage || err.message || 'unbekannter Fehler'}`);
               btn.disabled = false;
               btn.textContent = 'Vorschlag senden';
             }

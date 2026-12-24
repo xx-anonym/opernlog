@@ -117,7 +117,9 @@ test('ohne Standort eine Stadt wählen: Entfernungen ab dort, und die Wahl bleib
         assert.equal(await p.isDisabled('#naeheUmkreis'), false);
         // 100 km um Wien: nur die Aida.
         assert.deepEqual(await zeilen(p), ['Aida']);
-        assert.match(await p.locator('.naehe-abend').first().innerText(), /Wien · \d+ km/);
+        // Die Stadt steht schon im Namen des Hauses (src/data/hausOrt.js) und
+        // wird nicht wiederholt.
+        assert.match(await p.locator('.naehe-abend').first().innerText(), /Wiener Staatsoper · \d+ km/);
         const gemerkt = await p.evaluate(() => JSON.parse(localStorage.getItem('opernlog_naehe')));
         assert.equal(gemerkt.ort.name, 'Wien');
 

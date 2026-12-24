@@ -10,6 +10,7 @@ import { escapeHTML, coverBackground, getCachedPosition } from '../utils.js';
 import { spielplanBlock, spielplanQuelle, nachStandortOrdnen } from '../components/SpielplanBlock.js';
 import { operas } from '../data/operas.js';
 import { operaHouses } from '../data/operaHouses.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import * as sb from '../store/supabase.js';
 import { isSupabaseConfigured } from '../config.js';
 import { composerFarbe } from '../data/composerFarben.js';
@@ -54,7 +55,7 @@ function abendKarte(a, { isOwner, entfernen }) {
     </div>
     <div class="list-detail-card__body">
       <h3 class="list-detail-card__title">${escapeHTML(a.opera.title)}</h3>
-      <p class="list-detail-card__subtitle">${icon('calendar', { className: 'icon--meta' })}${escapeHTML(datumKurz(a.datum))} · ${escapeHTML(a.haus.name)}${a.haus.city && a.haus.city !== a.haus.name ? `, ${escapeHTML(a.haus.city)}` : ''}</p>
+      <p class="list-detail-card__subtitle">${icon('calendar', { className: 'icon--meta' })}${escapeHTML(datumKurz(a.datum))} · ${escapeHTML(hausMitStadt(a.haus))}</p>
       ${mitwirkende.length ? `<div class="list-detail-card__meta list-detail-card__meta--mitwirkende">${mitwirkende.map(m => `<span>${escapeHTML(m)}</span>`).join('')}</div>` : ''}
       <div class="list-detail-card__actions">
         ${a.besuch?.id && (isOwner || store.isCloud) ? `<a href="#/visit/${encodeURIComponent(a.besuch.id)}" class="btn btn--primary btn--sm">Zum Abend</a>` : ''}
@@ -435,7 +436,7 @@ export function ListDetailPage(listId) {
         if (!text) return;
 
         if (!isSupabaseConfigured()) {
-          alert('Kommentare erfordern Cloud-Sync.');
+          showError('Kommentare gehen nur mit Konto und Verbindung.', { melden: false });
           return;
         }
 
@@ -448,7 +449,7 @@ export function ListDetailPage(listId) {
           render(); // Re-render to show new comment
         } catch (e) {
           console.error('Comment failed:', e);
-          alert('Kommentar schreiben fehlgeschlagen.');
+          showError('Der Kommentar ließ sich nicht speichern.');
           submitBtn.disabled = false;
           submitBtn.textContent = 'Senden';
         }

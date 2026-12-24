@@ -11,6 +11,7 @@ import { werkVerlauf } from '../data/werkVerlauf.js';
 import { composerLink } from './ComposerDetail.js';
 import { runWithFeedback, showError, showToast } from '../components/Toast.js';
 import { operaHouses } from '../data/operaHouses.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import { store } from '../store/store.js';
 import { ReviewCard } from '../components/ReviewCard.js';
 import { bildnachweisImKopf } from '../components/Bildnachweis.js';
@@ -272,7 +273,7 @@ export function OperaDetailPage(operaId) {
         const tag = document.createElement('a');
         tag.className = 'tag';
         tag.href = `#/house/${house.id}`;
-        tag.textContent = `${house.name} (${house.city})`;
+        tag.textContent = hausMitStadt(house, '()');
         tagsContainer.appendChild(tag);
       });
     }

@@ -1350,6 +1350,9 @@ class Store {
         this.abgeglichen = false;
         // Der gemerkte Feed der Startseite gehört zum Konto (src/feedVorrat.js).
         feedVergessen();
+        // Angefangene Einträge auch (ENTWUERFE in src/entwurf.js; der Schlüssel
+        // steht hier als Text, damit der Start die Datei nicht mitlädt).
+        try { localStorage.removeItem('opernlog:entwuerfe'); } catch { /* ohne Speicher gibt es keine */ }
         this.syncError = null;
         // Ob Vorschläge offen sind, gilt für das abgemeldete Konto. Bis
         // 17.11.2026 räumte das ein Neuladen der Seite weg.

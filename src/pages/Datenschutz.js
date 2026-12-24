@@ -17,7 +17,7 @@ import { SUPPORT_ADRESSE } from '../config.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 
 export const KONTAKT = SUPPORT_ADRESSE;
-export const STAND = '23. Dezember 2026';
+export const STAND = '24. Dezember 2026';
 
 export function DatenschutzPage() {
     const page = document.createElement('div');
@@ -92,7 +92,8 @@ export function DatenschutzPage() {
       <h2>Auf deinem Gerät</h2>
       <p>Die App legt deine Anmeldung und eine Kopie deiner Daten im Speicher des Browsers ab, damit sie
       schnell startet und auch ohne Netz funktioniert, dazu die zuletzt geladenen Abende deiner Freunde
-      für die Startseite. Das bleibt auf deinem Gerät und verschwindet beim Abmelden.
+      für die Startseite und Abende, die du zu loggen angefangen, aber nicht gespeichert hast (höchstens
+      30 Tage). Das bleibt auf deinem Gerät und verschwindet beim Abmelden.
       Merkst du ohne Konto einen Abend vor oder willst jemandem folgen, steht auch das nur dort, bis du dich
       anmeldest, höchstens sieben Tage.</p>
 

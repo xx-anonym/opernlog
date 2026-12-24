@@ -13,6 +13,8 @@ import { tippen } from '../haptik.js';
 import { geradeGeloggtMerken } from '../einladenHinweis.js';
 import { hausMitwirkende } from '../data/hausBesetzung.js';
 import { fortschritt } from '../data/sammlungen.js';
+import { hausMitStadt, stadtDazu } from '../data/hausOrt.js';
+import { entwurfFinden, entwurfMerken, entwurfVergessen, lohntSich, neueEntwurfsKennung } from '../entwurf.js';
 import { simulation } from '../simulation.js';
 
 export function LogVisitPage(params = {}) {
@@ -126,9 +128,16 @@ export function LogVisitPage(params = {}) {
     </form>
   `;
 
+  // Was beim letzten Mal angefangen und nicht gespeichert wurde
+  // (src/entwurf.js). In der Simulation nicht: das Gerät ist das des Admins.
+  const nutzer = simulation() || (params.edit && !editVisit) ? null : store.getCurrentUser()?.id;
+  const entwurf = params.ohneEntwurf ? null
+    : entwurfFinden({ nutzer, params: { ...params, datum: vorDatum } });
+  if (entwurf?.felder.sterne) selectedRating = entwurf.felder.sterne;
+
   // Rating widget
   const ratingWidget = page.querySelector('#ratingWidget');
-  const starWidget = StarRating(editVisit ? editVisit.rating : 0, true, (rating) => { selectedRating = rating; }, 'lg');
+  const starWidget = StarRating(selectedRating, true, (rating) => { selectedRating = rating; }, 'lg');
   ratingWidget.appendChild(starWidget);
 
   // Autocomplete for houses
@@ -146,7 +155,7 @@ export function LogVisitPage(params = {}) {
   if (params.house) {
     const preHouse = operaHouses.find(h => h.id === params.house);
     if (preHouse) {
-      houseInput.value = `${preHouse.name} (${preHouse.city})`;
+      houseInput.value = hausMitStadt(preHouse, '()');
       houseIdInput.value = preHouse.id;
     }
   }
@@ -162,7 +171,7 @@ export function LogVisitPage(params = {}) {
   if (editVisit) {
     const preHouse = operaHouses.find(h => h.id === editVisit.houseId);
     if (preHouse) {
-      houseInput.value = `${preHouse.name} (${preHouse.city})`;
+      houseInput.value = hausMitStadt(preHouse, '()');
       houseIdInput.value = preHouse.id;
     }
     const preOpera = operas.find(o => o.id === editVisit.operaId);
@@ -170,6 +179,20 @@ export function LogVisitPage(params = {}) {
       operaInput.value = `${preOpera.title} – ${preOpera.composer}`;
       operaIdInput.value = preOpera.id;
     }
+  }
+
+  if (entwurf) {
+    const f = entwurf.felder;
+    houseInput.value = f.hausText;
+    houseIdInput.value = f.haus;
+    operaInput.value = f.werkText;
+    operaIdInput.value = f.werk;
+    if (f.datum && f.datum <= heute) dateInput.value = f.datum;
+    page.querySelector('#conductorInput').value = f.dirigent;
+    page.querySelector('#directorInput').value = f.regie;
+    page.querySelector('#castInput').value = f.besetzung;
+    page.querySelector('#reviewText').value = f.review;
+    if (f.dirigent || f.regie || f.besetzung) page.querySelector('#mitwirkendeBlock').open = true;
   }
 
   // ── Vorschläge aus dem Spielplan ────────────────────────────────────
@@ -185,7 +208,7 @@ export function LogVisitPage(params = {}) {
   // Tage vor. Sonst würde, wer einen Besuch von 2019 nachträgt, auf die Abende
   // dieser Spielzeit gelenkt. Beim Bearbeiten gilt das Datum von Anfang an,
   // ebenso das eines vorgemerkten Abends.
-  let dateTouched = !!editVisit || !!vorDatum;
+  let dateTouched = !!editVisit || !!vorDatum || !!entwurf?.felder.datumFest;
 
   function vorschlagsKnopf(text, { aktiv = false, onClick }) {
     const knopf = document.createElement('button');
@@ -379,7 +402,7 @@ export function LogVisitPage(params = {}) {
   // Sobald das Feld einmal von Hand angefasst wurde, hält sich die Automatik
   // vollständig heraus – auch wenn es danach leer ist. Eine spät eintreffende
   // Ortung soll nicht wieder hineinschreiben, was gerade gelöscht wurde.
-  let houseTouched = false;
+  let houseTouched = !!entwurf;
 
   function fieldIsFree() {
     if (houseTouched) return false;
@@ -393,7 +416,7 @@ export function LogVisitPage(params = {}) {
     if (!house || !fieldIsFree()) return false;
     if (autoSelected && autoSelected.rang > quelle.rang) return false;
 
-    const label = `${house.name} (${house.city})`;
+    const label = hausMitStadt(house, '()');
     houseInput.value = label;
     houseIdInput.value = house.id;
     autoSelected = { id: house.id, label, rang: quelle.rang };
@@ -457,7 +480,7 @@ export function LogVisitPage(params = {}) {
 
   // Haus oder Werk aus der Adresse, oder der bearbeitete Besuch.
   zeigeVorschlaege();
-  if (!params.house && !editVisit) preselectHouse();
+  if (!params.house && !editVisit && !entwurf) preselectHouse();
 
   // Löschtaste räumt die gewählte Zeile am Stück – siehe selectionField().
   const houseField = selectionField({
@@ -466,7 +489,7 @@ export function LogVisitPage(params = {}) {
     list: houseList,
     labelFor: (id) => {
       const house = operaHouses.find(h => h.id === id);
-      return house ? `${house.name} (${house.city})` : null;
+      return house ? hausMitStadt(house, '()') : null;
     },
     onChange: () => { houseTouched = true; clearAutoSelection(); zeigeVorschlaege(); },
   });
@@ -485,11 +508,11 @@ export function LogVisitPage(params = {}) {
     matches.forEach(house => {
       const item = document.createElement('div');
       item.className = 'autocomplete__item';
-      item.innerHTML = `<strong>${house.name}</strong> <span class="text-muted">– ${house.city}</span>`;
+      item.innerHTML = `<strong>${house.name}</strong>${stadtDazu(house) ? ` <span class="text-muted">– ${stadtDazu(house)}</span>` : ''}`;
       item.addEventListener('click', () => {
         houseTouched = true;
         clearAutoSelection();
-        houseInput.value = `${house.name} (${house.city})`;
+        houseInput.value = hausMitStadt(house, '()');
         houseIdInput.value = house.id;
         houseList.style.display = 'none';
         zeigeVorschlaege();
@@ -621,6 +644,57 @@ export function LogVisitPage(params = {}) {
   // Abends.
   const auswahl = !editVisit && store.isCloud && !store.isOffline && !simulation() ? andenkenAuswahl() : null;
   if (auswahl) form.querySelector('.form-actions').before(auswahl.element);
+
+  // ── Angefangenes merken ─────────────────────────────────────────────
+  //
+  // Nach jeder Eingabe, nicht erst beim Verlassen: das iPhone beendet eine App
+  // im Hintergrund, ohne sich noch einmal zu melden. Mitgehört wird am ganzen
+  // Formular, denn Sterne, Vorschläge und das × im Suchfeld ändern Werte, ohne
+  // dass ein input-Ereignis käme. setTimeout, damit sie zuerst dran sind.
+  const entwurfsId = entwurf?.id || neueEntwurfsKennung();
+  let erledigt = !nutzer;
+  const felder = () => ({
+    haus: houseIdInput.value, hausText: houseInput.value,
+    werk: operaIdInput.value, werkText: operaInput.value,
+    datum: dateInput.value, datumFest: dateTouched,
+    dirigent: conductorFeld.value, regie: directorFeld.value, besetzung: castFeld.value,
+    sterne: selectedRating, review: page.querySelector('#reviewText').value,
+    fotos: auswahl ? auswahl.fotos().length : 0,
+  });
+  // Beim Bearbeiten ist nur ein Entwurf, was vom gespeicherten Abend abweicht.
+  const inhalt = (f) => JSON.stringify([f.haus, f.werk, f.datum, f.dirigent.trim(), f.regie.trim(), f.besetzung.trim(), Number(f.sterne) || 0, f.review.trim()]);
+  const gespeichert = editVisit && inhalt({
+    haus: editVisit.houseId, werk: editVisit.operaId, datum: editVisit.date,
+    dirigent: credits.conductor, regie: credits.director, besetzung: credits.castList,
+    sterne: editVisit.rating, review: editVisit.review || '',
+  });
+  const angefangen = () => {
+    const f = felder();
+    return editVisit ? inhalt(f) !== gespeichert : lohntSich(f);
+  };
+  const merken = () => {
+    if (erledigt) return;
+    if (angefangen()) entwurfMerken({ id: entwurfsId, nutzer, edit: editVisit ? params.edit : null, felder: felder() });
+    else entwurfVergessen(entwurfsId);
+  };
+  for (const art of ['input', 'change', 'click', 'mousedown']) form.addEventListener(art, () => setTimeout(merken, 0));
+
+  if (entwurf) {
+    const hinweis = document.createElement('p');
+    hinweis.className = 'log-entwurf';
+    hinweis.setAttribute('role', 'status');
+    hinweis.innerHTML = `<span>${editVisit ? 'Deine ungespeicherten Änderungen sind wieder da.' : 'Dein angefangener Eintrag ist wieder da.'}${
+      entwurf.felder.fotos ? ' Fotos bitte neu auswählen.' : ''}</span>
+      <button type="button" class="log-entwurf__weg">Verwerfen</button>`;
+    hinweis.querySelector('button').addEventListener('click', () => {
+      erledigt = true;
+      entwurfVergessen(entwurfsId);
+      // Ein leeres Formular, nicht der nächstältere Entwurf.
+      page.replaceWith(LogVisitPage({ ...params, ohneEntwurf: true }));
+    });
+    form.before(hinweis);
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -669,6 +743,9 @@ export function LogVisitPage(params = {}) {
       submitBtn.disabled = false;
       return;
     }
+    // Der Abend steht im Tagebuch, der Entwurf hat ausgedient.
+    erledigt = true;
+    entwurfVergessen(entwurfsId);
 
     // Ohne Netz (oder ohne Antwort vom Server) wartet der Besuch auf dem Gerät.
     showToast(ergebnis?.ausstehend
@@ -723,7 +800,19 @@ export function LogVisitPage(params = {}) {
 
   // Cancel
   page.querySelector('#cancelBtn').addEventListener('click', () => {
-    window.history.back();
+    // Abbrechen heißt verwerfen. Ein Fehlgriff soll aber keinen Text kosten.
+    if (!erledigt && angefangen()) {
+      const alt = { id: entwurfsId, nutzer, edit: editVisit ? params.edit : null, felder: felder() };
+      const ziel = window.location.hash;
+      showToast(editVisit ? 'Änderungen verworfen.' : 'Eintrag verworfen.', 'info', {
+        aktion: { text: 'Rückgängig', ausfuehren: () => { entwurfMerken(alt); window.location.hash = ziel; } },
+      });
+    }
+    erledigt = true;
+    entwurfVergessen(entwurfsId);
+    // Direkt auf dieser Seite gestartet: es gibt kein Zurück.
+    if (window.history.length > 1) window.history.back();
+    else window.location.hash = '#/diary';
   });
 
   return page;

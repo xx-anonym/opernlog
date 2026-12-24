@@ -813,6 +813,8 @@ class App {
         this._aktuellerHash = hash;
         this._aktuellerEintrag = verlaufStand.hier();
 
+        this.titelSetzen();
+
         // Ohne Netz gar nicht erst anbieten, was zwingend ans Netz muss –
         // egal, ob die Sitzung gerade als angemeldet gilt. Ein Formular, das
         // beim Absenden scheitert, ist ärgerlicher als ein klarer Hinweis.
@@ -979,6 +981,7 @@ class App {
         }
 
         this.content.appendChild(page);
+        this.titelSetzen(path, page);
         // Die Werbeseite hat ihren eigenen Kopf; Leiste und Menü treten zurück.
         document.body.classList.toggle('mit-landing', page.classList.contains('landing'));
         this.vielleichtEinladungEinloesen(path);
@@ -990,6 +993,31 @@ class App {
         this.vielleichtNeuigkeitZeigen(path);
 
         this.stellePositionWiederher(zielPosition);
+    }
+
+    /**
+     * Titel des Browser-Tabs (seit 24.12.2026): "Tosca – OpernLog". Vorher hieß
+     * jede Seite gleich, auch im Verlauf und unter den Lesezeichen. Er kommt
+     * aus der Überschrift der Seite, beim Abend aus dem Werk. Fremde Profile
+     * und Listen bekommen sie erst nach dem Laden, deshalb der Beobachter; er
+     * endet mit dem ersten Titel oder dem nächsten Seitenwechsel.
+     *
+     * In der installierten App schreibt der Browser den Namen selbst davor.
+     */
+    titelSetzen(path = '', page = null) {
+        this._titelBeobachter?.disconnect();
+        document.title = 'OpernLog – Dein Operntagebuch';
+        if (!page || ['', 'home', 'auth'].includes(path) || page.matches('.landing, .page--home')) return;
+        const setzen = () => {
+            const text = page.querySelector('h1, .review-card__opera-title')?.textContent.replace(/\s+/g, ' ').trim();
+            if (!text) return false;
+            const titel = path === 'season' ? `Spielzeit ${text}` : text;
+            document.title = istInstalliert() ? titel : `${titel} – OpernLog`;
+            return true;
+        };
+        if (setzen()) return;
+        this._titelBeobachter = new MutationObserver((_, b) => { if (setzen()) b.disconnect(); });
+        this._titelBeobachter.observe(page, { childList: true, subtree: true });
     }
 
     /**

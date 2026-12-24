@@ -9,6 +9,7 @@ import { kalenderWahl } from './KalenderWahl.js';
 import { distanceKm } from '../data/operaHouses.js';
 import { kommendeAuffuehrungen, terminKurz, heuteIso } from '../data/spielplanAbfrage.js';
 import { SPIELPLAN_STAND } from '../data/spielplan.js';
+import { stadtDazu } from '../data/hausOrt.js';
 
 // Wie viele Häuser je Werk sofort dastehen; der Rest klappt auf.
 const HAEUSER_SICHTBAR = 3;
@@ -27,7 +28,7 @@ export function spielplanBlock(werkId, position = null) {
         const mehr = z.termine.length > TERMINE_SICHTBAR
             ? ` <span class="spielplan-zeile__mehr">+${z.termine.length - TERMINE_SICHTBAR}</span>` : '';
         const inhalt = `
-            <span class="spielplan-zeile__haus">${escapeHTML(z.haus.name)}<span class="spielplan-zeile__ort">${escapeHTML(z.haus.city)}${z.km !== null ? ` · ${z.km} km` : ''}</span></span>
+            <span class="spielplan-zeile__haus">${escapeHTML(z.haus.name)}<span class="spielplan-zeile__ort">${escapeHTML([stadtDazu(z.haus), z.km !== null ? `${z.km} km` : ''].filter(Boolean).join(' · '))}</span></span>
             <span class="spielplan-zeile__termine">${sichtbar}${mehr}</span>`;
         // Nur https wird ein Link. Die Adressen stammen von fremden Seiten;
         // ein "javascript:" liefe sonst beim Tippen als Code.

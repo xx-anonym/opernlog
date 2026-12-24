@@ -9,6 +9,10 @@ import { showToast, showError, runWithFeedback } from '../components/Toast.js';
 import { zeichneAbendbild } from '../components/Teilbild.js';
 import { alsPng, teilenMitBild, teilenLink } from '../teilen.js';
 import { abendbildDaten, abendText, abendDateiname, abendDirektlink } from '../abendTeilen.js';
+import { rundeAbende, wievieltesMal } from '../data/abendRang.js';
+import { abendStempel } from '../components/AbendStempel.js';
+import { hausMitStadt } from '../data/hausOrt.js';
+import { datumKurz, escapeHTML } from '../utils.js';
 
 export function VisitDetailPage(visitId) {
     const page = document.createElement('div');
@@ -44,6 +48,7 @@ export function VisitDetailPage(visitId) {
         // Die Fotos gehören zum Abend selbst: in die Karte, vor Gefällt-mir
         // und Kommentare – nicht als Anhang unter alles andere.
         karte.insertBefore(andenkenBereich(visit), karte.querySelector('.review-card__actions'));
+        rangZeile(karte, visit, opera);
         teilenKnopf(karte, visit, opera);
         // Die Mitwirkenden erscheinen wie gedruckt (src/effekte.js).
         const credits = karte.querySelector('.review-card__credits');
@@ -61,6 +66,35 @@ const istEigener = (visit) => {
     const ich = store.getCurrentUser();
     return !!ich && (visit.userId === ich.id || visit.userId === 'user-me');
 };
+
+/**
+ * Unter dem Haus, nur am eigenen Abend (seit 24.12.2026): "Zum 3. Mal Tosca"
+ * mit dem Abend davor als Link, und der Stempel für runde Abende. Beim ersten
+ * Mal und an gewöhnlichen Abenden steht hier nichts.
+ *
+ * Wer das Werk auch als "schon gesehen" markiert hat, war vielleicht schon vor
+ * OpernLog drin. Dann zählt die Zeile ausdrücklich nur das Tagebuch.
+ */
+function rangZeile(karte, visit, opera) {
+    if (!istEigener(visit)) return;
+    const eigene = store.getVisitsByUser('user-me') || [];
+    const rund = rundeAbende(eigene).get(String(visit.id));
+    const oft = opera && wievieltesMal(eigene, visit);
+    if (!rund && !oft) return;
+
+    const zeile = document.createElement('div');
+    zeile.className = 'abend-rang';
+    const davor = oft && [datumKurz(oft.davor.datum), hausMitStadt(oft.davor.haus)].filter(Boolean).join(', ');
+    zeile.innerHTML = `
+        ${oft ? `<p class="abend-rang__text">
+          <strong>Zum ${oft.mal}. Mal ${store.isSeenOpera(opera.id) ? 'im Tagebuch' : escapeHTML(opera.title)}</strong>
+          <span>davor <a href="#/visit/${encodeURIComponent(oft.davor.visit.id)}">${escapeHTML(davor)}</a></span>
+        </p>` : ''}
+        ${rund ? abendStempel(rund) : ''}`;
+    const haus = karte.querySelector('.review-card__house') || karte.querySelector('.review-card__opera');
+    if (haus) haus.after(zeile);
+    else karte.querySelector('.review-card__inhalt').prepend(zeile);
+}
 
 /**
  * Bearbeiten und Löschen am eigenen Abend (seit 24.11.2026, Jonas: nicht nur

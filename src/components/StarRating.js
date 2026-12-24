@@ -12,7 +12,10 @@ export function StarRating(rating, interactive = false, onChange = null, size = 
     container.className = `star-rating star-rating--${size}`;
 
     const maxStars = 5;
-    let currentRating = rating || 0;
+    // Ein Schnitt wird auf halbe Sterne gerundet, wie im Kasten "Bewertungen"
+    // (RatingsHistogram.js): 3,75 sind vier Sterne, nicht dreieinhalb. Die Zahl
+    // daneben bleibt genau.
+    let currentRating = interactive ? rating || 0 : Math.round((Number(rating) || 0) * 2) / 2;
 
     function render() {
         container.innerHTML = '';

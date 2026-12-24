@@ -133,6 +133,12 @@ export function Navigation() {
     if (link) {
       e.preventDefault();
       if (link.classList.contains('tab-leiste__punkt')) tippen();
+      // Schon da: nach oben, wie in anderen Apps. Dieselbe Adresse noch einmal
+      // zu setzen, täte nichts.
+      if (link.dataset.nav === (window.location.hash || '#/')) {
+        const ruhig = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, left: 0, behavior: ruhig ? 'instant' : 'smooth' });
+      }
       window.location.hash = link.dataset.nav;
       menue.classList.remove('nav-links--open');
     }

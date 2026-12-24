@@ -15,6 +15,7 @@ import { fotosAnKarten } from '../components/Andenken.js';
 import { RatingsHistogram } from '../components/RatingsHistogram.js';
 import * as sb from '../store/supabase.js';
 import { operaHouses } from '../data/operaHouses.js';
+import { hausMitStadt } from '../data/hausOrt.js';
 import { operas } from '../data/operas.js';
 import { profileIcons, renderAvatarHTML, profilFoto } from '../data/profileIcons.js';
 import { openListModal } from '../components/ListModal.js';
@@ -130,7 +131,7 @@ function wahlFelderHTML(user, visits) {
           <label class="form-label" for="editStammhaus">Stammhaus</label>
           <select class="privacy-select profil-wahl" id="editStammhaus">
             ${option('', autoHaus, !user.stammhaus)}
-            ${haeuser.map(h => option(h.id, h.name.includes(h.city) || !h.city ? h.name : `${h.name} (${h.city})`, h.id === user.stammhaus)).join('')}
+            ${haeuser.map(h => option(h.id, hausMitStadt(h, '()'), h.id === user.stammhaus)).join('')}
           </select>
         </div>
         <div class="form-group">

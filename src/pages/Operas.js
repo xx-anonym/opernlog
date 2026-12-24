@@ -3,6 +3,7 @@ import { operas } from '../data/operas.js';
 import { kurzname } from '../data/composers.js';
 import { icon } from '../components/Icon.js';
 import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl, leerbar } from '../utils.js';
+import { showToast, showError } from '../components/Toast.js';
 import { store } from '../store/store.js';
 import { BlindSpots } from '../components/BlindSpots.js';
 import { isSupabaseConfigured } from '../config.js';
@@ -43,15 +44,15 @@ export function OperasPage() {
       </div>
       <div class="filter-chips" id="composerFilter"></div>
       <div class="filter-row">
-        <select class="select" id="languageFilter">
+        <select class="select" id="languageFilter" aria-label="Sprache">
           <option value="">Alle Sprachen</option>
         </select>
-        <select class="select" id="seenFilter">
-          <option value=""${savedSeen === '' ? ' selected' : ''}>Alles</option>
+        <select class="select" id="seenFilter" aria-label="Gesehen">
+          <option value=""${savedSeen === '' ? ' selected' : ''}>Alle Werke</option>
           <option value="gesehen"${savedSeen === 'gesehen' ? ' selected' : ''}>Schon gesehen</option>
           <option value="offen"${savedSeen === 'offen' ? ' selected' : ''}>Noch nicht gesehen</option>
         </select>
-        <select class="select" id="operaSort">
+        <select class="select" id="operaSort" aria-label="Sortierung">
           <option value="title"${savedSort === 'title' ? ' selected' : ''}>Titel A–Z</option>
           <option value="composer"${savedSort === 'composer' ? ' selected' : ''}>Komponist A–Z</option>
           <option value="year"${savedSort === 'year' ? ' selected' : ''}>Kompositionsjahr</option>
@@ -236,7 +237,13 @@ export function OperasPage() {
     }
 
     if (!store.isCloud) {
-      alert('Bitte logge dich ein, um einen Vorschlag zu machen.');
+      // Angemeldet, aber ohne Netz: die Anmeldung hülfe nicht weiter.
+      if (store.hatKonto) {
+        showError('Vorschläge brauchen eine Verbindung.', { melden: false });
+        return;
+      }
+      showToast('Für einen Vorschlag brauchst du ein Konto. Melde dich an oder registriere dich.');
+      window.location.hash = '#/auth';
       return;
     }
 
@@ -305,7 +312,7 @@ export function OperasPage() {
               modal.querySelector('.close-modal').addEventListener('click', () => modal.remove());
               modal.querySelector('.modal__overlay').addEventListener('click', () => modal.remove());
             } catch (err) {
-              alert('Fehler beim Senden: ' + err.message);
+              showError(`Der Vorschlag ließ sich nicht senden – ${err.userMessage || err.message || 'unbekannter Fehler'}`);
               btn.disabled = false;
               btn.textContent = 'Vorschlag senden';
             }
