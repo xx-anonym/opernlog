@@ -1097,8 +1097,8 @@ const NBG_ZEILE = (rolle, ...namen) => `<section class="flex-columns flex-column
         ${namen.map(n => `<a href="kuenstler/x" target="_blank">${n}</a>`).join(', ')}
     </p>
     <p>${rolle}</p></section>`;
-const nbgSeite = (datum, zeilen) => `<p>Regie: Andreas Baesler</p><section class="cp_stueck_stammbesetzung row">
-    ${NBG_TEAM('Musikalische Leitung', 'Jan Croonenbroeck')}${NBG_TEAM('Regie', 'Andreas Baesler')}${NBG_TEAM('Dramaturgie', 'Kai Weßler', 'Wiebke Hetmanek')}</section>
+const nbgSeite = (datum, zeilen, leitung = ['Jan Croonenbroeck']) => `<p>Regie: Andreas Baesler</p><section class="cp_stueck_stammbesetzung row">
+    ${NBG_TEAM('Musikalische Leitung', ...leitung)}${NBG_TEAM('Regie', 'Andreas Baesler')}${NBG_TEAM('Dramaturgie', 'Kai Weßler', 'Wiebke Hetmanek')}</section>
     <!-- Tagesaktuelle Besetzung --><section class="section-large besetzung"><h4 class="h4">
         Besetzung am ${datum}           </h4><div class="textcolumns">${zeilen}</div></section>
     <!-- Weitere Termine --><section class="section-large dates margin-top-large">${NBG_ZEILE('Gretel', 'Falsche Gretel')}</section>`;
@@ -1114,6 +1114,12 @@ test('Staatstheater Nürnberg: Abendbesetzung mit Tagesdirigat, Regie aus dem Te
         // Zwei Namen für eine Partie: noch offen.
         besetzung: [{ rolle: 'Peter', name: 'Jochen Kupfer' }, { rolle: 'Sandmännchen / Taumännchen', name: 'Gaja Napast' }],
     } });
+    // Ohne Zeile fürs Dirigat gilt die Musikalische Leitung der Produktion, wenn sie eindeutig ist.
+    const peter = NBG_ZEILE('Peter', 'Jochen Kupfer');
+    assert.equal(nuernbergAbend(nbgSeite('16.01.2027', peter)).abend.dirigent, 'Jan Croonenbroeck');
+    assert.equal(nuernbergAbend(nbgSeite('16.01.2027', peter, ['Jan Croonenbroeck', 'Björn Huestege'])).abend.dirigent, undefined);
+    // Steht die Zeile da, aber mit zwei Namen, bleibt der Abend offen.
+    assert.equal(nuernbergAbend(nbgSeite('16.01.2027', peter + NBG_ZEILE('Tagesaktuelle Dirigat', 'A B', 'C D'))).abend.dirigent, undefined);
     // Noch keine Abendbesetzung: kein Abend, auch wenn das Team schon dasteht.
     assert.equal(nuernbergAbend(NBG_TEAM('Musikalische Leitung', 'Jan Croonenbroeck')), null);
     assert.equal(nuernbergAbend(nbgSeite('19.12.2026', '')), null);
@@ -1124,11 +1130,13 @@ const NBG_PLAN = [
     { werk: 'tosca', haus: 'staatstheater-nuernberg', url: 'https://example.org/spielplan-26-27/tosca/19-06-2027/1900', termine: ['2027-06-19', '2027-06-27', '2027-07-03'], zeiten: { '2027-06-19': '19:00-21:30', '2027-06-27': '19:00' } },
 ];
 
-test('Staatstheater Nürnberg: wenige Seiten je Lauf – nahe Abende immer, ferne nur bis sie gelesen sind', () => {
+test('Staatstheater Nürnberg: wenige Seiten je Lauf – nahe Abende immer, ferne nur bis sie vollständig sind', () => {
     const adressen = (alt, optionen) => nuernbergZiele(NBG_PLAN, alt, '2026-12-28', optionen).map(z => z.url.split('/spielplan-26-27/')[1]);
     // Vergangenes und Abende ohne bekannten Beginn (3.7.) haben keine Adresse.
     assert.deepEqual(adressen({}), ['haensel-und-gretel/28-12-2026/1800', 'haensel-und-gretel/30-12-2026/1500', 'tosca/19-06-2027/1900', 'tosca/27-06-2027/1900']);
-    assert.deepEqual(adressen({ 'haensel-gretel|2026-12-28': {}, 'tosca|2027-06-19': {} }), ['haensel-und-gretel/28-12-2026/1800', 'haensel-und-gretel/30-12-2026/1500', 'tosca/27-06-2027/1900']);
+    assert.deepEqual(adressen({ 'haensel-gretel|2026-12-28': { dirigent: 'A' }, 'tosca|2027-06-19': { dirigent: 'A' } }), ['haensel-und-gretel/28-12-2026/1800', 'haensel-und-gretel/30-12-2026/1500', 'tosca/27-06-2027/1900']);
+    // Schon gelesen, aber noch ohne Dirigat: nach den ungelesenen noch einmal.
+    assert.deepEqual(adressen({ 'tosca|2027-06-19': { regie: 'B' } }).slice(2), ['tosca/27-06-2027/1900', 'tosca/19-06-2027/1900']);
     assert.equal(adressen({}, { hoechstens: 2 }).length, 2);
 });
 

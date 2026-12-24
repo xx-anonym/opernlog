@@ -3330,7 +3330,8 @@ const NBG_OHNE = /chor\b|orchester|statisterie|komparserie|\bknaben?\b|\bkind(er
 
 /**
  * Die Abende, deren Seite dieser Lauf liest: [{ werk, datum, zeit, url }].
- * Zuerst die nahen (Umbesetzungen), dann die noch nie gelesenen nach Datum.
+ * Zuerst die nahen (Umbesetzungen), dann die noch nie gelesenen, zuletzt
+ * ferne ohne Dirigat, je nach Datum.
  */
 export function nuernbergZiele(eintraege, alt = {}, heute, { hoechstens = NBG_SEITEN, nahTage = NBG_NAH_TAGE } = {}) {
     const nah = new Date(Date.parse(`${heute}T00:00:00Z`) + nahTage * 864e5).toISOString().slice(0, 10);
@@ -3340,11 +3341,14 @@ export function nuernbergZiele(eintraege, alt = {}, heute, { hoechstens = NBG_SE
         for (const datum of e.termine || []) {
             const zeit = String(e.zeiten?.[datum] || '').match(/^(\d{2}):(\d{2})/);
             if (datum < heute || !stueck || !zeit) continue;
-            if (datum > nah && alt[`${e.werk}|${datum}`]) continue;
-            ziele.push({ werk: e.werk, datum, zeit: `${zeit[1]}:${zeit[2]}`, url: `${stueck}/${datum.split('-').reverse().join('-')}/${zeit[1]}${zeit[2]}` });
+            const gelesen = alt[`${e.werk}|${datum}`];
+            const rang = datum <= nah ? 0 : !gelesen ? 1 : !gelesen.dirigent ? 2 : null;
+            if (rang === null) continue;
+            ziele.push({ rang, werk: e.werk, datum, zeit: `${zeit[1]}:${zeit[2]}`, url: `${stueck}/${datum.split('-').reverse().join('-')}/${zeit[1]}${zeit[2]}` });
         }
     }
-    return ziele.sort((a, b) => a.datum.localeCompare(b.datum) || a.werk.localeCompare(b.werk)).slice(0, hoechstens);
+    return ziele.sort((a, b) => a.rang - b.rang || a.datum.localeCompare(b.datum) || a.werk.localeCompare(b.werk))
+        .slice(0, hoechstens).map(({ rang, ...ziel }) => ziel);
 }
 
 /** Die Besetzung auf der Seite eines Abends: { datum, abend } – oder null ohne "Besetzung am …". */
@@ -3359,7 +3363,12 @@ export function nuernbergAbend(html) {
     const block = text.slice(d.index).split(/<section class="section-large dates/)[0];
     const zeilen = [...block.matchAll(/<section class="flex-columns flex-columns-2">\s*<p[^>]*>([\s\S]*?)<\/p>\s*<p[^>]*>([\s\S]*?)<\/p>/g)]
         .map(([, wer, rolle]) => ({ rolle: reinerText(rolle), namen: nuernbergNamen(wer) }));
-    const dirigent = zeilen.filter(z => NBG_DIRIGAT.test(z.rolle)).flatMap(z => z.namen);
+    if (!zeilen.length) return null;
+    // Das Dirigat des Abends steht bei der Besetzung. Fehlt die Zeile ganz
+    // (Werther, 16.1.2027), gilt die Musikalische Leitung der Produktion –
+    // sofern sie ein einziger Name ist; bei mehreren bleibt offen, wer dirigiert.
+    const amAbend = zeilen.filter(z => NBG_DIRIGAT.test(z.rolle));
+    const dirigent = (amAbend.length ? amAbend : team.filter(z => NBG_DIRIGAT.test(z.rolle))).flatMap(z => z.namen);
     const regie = team.filter(z => REGIE.test(z.rolle)).flatMap(z => z.namen);
     // Mehrere Namen für eine Partie heißt: für den Abend noch offen.
     const besetzung = zeilen
