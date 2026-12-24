@@ -33,6 +33,457 @@
      "name": "Gaja Napast"
     }
    ]
+  },
+  "haensel-gretel|2026-12-26": {
+   "zeit": "18:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Andreas Baesler",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Jochen Kupfer"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Grüter"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Gaja Napast"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-28": {
+   "zeit": "18:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Andreas Baesler",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Jochen Kupfer"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Grüter"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Gaja Napast"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-30": {
+   "zeit": "15:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Andreas Baesler",
+   "besetzung": [
+    {
+     "rolle": "Peter",
+     "name": "Jochen Kupfer"
+    },
+    {
+     "rolle": "Gertrud",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Julia Grüter"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Sandmännchen / Taumännchen",
+     "name": "Gaja Napast"
+    }
+   ]
+  },
+  "werther|2027-01-16": {
+   "zeit": "19:00",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Pedro André Arroyo-Ojeda"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Le Bailli (Der Amtmann)",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Hans Kittelmann"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Chloë Morgan"
+    }
+   ]
+  },
+  "werther|2027-02-03": {
+   "zeit": "19:00",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Pedro André Arroyo-Ojeda"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Le Bailli (Der Amtmann)",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Hans Kittelmann"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Chloë Morgan"
+    }
+   ]
+  },
+  "entfuehrung|2027-02-27": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Karola Sophia Schmid"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "werther|2027-03-02": {
+   "zeit": "19:00",
+   "besetzung": [
+    {
+     "rolle": "Werther",
+     "name": "Pedro André Arroyo-Ojeda"
+    },
+    {
+     "rolle": "Albert",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Le Bailli (Der Amtmann)",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Schmidt",
+     "name": "Hans Kittelmann"
+    },
+    {
+     "rolle": "Johann",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Charlotte",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Chloë Morgan"
+    }
+   ]
+  },
+  "entfuehrung|2027-03-07": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Veronika Loy"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "entfuehrung|2027-03-12": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Karola Sophia Schmid"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "cenerentola|2027-03-13": {
+   "zeit": "19:00",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Dandini, sein Kammerdiener",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Caroline Ottocan"
+    },
+    {
+     "rolle": "Angelina (La Cenerentola)",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Wonyong Kang"
+    }
+   ]
+  },
+  "cenerentola|2027-03-20": {
+   "zeit": "19:00",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Dandini, sein Kammerdiener",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Caroline Ottocan"
+    },
+    {
+     "rolle": "Angelina (La Cenerentola)",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Wonyong Kang"
+    }
+   ]
+  },
+  "entfuehrung|2027-03-25": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Veronika Loy"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "cenerentola|2027-03-28": {
+   "zeit": "18:00",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Dandini, sein Kammerdiener",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Caroline Ottocan"
+    },
+    {
+     "rolle": "Angelina (La Cenerentola)",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Wonyong Kang"
+    }
+   ]
+  },
+  "rigoletto|2027-04-04": {
+   "zeit": "18:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Rigoletto",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Chloë Morgan"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Nicolai Karnolsky"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Annika Henriot"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Qinchuan Lan"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Julius Steinbach"
+    },
+    {
+     "rolle": "Graf von Ceprano",
+     "name": "Hektor Palmer Nordfors"
+    },
+    {
+     "rolle": "Gräfin von Ceprano",
+     "name": "Gaja Napast"
+    },
+    {
+     "rolle": "Ein Gerichtsdiener",
+     "name": "Yevhen Petronelli"
+    },
+    {
+     "rolle": "Page",
+     "name": "Anna Bychkova"
+    }
+   ]
+  },
+  "entfuehrung|2027-04-07": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Veronika Loy"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
   }
  }
 }
