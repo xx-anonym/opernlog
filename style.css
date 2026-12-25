@@ -1101,6 +1101,50 @@ h3 {
     font-style: italic;
 }
 
+/* Eingabe: tippen oder über die Sterne ziehen (StarRating.js). Seitwärts
+   zieht der Finger, senkrecht scrollt er weiter die Seite. */
+.star-rating--eingabe {
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.star-rating--eingabe .star {
+    cursor: pointer;
+}
+
+.star-rating--eingabe .star__leer,
+.star-rating--eingabe .star__halb {
+    pointer-events: none;
+}
+
+/* Platz für "Unterdurchschnittlich" bis an den Rand des Kastens, ohne dass
+   beim Ziehen etwas springt: die Zahl hat eine feste Breite, und auf schmalen
+   Geräten steht der Text immer in einer eigenen Zeile. */
+.star-rating--eingabe .star-rating__number {
+    min-width: 1.6em;
+    margin-left: 4px;
+}
+
+.star-rating--eingabe .star-rating__hint {
+    margin-left: 0;
+}
+
+@media (max-width: 389px) {
+    .star-rating--eingabe {
+        flex-wrap: wrap;
+    }
+
+    .star-rating--eingabe .star-rating__hint {
+        flex-basis: 100%;
+    }
+}
+
+/* Unter dem Finger soll sich jeder Schritt sofort füllen. */
+.star-rating--zieht .star {
+    transition: none;
+}
+
 /* --- Review Card --- */
 .feed-list {
     display: flex;
@@ -2130,6 +2174,17 @@ select.input {
     font-family: var(--font-body);
     font-size: 15px;
     transition: border-color var(--transition);
+}
+
+/* Safari auf dem iPhone rechnet beim Datumsfeld den Innenabstand zur Breite
+   dazu: es ragte rechts aus dem Kasten. Nur dort (-webkit-touch-callout gibt
+   es nur auf iPhone und iPad), überall sonst bleibt das Feld, wie es ist. */
+@supports (-webkit-touch-callout: none) {
+    .input[type="date"] {
+        -webkit-appearance: none;
+        appearance: none;
+        min-width: 0;
+    }
 }
 
 .input:focus {
