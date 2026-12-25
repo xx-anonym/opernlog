@@ -222,7 +222,11 @@ html:not(.konto) .mit-konto, .konto .ohne-konto { display: none; }
 .knopf:hover { background: var(--rot-hell); }
 
 /* Auf sehr schmalen Handys ragte der Knopf in der Leiste über den Rand. */
-@media (max-width: 359px) { .kopf .knopf--kopf { padding-inline: 14px; } }
+@media (max-width: 359px) {
+    .kopf { gap: 8px; }
+    .kopf .marke { font-size: 20px; }
+    .kopf .knopf--kopf { padding-inline: 13px; font-size: 14px; }
+}
 
 /* Ein zweiter Knopf, leiser als "In OpernLog öffnen" – etwa "In den
    Kalender" auf einer geteilten Liste (api/liste.mjs). */

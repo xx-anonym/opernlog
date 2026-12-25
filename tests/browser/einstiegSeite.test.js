@@ -182,7 +182,15 @@ test('sehr schmale Handys: "Über OpernLog" und eine Hausseite passen in die Bre
         const { ctx, p, fehler } = await hausseite({ angemeldet, breite: 320 });
         try {
             const zuBreit = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+            await p.evaluate(() => document.fonts.ready);
             assert.ok(await zuBreit() <= 0, `Hausseite, angemeldet: ${angemeldet}`);
+            // Bis die Schriften geladen sind, stehen breitere da. Verdana ist
+            // breiter als alles, was Geräte dafür nehmen.
+            await p.route('**/fonts/**', r => r.abort());
+            await p.reload();
+            assert.ok(await zuBreit() <= 0, `Hausseite ohne eigene Schriften, angemeldet: ${angemeldet}`);
+            await p.addStyleTag({ content: '.kopf > * { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+            assert.ok(await zuBreit() <= 0, `Hausseite mit breiter Schrift, angemeldet: ${angemeldet}`);
             await p.goto(`${server.url}/ueber/index.html`);
             assert.equal(await p.textContent('h1'), 'Über OpernLog');
             assert.ok(await zuBreit() <= 0, `Über OpernLog, angemeldet: ${angemeldet}`);
