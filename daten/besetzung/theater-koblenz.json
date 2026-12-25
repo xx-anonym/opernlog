@@ -1,0 +1,1920 @@
+{
+ "haus": "theater-koblenz",
+ "stand": "2026-12-25",
+ "quelle": "https://theater-koblenz.de/programm/",
+ "abende": {
+  "hoffmanns-erzaehlungen|2026-10-04": {
+   "zeit": "18:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Peter Rembold"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-10-08": {
+   "zeit": "18:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-10-14": {
+   "zeit": "18:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Peter Rembold"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-10-18": {
+   "zeit": "18:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-10-20": {
+   "zeit": "18:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Peter Rembold"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-11-02": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-11-04": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Peter Rembold"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-11-08": {
+   "zeit": "18:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-11-14": {
+   "zeit": "18:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Peter Rembold"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-11-22": {
+   "zeit": "15:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Anja Nicklich",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Die Muse / Nicklausse",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Olympia / Antonia / Giulietta / Stella",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Lindorf / Coppélius / Dr. Miracle / Dapertutto",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Andrès / Cochenille / Frantz / Pittichinaccio",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Luther / Crespel",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Hermann / Schlémil",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Nathanaël",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Spalanzani",
+     "name": "Tobias Rathgeber"
+    },
+    {
+     "rolle": "Stimme von Antonias Mutter",
+     "name": "Christiane Thomas"
+    }
+   ]
+  },
+  "dido-aeneas|2027-02-13": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-02-16": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-02-21": {
+   "zeit": "18:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-02-25": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-03-03": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-03-06": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-03-11": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-04-09": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "dido-aeneas|2027-04-11": {
+   "zeit": "19:00",
+   "dirigent": "Lorenz Höß",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Dido, Königin von Kathargo",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Aeneas, Prinz von Troja",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Belinda, Didos Vertraute",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Zweite Frau",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Zauberin",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Erste Hexe",
+     "name": "Ana Carolina Medeiros Coutinho"
+    },
+    {
+     "rolle": "Zweite Hexe",
+     "name": "Michèle Silvestrini"
+    },
+    {
+     "rolle": "Ein Seemann",
+     "name": "Andrew Penning"
+    },
+    {
+     "rolle": "Geist",
+     "name": "Iestyn Morris"
+    }
+   ]
+  },
+  "pelleas|2027-04-24": {
+   "zeit": "19:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "pelleas|2027-05-02": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "pelleas|2027-05-06": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "pelleas|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "pelleas|2027-05-17": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "pelleas|2027-05-20": {
+   "zeit": "19:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-21": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-23": {
+   "zeit": "15:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "pelleas|2027-05-25": {
+   "zeit": "19:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "rosenkavalier|2027-05-27": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "pelleas|2027-06-02": {
+   "zeit": "19:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "rosenkavalier|2027-06-06": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "rosenkavalier|2027-06-10": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "pelleas|2027-06-11": {
+   "zeit": "19:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Elmar Goerden",
+   "besetzung": [
+    {
+     "rolle": "Mélisande",
+     "name": "Haruna Yamazaki"
+    },
+    {
+     "rolle": "Geneviève, Mutter von Golaud und Pélleas",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Arkel, König von Allemonde",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Pélleas, Arkels Enkel",
+     "name": "Piotr Gryniewicki"
+    },
+    {
+     "rolle": "Golaud, Bruder von Pélleas",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Yniold, Sohn Golauds aus erster Ehe",
+     "name": "Ami Hewitt"
+    },
+    {
+     "rolle": "Ein Arzt",
+     "name": "Christoph Plessers"
+    }
+   ]
+  },
+  "rosenkavalier|2027-06-12": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "rosenkavalier|2027-06-15": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "rosenkavalier|2027-06-25": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "rosenkavalier|2027-06-30": {
+   "zeit": "18:00",
+   "dirigent": "Marcus Merkel",
+   "regie": "Markus Dietze",
+   "besetzung": [
+    {
+     "rolle": "Feldmarschallin Fürstin Werdenberg",
+     "name": "Emily Newton"
+    },
+    {
+     "rolle": "Baron Ochs auf Lerchenau",
+     "name": "Nico Wouterse"
+    },
+    {
+     "rolle": "Octavian",
+     "name": "Danielle Rohr"
+    },
+    {
+     "rolle": "Herr von Faninal",
+     "name": "Christoph Plessers"
+    },
+    {
+     "rolle": "Sophie",
+     "name": "Hannah Beutler"
+    },
+    {
+     "rolle": "Jungfer Marianne Leitmetzerin",
+     "name": "Katrin Gietl"
+    },
+    {
+     "rolle": "Valzacchi",
+     "name": "Nando Zickgraf"
+    },
+    {
+     "rolle": "Annina",
+     "name": "Cynthia Grose"
+    },
+    {
+     "rolle": "Ein Polizeikommissar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Der Haushofmeister bei der Feldmarschallin",
+     "name": "Marco Kilian"
+    },
+    {
+     "rolle": "Der Haushofmeister bei Faninal",
+     "name": "Sebastian Haake"
+    },
+    {
+     "rolle": "Ein Notar",
+     "name": "Jongmin Lim"
+    },
+    {
+     "rolle": "Ein Wirt",
+     "name": "Tobias Haaks"
+    },
+    {
+     "rolle": "Eine Modistin",
+     "name": "Tábita Iwamoto"
+    },
+    {
+     "rolle": "Ein Tierhändler",
+     "name": "Dirk Eicher"
+    },
+    {
+     "rolle": "Ein Hausknecht",
+     "name": "Jussi Juola"
+    },
+    {
+     "rolle": "Mohammed",
+     "name": "Charlotte Irene Thompson"
+    },
+    {
+     "rolle": "Leopold",
+     "name": "Leon Jung"
+    }
+   ]
+  },
+  "macbeth|2027-07-03": {
+   "zeit": "20:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Jan Eßinger"
+  },
+  "macbeth|2027-07-04": {
+   "zeit": "20:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Jan Eßinger"
+  },
+  "macbeth|2027-07-08": {
+   "zeit": "20:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Jan Eßinger"
+  },
+  "macbeth|2027-07-09": {
+   "zeit": "20:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Jan Eßinger"
+  },
+  "macbeth|2027-07-10": {
+   "zeit": "20:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Jan Eßinger"
+  },
+  "macbeth|2027-07-11": {
+   "zeit": "20:00",
+   "dirigent": "Sejoon Park",
+   "regie": "Jan Eßinger"
+  }
+ }
+}

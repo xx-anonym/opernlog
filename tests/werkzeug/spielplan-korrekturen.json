@@ -97,6 +97,14 @@
   ],
   "termineEntfernen": [
     {
+      "haus": "luzerner-theater",
+      "werk": "fliegender-hollaender",
+      "termine": [
+        "2027-02-13"
+      ],
+      "grund": "Operncafé im Foyer, keine Vorstellung; Premiere ist am 28.02.2027"
+    },
+    {
       "haus": "theater-koblenz",
       "werk": "macbeth",
       "termine": [

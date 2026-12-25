@@ -1,0 +1,670 @@
+{
+ "haus": "theater-trier",
+ "stand": "2026-12-25",
+ "quelle": "https://www.theater-trier.de/spielplan/index.html",
+ "abende": {
+  "haensel-gretel|2026-11-14": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Benedikt Arnold",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Zuzana Petrasová"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Yuriy Hadzetskyy"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Noriko Kaneko"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Vanessa Lisette López-Gallegos"
+    }
+   ]
+  },
+  "haensel-gretel|2026-11-17": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Benedikt Arnold",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Zuzana Petrasová"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Yuriy Hadzetskyy"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Noriko Kaneko"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Vanessa Lisette López-Gallegos"
+    }
+   ]
+  },
+  "haensel-gretel|2026-11-22": {
+   "zeit": "18:00",
+   "dirigent": "Wouter Padberg",
+   "regie": "Benedikt Arnold",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Zuzana Petrasová"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Yuriy Hadzetskyy"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Noriko Kaneko"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Vanessa Lisette López-Gallegos"
+    }
+   ]
+  },
+  "haensel-gretel|2026-11-29": {
+   "zeit": "16:00",
+   "dirigent": "Wouter Padberg",
+   "regie": "Benedikt Arnold",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Zuzana Petrasová"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Yuriy Hadzetskyy"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Noriko Kaneko"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Vanessa Lisette López-Gallegos"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-05": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Benedikt Arnold",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Zuzana Petrasová"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Yuriy Hadzetskyy"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Noriko Kaneko"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Vanessa Lisette López-Gallegos"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-22": {
+   "zeit": "18:00",
+   "dirigent": "Wouter Padberg",
+   "regie": "Benedikt Arnold",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Zuzana Petrasová"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Yuriy Hadzetskyy"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Noriko Kaneko"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Vanessa Lisette López-Gallegos"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-29": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Benedikt Arnold",
+   "besetzung": [
+    {
+     "rolle": "Hänsel",
+     "name": "Zuzana Petrasová"
+    },
+    {
+     "rolle": "Gretel",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Die Knusperhexe",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Peter, Besenbinder",
+     "name": "Yuriy Hadzetskyy"
+    },
+    {
+     "rolle": "Gertrud, sein Weib",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Sandmännchen",
+     "name": "Noriko Kaneko"
+    },
+    {
+     "rolle": "Taumännchen",
+     "name": "Vanessa Lisette López-Gallegos"
+    }
+   ]
+  },
+  "orfeo|2027-02-20": {
+   "zeit": "19:30",
+   "dirigent": "Jochem Hochstenbach",
+   "regie": "Fernando Melo",
+   "besetzung": [
+    {
+     "rolle": "La Musica, Euridice, Eco",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Orfeo",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Messaggiera / La Speranza",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Caronte / Plutone / Pastore 4 / Spirito 3",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Proserpina",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Apollo / Pastore 1 / Spirito 1",
+     "name": "Gustavo Eda"
+    },
+    {
+     "rolle": "Pastore 2 / Spirito 2",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Ninfa",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Pastore 3",
+     "name": "Silvie Offenbeck"
+    }
+   ]
+  },
+  "orfeo|2027-02-23": {
+   "zeit": "19:30",
+   "dirigent": "Jochem Hochstenbach",
+   "regie": "Fernando Melo",
+   "besetzung": [
+    {
+     "rolle": "La Musica, Euridice, Eco",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Orfeo",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Messaggiera / La Speranza",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Caronte / Plutone / Pastore 4 / Spirito 3",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Proserpina",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Apollo / Pastore 1 / Spirito 1",
+     "name": "Gustavo Eda"
+    },
+    {
+     "rolle": "Pastore 2 / Spirito 2",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Ninfa",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Pastore 3",
+     "name": "Silvie Offenbeck"
+    }
+   ]
+  },
+  "orfeo|2027-02-26": {
+   "zeit": "19:30",
+   "dirigent": "Jochem Hochstenbach",
+   "regie": "Fernando Melo",
+   "besetzung": [
+    {
+     "rolle": "La Musica, Euridice, Eco",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Orfeo",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Messaggiera / La Speranza",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Caronte / Plutone / Pastore 4 / Spirito 3",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Proserpina",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Apollo / Pastore 1 / Spirito 1",
+     "name": "Gustavo Eda"
+    },
+    {
+     "rolle": "Pastore 2 / Spirito 2",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Ninfa",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Pastore 3",
+     "name": "Silvie Offenbeck"
+    }
+   ]
+  },
+  "orfeo|2027-02-28": {
+   "zeit": "16:00",
+   "dirigent": "Jochem Hochstenbach",
+   "regie": "Fernando Melo",
+   "besetzung": [
+    {
+     "rolle": "La Musica, Euridice, Eco",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Orfeo",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Messaggiera / La Speranza",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Caronte / Plutone / Pastore 4 / Spirito 3",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Proserpina",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Apollo / Pastore 1 / Spirito 1",
+     "name": "Gustavo Eda"
+    },
+    {
+     "rolle": "Pastore 2 / Spirito 2",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Ninfa",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Pastore 3",
+     "name": "Silvie Offenbeck"
+    }
+   ]
+  },
+  "orfeo|2027-03-02": {
+   "zeit": "19:30",
+   "dirigent": "Jochem Hochstenbach",
+   "regie": "Fernando Melo",
+   "besetzung": [
+    {
+     "rolle": "La Musica, Euridice, Eco",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Orfeo",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Messaggiera / La Speranza",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Caronte / Plutone / Pastore 4 / Spirito 3",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Proserpina",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Apollo / Pastore 1 / Spirito 1",
+     "name": "Gustavo Eda"
+    },
+    {
+     "rolle": "Pastore 2 / Spirito 2",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Ninfa",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Pastore 3",
+     "name": "Silvie Offenbeck"
+    }
+   ]
+  },
+  "orfeo|2027-03-06": {
+   "zeit": "19:30",
+   "dirigent": "Jochem Hochstenbach",
+   "regie": "Fernando Melo",
+   "besetzung": [
+    {
+     "rolle": "La Musica, Euridice, Eco",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Orfeo",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Messaggiera / La Speranza",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Caronte / Plutone / Pastore 4 / Spirito 3",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Proserpina",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Apollo / Pastore 1 / Spirito 1",
+     "name": "Gustavo Eda"
+    },
+    {
+     "rolle": "Pastore 2 / Spirito 2",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Ninfa",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Pastore 3",
+     "name": "Silvie Offenbeck"
+    }
+   ]
+  },
+  "orfeo|2027-03-10": {
+   "zeit": "19:30",
+   "dirigent": "Jochem Hochstenbach",
+   "regie": "Fernando Melo",
+   "besetzung": [
+    {
+     "rolle": "La Musica, Euridice, Eco",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Orfeo",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Messaggiera / La Speranza",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Caronte / Plutone / Pastore 4 / Spirito 3",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Proserpina",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Apollo / Pastore 1 / Spirito 1",
+     "name": "Gustavo Eda"
+    },
+    {
+     "rolle": "Pastore 2 / Spirito 2",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Ninfa",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Pastore 3",
+     "name": "Silvie Offenbeck"
+    }
+   ]
+  },
+  "elektra|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Jochem Hochstenbach",
+   "besetzung": [
+    {
+     "rolle": "Klytämnestra",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Elektra",
+     "name": "Daniela Köhler"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Aegisth",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Pfleger des Orest/Alter Diener",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Vertraute",
+     "name": "Sotiria Giannoudi"
+    },
+    {
+     "rolle": "Schleppenträgerin",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Aufseherin",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Junger Diener",
+     "name": "Gustavo Eda"
+    }
+   ]
+  },
+  "elektra|2027-04-25": {
+   "zeit": "16:00",
+   "dirigent": "Jochem Hochstenbach",
+   "besetzung": [
+    {
+     "rolle": "Klytämnestra",
+     "name": "Janja Vuletić"
+    },
+    {
+     "rolle": "Elektra",
+     "name": "Daniela Köhler"
+    },
+    {
+     "rolle": "Chrysothemis",
+     "name": "Danita Weatherstone"
+    },
+    {
+     "rolle": "Aegisth",
+     "name": "Derek Rue"
+    },
+    {
+     "rolle": "Orest",
+     "name": "Carl Rumstadt"
+    },
+    {
+     "rolle": "Pfleger des Orest/Alter Diener",
+     "name": "Karsten Schröter"
+    },
+    {
+     "rolle": "Vertraute",
+     "name": "Sotiria Giannoudi"
+    },
+    {
+     "rolle": "Schleppenträgerin",
+     "name": "Lara Rieken"
+    },
+    {
+     "rolle": "Aufseherin",
+     "name": "Silja Schindler"
+    },
+    {
+     "rolle": "Junger Diener",
+     "name": "Gustavo Eda"
+    }
+   ]
+  },
+  "verkaufte-braut|2027-06-12": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Ryan McBryde"
+  },
+  "verkaufte-braut|2027-06-15": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Ryan McBryde"
+  },
+  "verkaufte-braut|2027-06-19": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Ryan McBryde"
+  },
+  "verkaufte-braut|2027-06-25": {
+   "zeit": "19:30",
+   "dirigent": "Wouter Padberg",
+   "regie": "Ryan McBryde"
+  },
+  "verkaufte-braut|2027-06-27": {
+   "zeit": "16:00",
+   "dirigent": "Wouter Padberg",
+   "regie": "Ryan McBryde"
+  }
+ }
+}

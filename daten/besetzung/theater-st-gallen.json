@@ -1,0 +1,1163 @@
+{
+ "haus": "theater-st-gallen",
+ "stand": "2026-12-25",
+ "quelle": "https://www.konzertundtheater.ch/programm/kalender/",
+ "abende": {
+  "hoffmanns-erzaehlungen|2026-09-27": {
+   "zeit": "17:00",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Guta Rau",
+   "besetzung": [
+    {
+     "rolle": "Olympia/Giulietta",
+     "name": "Eva Langeland Gjerde"
+    },
+    {
+     "rolle": "Lindorf/Coppélius/Dr. Miracle/Dappertutto",
+     "name": "Andrew Foster-Williams"
+    },
+    {
+     "rolle": "Nicklausse",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Wilhelm/Cochenille/Franz/Pittichinaccio",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Lutter/Crespel",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Hermann/Schlemihl",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Nathanael/Spalanzani",
+     "name": "Mziwamadoda Sipho Nodlayiya"
+    },
+    {
+     "rolle": "Stimme aus der Gruft",
+     "name": "Gloriela Villalobos"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-10-18": {
+   "zeit": "19:00",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Guta Rau",
+   "besetzung": [
+    {
+     "rolle": "Olympia/Giulietta",
+     "name": "Eva Langeland Gjerde"
+    },
+    {
+     "rolle": "Lindorf/Coppélius/Dr. Miracle/Dappertutto",
+     "name": "Andrew Foster-Williams"
+    },
+    {
+     "rolle": "Nicklausse",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Wilhelm/Cochenille/Franz/Pittichinaccio",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Lutter/Crespel",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Hermann/Schlemihl",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Nathanael/Spalanzani",
+     "name": "Mziwamadoda Sipho Nodlayiya"
+    },
+    {
+     "rolle": "Stimme aus der Gruft",
+     "name": "Gloriela Villalobos"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-10-27": {
+   "zeit": "19:30",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Guta Rau",
+   "besetzung": [
+    {
+     "rolle": "Olympia/Giulietta",
+     "name": "Eva Langeland Gjerde"
+    },
+    {
+     "rolle": "Lindorf/Coppélius/Dr. Miracle/Dappertutto",
+     "name": "Andrew Foster-Williams"
+    },
+    {
+     "rolle": "Nicklausse",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Wilhelm/Cochenille/Franz/Pittichinaccio",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Lutter/Crespel",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Hermann/Schlemihl",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Nathanael/Spalanzani",
+     "name": "Mziwamadoda Sipho Nodlayiya"
+    },
+    {
+     "rolle": "Stimme aus der Gruft",
+     "name": "Gloriela Villalobos"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2026-10-30": {
+   "zeit": "19:30",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Guta Rau",
+   "besetzung": [
+    {
+     "rolle": "Olympia/Giulietta",
+     "name": "Eva Langeland Gjerde"
+    },
+    {
+     "rolle": "Lindorf/Coppélius/Dr. Miracle/Dappertutto",
+     "name": "Andrew Foster-Williams"
+    },
+    {
+     "rolle": "Nicklausse",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Wilhelm/Cochenille/Franz/Pittichinaccio",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Lutter/Crespel",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Hermann/Schlemihl",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Nathanael/Spalanzani",
+     "name": "Mziwamadoda Sipho Nodlayiya"
+    },
+    {
+     "rolle": "Stimme aus der Gruft",
+     "name": "Gloriela Villalobos"
+    }
+   ]
+  },
+  "cenerentola|2026-12-05": {
+   "zeit": "19:00",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2026-12-09": {
+   "zeit": "19:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2026-12-11": {
+   "zeit": "19:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2026-12-21": {
+   "zeit": "19:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2026-12-27": {
+   "zeit": "19:00",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Omar Mancini"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2027-01-04": {
+   "zeit": "19:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Omar Mancini"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2027-01-08": {
+   "zeit": "19:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Omar Mancini"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2027-01-17": {
+   "zeit": "19:00",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Omar Mancini"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2027-01-21": {
+   "zeit": "19:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Patrick Kabongo"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2027-01-24": {
+   "zeit": "13:45",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Patrick Kabongo"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "cenerentola|2027-01-31": {
+   "zeit": "17:00",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Anna Bernreitner",
+   "besetzung": [
+    {
+     "rolle": "Don Ramiro",
+     "name": "Omar Mancini"
+    },
+    {
+     "rolle": "Dandini",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Angelina",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Pablo Ruiz"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Theresa Steinbach"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Jonas Jud"
+    }
+   ]
+  },
+  "alcina|2027-04-24": {
+   "zeit": "19:00",
+   "dirigent": "Pedro Beriso",
+   "regie": "Maria Chagina",
+   "besetzung": [
+    {
+     "rolle": "Alcina",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Ruggiero",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Morgana",
+     "name": "Kali Hardwick"
+    },
+    {
+     "rolle": "Bradamante",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Oronte",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Melisso",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "alcina|2027-05-05": {
+   "zeit": "19:30",
+   "dirigent": "Pedro Beriso",
+   "regie": "Maria Chagina",
+   "besetzung": [
+    {
+     "rolle": "Alcina",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Ruggiero",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Morgana",
+     "name": "Kali Hardwick"
+    },
+    {
+     "rolle": "Bradamante",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Oronte",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Melisso",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "alcina|2027-05-23": {
+   "zeit": "14:00",
+   "dirigent": "Pedro Beriso",
+   "regie": "Maria Chagina",
+   "besetzung": [
+    {
+     "rolle": "Alcina",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Ruggiero",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Morgana",
+     "name": "Kali Hardwick"
+    },
+    {
+     "rolle": "Bradamante",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Oronte",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Melisso",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2027-05-25": {
+   "zeit": "19:30",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Guta Rau",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Rolando Villazón"
+    },
+    {
+     "rolle": "Olympia/Giulietta",
+     "name": "Eva Langeland Gjerde"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Lindorf/Coppélius/Dr. Miracle/Dappertutto",
+     "name": "Andrew Foster-Williams"
+    },
+    {
+     "rolle": "Nicklausse",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Wilhelm/Cochenille/Franz/Pittichinaccio",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Lutter/Crespel",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Hermann/Schlemihl",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Nathanael/Spalanzani",
+     "name": "Mziwamadoda Sipho Nodlayiya"
+    },
+    {
+     "rolle": "Stimme aus der Gruft",
+     "name": "Gloriela Villalobos"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2027-05-28": {
+   "zeit": "19:30",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Guta Rau",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Rolando Villazón"
+    },
+    {
+     "rolle": "Olympia/Giulietta",
+     "name": "Eva Langeland Gjerde"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Lindorf/Coppélius/Dr. Miracle/Dappertutto",
+     "name": "Andrew Foster-Williams"
+    },
+    {
+     "rolle": "Nicklausse",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Wilhelm/Cochenille/Franz/Pittichinaccio",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Lutter/Crespel",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Hermann/Schlemihl",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Nathanael/Spalanzani",
+     "name": "Mziwamadoda Sipho Nodlayiya"
+    },
+    {
+     "rolle": "Stimme aus der Gruft",
+     "name": "Gloriela Villalobos"
+    }
+   ]
+  },
+  "alcina|2027-05-31": {
+   "zeit": "19:30",
+   "dirigent": "Pedro Beriso",
+   "regie": "Maria Chagina",
+   "besetzung": [
+    {
+     "rolle": "Alcina",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Ruggiero",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Morgana",
+     "name": "Kali Hardwick"
+    },
+    {
+     "rolle": "Bradamante",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Oronte",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Melisso",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "alcina|2027-06-04": {
+   "zeit": "19:30",
+   "dirigent": "Pedro Beriso",
+   "regie": "Maria Chagina",
+   "besetzung": [
+    {
+     "rolle": "Alcina",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Ruggiero",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Morgana",
+     "name": "Kali Hardwick"
+    },
+    {
+     "rolle": "Bradamante",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Oronte",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Melisso",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "alcina|2027-06-06": {
+   "zeit": "17:00",
+   "dirigent": "Pedro Beriso",
+   "regie": "Maria Chagina",
+   "besetzung": [
+    {
+     "rolle": "Alcina",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Ruggiero",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Morgana",
+     "name": "Kali Hardwick"
+    },
+    {
+     "rolle": "Bradamante",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Oronte",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Melisso",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "alcina|2027-06-10": {
+   "zeit": "19:30",
+   "dirigent": "Pedro Beriso",
+   "regie": "Maria Chagina",
+   "besetzung": [
+    {
+     "rolle": "Alcina",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Ruggiero",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Morgana",
+     "name": "Kali Hardwick"
+    },
+    {
+     "rolle": "Bradamante",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Oronte",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Melisso",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "hoffmanns-erzaehlungen|2027-06-13": {
+   "zeit": "14:00",
+   "dirigent": "Michael Zlabinger",
+   "regie": "Guta Rau",
+   "besetzung": [
+    {
+     "rolle": "Hoffmann",
+     "name": "Rolando Villazón"
+    },
+    {
+     "rolle": "Olympia/Giulietta",
+     "name": "Eva Langeland Gjerde"
+    },
+    {
+     "rolle": "Antonia",
+     "name": "Olivia Smith"
+    },
+    {
+     "rolle": "Lindorf/Coppélius/Dr. Miracle/Dappertutto",
+     "name": "Andrew Foster-Williams"
+    },
+    {
+     "rolle": "Nicklausse",
+     "name": "Jennifer Panara"
+    },
+    {
+     "rolle": "Wilhelm/Cochenille/Franz/Pittichinaccio",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Lutter/Crespel",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Hermann/Schlemihl",
+     "name": "Felix Gygli"
+    },
+    {
+     "rolle": "Nathanael/Spalanzani",
+     "name": "Mziwamadoda Sipho Nodlayiya"
+    },
+    {
+     "rolle": "Stimme aus der Gruft",
+     "name": "Gloriela Villalobos"
+    }
+   ]
+  },
+  "otello|2027-06-25": {
+   "zeit": "20:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Krystian Lada",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Sylvia D'Eramo"
+    },
+    {
+     "rolle": "Iago",
+     "name": "Daniel Mirosław"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Rodrigo",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Ludovico",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "otello|2027-06-26": {
+   "zeit": "20:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Krystian Lada",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Sylvia D'Eramo"
+    },
+    {
+     "rolle": "Iago",
+     "name": "Daniel Mirosław"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Rodrigo",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Ludovico",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "otello|2027-06-29": {
+   "zeit": "20:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Krystian Lada",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Sylvia D'Eramo"
+    },
+    {
+     "rolle": "Iago",
+     "name": "Daniel Mirosław"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Rodrigo",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Ludovico",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "otello|2027-07-02": {
+   "zeit": "20:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Krystian Lada",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Sylvia D'Eramo"
+    },
+    {
+     "rolle": "Iago",
+     "name": "Daniel Mirosław"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Rodrigo",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Ludovico",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "otello|2027-07-03": {
+   "zeit": "20:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Krystian Lada",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Sylvia D'Eramo"
+    },
+    {
+     "rolle": "Iago",
+     "name": "Daniel Mirosław"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Rodrigo",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Ludovico",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "otello|2027-07-07": {
+   "zeit": "20:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Krystian Lada",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Sylvia D'Eramo"
+    },
+    {
+     "rolle": "Iago",
+     "name": "Daniel Mirosław"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Rodrigo",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Ludovico",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Felix Gygli"
+    }
+   ]
+  },
+  "otello|2027-07-09": {
+   "zeit": "20:30",
+   "dirigent": "Pietro Rizzo",
+   "regie": "Krystian Lada",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Jorge Puerta"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Sylvia D'Eramo"
+    },
+    {
+     "rolle": "Iago",
+     "name": "Daniel Mirosław"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Matteo Ivan Rašić"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Mack Wolz"
+    },
+    {
+     "rolle": "Rodrigo",
+     "name": "Riccardo Botta"
+    },
+    {
+     "rolle": "Ludovico",
+     "name": "Jonas Jud"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Felix Gygli"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2074 @@
+{
+ "haus": "theater-aachen",
+ "stand": "2026-12-25",
+ "quelle": "https://www.theateraachen.de/de/spielplan/kalender.html",
+ "abende": {
+  "don-carlos|2026-10-06": {
+   "zeit": "19:00",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "don-carlos|2026-10-10": {
+   "zeit": "19:00",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "don-carlos|2026-10-15": {
+   "zeit": "19:00",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "elisir|2026-10-25": {
+   "zeit": "19:00",
+   "regie": "Joan Anton Rechi",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Evelyn Grünwald"
+    }
+   ]
+  },
+  "don-carlos|2026-10-30": {
+   "zeit": "19:00",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "don-carlos|2026-11-07": {
+   "zeit": "19:00",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "elisir|2026-11-08": {
+   "zeit": "19:00",
+   "regie": "Joan Anton Rechi",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Evelyn Grünwald"
+    }
+   ]
+  },
+  "don-carlos|2026-11-22": {
+   "zeit": "19:00",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "elisir|2026-11-29": {
+   "zeit": "17:00",
+   "regie": "Joan Anton Rechi",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Evelyn Grünwald"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-12-01": {
+   "zeit": "19:00",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-12-05": {
+   "zeit": "19:00",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "don-carlos|2026-12-11": {
+   "zeit": "19:00",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-12-13": {
+   "zeit": "17:00",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-12-18": {
+   "zeit": "19:00",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "elisir|2026-12-19": {
+   "zeit": "19:00",
+   "regie": "Joan Anton Rechi",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Evelyn Grünwald"
+    }
+   ]
+  },
+  "haensel-gretel|2026-12-20": {
+   "zeit": "18:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Ramona Bartsch",
+   "besetzung": [
+    {
+     "rolle": "Gretel",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Hänsel",
+     "name": "Valentina Stadler"
+    },
+    {
+     "rolle": "Sandmännchen und Taumännchen",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Mutter",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Vater",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Hexe",
+     "name": "Clare Tunney"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-12-23": {
+   "zeit": "19:00",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "elisir|2026-12-25": {
+   "zeit": "17:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Joan Anton Rechi",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Evelyn Grünwald"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "don-carlos|2026-12-27": {
+   "zeit": "17:00",
+   "dirigent": "Levente Török",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Gräfin von Aremberg",
+     "name": "Anna Jussen"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-12-31": {
+   "zeit": "19:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Zsolt Haja"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "don-carlos|2027-01-02": {
+   "zeit": "19:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Gräfin von Aremberg",
+     "name": "Ekaterina Spivakovskaia"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-01-09": {
+   "zeit": "19:00",
+   "dirigent": "Mateo Peñaloza Cecconi",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Zsolt Haja"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "don-carlos|2027-01-17": {
+   "zeit": "17:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Elena Tzavara",
+   "besetzung": [
+    {
+     "rolle": "Philipp II., König von Spanien",
+     "name": "Dominic Barberi"
+    },
+    {
+     "rolle": "Don Carlo, Infant von Spanien",
+     "name": "Mario Rojas"
+    },
+    {
+     "rolle": "Rodrigo, Marquis von Posa",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Elisabeth von Valois",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Prinzessin Eboli",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Großinquisitor",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Ein Mönch",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Tebaldo, ein Page",
+     "name": "Fleur Franssen"
+    },
+    {
+     "rolle": "Stimme vom Himmel",
+     "name": "Jelena Rakić"
+    },
+    {
+     "rolle": "Königlicher Herold / Lerma",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Gräfin von Aremberg",
+     "name": "Ekaterina Spivakovskaia"
+    },
+    {
+     "rolle": "Ketzer",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "elisir|2027-01-22": {
+   "zeit": "19:00",
+   "dirigent": "Mateo Peñaloza Cecconi",
+   "regie": "Joan Anton Rechi",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Evelyn Grünwald"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Sjef Hendriks"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-01-31": {
+   "zeit": "19:00",
+   "dirigent": "Levente Török",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Zsolt Haja"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "elisir|2027-02-11": {
+   "zeit": "19:00",
+   "dirigent": "Mateo Peñaloza Cecconi",
+   "regie": "Joan Anton Rechi",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Sungwoo Hwang"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Evelyn Grünwald"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Thomas Merten"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-03-07": {
+   "zeit": "17:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Zsolt Haja"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-03-14": {
+   "zeit": "19:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Marcel Oleniecki"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-03-29": {
+   "zeit": "17:00",
+   "dirigent": "Levente Török",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Zsolt Haja"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-04-04": {
+   "zeit": "17:00",
+   "dirigent": "Mateo Peñaloza Cecconi",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Zsolt Haja"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-10": {
+   "zeit": "19:00",
+   "dirigent": "Levente Török",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-04-14": {
+   "zeit": "19:00",
+   "dirigent": "Mateo Peñaloza Cecconi",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Marcel Oleniecki"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-16": {
+   "zeit": "19:00",
+   "dirigent": "Levente Török",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-22": {
+   "zeit": "19:00",
+   "dirigent": "Levente Török",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "don-giovanni|2027-04-30": {
+   "zeit": "19:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-05-02": {
+   "zeit": "17:00",
+   "dirigent": "Hiroshi Ueno",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Zsolt Haja"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Levente Török",
+   "regie": "Michiel Dijkema",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Edwin von und zu Lippert-Weylersheim",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Graf Bonifazius Kancsianu (Boni)",
+     "name": "Marcel Oleniecki"
+    },
+    {
+     "rolle": "Komtesse Anastasia von Eggenberg (Stasi)",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Ferencz Kerekes Felsőmezőtúri és Alsókirisházai Kisküküllő (Feri-bácsi)",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Fürst Leopold Maria von und zu Lippert-Weylersheim",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Fürstin Anhilte von und zu Lippert-Weylersheim",
+     "name": "Irina Popova"
+    },
+    {
+     "rolle": "Oberleutnant Rohnsdorff",
+     "name": "Remco Vink"
+    },
+    {
+     "rolle": "Notar",
+     "name": "Stefan Hagendorn"
+    },
+    {
+     "rolle": "Miksa",
+     "name": "Hans Schaapkens"
+    },
+    {
+     "rolle": "Lakai",
+     "name": "Vasilis Tsanaktsidis"
+    },
+    {
+     "rolle": "Hotelpage",
+     "name": "Corinna Heller"
+    },
+    {
+     "rolle": "Koch",
+     "name": "Dmytro Trach"
+    },
+    {
+     "rolle": "Soldat",
+     "name": "Maximilian Azendorf"
+    }
+   ]
+  },
+  "don-giovanni|2027-05-17": {
+   "zeit": "17:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "don-giovanni|2027-05-30": {
+   "zeit": "17:00",
+   "dirigent": "Levente Török",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "don-giovanni|2027-06-11": {
+   "zeit": "19:00",
+   "dirigent": "Levente Török",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "candide|2027-06-26": {
+   "zeit": "19:00",
+   "dirigent": "Timo Handschuh",
+   "regie": "Jeanne Pansard-Besson"
+  },
+  "candide|2027-07-01": {
+   "zeit": "19:00",
+   "dirigent": "Timo Handschuh",
+   "regie": "Jeanne Pansard-Besson"
+  },
+  "don-giovanni|2027-07-02": {
+   "zeit": "19:00",
+   "dirigent": "Levente Török",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "candide|2027-07-03": {
+   "zeit": "19:00",
+   "dirigent": "Timo Handschuh",
+   "regie": "Jeanne Pansard-Besson"
+  },
+  "don-giovanni|2027-07-06": {
+   "zeit": "19:00",
+   "dirigent": "Csaba Grünfelder",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "candide|2027-07-09": {
+   "zeit": "19:00",
+   "dirigent": "Timo Handschuh",
+   "regie": "Jeanne Pansard-Besson"
+  },
+  "candide|2027-07-13": {
+   "zeit": "19:00",
+   "dirigent": "Timo Handschuh",
+   "regie": "Jeanne Pansard-Besson"
+  },
+  "don-giovanni|2027-07-16": {
+   "zeit": "19:00",
+   "dirigent": "Mateo Peñaloza Cecconi",
+   "regie": "Rahel Thiel",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Jorge Ruvalcaba"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Laia Vallés"
+    },
+    {
+     "rolle": "Don Ottavio",
+     "name": "Ángel Macías"
+    },
+    {
+     "rolle": "Komtur",
+     "name": "Max Bell"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Larisa Akbari"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Ronan Collett"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Pawel Lawreszuk"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Jelena Rakić"
+    }
+   ]
+  },
+  "candide|2027-07-17": {
+   "zeit": "19:00",
+   "dirigent": "Timo Handschuh",
+   "regie": "Jeanne Pansard-Besson"
+  }
+ }
+}

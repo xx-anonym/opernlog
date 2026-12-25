@@ -187,6 +187,11 @@
 // kommenden, Coburg die des zweiten Dirigenten; Umbesetzungen einzelner
 // Abende stehen sonst nirgends. Siehe serienAbende().
 //
+// Theater Koblenz und Luzerner Theater (seit 25.12.2026) genauso; beide
+// nennen zu wechselnden Namen die Abende. Theater Aachen, Theater Trier,
+// Theater St. Gallen und Staatstheater Meiningen haben zu jedem kommenden
+// Abend eine eigene Seite mit dessen Besetzung. Siehe tagesLeser().
+//
 // Ausgabe: daten/besetzung/<haus>.json
 //   { "haus": "oper-leipzig", "stand": "2026-11-23", "quelle": "…",
 //     "abende": { "eugen-onegin|2026-11-28": { "zeit": "19:00",
@@ -3454,7 +3459,7 @@ export async function nuernbergLesen({ alt = {}, heute, eintraege = spielplan.fi
 // ── Häuser mit einer Besetzung je Produktion ────────────────────────────
 //
 // Ulm, Flensburg, Halberstadt/Quedlinburg, Hagen, Heidelberg und Coburg
-// (seit 24.12.2026). Jede Stückseite nennt die Besetzung der ganzen Serie;
+// (seit 24.12.2026), Koblenz und Luzern (seit 25.12.2026). Jede Stückseite nennt die Besetzung der ganzen Serie;
 // wer nur an einzelnen Abenden dabei ist, hat seine Termine dabei. Die
 // Termine selbst kommen aus dem Spielplan der App. Je Haus übersetzt eine
 // kleine Funktion die Seite in { team, rollen } aus { aufgabe, text }, der
@@ -3462,6 +3467,7 @@ export async function nuernbergLesen({ alt = {}, heute, eintraege = spielplan.fi
 
 const SERIE_DIRIGAT = /^(musikalische (gesamt)?leitung|nacht?dirigat|dirigat|dirigentin|dirigent)$/i;
 const SERIE_TEAM = /assistenz|hospitanz|einstudierung|repetit|inspizienz|soufflage|übertitel|spielleitung|coaching|pädagog/i;
+const SERIE_INSTRUMENT = /^(hammerklavier|hammerflügel|cembalo|klavier|fortepiano|continuo)\b/i;
 const SERIE_KIND = /knaben?\b|\bkind(er)?\b|^(ein |das )?mädchen$|^(ein |der )?(junge|hirte?)$/i;
 
 /**
@@ -3491,13 +3497,13 @@ function werAmAbend(namen, datum) {
 export function serienAbende({ team = [], rollen = [] } = {}, termine = [], zeiten = {}) {
     // Heidelberg nennt unter "Vorstellungsdirigat" jeden Abend; sonst zählen
     // musikalische Leitung und Nachdirigat zusammen – ohne Termine bleibt offen, wer dirigiert.
-    const genau = team.filter(z => /^vorstellungsdirigat$/i.test(z.aufgabe));
+    const genau = team.filter(z => /^vorstellungsdirigate?$/i.test(z.aufgabe));
     const dirigat = (genau.length ? genau : team.filter(z => SERIE_DIRIGAT.test(z.aufgabe))).flatMap(z => mitwirkende(z.text));
     const regie = [...new Set(team.filter(z => REGIE.test(z.aufgabe)).flatMap(z => mitwirkende(z.text)).map(m => m.name))];
     // Dieselbe Rolle zweimal in der Liste ist eine Doppelbesetzung.
     const jeRolle = new Map();
     for (const { aufgabe, text } of rollen) {
-        if (!/\p{L}/u.test(aufgabe) || [GRUPPE, TEAM_ROLLE, SERIE_TEAM, SERIE_KIND, SERIE_DIRIGAT, REGIE].some(r => r.test(aufgabe))) continue;
+        if (!/\p{L}/u.test(aufgabe) || [GRUPPE, TEAM_ROLLE, SERIE_TEAM, SERIE_INSTRUMENT, SERIE_KIND, SERIE_DIRIGAT, REGIE].some(r => r.test(aufgabe))) continue;
         const rolle = aufgabe.replace(/^\p{Ll}/u, b => b.toLocaleUpperCase('de'));
         jeRolle.set(rolle, [...(jeRolle.get(rolle) || []), ...mitwirkende(text)]);
     }
@@ -3535,6 +3541,80 @@ export const serienLeser = (haus, lesen) => async ({ alt = {}, heute, eintraege 
     }
     return { abende, seiten: seiten.length };
 };
+
+/**
+ * Häuser mit einer eigenen Seite je kommendem Abend. `links(html, url)` liefert
+ * [{ datum, url, … }] von der Stückseite, `tag(html, link)` die Besetzung
+ * dieses Abends als { team, rollen } – oder null, wenn die Seite einen anderen
+ * meint. Gespielte Abende haben keine eigene Seite mehr; für sie und wenn eine
+ * fehlt, zählt `lesen(html)`, die Besetzung der ganzen Serie – ohne die
+ * Aufgaben, bei denen ein gelesener Abend anders besetzt ist (Aachen: die
+ * Csárdásfürstin dirigieren zwei, die Stückseite nennt einen).
+ */
+export const tagesLeser = (haus, { stueck = (url) => url, links, tag, lesen }) => async ({ alt = {}, heute, eintraege = spielplan, abruf = (...a) => fetch(...a), warten = pause } = {}) => {
+    const abende = {};
+    let seiten = 0;
+    const holen = async (url) => {
+        if (seiten++) await warten(1500);
+        const r = await abruf(url, { headers: { 'User-Agent': KENNUNG, Accept: 'text/html' } });
+        if (r.ok) return r.text();
+        melden(`${url}: HTTP ${r.status}`);
+        return null;
+    };
+    for (const e of eintraege.filter(e => e.haus === haus && e.url)) {
+        const adresse = stueck(e.url);
+        const html = await holen(adresse);
+        if (!html) continue;
+        const eintragen = (daten, datum) => {
+            const [treffer] = serienAbende(daten, [datum], e.zeiten || {});
+            if (treffer) abende[`${e.werk}|${datum}`] = treffer.abend;
+        };
+        const serie = lesen(html);
+        const eigene = links(html, adresse);
+        const wechselnd = new Set();
+        const ohneSeite = [];
+        for (const datum of e.termine) {
+            if (datum < heute && alt[`${e.werk}|${datum}`]) continue;
+            // Zwei Vorstellungen an einem Tag: offen, welche gemeint ist.
+            const ziele = datum < heute ? [] : eigene.filter(l => l.datum === datum);
+            const seite = ziele.length === 1 ? await holen(ziele[0].url) : null;
+            const daten = seite && tag(seite, ziele[0]);
+            if (!daten) { ohneSeite.push(datum); continue; }
+            for (const teil of ['team', 'rollen']) for (const z of serie[teil]) {
+                if (daten[teil].find(d => d.aufgabe === z.aufgabe)?.text !== z.text) wechselnd.add(z.aufgabe);
+            }
+            eintragen(daten, datum);
+        }
+        const fest = (zeilen) => zeilen.filter(z => !wechselnd.has(z.aufgabe));
+        for (const datum of ohneSeite) eintragen({ team: fest(serie.team), rollen: fest(serie.rollen) }, datum);
+    }
+    return { abende, seiten };
+};
+
+/**
+ * Aachen, Trier und Meiningen haben dasselbe Redaktionssystem: Jeder kommende
+ * Termin der Stückseite führt auf "…html?ID_Vorstellung=1426", das Datum steht
+ * im Link oder in seinem aria-label ("Mehr Infos zu L'Orfeo (20.02.27)").
+ */
+export function vorstellungsLinks(html, url) {
+    const seite = String(html ?? '');
+    const basis = new URL(seite.match(/<base href="([^"]+)"/)?.[1] ?? '/', url);
+    const links = new Map();
+    for (const [link, href, id] of seite.matchAll(/<a\b[^>]*\bhref="([^"]*\bID_Vorstellung=(\d+)[^"]*)"[^>]*>[\s\S]*?<\/a>/g)) {
+        const ziel = new URL(entschluesseln(href), basis);
+        const d = link.match(/\b(\d{2})\.(\d{2})\.(\d{2})\b/);
+        // Links auf andere Stücke ("Vielleicht interessiert Sie das auch?") nicht.
+        if (d && !links.has(id) && ziel.pathname === new URL(url).pathname) links.set(id, { datum: `20${d[3]}-${d[2]}-${d[1]}`, url: ziel.href });
+    }
+    return [...links.values()];
+}
+
+/** "Besetzung am 09.01.27, 19:00 Uhr", "Besetzung am Di 29.12.2026", "Tagesbesetzung (14.02.2027, 18:00)" -> das Datum. */
+function besetzungVom(html) {
+    const d = reinerText(String(html ?? '').match(/<h2[^>]*>(?:\s|<span[^>]*>)*(?:Tagesb|B)esetzung[\s\S]*?<\/h2>(?:\s*<span class="besetzungsDate">[^<]*)?/)?.[0]).match(/(\d{2})\.(\d{2})\.\s?(?:20)?(\d{2})/);
+    return d ? `20${d[3]}-${d[2]}-${d[1]}` : '';
+}
+const wennVom = (lesen) => (html, { datum }) => (besetzungVom(html) === datum ? lesen(html) : null);
 
 /** Eine Zeile ohne Aufgabe setzt die vorige fort. */
 const mitFortsetzung = (zeilen) => zeilen.reduce((alle, z) => {
@@ -3649,6 +3729,123 @@ export function coburgProduktion(html) {
     return { team, rollen };
 }
 
+/** "08. & 18.10.2026, 02.|08. & 22.11.2026" -> jeder Tag mit Monat und Jahr. */
+function volleTermine(text) {
+    let monat = '', jahr = '';
+    return [...String(text).matchAll(/(\d{1,2})\.(?:\s?(\d{1,2})\.(\d{4})?)?/g)].reverse().map(([, t, m, j]) => {
+        if (m) { monat = m; jahr = j || jahr; }
+        return monat && `${t}.${monat}.${jahr}`;
+    }).filter(Boolean).reverse().join(', ');
+}
+
+/**
+ * Theater Koblenz: eine Liste, erst die Rollen, ab "Musikalische Leitung" das
+ * Team. Weitere Namen stehen in Zeilen ohne Rolle, die Abende eines Namens in
+ * der Zeile danach. Teilen sich zwei Stücke den Abend, hat jedes eine eigene
+ * Überschrift ("Dido and Aeneas", "Waiting for you").
+ */
+export function koblenzProduktion(html, werk, verzeichnis = werkVerzeichnis()) {
+    const liste = String(html ?? '').split(/class="s-cast\s/)[1]?.split('</section>')[0] ?? '';
+    const [vorn, ...teile] = liste.split(/<h3[^>]*>/);
+    const eigener = teile.find(t => werk && verzeichnis.get(titelSchluessel(reinerText(t.split('</h3>')[0])))?.id === werk);
+    const zeilen = [];
+    for (const stueck of (eigener ?? [vorn, ...teile].join('')).split(/<p class="s-cast__role-label">/).slice(1)) {
+        const ende = stueck.indexOf('</p>');
+        const aufgabe = reinerText(stueck.slice(0, ende));
+        if (aufgabe) zeilen.push({ aufgabe, namen: [] });
+        for (const [, , inhalt] of stueck.slice(ende).matchAll(/<(a|p) class="s-cast__role-person"[^>]*>([\s\S]*?)<\/\1>/g)) {
+            const text = reinerText(inhalt);
+            const namen = zeilen.at(-1)?.namen;
+            if (!text || !namen || /^alle\b/i.test(text)) continue;
+            if (/\p{L}{2}/u.test(text) || !namen.length) namen.push(text);
+            else namen.push(`${namen.pop()} (${volleTermine(text)})`);
+        }
+    }
+    const alle = zeilen.filter(z => !/^(und|mit|sowie)$/i.test(z.aufgabe)).map(z => ({ aufgabe: z.aufgabe, text: z.namen.join(' / ') }));
+    const ab = alle.findIndex(z => /^musikalische leitung/i.test(z.aufgabe));
+    return ab < 0 ? { team: [], rollen: alle } : { team: alle.slice(ab), rollen: alle.slice(0, ab) };
+}
+
+/** Theater Aachen: unter "Besetzung" erst das Team, nach einer leeren Zeile Chor und Rollen. */
+export function aachenProduktion(html) {
+    const block = (String(html ?? '').split(/<h2[^>]*>\s*<span[^>]*>\s*Besetzung\s*<\/span>/)[1] ?? '').split(/<h2\b/)[0];
+    const [vorn, ...hinten] = block.split(/<div class="border-bottom py-1">\s*<br\s*\/?>\s*<\/div>/);
+    const zeilen = (teil) => [...teil.matchAll(/<div class="border-bottom py-1">\s*<span class="fw-semibold">([\s\S]*?)<\/span>([\s\S]*?)<\/div>/g)]
+        .map(([, aufgabe, namen]) => ({ aufgabe: reinerText(aufgabe), text: reinerText(namen) }));
+    return { team: zeilen(vorn), rollen: zeilen(hinten.join('')) };
+}
+
+/** Theater Trier: "function"/"person" unter "Leitung" und "Besetzung"; Gäste tragen "a. G." am Namen. */
+export function trierProduktion(html) {
+    const [vorn, hinten = ''] = String(html ?? '').split(/<h2[^>]*>\s*Besetzung\b/);
+    const zeilen = (teil) => teil.split(/<div class="function_person\b[^>]*>/).slice(1).map(stueck => {
+        const [aufgabe, rest = ''] = stueck.split('</div>')[0].split(/<span class="person">/);
+        return { aufgabe: reinerText(aufgabe), text: reinerText(rest).replace(/,?\s*a\.\s?G\.(?=\s*(\/|$))/g, '') };
+    });
+    return { team: zeilen(vorn), rollen: zeilen(hinten.split(/<h2\b/)[0]) };
+}
+
+/**
+ * Luzerner Theater: "Rolle – Name (Termine) / Name (Termine)". Steht bei einem
+ * Namen ein Termin, zählen nur Namen mit Terminen: Wer keinen trägt, ist noch
+ * nicht eingeteilt.
+ */
+export function luzernProduktion(html) {
+    const zeilen = (art) => [...(String(html ?? '').match(new RegExp(`<ul class="production-${art}-list">([\\s\\S]*?)</ul>`))?.[1] ?? '').matchAll(/<li class="cast-row">([\s\S]*?)<\/li>/g)]
+        .map(([, zeile]) => {
+            const [aufgabe, ...rest] = zeile.split(/<div class="role-persons\b[^>]*>/);
+            const namen = rest.map(teil => {
+                const daten = [...teil.matchAll(/class="person-activity-date[^>]*>([^<]*)</g)].map(m => m[1].trim());
+                return `${reinerText(teil.match(/<a class="person"[^>]*>([\s\S]*?)<\/a>/)?.[1])}${daten.length ? ` (${daten.join(', ')})` : ''}`;
+            });
+            const datiert = namen.filter(n => /\d/.test(n));
+            return { aufgabe: reinerText(aufgabe).replace(/\s*–$/, ''), text: (datiert.length ? datiert : namen).join(' / ') };
+        });
+    return { team: zeilen('crew'), rollen: zeilen('cast') };
+}
+
+/**
+ * Theater St. Gallen: Zeilen "Rolle: Name/Name". Die Stückseite zeigt die
+ * "Standardbesetzung" mit allen Namen im Wechsel und eine Auswahl der
+ * kommenden Abende; die Seite eines Abends nennt nur, wer da singt.
+ */
+export function stGallenProduktion(html) {
+    const [vorn, hinten = ''] = String(html ?? '').split(/<div class="productioncastandcrew__header">\s*Besetzung\s*<\/div>/);
+    const zeilen = (teil) => [...teil.matchAll(/<div class="productioncastandcrew__item">([\s\S]*?)<\/div>/g)]
+        .map(([, zeile]) => reinerText(zeile).match(/^([^:]+):\s*(.+)$/)).filter(Boolean)
+        .map(([, aufgabe, text]) => ({ aufgabe, text }));
+    return { team: zeilen(vorn), rollen: zeilen(hinten) };
+}
+
+const stGallenSeite = (url) => url.replace(/\/programm\/kalender\/([^/]+)\/\d+\/?$/, '/programm/a-z/$1/');
+
+export function stGallenAbende(html) {
+    const auswahl = String(html ?? '').split('js-marker-cast-selector')[1] ?? '';
+    const stueck = auswahl.match(/data-baselink="\/programm\/(?:a-z|kalender)\/([^/"]+)\//)?.[1];
+    return !stueck ? [] : [...auswahl.split('</select>')[0].matchAll(/<option value="(\d+)"[^>]*>\s*(\d{2})\.(\d{2})\.(\d{4})/g)]
+        .map(([, id, t, m, j]) => ({ datum: `${j}-${m}-${t}`, id, url: `https://www.konzertundtheater.ch/programm/kalender/${stueck}/${id}/` }));
+}
+
+export const stGallenTag = (html, { id }) => (new RegExp(`js-marker-cast-selector"[^>]*data-performance="${id}"`).test(html) ? stGallenProduktion(html) : null);
+
+/**
+ * Staatstheater Meiningen: Zeilen "Rolle: Name". Ein Termin der Stückseite
+ * führt zur "Tagesbesetzung" mit dem Dirigenten dieses Abends. Die Stückseite
+ * selbst nennt als musikalische Leitung nur, wer als Nächstes dirigiert – für
+ * andere Abende bleibt sie offen.
+ */
+export function meiningenProduktion(html) {
+    const [vorn, hinten = ''] = String(html ?? '').split(/<div class="pageContainerWrapper besetzung\b[^>]*>/);
+    const zeilen = (teil) => [...teil.matchAll(/<p>\s*<span class="function">([\s\S]*?)<span class="person">([\s\S]*?)<\/p>/g)]
+        .map(([, aufgabe, namen]) => ({ aufgabe: reinerText(aufgabe).replace(/\s*:$/, ''), text: reinerText(namen) }));
+    const besetzung = zeilen(hinten.split(/<h2>\s*Termine/)[0]).filter(z => !/^es spielt/i.test(z.aufgabe));
+    const amAbend = besetzung.filter(z => /^musikalische leitung der vorstellung$/i.test(z.aufgabe));
+    return {
+        team: [...zeilen(vorn).filter(z => !SERIE_DIRIGAT.test(z.aufgabe)), ...amAbend.map(z => ({ ...z, aufgabe: 'Vorstellungsdirigat' }))],
+        rollen: besetzung.filter(z => !amAbend.includes(z)),
+    };
+}
+
 export const LESER = {
     'bayerische-staatsoper': { lesen: bayerischeLesen, quelle: `${BAYERISCHE}/spielplan/`, lokal: true },
     'oper-leipzig': { lesen: leipzigLesen, quelle: 'https://www.oper-leipzig.de/de/programm' },
@@ -3695,6 +3892,12 @@ export const LESER = {
     'theater-hagen': { lesen: serienLeser('theater-hagen', hagenProduktion), quelle: 'https://www.theaterhagen.de/kalender/alle-termine/' },
     'theater-heidelberg': { lesen: serienLeser('theater-heidelberg', heidelbergProduktion), quelle: 'https://www.theaterheidelberg.de/spielplan/' },
     'landestheater-coburg': { lesen: serienLeser('landestheater-coburg', coburgProduktion), quelle: 'https://www.landestheater-coburg.de/spielplan' },
+    'theater-koblenz': { lesen: serienLeser('theater-koblenz', koblenzProduktion), quelle: 'https://theater-koblenz.de/programm/' },
+    'theater-aachen': { lesen: tagesLeser('theater-aachen', { links: vorstellungsLinks, tag: wennVom(aachenProduktion), lesen: aachenProduktion }), quelle: 'https://www.theateraachen.de/de/spielplan/kalender.html' },
+    'theater-trier': { lesen: tagesLeser('theater-trier', { links: vorstellungsLinks, tag: wennVom(trierProduktion), lesen: trierProduktion }), quelle: 'https://www.theater-trier.de/spielplan/index.html' },
+    'luzerner-theater': { lesen: serienLeser('luzerner-theater', luzernProduktion), quelle: 'https://www.luzernertheater.ch/spielplan/kalender' },
+    'theater-st-gallen': { lesen: tagesLeser('theater-st-gallen', { stueck: stGallenSeite, links: stGallenAbende, tag: stGallenTag, lesen: stGallenProduktion }), quelle: 'https://www.konzertundtheater.ch/programm/kalender/' },
+    'staatstheater-meiningen': { lesen: tagesLeser('staatstheater-meiningen', { links: vorstellungsLinks, tag: wennVom(meiningenProduktion), lesen: meiningenProduktion }), quelle: 'https://www.staatstheater-meiningen.de/spielplan/index-2.html' },
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

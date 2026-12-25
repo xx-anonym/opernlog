@@ -1,0 +1,568 @@
+{
+ "haus": "luzerner-theater",
+ "stand": "2026-12-25",
+ "quelle": "https://www.luzernertheater.ch/spielplan/kalender",
+ "abende": {
+  "elisir|2026-10-18": {
+   "zeit": "17:00",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Lucía Astigarraga",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Tania Lorenzo Castro"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Hwapyeong Gwon"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Hanna Jung"
+    }
+   ]
+  },
+  "elisir|2026-10-24": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Lucía Astigarraga",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Tania Lorenzo Castro"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Hwapyeong Gwon"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Hanna Jung"
+    }
+   ]
+  },
+  "elisir|2026-11-13": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Lucía Astigarraga",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Tania Lorenzo Castro"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Hwapyeong Gwon"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Hanna Jung"
+    }
+   ]
+  },
+  "elisir|2026-11-21": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Lucía Astigarraga",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Tania Lorenzo Castro"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Hwapyeong Gwon"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Hanna Jung"
+    }
+   ]
+  },
+  "elisir|2026-12-04": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Lucía Astigarraga",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Tania Lorenzo Castro"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Hwapyeong Gwon"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Hanna Jung"
+    }
+   ]
+  },
+  "elisir|2026-12-17": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Lucía Astigarraga",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Tania Lorenzo Castro"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Hwapyeong Gwon"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Hanna Jung"
+    }
+   ]
+  },
+  "elisir|2026-12-23": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Lucía Astigarraga",
+   "besetzung": [
+    {
+     "rolle": "Adina",
+     "name": "Tania Lorenzo Castro"
+    },
+    {
+     "rolle": "Nemorino",
+     "name": "Hwapyeong Gwon"
+    },
+    {
+     "rolle": "Belcore",
+     "name": "Vladyslav Tlushch"
+    },
+    {
+     "rolle": "Dulcamara",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Gianetta",
+     "name": "Hanna Jung"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-02-28": {
+   "zeit": "17:00",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-03-04": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Elena Dietrich"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-03-12": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-03-14": {
+   "zeit": "15:00",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Elena Dietrich"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-03-19": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-03-24": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "André Baleiro"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Elena Dietrich"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-04-01": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-04-09": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "André Baleiro"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Daniel Jenz"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Elena Dietrich"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-04-30": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "André Baleiro"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Brett Sprague"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-05-17": {
+   "zeit": "17:00",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "André Baleiro"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Brett Sprague"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-05-30": {
+   "zeit": "19:00",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Brett Sprague"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  },
+  "fliegender-hollaender|2027-06-05": {
+   "zeit": "19:30",
+   "dirigent": "Jonathan Bloxham",
+   "regie": "Philipp Rosendahl",
+   "besetzung": [
+    {
+     "rolle": "Holländer",
+     "name": "Egils Siliņš"
+    },
+    {
+     "rolle": "Daland, norwegischer Seefahrer",
+     "name": "Rueben Mbonambi"
+    },
+    {
+     "rolle": "Senta, seine Tochter",
+     "name": "Eyrún Unnarsdóttir"
+    },
+    {
+     "rolle": "Erik, ein Jäger",
+     "name": "Brett Sprague"
+    },
+    {
+     "rolle": "Mary, Sentas Amme",
+     "name": "Sofía Pollak"
+    },
+    {
+     "rolle": "Steuermann Dalands",
+     "name": "Robert Maszl"
+    }
+   ]
+  }
+ }
+}

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { hausAbend, ladeHausBesetzung, HAEUSER_MIT_BESETZUNG } from '../../src/data/hausBesetzung.js';
-import { leipzigAbend, leipzigAbende, sammelwerk, karlsruheTeile, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, nuernbergZiele, nuernbergAbend, nuernbergLesen, robotsRegel, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER, mitwirkende, serienAbende, serienLeser, ulmProduktion, flensburgProduktion, harzProduktion, hagenProduktion, heidelbergProduktion, coburgProduktion } from '../werkzeug/besetzung-lesen.mjs';
+import { leipzigAbend, leipzigAbende, sammelwerk, karlsruheTeile, werkVerzeichnis, zusammenfuehren, titelSchluessel, semperAbende, komischeTermine, komischeBesetzung, komischeAbende, staatsoperAbende, deutscheAbende, frankfurtTermine, frankfurtAbend, hamburgKalender, hamburgRollen, hamburgAbend, mainzAbende, wienMonate, wienKalender, wienAbend, zuerichAbende, koelnAbende, nachnameAnfang, ohnePlatzhalter, abendeOhnePlatzhalter, stuttgartTermine, stuttgartBesetzung, hannoverAbende, wiesbadenTermine, wiesbadenBesetzung, mannheimTermine, mannheimBesetzung, volksoperSeite, volksoperAbend, karlsruheAbende, karlsruheEnsemble, weimarAbende, halleAbende, braunschweigTermine, braunschweigAbend, essenTermine, essenBesetzung, badenBadenAbend, genfDaten, genfAbende, echterName, grazDaten, grazAbende, innsbruckTermine, innsbruckAbend, bielefeldAbende, rolleGross, bernStuecke, bernSeite, bernAbend, krefeldStuecke, krefeldWerk, krefeldSeite, krefeldTagesbesetzung, gaertnerplatzTermine, gaertnerplatzAbend, bonnAbend, luebeckAbende, chemnitzDaten, chemnitzAbende, rheinTermine, rheinBesetzung, dortmundAbende, wuppertalAbend, wuppertalTermin, linzAbend, darmstadtAbende, nuernbergZiele, nuernbergAbend, nuernbergLesen, robotsRegel, bayerischerTermin, bayerischeTermine, bayerischerAbend, LESER, mitwirkende, serienAbende, serienLeser, ulmProduktion, flensburgProduktion, harzProduktion, hagenProduktion, heidelbergProduktion, coburgProduktion, tagesLeser, vorstellungsLinks, koblenzProduktion, aachenProduktion, trierProduktion, luzernProduktion, stGallenProduktion, stGallenAbende, stGallenTag, meiningenProduktion } from '../werkzeug/besetzung-lesen.mjs';
 import { operas } from '../../src/data/operas.js';
 
 const person = (first_name, last_name) => ({ first_name, last_name });
@@ -1298,4 +1298,141 @@ test('Landestheater Coburg: erst der Name, dann die Aufgabe, dann die Termine', 
         '2027-02-05': ['David Preil', 'Violetta Valery: Maryna Zubko'],
     });
     assert.equal(abende[0].abend.regie, 'Philipp Kochheim');
+});
+
+test('Besetzung je Abend: die Seite des Abends geht vor, sonst die Serie ohne alles, was wechselt', async () => {
+    const seiten = {
+        'https://example.org/tosca': 'serie',
+        'https://example.org/tosca?1': '2027-01-05',
+        'https://example.org/tosca?2': 'anderer Abend',
+        'https://example.org/tosca?4': '2027-01-08', 'https://example.org/tosca?5': '2027-01-08',
+    };
+    const geholt = [];
+    const lesen = tagesLeser('x', {
+        stueck: url => url.replace('/alt/', '/'),
+        links: (html, url) => [['2027-01-05', 1], ['2027-01-06', 2], ['2027-01-07', 3], ['2027-01-08', 4], ['2027-01-08', 5]].map(([datum, n]) => ({ datum, url: `${url}?${n}` })),
+        tag: (html, { datum }) => (html === datum ? { team: [{ aufgabe: 'Dirigat', text: 'Zweite Hand' }], rollen: [{ aufgabe: 'Tosca', text: 'Anna Eins' }, { aufgabe: 'Mario', text: 'Udo Zwei' }] } : null),
+        lesen: () => ({ team: [{ aufgabe: 'Dirigat', text: 'Erste Hand' }], rollen: [{ aufgabe: 'Tosca', text: 'Anna Eins' }, { aufgabe: 'Mario', text: 'Max Eins / Udo Zwei' }] }),
+    });
+    const { abende, seiten: zahl } = await lesen({
+        heute: '2026-12-25', warten: async () => {}, alt: { 'tosca|2026-12-01': { dirigent: 'Alte Hand' } },
+        eintraege: [{ werk: 'tosca', haus: 'x', url: 'https://example.org/alt/tosca', termine: ['2026-12-01', '2026-12-02', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'] }],
+        abruf: async url => { geholt.push(url); return { ok: url in seiten, status: 404, text: async () => seiten[url] }; },
+    });
+    const serie = { besetzung: [{ rolle: 'Tosca', name: 'Anna Eins' }] };
+    assert.deepEqual(abende, {
+        'tosca|2027-01-05': { dirigent: 'Zweite Hand', besetzung: [{ rolle: 'Tosca', name: 'Anna Eins' }, { rolle: 'Mario', name: 'Udo Zwei' }] },
+        'tosca|2026-12-02': serie,   // gespielt, keine eigene Seite
+        'tosca|2027-01-06': serie,   // die Seite meint einen anderen Abend
+        'tosca|2027-01-07': serie,   // HTTP 404
+        'tosca|2027-01-08': serie,   // zwei Vorstellungen: offen, welche
+    });
+    assert.deepEqual(geholt, ['https://example.org/tosca', 'https://example.org/tosca?1', 'https://example.org/tosca?2', 'https://example.org/tosca?3']);
+    assert.equal(zahl, 4);
+});
+
+test('Koblenz: Namen und Abende in Zeilen ohne Rolle, abgekürzte Termine, zwei Stücke an einem Abend', () => {
+    const wer = n => (/^\+/.test(n) ? `<a class="s-cast__role-person" href="/x" aria-label="x">\n${n.slice(1)} </a>` : `<p class="s-cast__role-person">${n}</p>`);
+    const zeile = (rolle, ...namen) => `<div class="s-cast__role"><p class="s-cast__role-label">\n${rolle || '&nbsp;'} </p>\n<div class="s-cast__role-persons">${namen.map(wer).join('')}</div></div>`;
+    const seite = inhalt => `<p>Besetzung</p><section class="s-cast u-spacing-top--sm"><h2>Besetzung</h2>${inhalt}</section><p>Kontakt</p>`;
+    const team = zeile('Musikalische Leitung', 'Sejoon Park') + zeile('Inszenierung', '+Anja Nicklich') + zeile('Puppenbau', 'P B');
+    const html = seite(zeile('Hoffmann', '+Tobias Haaks') + zeile('Hermann / Schlémil', '+Christoph Plessers') + zeile('', '08. & 18.10.2026, 02.|08. &  22.11.2026') + zeile('', '+Peter Rembold') + zeile('', '04.|14. & 20.10.2026')
+        + zeile('Ein Sänger', 'Piotr Gryniewicki') + zeile('', '+Ingyu Hwang') + zeile('und', '+Melvin Boschat') + zeile('Stimmen von Matrosen', 'alle Beteiligten') + team
+        + zeile('Vorstellungsdirigate', 'Sejoon Park') + zeile('', '+Marcus Merkel', '(02. & 04.11.2026)'));
+    assert.deepEqual(kurz(serienAbende(koblenzProduktion(html, 'hoffmanns-erzaehlungen'), ['2026-10-08', '2026-10-14', '2026-11-02', '2026-11-30'])), {
+        '2026-10-08': ['Sejoon Park', 'Hoffmann: Tobias Haaks', 'Hermann / Schlémil: Christoph Plessers'],
+        '2026-10-14': ['Sejoon Park', 'Hoffmann: Tobias Haaks', 'Hermann / Schlémil: Peter Rembold'],
+        '2026-11-02': ['Marcus Merkel', 'Hoffmann: Tobias Haaks', 'Hermann / Schlémil: Christoph Plessers'],
+        '2026-11-30': ['Sejoon Park', 'Hoffmann: Tobias Haaks'],
+    });
+    const doppel = seite(`<h3>Dido and Aeneas</h3>${zeile('Dido', '+Danielle Rohr')}${team}<h3>Waiting for you</h3>${zeile('mit', '+Hannah Beutler')}${zeile('Klavier', 'J K')}${zeile('Musikalische Leitung', 'Andere Hand')}`);
+    assert.deepEqual(kurz(serienAbende(koblenzProduktion(doppel, 'dido-aeneas'), ['2027-02-13'])), { '2027-02-13': ['Sejoon Park', 'Dido: Danielle Rohr'] });
+    // Noch keine Rollen: nur das Team.
+    assert.deepEqual(kurz(serienAbende(koblenzProduktion(seite(team), 'macbeth'), ['2027-07-03'])), { '2027-07-03': ['Sejoon Park'] });
+});
+
+test('Luzern: Namen mit ihren Abenden; wer daneben ohne Abende steht, ist noch nicht eingeteilt', () => {
+    const wer = (n, ...daten) => `<div class="role-persons${daten.length ? ' tooltip' : ''}"><a class="person" href="/x">\n${n.replace(' ', '\n')}</a><button type="button"><span class="sr-only">Show activity dates of ${n}</span></button></div>${daten.length ? `<span class="numeric date-detail"><span>(</span>${daten.map(d => `<span class="person-activity-date in-future">${d}</span>`).join('<span> / </span>')}<span>)</span></span>` : ''}`;
+    const zeile = (rolle, ...namen) => `<li class="cast-row">\n${rolle} –\n${namen.join(' / ')}</li>`;
+    const html = `<ul class="production-crew-list">${zeile('Musikalische Leitung', wer('Jonathan Bloxham', '28.02.2027', '04.03.2027'), wer('Paul-Boris Kertsman'))}${zeile('Regie', wer('Philipp Rosendahl'))}</ul>
+        <ul class="production-cast-list">${zeile('Holländer', wer('André Baleiro', '04.03.2027'), wer('Egils Siliņš', '28.02.2027', '12.03.2027'))}${zeile('Daland, norwegischer Seefahrer', wer('Rueben Mbonambi'))}<li class="cast-row">Opernchor Luzerner Theater</li></ul>`;
+    const abende = serienAbende(luzernProduktion(html), ['2027-02-28', '2027-03-04', '2027-03-12']);
+    assert.deepEqual(kurz(abende), {
+        '2027-02-28': ['Jonathan Bloxham', 'Holländer: Egils Siliņš', 'Daland, norwegischer Seefahrer: Rueben Mbonambi'],
+        '2027-03-04': ['Jonathan Bloxham', 'Holländer: André Baleiro', 'Daland, norwegischer Seefahrer: Rueben Mbonambi'],
+        '2027-03-12': [undefined, 'Holländer: Egils Siliņš', 'Daland, norwegischer Seefahrer: Rueben Mbonambi'],
+    });
+    assert.equal(abende[0].abend.regie, 'Philipp Rosendahl');
+});
+
+// Aachen, Trier und Meiningen: der Leser des Hauses mit nachgebauten Seiten.
+const einAbend = (haus, url, seiten, termine) => LESER[haus].lesen({
+    heute: '2026-12-25', warten: async () => {}, eintraege: [{ werk: 'w', haus, url, termine }],
+    abruf: async u => ({ ok: u in seiten, status: 404, text: async () => seiten[u] }),
+}).then(({ abende }) => abende);
+
+test('Aachen: Team und Rollen durch eine leere Zeile getrennt; die Seite des Abends nennt den anderen Dirigenten', async () => {
+    const zeile = (rolle, name) => `<div class="border-bottom py-1">\n<span class="fw-semibold">${rolle}</span>\n${name}</div>`;
+    const seite = (dirigent, wann = '') => `<base href="https://www.theateraachen.de/de/" /><div class="border-bottom py-1"><span class="fw-semibold">Ort</span> Großes Haus</div>
+        <h2 class="fs-4"><span class="text-uppercase">Besetzung</span>${wann}</h2>${zeile('Musikalische Leitung', `<a href="x">${dirigent}</a>`)}${zeile('Regie und Bühne', 'Michiel Dijkema')}<div class="border-bottom py-1"><br /></div>
+        ${zeile('Chor', 'Opernchor Aachen')}</div><div class="border-top">${zeile('Sylva Varescu', 'Larisa Akbari')}${zeile('Notar', 'A B / C D')}
+        <h2 class="fs-4">Termine</h2><a href="./produktionen/x.html?ID_Vorstellung=1426" class="x">\nSa, 09.01.27</a><a href="./produktionen/x.html?ID_Vorstellung=1426">19:00</a><a href="./produktionen/anderes.html?ID_Vorstellung=9">So, 10.01.27</a>`;
+    const url = 'https://www.theateraachen.de/de/produktionen/x.html';
+    assert.deepEqual(vorstellungsLinks(seite('A B'), url), [{ datum: '2027-01-09', url: `${url}?ID_Vorstellung=1426` }]);
+    const besetzung = [{ rolle: 'Sylva Varescu', name: 'Larisa Akbari' }];
+    assert.deepEqual(await einAbend('theater-aachen', url, { [url]: seite('Levente Török'), [`${url}?ID_Vorstellung=1426`]: seite('Mateo Peñaloza Cecconi', ' <span class="fs-6">am 09.01.27, 19:00&nbsp;Uhr</span>') }, ['2026-12-01', '2027-01-09']), {
+        'w|2027-01-09': { dirigent: 'Mateo Peñaloza Cecconi', regie: 'Michiel Dijkema', besetzung },
+        'w|2026-12-01': { regie: 'Michiel Dijkema', besetzung },   // zwei Dirigenten: offen
+    });
+    assert.deepEqual(aachenProduktion('<p>Die tagesaktuelle Besetzung</p>'), { team: [], rollen: [] });
+});
+
+test('Trier: Datum im aria-label und in der Überschrift, „a. G.“ gehört nicht zum Namen', async () => {
+    const zeile = (rolle, ...namen) => `<div class="function_person mb-2">\n<span class="function ">${rolle}</span>\n<span class="person">${namen.map(n => `<span class="fw-bold">${n}</a></a>`).join(' / ')}</span></div>`;
+    const seite = (wann, haensel) => `<base href="https://www.theater-trier.de/" /><h2 class="mb-3">Leitung ${wann}</h2>${zeile('Musikalische Leitung', 'GMD Jochem Hochstenbach')}${zeile('Inszenierung/Choreografie/Raum', 'Fernando Melo')}
+        <h2 class="mb-3 fs-5">Besetzung ${wann}\n</h2>${zeile('Hänsel', haensel)}${zeile('Gretel', 'Lara Rieken')}<div class="function_person">Opernchor</div><h2 class="fs-5">Die nächsten Termine</h2>
+        <a class="b" href="./produktionen/x.html?ID_Vorstellung=17" aria-label="Mehr Infos zu L'Orfeo (29.12.26)">Infos</a>`;
+    const url = 'https://www.theater-trier.de/produktionen/x.html';
+    const am = '<span class="fs-8"> am Di <span class="nowrap">29.12.<span class="d-none">2026</span><span class="d-xxl-none">26</span></span></span>';
+    assert.deepEqual(abendeOhnePlatzhalter(await einAbend('theater-trier', url, { [url]: seite('', 'A B / C D'), [`${url}?ID_Vorstellung=17`]: seite(am, 'Zuzana Petrasová a. G.') }, ['2026-12-29'])), {
+        'w|2026-12-29': { dirigent: 'Jochem Hochstenbach', regie: 'Fernando Melo', besetzung: [{ rolle: 'Hänsel', name: 'Zuzana Petrasová' }, { rolle: 'Gretel', name: 'Lara Rieken' }] },
+    });
+    assert.deepEqual(trierProduktion('').rollen, []);
+});
+
+test('Meiningen: Tagesbesetzung mit Dirigent; ohne sie bleibt das Dirigat offen', async () => {
+    const zeile = (rolle, namen) => `<p>\n<span class="function">${rolle}: </span>\n<span class="person">${namen}</span>\n</p>`;
+    const seite = (kopf, dirigent, fasolt) => `<base href="https://www.staatstheater-meiningen.de/" />${zeile('Musikalische Leitung', 'Eric Staiger')}${zeile('Regie, Bühne, Kostüme', 'Markus Lüpertz')}
+        <div class="pageContainerWrapper besetzung "><h2 class="inline">${kopf}<div>${dirigent}${zeile('Anhilte, <span class="fw-normal">seine Frau</span>', 'Elke  Büchner')}${zeile('Fasolt', fasolt)}${zeile('Es spielt die', 'Meininger Hofkapelle')}</div>
+        <h2>Termine</h2><a href="./produktionen/x.html?ID_Vorstellung=11486&amp;m=615"><div class="day">\n14.02.27\n</div></a><a href="./produktionen/x.html?ID_Vorstellung=11487&amp;m=615"><div class="day">29.03.27</div></a>`;
+    const url = 'https://www.staatstheater-meiningen.de/produktionen/x.html?m=615';
+    const tag = 'https://www.staatstheater-meiningen.de/produktionen/x.html?ID_Vorstellung=11486&m=615';
+    const wechsel = '<a href="x">Keith Klein</a>/<a href="y">Mark Hightower</a>';
+    const abende = await einAbend('staatstheater-meiningen', url, {
+        [url]: seite('Besetzung</h2> <span class="besetzungsDate">(Um die Besetzung eines bestimmten Tages …)</span>', '', wechsel),
+        [tag]: seite('Tagesbesetzung</h2> <span class="besetzungsDate">(14.02.2027, 18:00)</span>', zeile('Musikalische Leitung der Vorstellung', 'Killian Farrell'), '<a href="x">Keith Klein</a>'),
+    }, ['2027-02-14', '2027-03-29']);
+    const frau = { rolle: 'Anhilte, seine Frau', name: 'Elke Büchner' };
+    assert.deepEqual(abende, {
+        'w|2027-02-14': { dirigent: 'Killian Farrell', regie: 'Markus Lüpertz', besetzung: [frau, { rolle: 'Fasolt', name: 'Keith Klein' }] },
+        'w|2027-03-29': { regie: 'Markus Lüpertz', besetzung: [frau] },
+    });
+    assert.deepEqual(meiningenProduktion('').team, []);
+});
+
+test('St. Gallen: Standardbesetzung und Auswahl der Abende, die Seite eines Abends nennt nur, wer singt', async () => {
+    const zeile = text => `<div class="productioncastandcrew__item">${text}</div>`;
+    const seite = (id, ramiro) => `<div class="productioncastandcrew__dayselector js-marker-cast-selector" data-production="434" data-performance="${id}" data-baselink="/programm/a-z/cenerentola/"><select>
+        <option value="0">Standardbesetzung</option><option value="3781">27.12.2026 19:00 - 22:10</option></select></div>
+        <div class="productioncastandcrew__header">Leitung</div>${zeile('Musikalische Leitung: <a href="x">Pietro Rizzo</a>')}${zeile('Inszenierung: Anna Bernreitner')}
+        <div class="productioncastandcrew__header">Besetzung</div>${zeile(`Don Ramiro: ${ramiro}`)}${zeile('Desdemona: Sylvia D&#39;Eramo')}${zeile('Hammerklavier: Roberto Forno')}${zeile('Herrenchor des Theaters St.Gallen, Sinfonieorchester')}`;
+    const beide = '<a href="x">Omar Mancini</a>/<a href="y">Patrick Kabongo</a>';
+    assert.deepEqual(stGallenAbende(seite(0, beide)), [{ datum: '2026-12-27', id: '3781', url: 'https://www.konzertundtheater.ch/programm/kalender/cenerentola/3781/' }]);
+    assert.equal(stGallenTag(seite(0, beide), { id: '3781' }), null);
+    assert.equal(stGallenProduktion(seite(0, beide)).rollen[0].text, 'Omar Mancini / Patrick Kabongo');
+    const basis = 'https://www.konzertundtheater.ch/programm/';
+    assert.deepEqual(await einAbend('theater-st-gallen', `${basis}kalender/cenerentola/3770/`, { [`${basis}a-z/cenerentola/`]: seite(0, beide), [`${basis}kalender/cenerentola/3781/`]: seite(3781, 'Patrick Kabongo') }, ['2026-12-05', '2026-12-27']), {
+        'w|2026-12-27': { dirigent: 'Pietro Rizzo', regie: 'Anna Bernreitner', besetzung: [{ rolle: 'Don Ramiro', name: 'Patrick Kabongo' }, { rolle: 'Desdemona', name: "Sylvia D'Eramo" }] },
+        'w|2026-12-05': { dirigent: 'Pietro Rizzo', regie: 'Anna Bernreitner', besetzung: [{ rolle: 'Desdemona', name: "Sylvia D'Eramo" }] },
+    });
 });

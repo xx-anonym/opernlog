@@ -331,12 +331,14 @@ const NEBEN_ZEILE = /foyer|probebühne|premierenfieber|treffpunkt|absacker|probe
 // "Verkaufsstart V-Club" (Volksoper), "MATINEE ZU …" (Essen). Nicht "Vorverkauf über …": das steht in
 // Augsburg unter jeder Vorstellung.
 // Deutsche Oper am Rhein: "Opernwerkstatt Oper" drei Zeilen unter dem Datum.
+// Luzern: "Operncafé", nur als ganze Zeile – andere Häuser haben ein Café,
+// in dem die Einführung stattfindet.
 const ORT_NEBENHER = /treffpunkt|probebühne|probenbesuch|click in|absacker|opernwerkstatt/i;
 // Abgesagt: Greifswald lässt den Termin stehen und schreibt "So entfällt 18:00".
 const ABGESAGT = /\b(entfällt|abgesagt|fällt aus)\b/i;
-const NUR_NEBENHER = /^(\S*einführung\S*|\S*matin[ée]e\S*|\S*soir[ée]e\S*|führung|öffentliche probe|generalprobe|\S*gespräch|workshop|verkaufsstart.*)$|^(kostprobe|\S*matin[ée]e|öffentliche[rs]? probe|probenbesuch)/i;
+const NUR_NEBENHER = /^(\S*einführung\S*|\S*matin[ée]e\S*|\S*soir[ée]e\S*|führung|operncaf[ée]|öffentliche probe|generalprobe|\S*gespräch|workshop|verkaufsstart.*)$|^(kostprobe|\S*matin[ée]e|öffentliche[rs]? probe|probenbesuch)/i;
 
-const EINDEUTIG_NEBENHER = /^(einführungsgespräch|\S*matin[ée]e\S*|\S*soir[ée]e\S*|führung|öffentliche[rs]? probe.*|probenbesuch.*|generalprobe|workshop|verkaufsstart.*)$|^(kostprobe|\S*matin[ée]e|öffentliche[rs]? probe|probenbesuch)/i;
+const EINDEUTIG_NEBENHER = /^(einführungsgespräch|\S*matin[ée]e\S*|\S*soir[ée]e\S*|führung|operncaf[ée]|öffentliche[rs]? probe.*|probenbesuch.*|generalprobe|workshop|verkaufsstart.*)$|^(kostprobe|\S*matin[ée]e|öffentliche[rs]? probe|probenbesuch)/i;
 
 const TERMINE_KOPF = /^(alle\s+)?(vorstellungs|spiel)?termine(\s*(und|&)\s*(karten|tickets))?:?$/i;
 const BEGLEITPROGRAMM = /^(zusatzangebote?|begleitprogramm|rahmenprogramm|rund um die vorstellung|außerdem)$/i;

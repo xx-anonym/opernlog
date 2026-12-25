@@ -1,0 +1,1340 @@
+{
+ "haus": "staatstheater-meiningen",
+ "stand": "2026-12-25",
+ "quelle": "https://www.staatstheater-meiningen.de/spielplan/index-2.html",
+ "abende": {
+  "tannhaeuser|2026-09-30": {
+   "zeit": "18:30",
+   "regie": "Ansgar Haag",
+   "besetzung": [
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Biterolf",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Mikko Järviluoto"
+    },
+    {
+     "rolle": "Elisabeth, Venus",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Ein junger Hirte",
+     "name": "Hannah Gries"
+    }
+   ]
+  },
+  "tannhaeuser|2026-10-11": {
+   "zeit": "18:30",
+   "regie": "Ansgar Haag",
+   "besetzung": [
+    {
+     "rolle": "Walther von der Vogelweide",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Biterolf",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Heinrich der Schreiber",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Reinmar von Zweter",
+     "name": "Mikko Järviluoto"
+    },
+    {
+     "rolle": "Elisabeth, Venus",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Ein junger Hirte",
+     "name": "Hannah Gries"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-11-03": {
+   "zeit": "19:30",
+   "regie": "Dominik Wilgenbus",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Fürst Lippert-Weylersheim",
+     "name": "Matthias Herold"
+    },
+    {
+     "rolle": "Anhilte, seine Frau",
+     "name": "Elke Büchner"
+    },
+    {
+     "rolle": "Edwin, beider Sohn",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Komtesse Stasi",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Feri Bácsi",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Oberleutnant von Rohnsdorff",
+     "name": "Steffen Köllner"
+    },
+    {
+     "rolle": "Kiss, Notar",
+     "name": "Silvio Wild"
+    },
+    {
+     "rolle": "MacGrave, Botschafter",
+     "name": "Matthias Richter"
+    },
+    {
+     "rolle": "Groom",
+     "name": "Yannik Schiller"
+    }
+   ]
+  },
+  "otello|2026-11-07": {
+   "zeit": "19:30",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Taylor Haines"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Tamta Tarielashvili"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Hans Gebhardt"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-11-13": {
+   "zeit": "19:30",
+   "regie": "Dominik Wilgenbus",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Fürst Lippert-Weylersheim",
+     "name": "Matthias Herold"
+    },
+    {
+     "rolle": "Anhilte, seine Frau",
+     "name": "Elke Büchner"
+    },
+    {
+     "rolle": "Edwin, beider Sohn",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Komtesse Stasi",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Feri Bácsi",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Oberleutnant von Rohnsdorff",
+     "name": "Steffen Köllner"
+    },
+    {
+     "rolle": "Kiss, Notar",
+     "name": "Silvio Wild"
+    },
+    {
+     "rolle": "MacGrave, Botschafter",
+     "name": "Matthias Richter"
+    },
+    {
+     "rolle": "Groom",
+     "name": "Yannik Schiller"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-11-14": {
+   "zeit": "19:30",
+   "regie": "Dominik Wilgenbus",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Fürst Lippert-Weylersheim",
+     "name": "Matthias Herold"
+    },
+    {
+     "rolle": "Anhilte, seine Frau",
+     "name": "Elke Büchner"
+    },
+    {
+     "rolle": "Edwin, beider Sohn",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Komtesse Stasi",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Feri Bácsi",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Oberleutnant von Rohnsdorff",
+     "name": "Steffen Köllner"
+    },
+    {
+     "rolle": "Kiss, Notar",
+     "name": "Silvio Wild"
+    },
+    {
+     "rolle": "MacGrave, Botschafter",
+     "name": "Matthias Richter"
+    },
+    {
+     "rolle": "Groom",
+     "name": "Yannik Schiller"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-11-18": {
+   "zeit": "20:00",
+   "regie": "Dominik Wilgenbus",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Fürst Lippert-Weylersheim",
+     "name": "Matthias Herold"
+    },
+    {
+     "rolle": "Anhilte, seine Frau",
+     "name": "Elke Büchner"
+    },
+    {
+     "rolle": "Edwin, beider Sohn",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Komtesse Stasi",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Feri Bácsi",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Oberleutnant von Rohnsdorff",
+     "name": "Steffen Köllner"
+    },
+    {
+     "rolle": "Kiss, Notar",
+     "name": "Silvio Wild"
+    },
+    {
+     "rolle": "MacGrave, Botschafter",
+     "name": "Matthias Richter"
+    },
+    {
+     "rolle": "Groom",
+     "name": "Yannik Schiller"
+    }
+   ]
+  },
+  "otello|2026-11-20": {
+   "zeit": "19:30",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Taylor Haines"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Tamta Tarielashvili"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Hans Gebhardt"
+    }
+   ]
+  },
+  "otello|2026-12-11": {
+   "zeit": "19:30",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Taylor Haines"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Tamta Tarielashvili"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Hans Gebhardt"
+    }
+   ]
+  },
+  "ring-rheingold|2026-12-19": {
+   "zeit": "19:30",
+   "regie": "Markus Lüpertz",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Albert Pesendorfer"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Loge",
+     "name": "John Heuzenroeder"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Sara-Maria Saalmann"
+    }
+   ]
+  },
+  "csardasfuerstin|2026-12-28": {
+   "zeit": "19:30",
+   "dirigent": "Eric Staiger",
+   "regie": "Dominik Wilgenbus",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Fürst Lippert-Weylersheim",
+     "name": "Matthias Herold"
+    },
+    {
+     "rolle": "Anhilte, seine Frau",
+     "name": "Elke Büchner"
+    },
+    {
+     "rolle": "Edwin, beider Sohn",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Komtesse Stasi",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Graf Boni Kánciánu",
+     "name": "Johannes Mooser"
+    },
+    {
+     "rolle": "Feri Bácsi",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Oberleutnant von Rohnsdorff",
+     "name": "Steffen Köllner"
+    },
+    {
+     "rolle": "Kiss, Notar",
+     "name": "Silvio Wild"
+    },
+    {
+     "rolle": "MacGrave, Botschafter",
+     "name": "Matthias Richter"
+    },
+    {
+     "rolle": "Groom",
+     "name": "Yannik Schiller"
+    }
+   ]
+  },
+  "ring-rheingold|2027-01-07": {
+   "zeit": "19:30",
+   "dirigent": "Eric Staiger",
+   "regie": "Markus Lüpertz",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Albert Pesendorfer"
+    },
+    {
+     "rolle": "Donner",
+     "name": "Johannes Mooser"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Loge",
+     "name": "John Heuzenroeder"
+    },
+    {
+     "rolle": "Fricka",
+     "name": "Marianne Schechtel"
+    },
+    {
+     "rolle": "Freia",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Erda",
+     "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Fasolt",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Floßhilde",
+     "name": "Julia Rutigliano"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-09": {
+   "zeit": "19:30",
+   "dirigent": "Noori Cho",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Don Ottavio, ihr Verlobter",
+     "name": "Aleksey Kursanov"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Der Komtur",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Hannah Gries"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-14": {
+   "zeit": "19:30",
+   "dirigent": "Noori Cho",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Don Ottavio, ihr Verlobter",
+     "name": "Aleksey Kursanov"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Der Komtur",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Hannah Gries"
+    }
+   ]
+  },
+  "don-giovanni|2027-01-31": {
+   "zeit": "15:00",
+   "dirigent": "Noori Cho",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Don Giovanni",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Donna Anna",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Don Ottavio, ihr Verlobter",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Donna Elvira",
+     "name": "Emma McNairy"
+    },
+    {
+     "rolle": "Der Komtur",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Leporello",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Masetto",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Zerlina",
+     "name": "Hannah Gries"
+    }
+   ]
+  },
+  "ring-rheingold|2027-02-14": {
+   "zeit": "18:00",
+   "dirigent": "Eric Staiger",
+   "regie": "Markus Lüpertz",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Albert Pesendorfer"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Loge",
+     "name": "John Heuzenroeder"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Sara-Maria Saalmann"
+    }
+   ]
+  },
+  "otello|2027-03-14": {
+   "zeit": "15:00",
+   "dirigent": "Eric Staiger",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Taylor Haines"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Lodovico",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Tamta Tarielashvili"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Hans Gebhardt"
+    }
+   ]
+  },
+  "ring-rheingold|2027-03-29": {
+   "zeit": "18:00",
+   "dirigent": "Eric Staiger",
+   "regie": "Markus Lüpertz",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Albert Pesendorfer"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Loge",
+     "name": "John Heuzenroeder"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Sara-Maria Saalmann"
+    }
+   ]
+  },
+  "otello|2027-04-01": {
+   "zeit": "19:30",
+   "dirigent": "Eric Staiger",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Taylor Haines"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Tamta Tarielashvili"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Hans Gebhardt"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-04-16": {
+   "zeit": "19:30",
+   "dirigent": "Eric Staiger",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Vitellia",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Sesto",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Servilia",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Publio",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Annio",
+     "name": "Marianne Schechtel"
+    }
+   ]
+  },
+  "csardasfuerstin|2027-04-20": {
+   "zeit": "15:00",
+   "dirigent": "Killian Farrell",
+   "regie": "Dominik Wilgenbus",
+   "besetzung": [
+    {
+     "rolle": "Sylva Varescu",
+     "name": "Lena Kutzner"
+    },
+    {
+     "rolle": "Fürst Lippert-Weylersheim",
+     "name": "Matthias Herold"
+    },
+    {
+     "rolle": "Anhilte, seine Frau",
+     "name": "Elke Büchner"
+    },
+    {
+     "rolle": "Edwin, beider Sohn",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Komtesse Stasi",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Feri Bácsi",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Oberleutnant von Rohnsdorff",
+     "name": "Steffen Köllner"
+    },
+    {
+     "rolle": "Kiss, Notar",
+     "name": "Silvio Wild"
+    },
+    {
+     "rolle": "MacGrave, Botschafter",
+     "name": "Matthias Richter"
+    },
+    {
+     "rolle": "Groom",
+     "name": "Yannik Schiller"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-04-23": {
+   "zeit": "19:30",
+   "dirigent": "Eric Staiger",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Vitellia",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Sesto",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Servilia",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Publio",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Annio",
+     "name": "Marianne Schechtel"
+    }
+   ]
+  },
+  "otello|2027-04-30": {
+   "zeit": "19:30",
+   "dirigent": "Killian Farrell",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Otello",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Desdemona",
+     "name": "Taylor Haines"
+    },
+    {
+     "rolle": "Jago",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Cassio",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Roderigo",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Lodovico",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Montano",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Emilia",
+     "name": "Tamta Tarielashvili"
+    },
+    {
+     "rolle": "Ein Herold",
+     "name": "Hans Gebhardt"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-05-02": {
+   "zeit": "18:00",
+   "dirigent": "Eric Staiger",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Vitellia",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Sesto",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Servilia",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Publio",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Annio",
+     "name": "Marianne Schechtel"
+    }
+   ]
+  },
+  "ring-rheingold|2027-05-19": {
+   "zeit": "19:30",
+   "dirigent": "Killian Farrell",
+   "regie": "Markus Lüpertz",
+   "besetzung": [
+    {
+     "rolle": "Wotan",
+     "name": "Albert Pesendorfer"
+    },
+    {
+     "rolle": "Froh",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Loge",
+     "name": "John Heuzenroeder"
+    },
+    {
+     "rolle": "Alberich",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Mime",
+     "name": "Tobias Glagau"
+    },
+    {
+     "rolle": "Fafner",
+     "name": "Selcuk Hakan Tiraşoğlu"
+    },
+    {
+     "rolle": "Woglinde",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Wellgunde",
+     "name": "Sara-Maria Saalmann"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-05-22": {
+   "zeit": "19:30",
+   "dirigent": "Eric Staiger",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Vitellia",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Sesto",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Servilia",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Publio",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Annio",
+     "name": "Marianne Schechtel"
+    }
+   ]
+  },
+  "falstaff|2027-06-11": {
+   "zeit": "19:30",
+   "dirigent": "Killian Farrell",
+   "regie": "Vivien Hohnholz",
+   "besetzung": [
+    {
+     "rolle": "Falstaff",
+     "name": "Simon Bailey"
+    },
+    {
+     "rolle": "Alice",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Meg",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Quickly",
+     "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Nanetta",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Fenton",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Ford",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Bardolfo",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Pistola",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Cajus",
+     "name": "Tobias Glagau"
+    }
+   ]
+  },
+  "falstaff|2027-06-13": {
+   "zeit": "18:00",
+   "dirigent": "Killian Farrell",
+   "regie": "Vivien Hohnholz",
+   "besetzung": [
+    {
+     "rolle": "Falstaff",
+     "name": "Simon Bailey"
+    },
+    {
+     "rolle": "Alice",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Meg",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Quickly",
+     "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Nanetta",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Fenton",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Ford",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Bardolfo",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Pistola",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Cajus",
+     "name": "Tobias Glagau"
+    }
+   ]
+  },
+  "falstaff|2027-06-20": {
+   "zeit": "18:00",
+   "dirigent": "Killian Farrell",
+   "regie": "Vivien Hohnholz",
+   "besetzung": [
+    {
+     "rolle": "Falstaff",
+     "name": "Simon Bailey"
+    },
+    {
+     "rolle": "Alice",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Meg",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Quickly",
+     "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Nanetta",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Fenton",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Ford",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Bardolfo",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Pistola",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Cajus",
+     "name": "Tobias Glagau"
+    }
+   ]
+  },
+  "falstaff|2027-06-30": {
+   "zeit": "19:30",
+   "dirigent": "Killian Farrell",
+   "regie": "Vivien Hohnholz",
+   "besetzung": [
+    {
+     "rolle": "Falstaff",
+     "name": "Simon Bailey"
+    },
+    {
+     "rolle": "Alice",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Meg",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Quickly",
+     "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Nanetta",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Fenton",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Ford",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Bardolfo",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Pistola",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Cajus",
+     "name": "Tobias Glagau"
+    }
+   ]
+  },
+  "clemenza-di-tito|2027-07-01": {
+   "zeit": "19:30",
+   "dirigent": "Noori Cho",
+   "regie": "Hinrich Horstkotte",
+   "besetzung": [
+    {
+     "rolle": "Vitellia",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Sesto",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Servilia",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Publio",
+     "name": "Keith Klein"
+    },
+    {
+     "rolle": "Annio",
+     "name": "Marianne Schechtel"
+    }
+   ]
+  },
+  "falstaff|2027-07-03": {
+   "zeit": "19:30",
+   "dirigent": "Noori Cho",
+   "regie": "Vivien Hohnholz",
+   "besetzung": [
+    {
+     "rolle": "Falstaff",
+     "name": "Simon Bailey"
+    },
+    {
+     "rolle": "Alice",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Meg",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Quickly",
+     "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Nanetta",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Fenton",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Ford",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Bardolfo",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Pistola",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Cajus",
+     "name": "Tobias Glagau"
+    }
+   ]
+  },
+  "falstaff|2027-07-13": {
+   "zeit": "19:30",
+   "dirigent": "Killian Farrell",
+   "regie": "Vivien Hohnholz",
+   "besetzung": [
+    {
+     "rolle": "Falstaff",
+     "name": "Simon Bailey"
+    },
+    {
+     "rolle": "Alice",
+     "name": "Lubov Karetnikova"
+    },
+    {
+     "rolle": "Meg",
+     "name": "Sara-Maria Saalmann"
+    },
+    {
+     "rolle": "Quickly",
+     "name": "Abongile Fumba"
+    },
+    {
+     "rolle": "Nanetta",
+     "name": "Hannah Gries"
+    },
+    {
+     "rolle": "Fenton",
+     "name": "Garrett Evers"
+    },
+    {
+     "rolle": "Ford",
+     "name": "Shin Taniguchi"
+    },
+    {
+     "rolle": "Bardolfo",
+     "name": "Isaac Lee"
+    },
+    {
+     "rolle": "Pistola",
+     "name": "Mark Hightower"
+    },
+    {
+     "rolle": "Cajus",
+     "name": "Tobias Glagau"
+    }
+   ]
+  }
+ }
+}

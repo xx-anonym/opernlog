@@ -401,6 +401,13 @@ test('eine Opernwerkstatt ist keine Vorstellung, auch wenn sie erst drei Zeilen 
     assert.deepEqual(termineMitZeiten(text, fenster).termine, ['2027-05-27']);
 });
 
+test('ein Operncafé ist keine Vorstellung', () => {
+    // Luzerner Theater: der 13. Februar stand als Abend des Holländers in der App
+    const fenster = { von: '2026-12-25', bis: '2027-09-30' };
+    const text = 'Sa 13.02.\n15.00 Uhr\nOperncafé\nOper\nDer fliegende Holländer\nFoyer\nSo 28.02.\n17.00 Uhr\nPremiere\nOper\nEinführung im Operncafé';
+    assert.deepEqual(termineMitZeiten(text, fenster).termine, ['2027-02-28']);
+});
+
 import { saisonAusAdresse } from '../werkzeug/spielplan-termine.mjs';
 
 test('eine Spielzeit in der Adresse gilt für Tage ohne Jahr', () => {

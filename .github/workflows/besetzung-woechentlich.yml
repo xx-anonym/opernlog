@@ -42,8 +42,9 @@ jobs:
     # Fest statt ubuntu-latest, siehe tests.yml.
     runs-on: ubuntu-24.04
     # 60 statt 30 seit 1.12.2026: 14 Häuser, Wien allein liest gut 140 Seiten.
+    # 90 seit 25.12.2026: 51 Häuser, der Lauf brauchte schon mit 38 gut 40 Minuten.
     # Eine Sicherung gegen hängende Abrufe, keine Grenze von GitHub (6 Stunden).
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     permissions:
       contents: write
