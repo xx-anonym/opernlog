@@ -87,6 +87,7 @@ export function EinstellungenPage() {
     const links = document.createElement('p');
     links.className = 'rechtstext-zeile';
     links.innerHTML = `
+      <a class="rechtstext-link" href="/ueber/">Über OpernLog</a>
       <a class="rechtstext-link" href="${escapeHTML(supportMailLink())}">Feedback</a>
       <a class="rechtstext-link" href="#/datenschutz">Datenschutz</a>
       <a class="rechtstext-link" href="#/bildnachweise">Bildnachweise</a>`;

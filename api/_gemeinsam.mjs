@@ -139,7 +139,7 @@ ${inhalt}
     <p class="klein">OpernLog ist ein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
   </main>
   <footer class="fuss">
-    <a href="/">opernlog.de</a> · <a href="/#/datenschutz">Datenschutz</a> · <a href="/#/bildnachweise">Bildnachweise</a>
+    <a href="/">opernlog.de</a> · <a href="/ueber/">Über OpernLog</a> · <a href="/#/datenschutz">Datenschutz</a> · <a href="/#/bildnachweise">Bildnachweise</a>
   </footer>
 </body>
 </html>

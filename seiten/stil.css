@@ -221,6 +221,9 @@ html:not(.konto) .mit-konto, .konto .ohne-konto { display: none; }
 }
 .knopf:hover { background: var(--rot-hell); }
 
+/* Auf sehr schmalen Handys ragte der Knopf in der Leiste über den Rand. */
+@media (max-width: 359px) { .kopf .knopf--kopf { padding-inline: 14px; } }
+
 /* Ein zweiter Knopf, leiser als "In OpernLog öffnen" – etwa "In den
    Kalender" auf einer geteilten Liste (api/liste.mjs). */
 .knopf--leise { background: transparent; color: var(--gold-hell); }
@@ -234,6 +237,18 @@ html:not(.konto) .mit-konto, .konto .ohne-konto { display: none; }
     border-top: 1px solid var(--linie);
 }
 .fuss a { color: var(--sehr-leise); }
+
+/* Über OpernLog (/ueber/): Fließtext, deshalb schmaler als die Listen. */
+.ueber { max-width: calc(40rem + 40px); }
+.ueber p, .ueber li, .ueber dd { text-wrap: pretty; overflow-wrap: break-word; }
+.ueber article p { margin: 0 0 0.75rem; }
+.ueber article .anriss { margin: 0.5rem 0 0; }
+.ueber b { color: #fff; }
+.ueber .fakten { gap: 0.6rem 1.1rem; margin: 0 0 0.9rem; }
+@media (max-width: 480px) {
+    .ueber .fakten { grid-template-columns: 1fr; gap: 0; }
+    .ueber .fakten dd + dt { margin-top: 0.7rem; }
+}
 
 /* Geteilte Abende und Rückblicke (api/abend.mjs, api/rueckblick.mjs). */
 .still { color: inherit; text-decoration: none; }

@@ -33,7 +33,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { SUPABASE_URL } from '../../src/config.js';
+import { SUPABASE_URL, SUPPORT_ADRESSE } from '../../src/config.js';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { operas } from '../../src/data/operas.js';
@@ -49,7 +49,7 @@ import { ENTHAELT } from '../../src/data/sammlungen.js';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const SEITE = 'https://opernlog.de';
-export const ORDNER = { werk: 'oper', haus: 'haus', komponist: 'komponist', stadt: 'stadt', person: 'person' };
+export const ORDNER = { werk: 'oper', haus: 'haus', komponist: 'komponist', stadt: 'stadt', person: 'person', ueber: 'ueber' };
 
 // ── Kleinigkeiten ─────────────────────────────────────────────────────────
 
@@ -151,7 +151,7 @@ function vormerkKnopf(t, { werk, haus }) {
 // ── Gerüst ────────────────────────────────────────────────────────────────
 
 // Die Brotkrumen im Treffer: "OpernLog › Opern › Tosca" statt der Adresse.
-const BEREICH = { werk: 'Opern', haus: 'Häuser', komponist: 'Komponisten', stadt: 'Städte', person: 'Mitwirkende' };
+const BEREICH = { werk: 'Opern', haus: 'Häuser', komponist: 'Komponisten', stadt: 'Städte', person: 'Mitwirkende', ueber: 'Über OpernLog' };
 function brotkrumen(art, name = null, url = null) {
     const stufen = [
         { name: 'OpernLog', url: `${SEITE}/` },
@@ -168,7 +168,9 @@ function brotkrumen(art, name = null, url = null) {
 // knopf: was der Knopf unter dem Inhalt sagt. Personenseiten laden seit
 // 4.12.2026 zum Folgen ein – dafür braucht es ein Konto, und genau dort ist
 // der Knopf in der App.
-function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen = null, kanonisch = url, knopf = 'In OpernLog öffnen', mitEinstieg = false }) {
+// starten: unten "Operntagebuch starten" für Leute ohne Konto. kurz: der eine
+// Satz darunter, was OpernLog ist. klasse: am <main>.
+function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen = null, kanonisch = url, knopf = 'In OpernLog öffnen', mitEinstieg = false, starten = mitEinstieg, kurz = true, klasse = '' }) {
     if (krumen) daten = [krumen, ...daten];
     const ld = daten.length
         ? `\n  <script type="application/ld+json">${JSON.stringify(daten.length === 1 ? daten[0] : daten).replace(/</g, '\\u003c')}</script>`
@@ -204,13 +206,13 @@ function seite({ titel, beschreibung, url, bild, inhalt, daten = [], app, krumen
     <a class="knopf knopf--kopf mit-konto" href="${maske(app)}">In OpernLog öffnen</a>
   </header>
   <nav class="bereiche"><a href="/oper/">Opern</a><a href="/haus/">Häuser</a><a href="/stadt/">Städte</a><a href="/komponist/">Komponisten</a><a href="/person/">Mitwirkende</a></nav>
-  <main>
+  <main${klasse ? ` class="${klasse}"` : ''}>
 ${inhalt}
-    <p class="weiter">${mitEinstieg ? `<a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="${maske(app)}">${maske(knopf)}</a>` : `<a class="knopf" href="${maske(app)}">${maske(knopf)}</a>`}</p>
-    <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>
+    <p class="weiter">${starten ? `<a class="knopf ohne-konto" href="/#/auth" data-registrieren>Operntagebuch starten</a><a class="knopf mit-konto" href="${maske(app)}">${maske(knopf)}</a>` : `<a class="knopf" href="${maske(app)}">${maske(knopf)}</a>`}</p>${kurz ? `
+    <p class="klein">OpernLog ist dein Operntagebuch: Abende festhalten und bewerten, sehen, was wo läuft, mit Freunden teilen. Kostenlos, ohne Werbung.</p>` : ''}
   </main>
   <footer class="fuss">
-    <a href="/">opernlog.de</a> · <a href="/#/datenschutz">Datenschutz</a> · <a href="/#/bildnachweise">Bildnachweise</a>
+    <a href="/">opernlog.de</a> · <a href="/ueber/">Über OpernLog</a> · <a href="/#/datenschutz">Datenschutz</a> · <a href="/#/bildnachweise">Bildnachweise</a>
   </footer>
   <script>
     // Was seit dem Stand des Spielplans vorbei ist, ausblenden.
@@ -863,6 +865,68 @@ ${eintraege.map(e => `        <li><a href="${adresse(art, e.id)}">${maske(e.name
     });
 }
 
+// ── Über OpernLog ─────────────────────────────────────────────────────────
+//
+// /ueber/ (seit 25.12.2026, Jonas nach Vorschau): für Leute, die OpernLog von
+// Google oder Instagram kennen und wissen wollen, was es ist, was es kostet
+// und woher die Angaben stammen. Ohne Namen des Betreibers (sein Wunsch, wie
+// auf der Datenschutzseite). Ändert sich eine Quelle oder ein Takt, gehört es
+// hier nachgetragen; die Zahlen prüft tests/checks/ueber.test.js.
+export function ueberSeite() {
+    const mail = maske(SUPPORT_ADRESSE);
+    const url = `${SEITE}/${ORDNER.ueber}/`;
+    const beschreibung = 'OpernLog ist ein kostenloses Tagebuch für Opernabende. Was du damit machen kannst, woher Spielpläne und Besetzungen kommen und wer dahintersteckt.';
+    return seite({
+        titel: 'Was ist OpernLog? Das Operntagebuch im Überblick | OpernLog',
+        beschreibung,
+        url,
+        app: '/',
+        krumen: brotkrumen('ueber'),
+        starten: true,
+        kurz: false,
+        klasse: 'ueber',
+        daten: [{
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'Über OpernLog',
+            description: beschreibung,
+            url,
+            inLanguage: 'de',
+            mainEntity: { '@type': 'Organization', name: 'OpernLog', url: `${SEITE}/`, logo: `${SEITE}/icons/icon-any-192.png`, email: SUPPORT_ADRESSE },
+        }],
+        inhalt: `
+    <article>
+      <h1>Über OpernLog</h1>
+      <p class="anriss">OpernLog ist ein Tagebuch für Opernabende. Du hältst fest, was du gesehen hast, und siehst, was demnächst läuft.</p>
+
+      <h2>Was du damit machen kannst</h2>
+      <ul class="wissen">
+        <li><b>Abende festhalten:</b> Haus, Besetzung, Sterne und ein paar Sätze. Auch Abende von früher.</li>
+        <li><b>Abende vormerken:</b> aus den Spielplänen von über 90 Häusern in Deutschland, Österreich und der Schweiz.</li>
+        <li><b>Personen folgen:</b> sehen, wo eine Sängerin oder ein Dirigent als Nächstes auftritt.</li>
+        <li><b>Mit Freunden teilen:</b> lesen, was sie gesehen haben und wie es ihnen gefallen hat.</li>
+      </ul>
+
+      <h2>Was es kostet</h2>
+      <p>Nichts, und es gibt keine Werbung. Stöbern kannst du ohne Konto. Für dein Tagebuch brauchst du nur eine E-Mail-Adresse, kein Passwort.</p>
+      <p>OpernLog läuft im Browser, auf dem Handy und am Laptop. Auf dem Handy kannst du es wie eine App auf den Startbildschirm legen.</p>
+
+      <h2>Woher die Daten kommen</h2>
+      <dl class="fakten">
+        <dt>Spielpläne</dt><dd>Von den Webseiten und aus den Spielzeitheften der Häuser, jeden Monat neu gelesen.</dd>
+        <dt>Besetzungen</dt><dd>Von den Webseiten von über 50 Häusern, in der Regel jede Woche neu gelesen.</dd>
+        <dt>Texte</dt><dd>Handlung und Wissenswertes sind eigens für OpernLog geschrieben, mit Hilfe von KI.</dd>
+        <dt>Bilder</dt><dd>Von Wikimedia Commons, siehe <a href="/#/bildnachweise">Bildnachweise</a>.</dd>
+      </dl>
+      <p>Häuser besetzen manchmal kurzfristig um oder sagen ab. Im Zweifel gilt die Seite des Hauses, sie ist bei den Terminen verlinkt.</p>
+
+      <h2>Wer dahintersteckt</h2>
+      <p>OpernLog ist ein privates Projekt und gehört zu keinem Opernhaus. Karten gibt es nicht hier, sondern direkt beim Haus.</p>
+      <p>Stimmt etwas nicht, oder fehlt dein Haus? Schreib an <a href="mailto:${mail}">${mail}</a>.</p>
+    </article>`,
+    });
+}
+
 const nachName = (a, b) => a.name.localeCompare(b.name, 'de');
 
 /**
@@ -935,6 +999,8 @@ export function seitenErzeugen({ werke = operas, haeuser = operaHouses, komponis
         art: 'person',
         eintraege: personen.map(p => ({ id: p.id, name: p.name, zusatz: `${p.abende.length} ${p.abende.length === 1 ? 'Abend' : 'Abende'}` })),
     }));
+
+    seiten.set(`${ORDNER.ueber}/index.html`, ueberSeite());
 
     // In die Sitemap nur Seiten, die ihre eigene Hauptadresse sind.
     const anderswo = new Set([...staedte].filter(([, liste]) => stadtMitEinemHaus(liste)).map(([stadt]) => `${ORDNER.stadt}/${stadtId(stadt)}/index.html`));

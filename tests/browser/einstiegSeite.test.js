@@ -174,3 +174,21 @@ test('ein Verweis, der kein Abend ist, führt nur auf die Startseite', { skip: f
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
+
+// Auf 320 px ragte "Kostenlos starten" 8 px über den Rand, "In OpernLog
+// öffnen" 19 px (gefunden am 25.12.2026).
+test('sehr schmale Handys: "Über OpernLog" und eine Hausseite passen in die Breite', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    for (const angemeldet of [false, true]) {
+        const { ctx, p, fehler } = await hausseite({ angemeldet, breite: 320 });
+        try {
+            const zuBreit = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+            assert.ok(await zuBreit() <= 0, `Hausseite, angemeldet: ${angemeldet}`);
+            await p.goto(`${server.url}/ueber/index.html`);
+            assert.equal(await p.textContent('h1'), 'Über OpernLog');
+            assert.ok(await zuBreit() <= 0, `Über OpernLog, angemeldet: ${angemeldet}`);
+            assert.deepEqual(await kopfKnopf(p), [angemeldet ? 'In OpernLog öffnen' : 'Kostenlos starten']);
+            assert.equal(await p.isVisible('.weiter [data-registrieren]'), !angemeldet);
+            assert.deepEqual(fehler, []);
+        } finally { await ctx.close(); }
+    }
+});

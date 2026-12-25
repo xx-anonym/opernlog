@@ -86,7 +86,7 @@ export function LandingPage({ stoebern } = {}) {
         </section>
         <section class="landing__schluss">
             <a class="landing__knopf landing__knopf--haupt" href="#/auth" data-registrieren>Kostenlos starten</a>
-            <p class="landing__fuss"><a href="/oper/">Opern</a> · <a href="/stadt/">Städte</a> · <a href="#/bildnachweise">Bildnachweise</a> · <a href="#/datenschutz">Datenschutz</a></p>
+            <p class="landing__fuss"><a href="/ueber/">Über OpernLog</a> · <a href="/oper/">Opern</a> · <a href="/stadt/">Städte</a> · <a href="#/bildnachweise">Bildnachweise</a> · <a href="#/datenschutz">Datenschutz</a></p>
         </section>`;
 
     // "Kostenlos starten" öffnet die Anmeldung gleich beim Registrieren.

@@ -41,17 +41,17 @@ const mailTeile = (href) => {
     return { an: href.split('?')[0], betreff: p.get('subject'), text: p.get('body') };
 };
 
-test('Einstellungen: "Feedback · Datenschutz · Bildnachweise" in einer Zeile', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+test('Einstellungen: "Über OpernLog · Feedback · Datenschutz · Bildnachweise" in einer Zeile', { skip: fehltPlaywright, timeout: 60000 }, async () => {
     const { ctx, p, fehler } = await seite('#/einstellungen');
     try {
         await p.waitForSelector('#einstellungen .rechtstext-link', { timeout: 15000 });
         await vorhangAuf(p);
         const link = p.locator('#einstellungen .rechtstext-link', { hasText: 'Feedback' });
         assert.equal(await link.count(), 1);
-        // Nebeneinander, nicht untereinander: alle drei auf einer Höhe.
+        // Nebeneinander, nicht untereinander: alle vier auf einer Höhe.
         const oben = await p.$$eval('#einstellungen .rechtstext-zeile .rechtstext-link',
             as => as.map(a => Math.round(a.getBoundingClientRect().top)));
-        assert.equal(oben.length, 3);
+        assert.equal(oben.length, 4);
         assert.equal(new Set(oben).size, 1, `untereinander: ${oben}`);
         const m = mailTeile(await link.getAttribute('href'));
         assert.equal(m.an, 'mailto:support@opernlog.de');
