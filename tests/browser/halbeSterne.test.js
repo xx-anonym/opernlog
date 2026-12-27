@@ -52,7 +52,7 @@ test('Eingabe: linke Hälfte des vierten Sterns – ein halber Stern, halb gefü
     } finally { await ctx.close(); }
 });
 
-test('über dem Diagramm: 3,6 als dreieinhalb, gold, ohne "½"', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+test('über dem Diagramm im Profil: 3,6 als dreieinhalb, gold, ohne "½"', { skip: fehltPlaywright, timeout: 60000 }, async () => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     const p = await ctx.newPage();
     const UID = '11111111-1111-1111-1111-111111111111';
@@ -63,7 +63,8 @@ test('über dem Diagramm: 3,6 als dreieinhalb, gold, ohne "½"', { skip: fehltPl
             { id: 'aaaaaaaa-1111-4000-8000-000000000003', user_id: UID, opera_id: 'tosca', house_id: 'oper-koeln', date: '2026-03-01', rating: 4 },
         ]);
         await ersetzeSupabase(p);
-        await p.goto(`${server.url}/index.html#/opera/tosca`);
+        // Auf Werk- und Hausseiten steht der Schnitt seit 27.12.2026 nur noch im Kopf.
+        await p.goto(`${server.url}/index.html#/profile`);
         await p.waitForFunction(() => !!window.supabase, null, { timeout: 15000 });
         await vorhangAuf(p);
         await p.waitForSelector('.ratings-histogram__avg-stars .star');

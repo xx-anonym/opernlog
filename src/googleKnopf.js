@@ -62,9 +62,10 @@ export async function nonceErzeugen() {
 
 /**
  * Setzt Googles Knopf in ziel. Gibt true zurück, wenn er steht.
- * anmelden(token, nonce) löst das Token bei Supabase ein; fehler(err) meldet.
+ * anmelden(token, nonce) löst das Token bei Supabase ein; fehler(err) meldet;
+ * breite() misst beim Zeichnen, wie viel Platz da ist.
  */
-export async function googleKnopfEinsetzen(ziel, { anmelden, fehler, breite = 320 }) {
+export async function googleKnopfEinsetzen(ziel, { anmelden, fehler, breite = () => 320 }) {
     if (!googleKnopfMoeglich()) return false;
     const gis = await gisLaden();
     if (!gis || !ziel.isConnected) return false;
@@ -90,10 +91,11 @@ export async function googleKnopfEinsetzen(ziel, { anmelden, fehler, breite = 32
             theme: 'outline',
             size: 'large',
             shape: 'pill',
-            text: 'signin_with',
+            // "Weiter mit Google": derselbe Knopf steht unter Anmelden und Registrieren.
+            text: 'continue_with',
             logo_alignment: 'center',
             locale: 'de',
-            width: Math.max(200, Math.min(400, Math.round(breite))),
+            width: Math.max(200, Math.min(400, Math.round(breite()) || 320)),
         });
     };
     await zeichnen();

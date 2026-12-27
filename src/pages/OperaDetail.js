@@ -257,7 +257,7 @@ export function OperaDetailPage(operaId) {
       histogramEl.innerHTML = '';
       const ratings = allVisits.filter(v => v.rating).map(v => parseFloat(v.rating));
       if (ratings.length > 0) {
-        histogramEl.appendChild(RatingsHistogram(ratings, { accentColor: color }));
+        histogramEl.appendChild(RatingsHistogram(ratings, { accentColor: color, showAverage: false }));
       }
     }
 
@@ -356,7 +356,7 @@ export function OperaDetailPage(operaId) {
   }
 
   // "Aktuelle Termine" – erst auf Klick, damit die Seite beim Werk bleibt.
-  // Beim ersten Öffnen wird der Block gebaut und nach dem Standort gefragt.
+  // Beim ersten Öffnen wird der Block gebaut und nach dem Standort geordnet.
   const termineBtn = page.querySelector('#termineToggle');
   const termine = page.querySelector('#operaTermine');
   if (termineBtn && termine) {
@@ -365,7 +365,7 @@ export function OperaDetailPage(operaId) {
         const position = getCachedPosition();
         termine.innerHTML = spielplanBlock(opera.id, position);
         termine.appendChild(spielplanQuelle());
-        nachStandortOrdnen(termine, position);
+        nachStandortOrdnen(termine, position, termine.firstElementChild);
       }
       termine.hidden = !oeffnen;
       termineBtn.setAttribute('aria-expanded', String(oeffnen));

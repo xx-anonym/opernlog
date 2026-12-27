@@ -317,6 +317,9 @@ export function ReviewCard(visit, options = {}) {
             console.error('Kommentar senden fehlgeschlagen', err);
             commentsDiv.lastElementChild?.remove();
             countEl.textContent = Math.max(0, parseInt(countEl.textContent) - 1);
+            // Der Text kommt zurück ins Feld – außer, es steht schon Neues darin.
+            if (!input.value.trim()) input.value = text;
+            card.querySelector('.review-card__comment-input').style.display = 'flex';
             showError('Kommentar konnte nicht gesendet werden');
           }
         } else {

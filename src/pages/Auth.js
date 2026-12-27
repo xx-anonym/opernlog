@@ -7,7 +7,6 @@ import { isSupabaseConfigured } from '../config.js';
 import { brandMarkSVG } from '../data/brandMark.js';
 import * as sb from '../store/supabase.js';
 import { store } from '../store/store.js';
-import { profileIcons } from '../data/profileIcons.js';
 import { codeLesen, codeVollstaendig, codeOffen, codeOffenMerken, codeOffenVergessen, NEU_SENDEN_NACH_MS } from '../anmeldecode.js';
 import { passkeyAnmeldungAnbieten, passkeyVermerken, passkeyFehlertext } from '../passkey.js';
 import { googleKnopfEinsetzen } from '../googleKnopf.js';
@@ -96,23 +95,12 @@ export function AuthPage(onSuccess) {
             <label class="form-label" for="loginEmail">E-Mail</label>
             <input type="email" class="input" id="loginEmail" autocomplete="email" placeholder="deine@email.de" required />
           </div>
-          <p class="form-hint auth-code-hinweis">Ohne Passwort: du bekommst einen Code per E-Mail.</p>
+          <p class="form-hint auth-code-hinweis">Ohne Passwort: du bekommst einen Code per <span class="ungetrennt">E-Mail</span>.</p>
           <div id="loginError" class="auth-error" style="display:none"></div>
           <button type="submit" class="btn btn--primary btn--lg btn--full" id="loginSubmitBtn">
             <span class="btn__text">Code zuschicken</span>
             <span class="btn__loading" style="display:none"><span class="spinner--sm"></span> Code wird verschickt…</span>
           </button>
-          <div class="auth-divider"><span>oder</span></div>
-          <div class="google-knopf" id="googleKnopf" hidden></div>
-          <button type="button" class="btn btn--google btn--lg btn--full" id="googleSignInBtn">
-            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-            Mit Google anmelden
-          </button>
-          ${passkeyAnmeldungAnbieten() ? `
-          <button type="button" class="btn btn--outline btn--lg btn--full" id="passkeySignInBtn">
-            ${icon('key')}Mit Passkey anmelden
-          </button>
-          ` : ''}
         </form>
 
         <form id="codeForm" class="auth-form" style="display:none">
@@ -143,20 +131,23 @@ export function AuthPage(onSuccess) {
             <input type="email" class="input" id="regEmail" autocomplete="email" placeholder="deine@email.de" required />
           </div>
           <p class="form-hint auth-code-hinweis">Ein Passwort brauchst du nicht: zur Bestätigung schicken wir dir einen Code.</p>
-          <div class="form-group">
-            <label class="form-label">Profilbild wählen</label>
-            <div class="icon-picker" id="regIconPicker">
-              <button type="button" class="icon-picker__option icon-picker__option--none icon-picker__option--active" data-icon="" title="Kein Icon" aria-label="Kein Icon">✕</button>
-              ${Object.entries(profileIcons).map(([key, icon]) => `
-                <button type="button" class="icon-picker__option" data-icon="${key}" title="${icon.label}" aria-label="${icon.label}">
-                  ${icon.svg}
-                </button>
-              `).join('')}
-            </div>
-          </div>
           <div id="regError" class="auth-error" style="display:none"></div>
           <button type="submit" class="btn btn--primary btn--lg btn--full">Registrieren</button>
         </form>
+        <!-- Für beide Reiter: mit Google ist Anmelden und Registrieren dasselbe. -->
+        <div class="auth-andere" id="authAndere">
+          <div class="auth-divider"><span>oder</span></div>
+          <div class="google-knopf" id="googleKnopf" hidden></div>
+          <button type="button" class="btn btn--google btn--lg btn--full" id="googleSignInBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Weiter mit Google
+          </button>
+          ${passkeyAnmeldungAnbieten() ? `
+          <button type="button" class="btn btn--outline btn--lg btn--full" id="passkeySignInBtn">
+            ${icon('key')}Mit Passkey anmelden
+          </button>
+          ` : ''}
+        </div>
       `}
       <a class="rechtstext-link" href="#/datenschutz">Datenschutz</a>
     </div>
@@ -169,6 +160,10 @@ export function AuthPage(onSuccess) {
     page.querySelector('#loginForm').style.display = formName === 'login' ? 'flex' : 'none';
     page.querySelector('#registerForm').style.display = formName === 'register' ? 'flex' : 'none';
     page.querySelector('#codeForm').style.display = formName === 'code' ? 'flex' : 'none';
+    page.querySelector('#authAndere').style.display = formName === 'code' ? 'none' : 'flex';
+    // Ein Passkey gehört zu einem Konto, das es schon gibt.
+    const passkey = page.querySelector('#passkeySignInBtn');
+    if (passkey) passkey.hidden = formName !== 'login';
     // Beim Code geht es nur noch um den Code – die Reiter lenkten davon ab.
     const tabBar = page.querySelector('.auth-tabs');
     if (tabBar) tabBar.style.display = formName === 'code' ? 'none' : 'flex';
@@ -303,9 +298,13 @@ export function AuthPage(onSuccess) {
     zeigeCodeSchritt(stand);
   }
 
+  // Ein Fehler von Google gehört in den Reiter, der gerade offen ist.
+  const fehlerFeld = () => page.querySelector(
+    page.querySelector('.auth-tab--active').dataset.tab === 'register' ? '#regError' : '#loginError');
+
   // Google sign-in
   page.querySelector('#googleSignInBtn').addEventListener('click', async () => {
-    const errorEl = page.querySelector('#loginError');
+    const errorEl = fehlerFeld();
     errorEl.style.display = 'none';
     try {
       await sb.signInWithGoogle();
@@ -322,9 +321,16 @@ export function AuthPage(onSuccess) {
   const googleAlt = page.querySelector('#googleSignInBtn');
   const googleNeu = page.querySelector('#googleKnopf');
   googleKnopfEinsetzen(googleNeu, {
-    breite: googleAlt.getBoundingClientRect().width || 320,
+    // Erst beim Zeichnen gemessen: beim Bauen hängt die Seite noch nicht im
+    // Dokument, und die Breite war immer 0. Am Kasten, nicht am alten Knopf –
+    // der ist beim Schritt mit dem Code ausgeblendet.
+    breite: () => {
+      const kasten = page.querySelector('.auth-container');
+      const stil = getComputedStyle(kasten);
+      return kasten.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight);
+    },
     anmelden: async (token, nonce) => {
-      page.querySelector('#loginError').style.display = 'none';
+      fehlerFeld().style.display = 'none';
       await sb.signInWithGoogleIdToken(token, nonce);
       await store.refreshSession();
       if (onSuccess) onSuccess();
@@ -332,7 +338,7 @@ export function AuthPage(onSuccess) {
     },
     fehler: (err) => {
       console.error('Google-Anmeldung', err);
-      const errorEl = page.querySelector('#loginError');
+      const errorEl = fehlerFeld();
       errorEl.textContent = 'Google-Anmeldung fehlgeschlagen: ' + err.message;
       errorEl.style.display = 'block';
     },
@@ -366,17 +372,6 @@ export function AuthPage(onSuccess) {
       } finally {
         passkeyBtn.disabled = false;
       }
-    });
-  }
-
-  // Icon picker click handling
-  const regIconPicker = page.querySelector('#regIconPicker');
-  if (regIconPicker) {
-    regIconPicker.addEventListener('click', (e) => {
-      const btn = e.target.closest('.icon-picker__option');
-      if (!btn) return;
-      regIconPicker.querySelectorAll('.icon-picker__option').forEach(b => b.classList.remove('icon-picker__option--active'));
-      btn.classList.add('icon-picker__option--active');
     });
   }
 
@@ -464,9 +459,9 @@ export function AuthPage(onSuccess) {
     submitBtn.disabled = true;
 
     try {
-      const activeIconBtn = page.querySelector('#regIconPicker .icon-picker__option--active');
-      const avatarIcon = activeIconBtn ? activeIconBtn.dataset.icon : '';
-      await codeSchicken(email, { username: username.trim(), avatarIcon });
+      // Ein Bild wählt man später unter "Profil bearbeiten". Hier fragte die
+      // App bis 27.12.2026 danach, bevor es überhaupt ein Konto gab.
+      await codeSchicken(email, { username: username.trim(), avatarIcon: '' });
     } catch (err) {
       errorEl.textContent = authFehlertext(err);
       errorEl.style.display = 'block';

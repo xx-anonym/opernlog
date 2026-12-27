@@ -67,7 +67,7 @@ test('Einstellungen: Monatsmail ist ohne eigene Einstellung an; Ausschalten schr
         const knopf = p.locator('#monatsmailBtn');
         await knopf.waitFor();
         assert.equal((await knopf.textContent()).trim(), 'Ausschalten');
-        assert.match(await p.textContent('.monatsmail-einstellung__stand'), /mit dem Spielplan von Semperoper/);
+        assert.match(await p.textContent('.monatsmail-einstellung__stand'), /mit dem Spielplan deines Stammhauses \(Semperoper\)/);
         assert.equal((await p.textContent('#mailAnfrageBtn')).trim(), 'Ausschalten');
 
         await knopf.click();

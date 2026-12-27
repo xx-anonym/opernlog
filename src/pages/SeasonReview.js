@@ -535,12 +535,13 @@ function karten(r) {
         });
     }
 
-    if (r.topMonth) {
+    // Ein einzelner Abend macht noch keinen dichtesten Monat.
+    if (r.topMonth?.anzahl > 1) {
         liste.push({
             symbol: 'trending',
             label: 'Dein dichtester Monat',
             wert: r.topMonth.name,
-            zusatz: `${r.topMonth.anzahl} ${r.topMonth.anzahl === 1 ? 'Abend' : 'Abende'}`,
+            zusatz: `${r.topMonth.anzahl} Abende`,
             unten: kalenderblatt(r.topMonth),
         });
     }

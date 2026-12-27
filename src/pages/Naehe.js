@@ -25,6 +25,7 @@ import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 import { besetzungZeichen, besetzungZeichenZeigen, besetzungUmschalten } from '../components/AbendBesetzung.js';
 import { vormerkZeichen, vormerkZeichenUmschalten } from '../components/KalenderWahl.js';
 import { zurueckLink, verlaufStand } from '../components/ZurueckLink.js';
+import { standortSchonErlaubt } from '../standortFrage.js';
 
 export { UMKREIS_STUFEN };
 // So viele Abende stehen sofort da; der Rest auf Wunsch.
@@ -188,7 +189,7 @@ export function NaehePage() {
         if (fehler) zeile.textContent = fehler;
         else if (wahl.ort) zeile.textContent = `Entfernungen ab ${wahl.ort.name}.`;
         else if (gps) zeile.textContent = 'Entfernungen ab deinem Standort.';
-        else zeile.textContent = 'Ohne Ort stehen alle Häuser da.';
+        else zeile.textContent = 'Ohne Ort stehen alle Häuser da. Der Knopf rechts nimmt deinen Standort.';
     }
 
     function ortUebernehmen() {
@@ -513,10 +514,11 @@ export function NaehePage() {
 
     zeichnen();
 
-    // Frischer Standort: fragt nicht, wenn er verweigert wurde. Kaum bewegt:
+    // Frischer Standort: von selbst nur, wer ihn schon einmal gegeben hat
+    // (src/standortFrage.js); sonst gibt es den Knopf neben dem Feld. Kaum bewegt:
     // nicht neu zeichnen – sonst wäre ein "weitere zeigen" wieder zu.
     // Mit gewählter Stadt zählt der Standort nicht; gemerkt wird er trotzdem.
-    requestPosition().then(neu => {
+    standortSchonErlaubt().then(ja => (ja ? requestPosition() : null)).then(neu => {
         if (!neu || !page.isConnected) return;
         const war = gps;
         gps = neu;

@@ -44,13 +44,18 @@ export const spielplan = [
   { werk: 'carmen', haus: 'semperoper', url: 'https://www.semperoper.de/carmen', termine: ['${iso(-5)}'] },
 ];`;
 
-async function formular(hash, { geraet = null } = {}) {
+// Die Uhr im Browser steht auf Mittag: vor fünf Uhr früh schlägt das Formular
+// den Abend davor vor (src/data/logTag.js), und die Tests liefen nachts anders.
+const uhrzeit = (stunde, tage = 0) => new Date(heute.getFullYear(), heute.getMonth(), heute.getDate() + tage, stunde, 0);
+
+async function formular(hash, { geraet = null, uhr = uhrzeit(12) } = {}) {
     const ctx = await browser.newContext(geraet
         ? { viewport: HANDY, geolocation: geraet, permissions: ['geolocation'] }
         : { viewport: HANDY });
     const p = await ctx.newPage();
     const fehler = [];
     p.on('pageerror', e => fehler.push(e.message));
+    await p.clock.install({ time: uhr });
     await p.route('**/src/data/spielplan.js', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: SPIELPLAN }));
     await ersetzeSupabase(p);
     await p.goto(`${server.url}/index.html`);
@@ -130,6 +135,17 @@ test('vorgemerkter Abend ("Wie war …?"): das Datum steht fest, keine anderen T
         await p.waitForTimeout(300);
         assert.equal(await p.isVisible('#datumVorschlag'), false, 'Tage trotz vorgemerktem Datum');
         assert.equal(await p.isVisible('#operaVorschlag'), false);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('nach Mitternacht: der Abend, aus dem man gerade kommt, steht schon da', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await formular('#/log?house=semperoper', { uhr: uhrzeit(1, 1) });
+    try {
+        await p.locator('#operaVorschlag .chip').first().waitFor();
+        assert.equal(await p.inputValue('#visitDate'), iso(0));
+        assert.match(await p.locator('#operaVorschlag').innerText(), /gestern hier/);
+        assert.deepEqual(await knoepfe(p, 'operaVorschlag'), ['Hänsel und Gretel · 15:00', 'Tosca · 19:00']);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

@@ -363,7 +363,7 @@ export function ListDetailPage(listId) {
     if (!isAbende) content.appendChild(grid);
     if (isWishlist) content.appendChild(spielplanQuelle());
 
-    // Standort erfragen und die Häuser danach neu ordnen.
+    // Die Häuser nach dem Standort ordnen, wo er schon erlaubt ist.
     if (isWishlist && items.length) nachStandortOrdnen(grid, position);
 
     // Comments Section (if not wishlist)

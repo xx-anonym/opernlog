@@ -8,7 +8,7 @@
     --linie: rgba(255, 255, 255, 0.08);
     --text: #e0e0e0;
     --leise: #9ab;
-    --sehr-leise: #789;
+    --sehr-leise: #8596a7;
     --rot: #8b1a2b;
     --rot-hell: #b22d40;
     --gold: #c9a84c;
@@ -199,7 +199,6 @@ html:not(.konto) .mit-konto, .konto .ohne-konto { display: none; }
 
 .karten {
     display: inline-block;
-    margin-left: 6px;
     font-size: 14px;
     color: var(--leise) !important;
     text-decoration: underline !important;

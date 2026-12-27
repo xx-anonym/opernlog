@@ -254,22 +254,26 @@ export function kalenderDateiname(werk, haus, datum) {
  *
  * Chrome, Firefox und der Desktop laden sie herunter; ein Tipp darauf öffnet
  * den Kalender. Auf iPhone und iPad landet ein Download in "Dateien". Dort
- * öffnet sich deshalb dieselbe Datei vom Server (kalender/, erzeugt von
- * tests/werkzeug/kalender-dateien.mjs) in einem eigenen Fenster: Safari
- * erkennt text/calendar und bietet "Hinzufügen" an.
+ * geht der Browser deshalb zur selben Datei auf dem Server (kalender/,
+ * erzeugt von tests/werkzeug/kalender-dateien.mjs): Safari erkennt
+ * text/calendar und bietet "Hinzufügen" über der Seite an, die dabei stehen
+ * bleibt. Bis 27.12.2026 ging dafür ein eigenes Fenster auf, und nach dem
+ * Hinzufügen stand man vor einem leeren Tab.
  *
- * Aus der installierten App heraus bleibt dieses Fenster leer, mit einer
- * im Browser erzeugten Datei (blob:) ebenso wie mit der vom Server. Dort
- * geht die Adresse deshalb an das echte Safari (x-safari-https:, ab iOS 17),
- * das dann nachfragt und den Termin übernimmt.
+ * In der installierten App zeigt iOS den Termin gar nicht an, weder aus einer
+ * im Browser erzeugten Datei (blob:) noch aus der vom Server. Dort geht die
+ * Adresse deshalb an das echte Safari (x-safari-https:, ab iOS 17), das dann
+ * nachfragt und den Termin übernimmt.
  */
 export function kalenderHerunterladen(text, dateiname, umgebung = globalThis, { aufDemServer = `/kalender/${encodeURIComponent(dateiname)}` } = {}) {
     // aufDemServer: wo dieselbe Datei auf dem Server liegt; null, wenn
     // nirgends – dann bleibt auch iPhone und iPad nur der Download.
     if (aufDemServer && istAppleMobil(umgebung)) {
         const datei = new URL(aufDemServer, umgebung.location.href).href;
-        if (istInstalliert(umgebung)) umgebung.location.href = `x-safari-${datei}`;
-        else umgebung.open(datei, '_blank');
+        // Ohne Netz käme statt des Termins eine Fehlerseite. Die gehört in ein
+        // eigenes Fenster, nicht an die Stelle der App.
+        if (!istInstalliert(umgebung) && umgebung.navigator?.onLine === false) umgebung.open(datei, '_blank');
+        else umgebung.location.href = istInstalliert(umgebung) ? `x-safari-${datei}` : datei;
         return;
     }
     const adresse = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));

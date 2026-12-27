@@ -1,7 +1,7 @@
 // Opera Houses Browse Page
 import { operaHouses } from '../data/operaHouses.js';
 import { icon } from '../components/Icon.js';
-import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl, leerbar } from '../utils.js';
+import { coverBackground, einblendVerzoegerung, escapeHTML, passtZurSuche, kommazahl, leerbar } from '../utils.js';
 import { showToast, showError } from '../components/Toast.js';
 import { store } from '../store/store.js';
 import { HouseMap } from '../components/HouseMap.js';
@@ -10,6 +10,7 @@ import { istAdmin } from '../store/supabase.js';
 import { besuchteIds } from '../data/visitedHouses.js';
 import { katalogModal } from '../components/KatalogFormular.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
+import { filterKnopf, katalogKopf } from '../components/KatalogKopf.js';
 
 export function HousesPage() {
   const page = document.createElement('div');
@@ -26,7 +27,7 @@ export function HousesPage() {
     <div class="page-header">
       <h1 class="page-header__title">${icon('building')}Opernhäuser</h1>
       <p class="page-header__subtitle">${operaHouses.length} Häuser entdecken</p>
-      <div style="margin-top: 1rem;">
+      <div class="katalog-vorschlag">
           <button class="btn btn--outline btn--sm" id="suggestHouseBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;margin-right:4px;vertical-align:text-bottom;">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -37,10 +38,14 @@ export function HousesPage() {
       </div>
     </div>
     <div class="filters">
-      <div class="search-box">
+      <div class="such-zeile">
+       <div class="search-box">
         <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" class="search-box__input" placeholder="Opernhaus oder Stadt suchen..." id="houseSearch" value="${savedSearch}" />
+        <input type="text" class="search-box__input" placeholder="Haus oder Stadt suchen..." id="houseSearch" value="${escapeHTML(savedSearch)}" />
+       </div>${filterKnopf('houseFilter')}
       </div>
+      <p class="treffer-zahl" role="status"></p>
+      <div class="filter-falte" id="houseFilter">
       <div class="filter-chips" id="stateFilter"></div>
       <div class="sort-controls">
         <select class="select" id="besuchtFilter" aria-label="Besichtigt">
@@ -55,6 +60,7 @@ export function HousesPage() {
           <option value="founded"${savedSort === 'founded' ? ' selected' : ''}>Gründungsjahr</option>
           <option value="rating"${savedSort === 'rating' ? ' selected' : ''}>Beste Bewertung</option>
         </select>
+      </div>
       </div>
     </div>
     <div id="houseMapSlot"></div>
@@ -152,6 +158,8 @@ export function HousesPage() {
       }
     });
 
+    kopf.stand({ filter: [activeState, besucht].filter(Boolean).length, treffer: filtered.length, suche: search });
+
     grid.innerHTML = '';
     filtered.forEach((house, i) => {
       const avgRating = (communityHouseStats[house.id]?.avg) || store.getAverageRatingForHouse(house.id);
@@ -204,6 +212,10 @@ export function HousesPage() {
 
   // Event listeners
   leerbar(page.querySelector('#houseSearch'));
+  const kopf = katalogKopf({
+    page, id: 'houseFilter', suche: page.querySelector('#houseSearch'),
+    vorschlag: page.querySelector('.katalog-vorschlag'), liste: page.querySelector('#housesGrid'),
+  });
   page.querySelector('#houseSearch').addEventListener('input', () => { saveFilterState(); renderHouses(); });
   page.querySelector('#besuchtFilter').addEventListener('change', () => { saveFilterState(); renderHouses(); });
   page.querySelector('#houseSort').addEventListener('change', () => { saveFilterState(); renderHouses(); });
@@ -216,6 +228,7 @@ export function HousesPage() {
     if (!ja) return;
     const k = page.querySelector('#suggestHouseBtn');
     if (k) k.innerHTML = k.innerHTML.replace('Fehlendes Haus vorschlagen', 'Haus hinzufügen');
+    kopf.vorschlagNachOben();
   }).catch(() => {});
 
   page.querySelector('#suggestHouseBtn').addEventListener('click', () => {

@@ -16,6 +16,8 @@ import { fortschritt } from '../data/sammlungen.js';
 import { hausMitStadt, stadtDazu } from '../data/hausOrt.js';
 import { entwurfFinden, entwurfMerken, entwurfVergessen, lohntSich, neueEntwurfsKennung } from '../entwurf.js';
 import { simulation } from '../simulation.js';
+import { alsSuchfeld, feldFehler, zumFehler } from '../formular.js';
+import { istNachDemAbend, logTag } from '../data/logTag.js';
 
 export function LogVisitPage(params = {}) {
   const page = document.createElement('div');
@@ -38,6 +40,8 @@ export function LogVisitPage(params = {}) {
   // 2 Uhr (im Winter 1 Uhr) der Vortag im Feld, und der heutige Tag galt
   // beim Speichern als "in der Zukunft".
   const heute = heuteIso();
+  // Vorgeschlagen wird bis fünf Uhr früh der Abend davor (data/logTag.js).
+  const vorschlagsTag = logTag();
   // Aus "Wie war …?" auf der Startseite: das Datum des vorgemerkten Abends.
   // Nur ein gültiges und keins in der Zukunft – das Formular verweigert die.
   const vorDatum = /^\d{4}-\d{2}-\d{2}$/.test(params.datum || '') && params.datum <= heute ? params.datum : null;
@@ -51,11 +55,11 @@ export function LogVisitPage(params = {}) {
     <p class="log-offline">${icon('globe', { className: 'icon--meta' })}Gerade kein Netz. Der Besuch wird auf diesem Gerät
       gespeichert und übertragen, sobald wieder Verbindung besteht.</p>` : ''}
     
-    <form class="log-form" id="logForm">
+    <form class="log-form" id="logForm" novalidate>
       <div class="form-group">
-        <label class="form-label">${icon('building', { className: 'icon--meta' })}Opernhaus</label>
+        <label class="form-label" for="houseInput">${icon('building', { className: 'icon--meta' })}Opernhaus</label>
         <div class="autocomplete" id="houseAutocomplete">
-          <input type="text" class="input" id="houseInput" placeholder="Opernhaus suchen..." autocomplete="off" />
+          <input type="text" class="input" id="houseInput" placeholder="Opernhaus suchen..." autocomplete="off" aria-required="true" />
           <div class="autocomplete__list" id="houseList"></div>
         </div>
         <input type="hidden" id="houseId" />
@@ -63,9 +67,9 @@ export function LogVisitPage(params = {}) {
       </div>
       
       <div class="form-group">
-        <label class="form-label">${icon('music', { className: 'icon--meta' })}Opernwerk</label>
+        <label class="form-label" for="operaInput">${icon('music', { className: 'icon--meta' })}Opernwerk</label>
         <div class="autocomplete" id="operaAutocomplete">
-          <input type="text" class="input" id="operaInput" placeholder="Oper suchen..." autocomplete="off" />
+          <input type="text" class="input" id="operaInput" placeholder="Oper suchen..." autocomplete="off" aria-required="true" />
           <div class="autocomplete__list" id="operaList"></div>
         </div>
         <input type="hidden" id="operaId" />
@@ -73,8 +77,8 @@ export function LogVisitPage(params = {}) {
       </div>
       
       <div class="form-group">
-        <label class="form-label">${icon('calendar', { className: 'icon--meta' })}Datum</label>
-        <input type="date" class="input" id="visitDate" value="${editVisit ? editVisit.date : (vorDatum || heute)}" max="${heute}" />
+        <label class="form-label" for="visitDate">${icon('calendar', { className: 'icon--meta' })}Datum</label>
+        <input type="date" class="input" id="visitDate" value="${editVisit ? editVisit.date : (vorDatum || vorschlagsTag)}" max="${heute}" aria-required="true" />
         <div class="form-vorschlag" id="datumVorschlag" hidden></div>
       </div>
       
@@ -112,12 +116,12 @@ export function LogVisitPage(params = {}) {
       </details>
 
       <div class="form-group">
-        <label class="form-label">${icon('star', { className: 'icon--meta' })}Bewertung</label>
-        <div id="ratingWidget"></div>
+        <span class="form-label" id="ratingLabel">${icon('star', { className: 'icon--meta' })}Bewertung <span class="form-label__pflicht">Pflicht</span></span>
+        <div id="ratingWidget" role="group" aria-labelledby="ratingLabel" tabindex="-1"></div>
       </div>
       
       <div class="form-group">
-        <label class="form-label">${icon('note', { className: 'icon--meta' })}Review (optional)</label>
+        <label class="form-label" for="reviewText">${icon('note', { className: 'icon--meta' })}Review (optional)</label>
         <textarea class="input textarea" id="reviewText" rows="4" placeholder="Wie war die Vorstellung? Was hat dir gefallen? Was nicht?">${editVisit && editVisit.review ? escapeHTML(editVisit.review) : ''}</textarea>
       </div>
       
@@ -137,7 +141,7 @@ export function LogVisitPage(params = {}) {
 
   // Rating widget
   const ratingWidget = page.querySelector('#ratingWidget');
-  const starWidget = StarRating(selectedRating, true, (rating) => { selectedRating = rating; }, 'lg');
+  const starWidget = StarRating(selectedRating, true, (rating) => { selectedRating = rating; feldFehler(ratingWidget, ''); }, 'lg');
   ratingWidget.appendChild(starWidget);
 
   // Autocomplete for houses
@@ -233,6 +237,11 @@ export function LogVisitPage(params = {}) {
     const hausId = houseIdInput.value;
     const datum = dateInput.value;
 
+    // Was inzwischen ausgefüllt ist, braucht seinen roten Satz nicht mehr.
+    if (hausId) feldFehler(houseInput, '');
+    if (operaIdInput.value) feldFehler(operaInput, '');
+    if (datum && datum <= heuteIso()) feldFehler(dateInput, '');
+
     // Das Werk: nur solange keines gewählt ist.
     const werke = hausId && datum && !operaIdInput.value
       ? werkeAmAbend(hausId, datum)
@@ -240,7 +249,9 @@ export function LogVisitPage(params = {}) {
           .filter(a => a.opera)
       : [];
     zeigeVorschlag(operaVorschlag,
-      datum === heuteIso() ? 'Laut Spielplan heute hier:' : 'Laut Spielplan an dem Tag hier:',
+      datum === heuteIso() ? 'Laut Spielplan heute hier:'
+        : datum === vorschlagsTag && istNachDemAbend() ? 'Laut Spielplan gestern hier:'
+        : 'Laut Spielplan an dem Tag hier:',
       werke.map(a => vorschlagsKnopf(
         // Nur der Beginn: er unterscheidet Nachmittag und Abend, das Ende nicht.
         a.zeit ? `${a.opera.title} · ${a.zeit.slice(0, 5)}` : a.opera.title,
@@ -280,6 +291,12 @@ export function LogVisitPage(params = {}) {
   leerbar(conductorFeld, { suche: false });
   leerbar(directorFeld, { suche: false });
   const castFeld = page.querySelector('#castInput');
+  // Das Feld wächst mit den Namen; drei Zeilen zeigten von zehn nur ein
+  // Drittel. Wo der Browser es selbst kann (field-sizing in style.css), zählt
+  // rows nicht.
+  const besetzungsHoehe = () => { castFeld.rows = Math.min(12, Math.max(3, castFeld.value.split('\n').length + 1)); };
+  castFeld.addEventListener('input', besetzungsHoehe);
+  besetzungsHoehe();
   const mitwirkendeCache = new Map(); // "haus|werk|datum" -> { andere: Einträge anderer, haus: Angabe des Hauses }
   let mitwirkendeSchluessel = '';
 
@@ -296,6 +313,7 @@ export function LogVisitPage(params = {}) {
       const zeilen = v.besetzung.map(besetzungsZeile);
       const bisher = castFeld.value.replace(/\s+$/, '');
       castFeld.value = bisher ? `${bisher}\n${zeilen.join('\n')}` : zeilen.join('\n');
+      besetzungsHoehe();
     };
     const knoepfe = [
       // Uneinig: höchstens zwei Kandidaten, der häufigere zuerst.
@@ -482,6 +500,18 @@ export function LogVisitPage(params = {}) {
   zeigeVorschlaege();
   if (!params.house && !editVisit && !entwurf) preselectHouse();
 
+  // Namen ohne Autokorrektur. Die Eingabetaste wählt den einzigen Treffer;
+  // gibt es mehrere, schließt sie nur die Tastatur und die Liste bleibt.
+  const einzigerTreffer = (liste) => () => {
+    const treffer = liste.style.display === 'block' ? liste.querySelectorAll('.autocomplete__item') : [];
+    if (treffer.length === 1) treffer[0].click();
+  };
+  alsSuchfeld(houseInput, { beiEingabe: einzigerTreffer(houseList) });
+  alsSuchfeld(operaInput, { beiEingabe: einzigerTreffer(operaList) });
+  alsSuchfeld(conductorFeld);
+  alsSuchfeld(directorFeld);
+  alsSuchfeld(castFeld, { taste: false });
+
   // Löschtaste räumt die gewählte Zeile am Stück – siehe selectionField().
   const houseField = selectionField({
     input: houseInput,
@@ -502,8 +532,8 @@ export function LogVisitPage(params = {}) {
 
     const matches = operaHouses.filter(h => passtZurSuche(query, h.name, h.city)).slice(0, 8);
 
-    houseList.innerHTML = '';
-    houseList.style.display = matches.length ? 'block' : 'none';
+    houseList.innerHTML = matches.length ? '' : nichtsGefunden(houseInput.value);
+    houseList.style.display = 'block';
 
     matches.forEach(house => {
       const item = document.createElement('div');
@@ -541,8 +571,8 @@ export function LogVisitPage(params = {}) {
 
     const matches = operas.filter(o => passtZurSuche(query, o.title, o.composer)).slice(0, 8);
 
-    operaList.innerHTML = '';
-    operaList.style.display = matches.length ? 'block' : 'none';
+    operaList.innerHTML = matches.length ? '' : nichtsGefunden(operaInput.value);
+    operaList.style.display = 'block';
 
     matches.forEach(opera => {
       const item = document.createElement('div');
@@ -703,12 +733,22 @@ export function LogVisitPage(params = {}) {
     const date = page.querySelector('#visitDate').value;
     const review = page.querySelector('#reviewText').value.trim();
 
-    if (!houseId) { shakeElement(houseInput); return; }
-    if (!operaId) { shakeElement(operaInput); return; }
-    if (!selectedRating) { shakeElement(ratingWidget); return; }
-    if (!date) { shakeElement(page.querySelector('#visitDate')); return; }
-    // Als Zeichenkette verglichen: new Date('JJJJ-MM-TT') wäre UTC-Mitternacht.
-    if (date > heuteIso()) { shakeElement(page.querySelector('#visitDate')); showToast('Datum darf nicht in der Zukunft liegen'); return; }
+    // Was fehlt, steht am Feld selbst, und das erste davon kommt ins Bild.
+    // Bis 27.12.2026 wackelte das Feld nur kurz – weit über dem Knopf, wo es
+    // am Handy niemand sah.
+    const fehlt = [
+      [houseInput, houseId ? '' : houseInput.value.trim()
+        ? 'Bitte das Opernhaus aus der Liste wählen.' : 'Bitte ein Opernhaus wählen.'],
+      [operaInput, operaId ? '' : operaInput.value.trim()
+        ? 'Bitte das Werk aus der Liste wählen.' : 'Bitte ein Werk wählen.'],
+      // Als Zeichenkette verglichen: new Date('JJJJ-MM-TT') wäre UTC-Mitternacht.
+      [dateInput, !date ? 'Bitte das Datum angeben.'
+        : date > heuteIso() ? 'Das Datum liegt in der Zukunft.' : ''],
+      [ratingWidget, selectedRating ? '' : 'Bitte Sterne vergeben – ein halber genügt.'],
+    ];
+    fehlt.forEach(([feld, text]) => feldFehler(feld, text));
+    const erstes = fehlt.find(([, text]) => text)?.[0];
+    if (erstes) { zumFehler(erstes); return; }
     // Gleich beim Tippen, nicht erst nach dem Speichern: danach zählt es
     // auf dem iPhone nicht mehr als Berührung.
     tippen();
@@ -818,10 +858,8 @@ export function LogVisitPage(params = {}) {
   return page;
 }
 
-function shakeElement(el) {
-  el.classList.add('shake');
-  setTimeout(() => el.classList.remove('shake'), 500);
-}
+/** Eine Zeile statt einer leeren Liste: sonst sah es aus, als käme noch etwas. */
+const nichtsGefunden = (text) => `<div class="autocomplete__leer">Nichts zu „${escapeHTML(text.trim())}“ gefunden.</div>`;
 
 function formatDistance(km) {
   if (km < 1) return 'unter 1 km';

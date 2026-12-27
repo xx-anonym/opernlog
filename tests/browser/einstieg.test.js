@@ -369,14 +369,15 @@ test('das aufgeklappte Menü endet über der Leiste', { skip: fehltPlaywright, t
 
 // ── Leere Startseite ──────────────────────────────────────
 
-test('leere Startseite: erst "In deiner Nähe", dann die Freunde – gefragt wird erst auf Antippen', { skip: fehltPlaywright, timeout: 90000 }, async () => {
+test('leere Startseite: erst Termine und Werke, dann die Freunde – nach dem Standort gefragt wird erst auf Antippen', { skip: fehltPlaywright, timeout: 90000 }, async () => {
     const { ctx, p, fehler } = await oeffne('#/');
     try {
         await gezeichnet(p);
         const titel = await p.$$eval('.page--home .section__title', hs => hs.map(h => h.textContent.trim()));
-        assert.deepEqual(titel, ['In deiner Nähe', 'Von deinen Freunden']);
+        assert.deepEqual(titel, ['Demnächst auf der Bühne', 'Viel gespielt', 'Von deinen Freunden']);
         assert.ok(await gibtEs(p, '#startNaeheOrten'), 'der Knopf für den Standort fehlt');
-        assert.equal(await gibtEs(p, '.start-naehe__abend'), false);
+        // Ohne Standort keine Entfernung an den Abenden.
+        assert.doesNotMatch(await p.locator('.start-naehe').innerText(), /\d km/);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
@@ -399,7 +400,7 @@ test('leere Startseite, aber Freunde mit Abenden: deren Feed bleibt oben', { ski
         await vorhangAuf(p);
         await p.waitForSelector('.page--home .feed-list .review-card');
         const titel = await p.$$eval('.page--home .section__title', hs => hs.filter(h => !h.closest('[hidden]')).map(h => h.textContent.trim()));
-        assert.deepEqual(titel.slice(0, 2), ['Von deinen Freunden', 'In deiner Nähe']);
+        assert.deepEqual(titel.slice(0, 2), ['Von deinen Freunden', 'Demnächst auf der Bühne']);
     } finally { await ctx.close(); }
 });
 
@@ -433,8 +434,8 @@ test('"Standort verwenden" fragt und zeigt dann die Abende; ohne Erlaubnis steht
         await p.waitForFunction(() => !!window.supabase);
         await vorhangAuf(p);
         await p.click('#startNaeheOrten');
-        await p.waitForSelector('.start-naehe__liste, .start-naehe__frage:not(:has(#startNaeheOrten))');
-        assert.equal(await gibtEs(p, '#startNaeheOrten'), false);
+        await p.waitForSelector('#startNaeheOrten', { state: 'detached' });
+        assert.match(await p.textContent('.start-naehe .section__title'), /In deiner Nähe/);
     } finally { await mit.close(); }
 
     const ohne = await browser.newContext({ viewport: HANDY, serviceWorkers: 'block', permissions: [] });

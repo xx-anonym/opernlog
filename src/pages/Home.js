@@ -18,7 +18,9 @@
 // ein einzelner Fünf-Sterne-Abend die Tabelle.
 
 import { abendZahl } from '../data/abende.js';
-import { escapeHTML, getCachedPosition, requestPosition, standortHinweis } from '../utils.js';
+import { coverBackground, escapeHTML, getCachedPosition, requestPosition, standortHinweis } from '../utils.js';
+import { composerFarbe } from '../data/composerFarben.js';
+import { kurzname } from '../data/composers.js';
 import { icon } from '../components/Icon.js';
 import { erhalteneAnfragen } from '../components/Anfragen.js';
 import { showError, showToast, runWithFeedback } from '../components/Toast.js';
@@ -36,6 +38,7 @@ import { hausMitStadt } from '../data/hausOrt.js';
 import { kommendePlaene, offenePlaene, wannText, baldText } from '../data/geplant.js';
 import { heuteIso, terminMitWochentag, zeitText, abendeInDerNaehe, tagePlus } from '../data/spielplanAbfrage.js';
 import { spielplan } from '../data/spielplan.js';
+import { beliebteWerke } from '../data/beliebt.js';
 import { isSupabaseConfigured } from '../config.js';
 import * as sb from '../store/supabase.js';
 import * as feedVorrat from '../feedVorrat.js';
@@ -75,6 +78,7 @@ export function HomePage() {
     freundschaftsanfragen(page);
     page.appendChild(feedAbschnitt({ leerNach: el => page.appendChild(el) }));
     inDeinerNaehe(page);
+    vielGespielt(page);
     empfehlungen(page, eigene);
     speicherHinweis(page);
     return page;
@@ -433,7 +437,7 @@ function feedAbschnitt({ leerNach = null } = {}) {
     gezeigt = feed;
     el.innerHTML = `<h2 class="section__title">${icon('feed')}Von deinen Freunden</h2>`;
     if (leerNach) {
-      if (!feed.length && el.isConnected && !el.dataset.verschoben) {
+      if (!feed.length && !el.dataset.verschoben) {
         el.dataset.verschoben = '1';
         leerNach(el);
       }
@@ -481,6 +485,9 @@ function feedAbschnitt({ leerNach = null } = {}) {
 
   (async () => {
     if (!angemeldet) {
+      // Erst, wenn die Seite steht: sonst rückte der leere Feed ans Ende
+      // einer Seite, die noch gar kein Ende hat, und stünde wieder oben.
+      await null;
       // Ohne Sitzung: nur lokal angemeldet (ohne Netz) zeigt den gemerkten
       // Feed, wer gar kein Konto hat, die Einladung zur Anmeldung.
       const vorrat = nutzerId ? feedVorrat.gemerkt(nutzerId) : null;
@@ -619,6 +626,57 @@ export function naechsteAbende(position, { heute = heuteIso(), daten } = {}) {
 }
 
 /**
+ * Ein paar Abende aus allen Häusern, für die leere Startseite ohne Standort:
+ * die meistgespielten Werke der nächsten Tage, jedes Werk und jedes Haus nur
+ * einmal. In der Sommerpause reicht der Blick weiter. Was heute schon
+ * begonnen hat, fehlt.
+ */
+export function abendeUeberall({ jetzt = new Date(), daten, anzahl = 4 } = {}) {
+  const heute = heuteIso(jetzt);
+  const uhr = `${String(jetzt.getHours()).padStart(2, '0')}:${String(jetzt.getMinutes()).padStart(2, '0')}`;
+  const quelle = daten ? { daten } : {};
+  const rang = new Map(beliebteWerke(60, quelle).map((w, i) => [w.id, i]));
+  for (const tage of [7, 90]) {
+    const werke = new Set(), haeuser = new Set();
+    const wahl = abendeInDerNaehe({ heute, bis: tagePlus(heute, tage), ...quelle })
+      .filter(a => rang.has(a.werk) && (a.datum > heute || !a.zeit || a.zeit.slice(0, 5) > uhr))
+      .sort((a, b) => rang.get(a.werk) - rang.get(b.werk) || a.datum.localeCompare(b.datum))
+      .filter(a => {
+        if (werke.has(a.werk) || haeuser.has(a.haus.id)) return false;
+        werke.add(a.werk);
+        haeuser.add(a.haus.id);
+        return true;
+      })
+      .slice(0, anzahl);
+    if (wahl.length === anzahl || tage === 90) return wahl.sort((a, b) => a.datum.localeCompare(b.datum));
+  }
+  return [];
+}
+
+/** Die meistgespielten Werke als Reihe von Plakaten – nur auf der leeren Startseite. */
+function vielGespielt(page) {
+  const werke = beliebteWerke(12);
+  if (!werke.length) return;
+  const el = document.createElement('section');
+  el.className = 'section start-werke';
+  el.innerHTML = `
+    <h2 class="section__title">${icon('music')}Viel gespielt</h2>
+    <ul class="start-werke__reihe">
+      ${werke.map(w => `
+      <li><a class="start-werke__werk" href="#/opera/${escapeHTML(w.id)}">
+        <span class="start-werke__bild" style="${coverBackground(kleineFassung(w.image), `linear-gradient(135deg, ${composerFarbe(w.composer)}, #14181c)`, null, w.bildAusschnitt)}"></span>
+        <span class="start-werke__titel">${escapeHTML(w.title)}</span>
+        <span class="start-werke__von">${escapeHTML(kurzname(w.composer))}</span>
+      </a></li>`).join('')}
+    </ul>
+    <a href="#/operas" class="start-naehe__mehr">Alle ${operas.length} Werke${icon('chevronRight')}</a>`;
+  page.appendChild(el);
+}
+
+/** Wikimedias Vorschau in 250 statt 500 Pixeln – andere Breiten gibt es nicht. */
+const kleineFassung = (url) => String(url || '').replace(/(\/thumb\/.+\/)500px-([^/]+)$/, '$1250px-$2');
+
+/**
  * Was in der Nähe demnächst läuft – nur auf der leeren Startseite.
  *
  * Ist ein Standort vom letzten Mal bekannt, stehen die Abende gleich da.
@@ -637,7 +695,7 @@ function inDeinerNaehe(page) {
       <a class="start-naehe__abend" href="#/opera/${escapeHTML(a.werk)}">
         <span class="start-naehe__wann">${escapeHTML(terminMitWochentag(a.datum))}${zeit ? ` · ${escapeHTML(zeit.slice(0, 5))}` : ''}</span>
         <span class="start-naehe__werk">${escapeHTML(werk.title)}</span>
-        <span class="start-naehe__wo">${escapeHTML(a.haus.name)}${a.km !== null ? ` · ${a.km} km` : ''}</span>
+        <span class="start-naehe__wo">${escapeHTML(a.km !== null ? `${a.haus.name} · ${a.km} km` : hausMitStadt(a.haus, ' · '))}</span>
       </a>`;
   };
 
@@ -645,13 +703,18 @@ function inDeinerNaehe(page) {
     const kopf = `<h2 class="section__title">${icon('pin')}In deiner Nähe</h2>`;
     if (!position) {
       const haeuser = new Set(spielplan.map(e => e.haus)).size;
-      el.innerHTML = `${kopf}
+      // Ohne Standort erst einmal etwas zu sehen, dann die Frage danach. Bis
+      // 27.12.2026 stand nur die Frage da, und wer "Erst mal stöbern" tippte,
+      // fand auf der Startseite weder ein Werk noch einen Termin.
+      const abende = abendeUeberall();
+      el.innerHTML = `<h2 class="section__title">${icon('calendar')}Demnächst auf der Bühne</h2>
+        ${abende.length ? `<div class="start-naehe__liste">${abende.map(zeile).join('')}</div>` : ''}
         <div class="start-naehe__frage">
-          <p class="start-naehe__text">OpernLog kennt die Spielpläne von ${haeuser} Häusern. Mit deinem Standort steht hier, was in den nächsten Wochen bei dir läuft.</p>
+          <p class="start-naehe__text">OpernLog kennt die Spielpläne von ${haeuser} Häusern. Mit deinem Standort steht hier, was bei dir läuft.</p>
           ${hinweis ? `<p class="start-naehe__hinweis">${escapeHTML(hinweis)}</p>` : ''}
           <div class="start-naehe__aktionen">
             <button type="button" class="btn btn--primary" id="startNaeheOrten">${icon('pin')}Standort verwenden</button>
-            <a href="#/naehe" class="btn btn--outline">Alle Häuser ansehen</a>
+            <a href="#/naehe" class="btn btn--outline">Alle Termine</a>
           </div>
         </div>`;
       el.querySelector('#startNaeheOrten').addEventListener('click', async (e) => {

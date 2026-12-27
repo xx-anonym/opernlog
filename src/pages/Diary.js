@@ -17,6 +17,8 @@ import { abendZahl } from '../data/abende.js';
 import { rundeAbende } from '../data/abendRang.js';
 import { hausMitStadt } from '../data/hausOrt.js';
 import { gruppiereBesuche, nachNote } from '../data/tagebuch.js';
+import { alsSuchfeld } from '../formular.js';
+import { loeschFrage } from '../data/loeschFrage.js';
 
 export function DiaryPage() {
   const page = document.createElement('div');
@@ -82,6 +84,7 @@ export function DiaryPage() {
   const sortSelect = page.querySelector('#diarySort');
   const searchInput = page.querySelector('#diarySearch');
   leerbar(searchInput);
+  alsSuchfeld(searchInput);
   // Ein Jahr, in dem es keinen Abend mehr gibt, ergibt wieder "Alle Jahre".
   if (years.includes(Number(gemerkt.jahr))) yearSelect.value = gemerkt.jahr;
   if (gemerkt.sortierung) sortSelect.value = gemerkt.sortierung;
@@ -244,7 +247,7 @@ export function DiaryPage() {
         // Delete
         entry.querySelector('.diary-entry__delete').addEventListener('click', async (e) => {
           e.stopPropagation();
-          if (!confirm('Möchtest du diesen Eintrag wirklich löschen?')) return;
+          if (!confirm(loeschFrage(visit))) return;
           const ok = await runWithFeedback(() => store.deleteVisit(visit.id), {
             failure: 'Eintrag konnte nicht gelöscht werden',
           });

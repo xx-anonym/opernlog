@@ -226,7 +226,7 @@ export function HouseDetailPage(houseId) {
       histogramEl.innerHTML = '';
       const ratings = allVisits.filter(v => v.rating).map(v => parseFloat(v.rating));
       if (ratings.length > 0) {
-        histogramEl.appendChild(RatingsHistogram(ratings, { accentColor: house.color || '#8b1a2b' }));
+        histogramEl.appendChild(RatingsHistogram(ratings, { accentColor: house.color || '#8b1a2b', showAverage: false }));
       }
     }
 

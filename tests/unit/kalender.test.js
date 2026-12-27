@@ -92,11 +92,21 @@ function apfel({ navigator, standalone = false } = {}) {
 }
 const DATEI = 'https://opernlog.vercel.app/kalender/tosca-semperoper-2026-12-05.ics';
 
-test('iPhone im Safari-Tab: die Datei vom Server in einem eigenen Fenster', () => {
+test('iPhone im Safari-Tab: die Datei vom Server, ohne eigenes Fenster', () => {
+    // Ein eigenes Fenster blieb nach dem Hinzufügen als leerer Tab stehen
+    // (27.12.2026, im Simulator). Zur Datei selbst legt Safari den Termin
+    // über die Seite, und die bleibt stehen.
     const u = apfel();
     kalenderHerunterladen('egal', 'tosca-semperoper-2026-12-05.ics', u);
+    assert.deepEqual(u.geoeffnet, []);
+    assert.equal(u.location.href, DATEI);
+});
+
+test('iPhone im Safari-Tab ohne Netz: die Fehlerseite bekommt ein eigenes Fenster, die App bleibt', () => {
+    const u = apfel({ navigator: { userAgent: IPHONE, onLine: false } });
+    kalenderHerunterladen('egal', 'tosca-semperoper-2026-12-05.ics', u);
     assert.deepEqual(u.geoeffnet, [[DATEI, '_blank']]);
-    assert.equal(u.location.href, 'https://opernlog.vercel.app/index.html#/opera/tosca', 'die App bleibt, wo sie war');
+    assert.equal(u.location.href, 'https://opernlog.vercel.app/index.html#/opera/tosca');
 });
 
 test('iPhone, installierte App: die Datei geht an das echte Safari', () => {

@@ -7,6 +7,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { starteServer, ladePlaywright, starteBrowser, ersetzeSupabase, vorhangAuf } from './umgebung.js';
+import { logTag } from '../../src/data/logTag.js';
 
 const pw = await ladePlaywright();
 const fehltPlaywright = pw ? false : 'Playwright ist nicht installiert';
@@ -240,6 +241,7 @@ test('ein ins Datum geschriebener Tag in der Zukunft füllt das Formular nicht',
     const { ctx, p } = await oeffne(`#/log?house=semperoper&opera=tosca&datum=${iso(3)}`);
     try {
         await p.waitForSelector('#visitDate');
-        assert.equal(await p.inputValue('#visitDate'), iso(0));
+        // Der übliche Vorschlag: heute, nachts der Abend davor.
+        assert.equal(await p.inputValue('#visitDate'), logTag());
     } finally { await ctx.close(); }
 });

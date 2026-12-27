@@ -89,7 +89,7 @@ const MONAT_STANDARD = {
 export function monatsmailStand(an, stammhaus) {
     if (!an) return 'Am Monatsanfang eine Mail: wann Personen, denen du folgst, in deiner Nähe auftreten, und was an deinem Stammhaus läuft.';
     return stammhaus
-        ? `Kommt am Monatsanfang – mit dem Spielplan von ${stammhaus}. Das Stammhaus wählst du unter „Profil bearbeiten“.`
+        ? `Kommt am Monatsanfang – mit dem Spielplan deines Stammhauses (${stammhaus}). Du wählst es unter „Profil bearbeiten“.`
         : 'Kommt am Monatsanfang. Wähle unter „Profil bearbeiten“ ein Stammhaus, sonst bleibt sie oft leer.';
 }
 

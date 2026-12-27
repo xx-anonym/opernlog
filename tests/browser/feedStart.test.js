@@ -93,11 +93,12 @@ test('beim Start nur Frisches: der gemerkte Stand vom letzten Mal erscheint nich
     const alt = [besuch('alt1', 'carmen', '2026-11-01')];
     const { ctx, p, fehler } = await starten({ besuche: [besuch('b1', 'tosca', '2026-11-20')], verzoegerung: 400, gemerkt: alt });
     try {
-        // Zu keinem Zeitpunkt darf die Carmen vom letzten Mal auf der Seite stehen.
+        // Zu keinem Zeitpunkt darf die Carmen vom letzten Mal im Feed stehen.
+        // Nur dort gesucht: unter "Viel gespielt" steht das Werk ohnehin.
         await p.evaluate(() => {
             window.__altGesehen = false;
             new MutationObserver(() => {
-                if (document.querySelector('.review-card') && document.body.textContent.includes('Carmen')) window.__altGesehen = true;
+                if ([...document.querySelectorAll('.review-card')].some(k => k.textContent.includes('Carmen'))) window.__altGesehen = true;
             }).observe(document.body, { subtree: true, childList: true });
         });
         await p.waitForSelector('.review-card', { timeout: 15000 });

@@ -1,7 +1,7 @@
 // Freunde & Social Page
 import { store } from '../store/store.js';
 import { icon } from '../components/Icon.js';
-import { runWithFeedback, showError } from '../components/Toast.js';
+import { runWithFeedback, showError, showToast } from '../components/Toast.js';
 import * as sb from '../store/supabase.js';
 import { renderAvatarHTML } from '../data/profileIcons.js';
 import { escapeHTML } from '../utils.js';
@@ -234,12 +234,7 @@ export function CommunityPage({ ohneNetz } = {}) {
     modal.style.display = 'none';
     renderContent();
 
-    const toast = document.createElement('div');
-    toast.className = 'toast fade-in';
-    toast.textContent = `${name} als Freund hinzugefügt!`;
-    document.body.appendChild(toast);
-    setTimeout(() => { toast.classList.add('toast--hide'); }, 2000);
-    setTimeout(() => { toast.remove(); }, 2500);
+    showToast(`${name} als Freund hinzugefügt!`);
   });
 
   setTimeout(renderContent, 0);

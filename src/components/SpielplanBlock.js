@@ -3,7 +3,9 @@
 // Je Haus eine Zeile mit den nächsten Terminen, verlinkt auf die Seite des
 // Hauses – dort wird gebucht, und dort stehen die verbindlichen Termine.
 
-import { escapeHTML, requestPosition, sitzungsMenge } from '../utils.js';
+import { escapeHTML, requestPosition, sitzungsMenge, standortHinweis } from '../utils.js';
+import { showError } from './Toast.js';
+import { standortSchonErlaubt } from '../standortFrage.js';
 import { icon } from './Icon.js';
 import { kalenderWahl } from './KalenderWahl.js';
 import { distanceKm } from '../data/operaHouses.js';
@@ -77,20 +79,37 @@ export function hatKommendeTermine(werkId) {
 }
 
 /**
- * Fragt nach dem Standort und zeichnet die Blöcke in `bereich` danach neu,
- * die nächsten Häuser zuerst. requestPosition() fragt nicht, wenn der
- * Standort verweigert wurde – dann bleibt es bei der Reihenfolge nach Datum.
- * Kaum bewegt: nichts neu zeichnen, sonst klappte ein geöffnetes "weitere
- * Häuser" wieder zu.
+ * Ordnet die Blöcke in `bereich` nach dem Standort, die nächsten Häuser
+ * zuerst. Von selbst nur bei Leuten, die ihn der App schon gegeben haben;
+ * alle anderen bekommen vor `knopfVor` einen Knopf, der sagt, wofür
+ * (src/standortFrage.js). Kaum bewegt: nichts neu zeichnen, sonst klappte
+ * ein geöffnetes "weitere Häuser" wieder zu.
  */
-export function nachStandortOrdnen(bereich, bisher = null) {
-    return requestPosition().then(neu => {
+export async function nachStandortOrdnen(bereich, bisher = null, knopfVor = bereich) {
+    const ordnen = (neu) => {
         if (!neu || !bereich.isConnected) return;
         if (bisher && distanceKm(bisher.lat, bisher.lon, neu.lat, neu.lon) < 1) return;
         bereich.querySelectorAll('.spielplan-block[data-werk]').forEach(block => {
             block.outerHTML = spielplanBlock(block.dataset.werk, neu);
         });
+    };
+    if (await standortSchonErlaubt()) { ordnen(await requestPosition()); return; }
+    // Bei einem einzigen Haus gibt es nichts zu ordnen.
+    const lohnt = [...bereich.querySelectorAll('.spielplan-block')].some(b => b.querySelectorAll('.spielplan-eintrag').length > 1);
+    if (!lohnt || !knopfVor.isConnected) return;
+    const knopf = document.createElement('button');
+    knopf.type = 'button';
+    knopf.className = 'btn btn--outline btn--sm spielplan-naechste';
+    knopf.innerHTML = `${icon('pin')}Nächste Häuser zuerst`;
+    knopf.addEventListener('click', async () => {
+        knopf.disabled = true;
+        const neu = await requestPosition({ nachfragen: true });
+        knopf.disabled = false;
+        if (!neu) { showError(standortHinweis(), { melden: false }); return; }
+        ordnen(neu);
+        knopf.remove();
     });
+    knopfVor.before(knopf);
 }
 
 /** Der Satz unter der Liste: woher die Termine kommen und von wann. */

@@ -122,7 +122,7 @@ test('im Log-Formular ebenso', { skip: fehltPlaywright }, async () => {
 
 // ── Datum kurz nach Mitternacht ──────────────────────────────────────────
 
-test('um 0:30 Uhr steht heute im Formular und lässt sich speichern', { skip: fehltPlaywright }, async () => {
+test('um 0:30 Uhr steht der Abend davor im Formular, und heute lässt sich trotzdem speichern', { skip: fehltPlaywright }, async () => {
     // 0:30 Uhr am 24. September in Berlin ist in UTC noch der 23.
     const ctx = await browser.newContext({ viewport: HANDY, timezoneId: 'Europe/Berlin' });
     const p = await ctx.newPage();
@@ -133,7 +133,8 @@ test('um 0:30 Uhr steht heute im Formular und lässt sich speichern', { skip: fe
         await p.waitForSelector('#visitDate');
         // Sonst landen die Klicks unten womöglich noch im Vorhang.
         await vorhangAuf(p);
-        assert.equal(await p.inputValue('#visitDate'), '2026-09-24');
+        // Seit 27.12.2026 gilt nachts der Vortag als Vorschlag (src/data/logTag.js).
+        assert.equal(await p.inputValue('#visitDate'), '2026-09-23');
         assert.equal(await p.getAttribute('#visitDate', 'max'), '2026-09-24');
 
         // Speichern nur mitschreiben: geprüft wird die Datumsprüfung davor.
@@ -142,6 +143,7 @@ test('um 0:30 Uhr steht heute im Formular und lässt sich speichern', { skip: fe
             window.__gespeichert = [];
             store.addVisit = async (v) => { window.__gespeichert.push(v); return v; };
         });
+        await p.fill('#visitDate', '2026-09-24');
         await p.locator('#ratingWidget .star').nth(3).click();
         await p.click('#logForm button[type="submit"]');
         // Warten, bis gespeichert ist – aber nicht ewig: wird der Tag als

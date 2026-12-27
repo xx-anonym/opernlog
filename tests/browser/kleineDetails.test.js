@@ -298,7 +298,11 @@ test('Auswahlfelder zeigen einen Pfeil, haben einen Namen und sagen, wovon "alle
     const { ctx, p } = await oeffne('#/operas');
     try {
         for (const [hash, feld, erste] of [['#/operas', '#seenFilter', 'Alle Werke'], ['#/houses', '#besuchtFilter', 'Alle Häuser'], ['#/diary', '#diaryYear', 'Alle Jahre']]) {
-            await gehe(p, hash, feld);
+            await p.evaluate(h => { window.location.hash = h; }, hash);
+            await p.waitForSelector(feld, { state: 'attached' });
+            // In den Katalogen liegen die Felder am Handy hinter "Filter".
+            if (!await p.isVisible(feld)) await p.click('.filter-knopf');
+            await p.waitForSelector(feld);
             const stand = await p.locator(feld).evaluate(s => ({ text: s.options[0].textContent, bild: getComputedStyle(s).backgroundImage, name: s.getAttribute('aria-label') }));
             assert.equal(stand.text, erste);
             assert.match(stand.bild, /svg/);

@@ -13,6 +13,7 @@ import { rundeAbende, wievieltesMal } from '../data/abendRang.js';
 import { abendStempel } from '../components/AbendStempel.js';
 import { hausMitStadt } from '../data/hausOrt.js';
 import { datumKurz, escapeHTML } from '../utils.js';
+import { loeschFrage } from '../data/loeschFrage.js';
 
 export function VisitDetailPage(visitId) {
     const page = document.createElement('div');
@@ -126,7 +127,7 @@ function bearbeitenKnoepfe(karte, visit) {
     });
     loeschen.addEventListener('click', async (e) => {
         e.stopPropagation();
-        if (!confirm('Möchtest du diesen Eintrag wirklich löschen?')) return;
+        if (!confirm(loeschFrage(visit))) return;
         loeschen.disabled = true;
         const ok = await runWithFeedback(() => store.deleteVisit(visit.id), {
             failure: 'Eintrag konnte nicht gelöscht werden',

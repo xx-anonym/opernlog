@@ -218,9 +218,11 @@ test('Kalender auf dem iPhone: die Datei kommt vom Server, sonst landete sie in 
     try {
         await p.waitForSelector('#abendeKalenderBtn');
         assert.equal((await p.locator('#abendeKalenderBtn').innerText()).trim(), 'In den Kalender');
-        await p.evaluate(() => { window.__geoeffnet = []; window.open = (url) => { window.__geoeffnet.push(url); return null; }; });
+        // 204: der Browser bleibt auf der Seite, wie Safari mit dem Termin darüber.
+        const geoeffnet = [];
+        await p.route('**/*.ics', r => { geoeffnet.push(r.request().url()); return r.fulfill({ status: 204 }); });
         await p.click('#abendeKalenderBtn');
-        const geoeffnet = await p.evaluate(() => window.__geoeffnet);
+        await p.waitForTimeout(300);
         assert.equal(geoeffnet.length, 1);
         assert.ok(geoeffnet[0].endsWith(`/liste/${ID}/kalender.ics`), geoeffnet[0]);
         assert.deepEqual(fehler, []);

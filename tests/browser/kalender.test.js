@@ -44,7 +44,7 @@ export const spielplan = [
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1';
 
 async function werkseite({ userAgent, installiert = false } = {}) {
-    const ctx = await browser.newContext({ viewport: HANDY, acceptDownloads: true, ...(userAgent ? { userAgent } : {}) });
+    const ctx = await browser.newContext({ viewport: HANDY, acceptDownloads: true, serviceWorkers: 'block', ...(userAgent ? { userAgent } : {}) });
     // window.open mitschreiben statt ein Fenster zu öffnen
     await ctx.addInitScript(() => { window.__geoeffnet = []; window.open = (u, z) => { window.__geoeffnet.push([u, z]); return null; }; });
     // vom Home-Bildschirm gestartet
@@ -59,6 +59,16 @@ async function werkseite({ userAgent, installiert = false } = {}) {
     await p.click('#termineToggle');
     await p.locator('#operaTermine .spielplan-zeile__kalender').first().waitFor();
     return { ctx, p, fehler };
+}
+
+/**
+ * Schreibt mit, zu welchen Kalenderdateien die Seite geht. 204 heißt: der
+ * Browser bleibt, wo er ist – so wie Safari, das den Termin darüberlegt.
+ */
+async function dateienMitschreiben(p) {
+    const ziele = [];
+    await p.route('**/*.ics', r => { ziele.push(r.request().url()); return r.fulfill({ status: 204 }); });
+    return ziele;
 }
 
 /**
@@ -139,19 +149,19 @@ test('Abbrechen schließt ohne Datei', { skip: fehltPlaywright }, async () => {
     } finally { await ctx.close(); }
 });
 
-test('auf dem iPhone öffnet sich die Datei vom Server in einem eigenen Fenster', { skip: fehltPlaywright }, async () => {
-    // Nicht blob: – das Fenster, das iOS aus der installierten App öffnet,
-    // sieht eine im Browser erzeugte Datei nicht und bleibt leer.
+test('auf dem iPhone geht es zur Datei vom Server, ohne eigenes Fenster; die Seite bleibt', { skip: fehltPlaywright }, async () => {
     const { ctx, p } = await werkseite({ userAgent: IPHONE });
     try {
+        const ziele = await dateienMitschreiben(p);
         let geladen = false;
         p.on('download', () => { geladen = true; });
         await wahlOeffnen(p);
         await p.locator('.kalender-wahl__tag').first().click();
         await p.waitForTimeout(300);
-        const geoeffnet = await p.evaluate(() => window.__geoeffnet);
-        assert.deepEqual(geoeffnet, [[`${server.url}/kalender/tosca-semperoper-${iso(5)}.ics`, '_blank']]);
+        assert.deepEqual(ziele, [`${server.url}/kalender/tosca-semperoper-${iso(5)}.ics`]);
+        assert.deepEqual(await p.evaluate(() => window.__geoeffnet), []);
         assert.equal(geladen, false);
+        assert.equal(await p.locator('#termineToggle').count(), 1, 'die Werkseite steht noch');
     } finally { await ctx.close(); }
 });
 
@@ -180,10 +190,10 @@ test('die Datei, die das iPhone öffnet, liegt mit echtem Spielplan auch bereit'
     const werk = spielplan.find(e => operas.some(o => o.id === e.werk) && e.termine.some(t => t >= heuteIso))?.werk;
     if (!werk) return;   // Spielzeit vorbei, nichts mehr anzubieten
 
-    const ctx = await browser.newContext({ viewport: HANDY, userAgent: IPHONE });
-    await ctx.addInitScript(() => { window.__geoeffnet = []; window.open = (u, z) => { window.__geoeffnet.push([u, z]); return null; }; });
+    const ctx = await browser.newContext({ viewport: HANDY, userAgent: IPHONE, serviceWorkers: 'block' });
     const p = await ctx.newPage();
     try {
+        const ziele = await dateienMitschreiben(p);
         await ersetzeSupabase(p);
         await p.goto(`${server.url}/index.html#/opera/${werk}`);
         await p.waitForSelector('#termineToggle', { timeout: 15000 });
@@ -196,7 +206,7 @@ test('die Datei, die das iPhone öffnet, liegt mit echtem Spielplan auch bereit'
         await wahlOeffnen(p, knopf);
         await p.locator('.kalender-wahl__tag').first().click();
         await p.waitForTimeout(300);
-        const [[adresse]] = await p.evaluate(() => window.__geoeffnet);
+        const [adresse] = ziele;
 
         const antwort = await fetch(adresse);
         assert.equal(antwort.status, 200, adresse);

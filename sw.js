@@ -8,7 +8,7 @@
 //
 // Von Hand nachgeführt, weil ein klassischer Worker kein ES-Modul importieren
 // kann. tests/checks/version.test.js hält beide Stellen zusammen.
-const CACHE_NAME = 'opernlog-2026.12.25';
+const CACHE_NAME = 'opernlog-2026.12.27';
 
 // Unter der alten Adresse leitet vercel.json seit dem 22.12.2026 alles fest
 // auf opernlog.de um, nur diese Datei nicht: ein umgeleiteter Worker lässt
@@ -115,6 +115,7 @@ const APP_SHELL = [
     './src/components/ListModal.js',
     './src/components/RatingsHistogram.js',
     './src/components/StarRating.js',
+    './src/components/KatalogKopf.js',
     './src/components/Toast.js',
     './src/store/store.js',
     './src/store/supabase.js',
@@ -157,6 +158,8 @@ const APP_SHELL = [
     './src/components/KatalogLoeschen.js',
     './src/components/BildAusschnitt.js',
     './src/datenExport.js',
+    './src/formular.js',
+    './src/standortFrage.js',
     './src/fehlerprotokoll.js',
     './src/data/besetzung.js',
     './src/data/hausBesetzung.js',
@@ -165,6 +168,8 @@ const APP_SHELL = [
     './src/data/abende.js',
     './src/data/abendRang.js',
     './src/data/hausOrt.js',
+    './src/data/logTag.js',
+    './src/data/loeschFrage.js',
     './src/components/AbendStempel.js',
     './src/entwurf.js',
     './src/data/folgen.js',
@@ -340,6 +345,11 @@ self.addEventListener('fetch', (event) => {
     }
 
     if (url.hostname !== self.location.hostname) return;
+
+    // Kalenderdateien: Safari legt den Termin über die Seite, wenn die Datei
+    // vom Server kommt. Hier dazwischen gäbe es ohne Netz statt der Datei die
+    // Startseite unter falscher Adresse.
+    if (url.pathname.endsWith('.ics')) return;
 
     // Die Besucherzählung von Vercel (analytik.js) läuft am Worker vorbei.
     if (url.pathname.startsWith('/_vercel/')) return;

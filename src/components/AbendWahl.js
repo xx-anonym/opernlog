@@ -12,6 +12,7 @@
 
 import { store } from '../store/store.js';
 import { escapeHTML, datumKurz, heuteIso, leerbar, sterneText } from '../utils.js';
+import { alsSuchfeld } from '../formular.js';
 import { eigeneAbende, abendPasst } from '../data/abendListe.js';
 import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 
@@ -66,6 +67,7 @@ export function abendWahl({ istGewaehlt, waehlen }) {
 
     const suche = el.querySelector('#abendSuche');
     leerbar(suche);
+    alsSuchfeld(suche);
     const liste = el.querySelector('#abendTreffer');
     const zahl = el.querySelector('#abendTrefferZahl');
     const alle = el.querySelector('#abendAlleBtn');

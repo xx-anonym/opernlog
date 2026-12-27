@@ -12,6 +12,7 @@ import { zurueckLink } from '../components/ZurueckLink.js';
 import { abendWahl } from '../components/AbendWahl.js';
 import { ABEND_TYP, listenAbende, abendKurz, vorschauTitel } from '../data/abendListe.js';
 import { heuteIso } from '../utils.js';
+import { alsSuchfeld } from '../formular.js';
 
 export function ListsPage() {
   const page = document.createElement('div');
@@ -156,6 +157,7 @@ export function ListsPage() {
   // Item search
   const itemSearch = page.querySelector('#listItemSearch');
   leerbar(itemSearch);
+  alsSuchfeld(itemSearch);
   const itemResults = page.querySelector('#listItemResults');
 
   itemSearch.addEventListener('input', () => {

@@ -30,6 +30,31 @@ const tabPunkt = (seite, ziel, text, extra = '') => `
         <span class="tab-leiste__text">${text}</span>
       </a>`;
 
+/**
+ * Sanft nach oben. Kommt das Scrollen nicht an – Safari verschluckt es, wenn
+ * die Seite vom letzten Wischen noch ausrollt –, geht es nach einer Weile
+ * ohne Umweg hin. Wer inzwischen selbst scrollt, bleibt, wo er ist.
+ */
+function nachOben() {
+  const ruhig = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (ruhig) { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); return; }
+  window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  let zuletzt = window.scrollY;
+  let still = 0;
+  const uhr = setInterval(() => {
+    const y = window.scrollY;
+    still = y === zuletzt ? still + 1 : 0;
+    zuletzt = y;
+    if (y <= 0) ende();
+    else if (still >= 3) { ende(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  }, 100);
+  const ende = () => {
+    clearInterval(uhr);
+    for (const art of ['touchstart', 'wheel', 'hashchange']) window.removeEventListener(art, ende);
+  };
+  for (const art of ['touchstart', 'wheel', 'hashchange']) window.addEventListener(art, ende, { passive: true });
+}
+
 export function Navigation() {
   const nav = document.createElement('nav');
   nav.className = 'main-nav';
@@ -83,6 +108,10 @@ export function Navigation() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Profil</span>
       </a>
+      <a class="nav-link nav-link--anmelden" data-nav="#/auth" data-page="auth" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        <span>Anmelden</span>
+      </a>
     </div>
     <button type="button" class="nav-mobile-toggle" id="mobileMenuToggle" data-haptik aria-label="Menü" aria-expanded="false" aria-controls="hauptmenue">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line class="nav-mobile-toggle__strich nav-mobile-toggle__strich--oben" x1="3" y1="6" x2="21" y2="6"/><line class="nav-mobile-toggle__strich nav-mobile-toggle__strich--mitte" x1="3" y1="12" x2="21" y2="12"/><line class="nav-mobile-toggle__strich nav-mobile-toggle__strich--unten" x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -133,14 +162,15 @@ export function Navigation() {
     if (link) {
       e.preventDefault();
       if (link.classList.contains('tab-leiste__punkt')) tippen();
-      // Schon da: nach oben, wie in anderen Apps. Dieselbe Adresse noch einmal
-      // zu setzen, täte nichts.
+      menue.classList.remove('nav-links--open');
+      // Schon da: nach oben, wie in anderen Apps. Dieselbe Adresse dabei
+      // nicht noch einmal setzen: Safari hält das für einen Sprung auf der
+      // Seite und bricht das sanfte Scrollen ab (27.12.2026).
       if (link.dataset.nav === (window.location.hash || '#/')) {
-        const ruhig = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, left: 0, behavior: ruhig ? 'instant' : 'smooth' });
+        nachOben();
+        return;
       }
       window.location.hash = link.dataset.nav;
-      menue.classList.remove('nav-links--open');
     }
   });
 
@@ -177,8 +207,11 @@ export function Navigation() {
   // (#/invite/CODE) gehört noch zur Anmeldung, das Erstellen eines
   // Einladungslinks (#/invite) zur App – dort fehlte sie bis 15.11.2026.
   const leiste = nav.querySelector('.tab-leiste');
+  const anmelden = nav.querySelector('.nav-link--anmelden');
   function leisteZeigen() {
     const hash = window.location.hash || '#/';
+    // Wer ohne Konto stöbert, fand im Menü keinen Weg zur Anmeldung.
+    anmelden.hidden = store.hatKonto;
     leiste.hidden = !store.hatKonto || /^#\/(auth(\/|\?|$)|invite\/)/.test(hash);
   }
 

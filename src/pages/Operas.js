@@ -2,7 +2,7 @@
 import { operas } from '../data/operas.js';
 import { kurzname } from '../data/composers.js';
 import { icon } from '../components/Icon.js';
-import { coverBackground, einblendVerzoegerung, passtZurSuche, kommazahl, leerbar } from '../utils.js';
+import { coverBackground, einblendVerzoegerung, escapeHTML, passtZurSuche, kommazahl, leerbar } from '../utils.js';
 import { showToast, showError } from '../components/Toast.js';
 import { store } from '../store/store.js';
 import { BlindSpots } from '../components/BlindSpots.js';
@@ -11,6 +11,7 @@ import { istAdmin } from '../store/supabase.js';
 import { katalogModal } from '../components/KatalogFormular.js';
 import { composerFarbe } from '../data/composerFarben.js';
 import { gesehenIds } from '../data/seenOperas.js';
+import { filterKnopf, katalogKopf } from '../components/KatalogKopf.js';
 
 export function OperasPage() {
   const page = document.createElement('div');
@@ -27,7 +28,7 @@ export function OperasPage() {
     <div class="page-header">
       <h1 class="page-header__title">${icon('music')}Opernwerke</h1>
       <p class="page-header__subtitle">${operas.length} Werke im Katalog</p>
-      <div style="margin-top: 1rem;">
+      <div class="katalog-vorschlag">
           <button class="btn btn--outline btn--sm" id="suggestOperaBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;margin-right:4px;vertical-align:text-bottom;">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -38,10 +39,14 @@ export function OperasPage() {
       </div>
     </div>
     <div class="filters">
-      <div class="search-box">
+      <div class="such-zeile">
+       <div class="search-box">
         <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" class="search-box__input" placeholder="Oper, Komponist suchen..." id="operaSearch" value="${savedSearch}" />
+        <input type="text" class="search-box__input" placeholder="Oper, Komponist suchen..." id="operaSearch" value="${escapeHTML(savedSearch)}" />
+       </div>${filterKnopf('operaFilter')}
       </div>
+      <p class="treffer-zahl" role="status"></p>
+      <div class="filter-falte" id="operaFilter">
       <div class="filter-chips" id="composerFilter"></div>
       <div class="filter-row">
         <select class="select" id="languageFilter" aria-label="Sprache">
@@ -59,6 +64,7 @@ export function OperasPage() {
           <option value="rating"${savedSort === 'rating' ? ' selected' : ''}>Beste Bewertung</option>
           <option value="popular"${savedSort === 'popular' ? ' selected' : ''}>Beliebteste</option>
         </select>
+      </div>
       </div>
     </div>
     <div id="blindSpotsSlot"></div>
@@ -169,6 +175,8 @@ export function OperasPage() {
       }
     });
 
+    kopf.stand({ filter: [activeComposer, lang, seen].filter(Boolean).length, treffer: filtered.length, suche: search });
+
     grid.innerHTML = '';
     filtered.forEach((opera, i) => {
       const avgRating = (communityOperaStats[opera.id]?.avg) || store.getAverageRatingForOpera(opera.id);
@@ -215,6 +223,10 @@ export function OperasPage() {
   }
 
   leerbar(page.querySelector('#operaSearch'));
+  const kopf = katalogKopf({
+    page, id: 'operaFilter', suche: page.querySelector('#operaSearch'),
+    vorschlag: page.querySelector('.katalog-vorschlag'), liste: page.querySelector('#operasGrid'),
+  });
   page.querySelector('#operaSearch').addEventListener('input', () => { saveFilterState(); renderOperas(); });
   page.querySelector('#operaSort').addEventListener('change', () => { saveFilterState(); renderOperas(); });
   page.querySelector('#languageFilter').addEventListener('change', () => { saveFilterState(); renderOperas(); });
@@ -228,6 +240,7 @@ export function OperasPage() {
     if (!ja) return;
     const k = page.querySelector('#suggestOperaBtn');
     if (k) k.innerHTML = k.innerHTML.replace('Fehlendes Werk vorschlagen', 'Werk hinzufügen');
+    kopf.vorschlagNachOben();
   }).catch(() => {});
 
   page.querySelector('#suggestOperaBtn').addEventListener('click', () => {

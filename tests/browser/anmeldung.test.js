@@ -71,6 +71,7 @@ test('kein Passwort mehr: kein Feld, kein "vergessen" – Google bleibt', { skip
         assert.match(await p.textContent('#loginSubmitBtn'), /Code zuschicken/);
         await p.click('[data-tab="register"]');
         assert.equal(await p.locator('#registerForm input[type="password"]').count(), 0);
+        assert.equal(await sichtbar(p, '#googleSignInBtn'), true, 'Google fehlt unter Registrieren');
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });
@@ -155,23 +156,23 @@ test('eingefügt oder vom Telefon vorgeschlagen: der Code wird gleich eingelöst
     } finally { await ctx.close(); }
 });
 
-test('Registrieren: Name, Adresse, Bild – der Code bestätigt das Konto', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+test('Registrieren: Name und Adresse, kein Bild – der Code bestätigt das Konto', { skip: fehltPlaywright, timeout: 60000 }, async () => {
     const { ctx, p, fehler } = await anmeldeseite();
     try {
         await p.click('[data-tab="register"]');
         await p.fill('#regUsername', ' Opernfan42 ');
         await p.fill('#regEmail', 'neu@opernlog.de');
-        await p.click('#regIconPicker [data-icon]:not([data-icon=""])');
-        const bild = await p.getAttribute('#regIconPicker .icon-picker__option--active', 'data-icon');
+        // Das Bild wählt man später im Profil, nicht vor dem ersten Code.
+        assert.equal(await p.locator('#registerForm .icon-picker').count(), 0);
         await p.click('#registerForm button[type="submit"]');
         await p.waitForSelector('#codeForm', { state: 'visible' });
 
-        // Name und Bild gehen als Metadaten mit: aus ihnen legt der Trigger
+        // Der Name geht als Metadaten mit: daraus legt der Trigger
         // das Profil an. Eine Sitzung gibt es bis zum Code nicht.
         const [auftrag] = await p.evaluate(() => window.__codeAngefordert);
         assert.equal(auftrag.email, 'neu@opernlog.de');
         assert.equal(auftrag.options.shouldCreateUser, true);
-        assert.deepEqual(auftrag.options.data, { username: 'Opernfan42', avatar_icon: bild });
+        assert.deepEqual(auftrag.options.data, { username: 'Opernfan42', avatar_icon: '' });
         assert.deepEqual(await p.evaluate(() => window.__profilUpsert), [], 'ohne Sitzung ins Profil geschrieben');
         assert.match(await p.textContent('#codeSubmitBtn'), /Konto bestätigen/);
 
