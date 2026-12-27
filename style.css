@@ -5290,6 +5290,11 @@ body {
     color: var(--text-muted);
 }
 
+/* Über der Liste: darunter lag er bei vielen Terminen hinter den Knöpfen. */
+.kalender-wahl__hinweis {
+    margin: 0 0 12px;
+}
+
 .kalender-wahl__liste {
     display: flex;
     flex-direction: column;

@@ -1,8 +1,9 @@
 // Darf eine Seite von selbst nach dem Standort fragen? (seit 27.12.2026)
 //
-// "Aktuelle Termine" und "In der Nähe" fragten beim Öffnen sofort, ohne ein
-// Wort dazu. Eine Frage, deren Grund man nicht kennt, lehnt man ab – und dann
-// ist der Standort eine Woche lang gesperrt. Von selbst gefragt wird deshalb
+// "Aktuelle Termine" fragte beim Aufklappen sofort, ohne ein Wort dazu. Eine
+// Frage, deren Grund man nicht kennt, lehnt man ab – und dann ist der Standort
+// eine Woche lang gesperrt, auch für "In der Nähe". Dort wird weiter gleich
+// beim Öffnen gefragt: die Seite sagt selbst, wofür. Von selbst gefragt wird deshalb
 // nur noch, wer ihn der App schon einmal gegeben hat. Alle anderen bekommen
 // einen Knopf, der sagt, wofür.
 

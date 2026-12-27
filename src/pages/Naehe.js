@@ -25,7 +25,6 @@ import { ladeHausBesetzung, bekannterAbend } from '../data/hausBesetzung.js';
 import { besetzungZeichen, besetzungZeichenZeigen, besetzungUmschalten } from '../components/AbendBesetzung.js';
 import { vormerkZeichen, vormerkZeichenUmschalten } from '../components/KalenderWahl.js';
 import { zurueckLink, verlaufStand } from '../components/ZurueckLink.js';
-import { standortSchonErlaubt } from '../standortFrage.js';
 
 export { UMKREIS_STUFEN };
 // So viele Abende stehen sofort da; der Rest auf Wunsch.
@@ -514,11 +513,13 @@ export function NaehePage() {
 
     zeichnen();
 
-    // Frischer Standort: von selbst nur, wer ihn schon einmal gegeben hat
-    // (src/standortFrage.js); sonst gibt es den Knopf neben dem Feld. Kaum bewegt:
+    // Frischer Standort, gleich beim Öffnen: wer hierher geht, will die Nähe,
+    // die Frage erklärt sich also selbst (anders als bei "Aktuelle Termine",
+    // siehe src/standortFrage.js). Nach einem Nein fragt requestPosition eine
+    // Woche lang nicht; dann bleiben Feld und Knopf. Kaum bewegt:
     // nicht neu zeichnen – sonst wäre ein "weitere zeigen" wieder zu.
     // Mit gewählter Stadt zählt der Standort nicht; gemerkt wird er trotzdem.
-    standortSchonErlaubt().then(ja => (ja ? requestPosition() : null)).then(neu => {
+    requestPosition().then(neu => {
         if (!neu || !page.isConnected) return;
         const war = gps;
         gps = neu;

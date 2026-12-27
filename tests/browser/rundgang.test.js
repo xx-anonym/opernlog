@@ -171,7 +171,7 @@ test('"Erst mal stöbern": Termine und Werke zuerst, der leere Feed am Ende', { 
 
 // ── Standort ───────────────────────────────────────────────
 
-test('"Aktuelle Termine" und "In der Nähe" fragen nicht von selbst nach dem Standort', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+test('nach dem Standort fragt "In der Nähe" gleich, "Aktuelle Termine" erst auf Antippen', { skip: fehltPlaywright, timeout: 60000 }, async () => {
     const mitschreiben = () => {
         window.__standortFragen = 0;
         navigator.geolocation.getCurrentPosition = (ja) => { window.__standortFragen++; ja({ coords: { latitude: 51.34, longitude: 12.37 } }); };
@@ -191,14 +191,15 @@ test('"Aktuelle Termine" und "In der Nähe" fragen nicht von selbst nach dem Sta
             assert.match(await p.locator('#operaTermine').innerText(), /\d+ km/);
         }
         await p.evaluate(() => { localStorage.removeItem('opernlog:position'); window.__standortFragen = 0; location.hash = '#/naehe'; });
-        await p.waitForSelector('.page--naehe, .naehe-karte');
-        await p.waitForTimeout(500);
-        assert.equal(await p.evaluate(() => window.__standortFragen), 0);
-        // Wer ihn schon gegeben hat, bekommt ihn frisch, ohne Knopf.
-        await p.evaluate(() => { localStorage.setItem('opernlog:position', JSON.stringify({ lat: 51.05, lon: 13.74, ts: 1 })); location.hash = '#/operas'; });
-        await p.waitForSelector('#operaSearch');
-        await p.evaluate(() => { location.hash = '#/naehe'; });
         await p.waitForFunction(() => window.__standortFragen === 1);
+        await p.waitForFunction(() => /ab deinem Standort/.test(document.querySelector('#naeheStandort')?.textContent));
+
+        // Wer ihn dort gegeben hat, bekommt auch die Termine gleich geordnet, ohne Knopf.
+        await p.evaluate(() => { window.__standortFragen = 0; location.hash = '#/opera/tosca'; });
+        await p.waitForFunction(() => document.querySelector('#termineToggle') && location.hash === '#/opera/tosca');
+        await p.locator('#termineToggle').click();
+        await p.waitForFunction(() => window.__standortFragen === 1);
+        assert.equal(await p.locator('.spielplan-naechste').count(), 0);
     } finally { await ctx.close(); }
 });
 
@@ -242,6 +243,26 @@ test('Knöpfe eines hohen Fensters sind ohne Scrollen zu sehen', { skip: fehltPl
         assert.ok(m.ueber > 0, 'das Fenster passt ganz ins Bild, der Test prüft nichts');
         assert.equal(m.scroll, 0);
         assert.ok(m.unten <= m.hoehe, `Knöpfe enden bei ${m.unten} von ${m.hoehe}`);
+    } finally { await ctx.close(); }
+});
+
+test('Terminfenster mit vielen Terminen: der Hinweis steht über der Liste, frei von den Knöpfen', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p } = await oeffne('#/opera/tosca', { viewport: { width: 390, height: 600 } });
+    try {
+        await p.evaluate(async () => {
+            const { spielplan } = await import('/src/data/spielplan.js');
+            const heute = new Date().toISOString().slice(0, 10);
+            const viele = spielplan.map(e => ({ ...e, n: e.termine.filter(t => t > heute).length })).sort((a, b) => b.n - a.n)[0];
+            const { kalenderWahl } = await import('/src/components/KalenderWahl.js');
+            kalenderWahl(viele.werk, viele.haus, {});
+        });
+        await p.waitForSelector('.kalender-wahl__hinweis');
+        const m = await p.evaluate(() => {
+            const r = s => document.querySelector(s).getBoundingClientRect();
+            return { hinweis: r('.kalender-wahl__hinweis').bottom, liste: r('.kalender-wahl__liste').top, knoepfe: r('.kalender-wahl .form-actions').top, zeilen: document.querySelectorAll('.kalender-wahl__zeile').length };
+        });
+        assert.ok(m.zeilen >= 5, `nur ${m.zeilen} Termine, der Test prüft nichts`);
+        assert.ok(m.hinweis <= m.liste && m.hinweis < m.knoepfe, JSON.stringify(m));
     } finally { await ctx.close(); }
 });
 

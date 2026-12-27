@@ -40,6 +40,7 @@ export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteI
       <div class="modal__content" role="dialog" aria-labelledby="kalenderWahlTitel">
         <h2 class="modal__title" id="kalenderWahlTitel">${icon('calendar')}Termine</h2>
         <p class="kalender-wahl__was">${escapeHTML(werk.title)} · ${escapeHTML(hausMitStadt(haus))}</p>
+        <p class="form-hint kalender-wahl__hinweis">Termin antippen: Kalendereintrag mit Ort, Uhrzeit und Link zum Haus.</p>
         <div class="kalender-wahl__liste">
           ${termine.map(t => `
             <div class="kalender-wahl__zeile">
@@ -51,7 +52,6 @@ export function kalenderWahl(werkId, hausId, { daten = spielplan, heute = heuteI
               ${mitKonto ? vormerkKnopf(t, !!store.planFuer(werkId, hausId, t)) : ''}
             </div>`).join('')}
         </div>
-        <p class="form-hint">Termin antippen: Kalendereintrag mit Ort, Uhrzeit und Link zum Haus.</p>
         <div class="form-actions">
           <button type="button" class="btn btn--outline" id="kalenderWahlAbbrechen">Abbrechen</button>
         </div>
