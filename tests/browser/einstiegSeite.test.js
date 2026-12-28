@@ -132,7 +132,8 @@ test('angemeldet: kein Kasten; Vormerken trägt den Abend gleich ein, beim zweit
         await p.waitForSelector('.termine .vormerken');
         await p.addInitScript(v => { window.__geplantVorgabe = v; }, [{ id: 'p1', user_id: '11111111-1111-1111-1111-111111111111', opera_id: 'tosca', house_id: 'semperoper', datum: iso(5), zeit: null }]);
         await p.click('.termine li:first-child .vormerken');
-        await p.waitForFunction(() => /Schon vorgemerkt: Tosca/.test(document.body.textContent), null, { timeout: 15000 });
+        // Der Klick lädt die App neu: solange ihr <head> noch lädt, gibt es kein body.
+        await p.waitForFunction(() => /Schon vorgemerkt: Tosca/.test(document.body?.textContent), null, { timeout: 15000 });
         assert.equal(await p.evaluate(() => window.__geplant.length), 1);
         assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
