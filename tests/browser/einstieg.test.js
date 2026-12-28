@@ -306,6 +306,36 @@ test('die Leiste verdeckt nichts: das Ende der Seite steht über ihr', { skip: f
     }
 });
 
+// Auswahlmenü und Kalender öffnen keine Tastatur. Bis 28.12.2026 verschwand
+// die Leiste auch dort – und blieb weg, weil das Feld nach der Auswahl aktiv
+// bleibt (Jonas, am iPhone beim Sprachfilter der Opern).
+test('Auswahlmenü und Datum lassen die Leiste stehen, auch nach der Auswahl; Textfelder nicht', { skip: fehltPlaywright, timeout: 90000 }, async () => {
+    const { ctx, p, fehler } = await oeffne('#/operas', { besuche: EIN_ABEND });
+    const sichtbar = () => p.isVisible('.tab-leiste');
+    const aktiv = () => p.evaluate(() => document.activeElement?.id);
+    try {
+        await p.waitForSelector('#languageFilter', { state: 'attached' });
+        if (!await p.isVisible('#languageFilter')) await p.click('button:has-text("Filter")');
+        await p.focus('#languageFilter');
+        assert.equal(await aktiv(), 'languageFilter');
+        assert.equal(await sichtbar(), true, 'beim Öffnen des Auswahlmenüs ist die Leiste weg');
+        await p.selectOption('#languageFilter', { index: 1 });
+        await p.focus('#languageFilter');
+        assert.equal(await sichtbar(), true, 'nach der Auswahl ist die Leiste weg');
+
+        await p.evaluate(() => { location.hash = '#/log'; });
+        await p.waitForSelector('#visitDate');
+        await p.focus('#visitDate');
+        assert.equal(await aktiv(), 'visitDate');
+        assert.equal(await sichtbar(), true, 'beim Datum ist die Leiste weg');
+        // Ein Textfeld bringt die Tastatur: dort weiter ohne Leiste.
+        const text = p.locator('.page textarea:visible, .page input[type="text"]:visible').first();
+        await text.focus();
+        assert.equal(await sichtbar(), false, 'mit der Tastatur im Bild steht die Leiste im Weg');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
 test('am Rechner gibt es die Leiste nicht, mit der Tastatur im Bild auch am Handy nicht', { skip: fehltPlaywright, timeout: 90000 }, async () => {
     const breit = await oeffne('#/', { besuche: EIN_ABEND, viewport: RECHNER });
     try {
