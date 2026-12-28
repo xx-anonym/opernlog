@@ -1,6 +1,6 @@
 {
  "haus": "hamburgische-staatsoper",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.die-hamburgische-staatsoper.de/de/kalender/oper",
  "abende": {
   "barbiere|2026-12-13": {
@@ -447,7 +447,7 @@
     },
     {
      "rolle": "Il Dottore Grenvil",
-     "name": "Chao Deng"
+     "name": "David Minseok Kang"
     },
     {
      "rolle": "Giuseppe",
@@ -494,7 +494,7 @@
     },
     {
      "rolle": "Il Dottore Grenvil",
-     "name": "Chao Deng"
+     "name": "David Minseok Kang"
     },
     {
      "rolle": "Giuseppe",
@@ -541,7 +541,7 @@
     },
     {
      "rolle": "Il Dottore Grenvil",
-     "name": "Chao Deng"
+     "name": "David Minseok Kang"
     },
     {
      "rolle": "Giuseppe",
@@ -582,9 +582,12 @@
   },
   "la-traviata|2027-01-14": {
    "zeit": "19:30",
-   "dirigent": "Sesto Quatrini",
    "regie": "Johannes Erath",
    "besetzung": [
+    {
+     "rolle": "Musikalische Leitung",
+     "name": "Sesto Quatrini"
+    },
     {
      "rolle": "Violetta Valery",
      "name": "Yaritza Véliz"
@@ -619,7 +622,7 @@
     },
     {
      "rolle": "Il Dottore Grenvil",
-     "name": "Chao Deng"
+     "name": "David Minseok Kang"
     },
     {
      "rolle": "Giuseppe",
@@ -697,7 +700,7 @@
     },
     {
      "rolle": "Il Dottore Grenvil",
-     "name": "Chao Deng"
+     "name": "David Minseok Kang"
     },
     {
      "rolle": "Giuseppe",
@@ -877,7 +880,7 @@
     },
     {
      "rolle": "Il Dottore Grenvil",
-     "name": "Chao Deng"
+     "name": "David Minseok Kang"
     },
     {
      "rolle": "Giuseppe",

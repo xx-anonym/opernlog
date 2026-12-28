@@ -1,6 +1,6 @@
 {
  "haus": "volksoper-wien",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.volksoper.at/spielplan/",
  "abende": {
   "zauberflote|2026-09-08": {
@@ -1797,6 +1797,80 @@
     }
    ]
   },
+  "salome|2026-11-21": {
+   "dirigent": "Mikhail Agrest",
+   "regie": "Luc Bondy",
+   "besetzung": [
+    {
+     "rolle": "Herodes",
+     "name": "Wolfgang Ablinger-Sperrhacke"
+    },
+    {
+     "rolle": "Herodias",
+     "name": "Ursula Pfitzner"
+    },
+    {
+     "rolle": "Salome",
+     "name": "Hedwig Ritter"
+    },
+    {
+     "rolle": "Jochanaan",
+     "name": "Josef Wagner"
+    },
+    {
+     "rolle": "Narraboth",
+     "name": "JunHo You"
+    },
+    {
+     "rolle": "Page",
+     "name": "Katia Ledoux"
+    },
+    {
+     "rolle": "Erster Jude",
+     "name": "Alfred Mitchell"
+    },
+    {
+     "rolle": "Zweiter Jude",
+     "name": "Aaron-Casey Gould"
+    },
+    {
+     "rolle": "Dritter Jude",
+     "name": "Tomos Owen Jones"
+    },
+    {
+     "rolle": "Vierter Jude",
+     "name": "Seiyoung Kim"
+    },
+    {
+     "rolle": "Fünfter Jude",
+     "name": "Alexander Fritze"
+    },
+    {
+     "rolle": "Erster Nazarener",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Zweiter Nazarener",
+     "name": "Trevor Haumschilt-Rocha"
+    },
+    {
+     "rolle": "Erster Soldat",
+     "name": "Fabián García"
+    },
+    {
+     "rolle": "Zweiter Soldat",
+     "name": "Smelo Mahlangu"
+    },
+    {
+     "rolle": "Kappadozier",
+     "name": "Pablo Santa Cruz"
+    },
+    {
+     "rolle": "Sklave",
+     "name": "Janice van Rooy"
+    }
+   ]
+  },
   "zauberflote|2026-12-03": {
    "dirigent": "Christoph Altstaedt",
    "regie": "Lotte de Beer",
@@ -2403,7 +2477,7 @@
     },
     {
      "rolle": "Erste Dame",
-     "name": "Anita Götz"
+     "name": "Janice van Rooy"
     },
     {
      "rolle": "Zweite Dame",

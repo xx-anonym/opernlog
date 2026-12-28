@@ -1,6 +1,6 @@
 {
  "haus": "opernhaus-zuerich",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.opernhaus.ch/spielplan/kalendarium/",
  "abende": {
   "elektra|2026-12-02": {
@@ -2726,6 +2726,10 @@
      "name": "Salvador Villanueva"
     },
     {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
+    },
+    {
      "rolle": "Joe",
      "name": "Rafael Rojas"
     }
@@ -2844,6 +2848,10 @@
      "name": "Salvador Villanueva"
     },
     {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
+    },
+    {
      "rolle": "Joe",
      "name": "Rafael Rojas"
     }
@@ -2921,6 +2929,10 @@
     {
      "rolle": "Ein Postillion",
      "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
     },
     {
      "rolle": "Joe",
@@ -3005,6 +3017,10 @@
     {
      "rolle": "Ein Postillion",
      "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
     },
     {
      "rolle": "Joe",
@@ -3408,6 +3424,10 @@
      "name": "Salvador Villanueva"
     },
     {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
+    },
+    {
      "rolle": "Joe",
      "name": "Rafael Rojas"
     }
@@ -3485,6 +3505,10 @@
     {
      "rolle": "Ein Postillion",
      "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
     },
     {
      "rolle": "Joe",
@@ -3653,6 +3677,10 @@
      "name": "Salvador Villanueva"
     },
     {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
+    },
+    {
      "rolle": "Joe",
      "name": "Rafael Rojas"
     }
@@ -3808,6 +3836,10 @@
     {
      "rolle": "Ein Postillion",
      "name": "Salvador Villanueva"
+    },
+    {
+     "rolle": "Edelstatist",
+     "name": "Moritz Köhler"
     },
     {
      "rolle": "Joe",

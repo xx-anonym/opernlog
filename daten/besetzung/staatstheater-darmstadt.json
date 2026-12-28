@@ -1,6 +1,6 @@
 {
  "haus": "staatstheater-darmstadt",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.staatstheater-darmstadt.de/spielplan/",
  "abende": {
   "andrea-chenier|2026-10-03": {
@@ -960,7 +960,7 @@
     },
     {
      "rolle": "Pamina",
-     "name": "Ofeliya Pogosyan"
+     "name": "Uliana Alexyuk"
     },
     {
      "rolle": "Tamino",
@@ -1056,7 +1056,7 @@
   },
   "fledermaus|2026-12-31": {
    "zeit": "15:00",
-   "dirigent": "Johannes Zahn",
+   "dirigent": "Nicolas Kierdorf",
    "regie": "Laurent Pelly",
    "besetzung": [
     {
@@ -1065,7 +1065,7 @@
     },
     {
      "rolle": "Rosalinde, Gabriels Frau",
-     "name": "Jana Baumeister"
+     "name": "Camille Schnoor"
     },
     {
      "rolle": "Frank, Gefängnisdirektor",
@@ -1093,7 +1093,7 @@
     },
     {
      "rolle": "Ida, ihre Schwester",
-     "name": "Clarissa Maria Undritz"
+     "name": "Shuang Zhang"
     },
     {
      "rolle": "Frosch, Gerichtsdiener",

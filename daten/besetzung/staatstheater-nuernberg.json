@@ -1,6 +1,6 @@
 {
  "haus": "staatstheater-nuernberg",
- "stand": "2026-12-24",
+ "stand": "2026-12-28",
  "quelle": "https://staatstheater-nuernberg.de/spielplan-26-27",
  "abende": {
   "haensel-gretel|2026-12-19": {
@@ -485,6 +485,510 @@
     {
      "rolle": "Osmin",
      "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "rigoletto|2027-04-08": {
+   "zeit": "19:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Rigoletto",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Chloë Morgan"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Nicolai Karnolsky"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Annika Henriot"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Qinchuan Lan"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Julius Steinbach"
+    },
+    {
+     "rolle": "Graf von Ceprano",
+     "name": "Hektor Palmer Nordfors"
+    },
+    {
+     "rolle": "Gräfin von Ceprano",
+     "name": "Gaja Napast"
+    },
+    {
+     "rolle": "Ein Gerichtsdiener",
+     "name": "Yevhen Petronelli"
+    },
+    {
+     "rolle": "Page",
+     "name": "Anna Bychkova"
+    }
+   ]
+  },
+  "cenerentola|2027-04-10": {
+   "zeit": "19:00",
+   "dirigent": "Christopher Schumann",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Dandini, sein Kammerdiener",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Caroline Ottocan"
+    },
+    {
+     "rolle": "Angelina (La Cenerentola)",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Wonyong Kang"
+    }
+   ]
+  },
+  "rigoletto|2027-04-11": {
+   "zeit": "19:30",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Rigoletto",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Nicolai Karnolsky"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Annika Henriot"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Qinchuan Lan"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Julius Steinbach"
+    },
+    {
+     "rolle": "Graf von Ceprano",
+     "name": "Hektor Palmer Nordfors"
+    },
+    {
+     "rolle": "Gräfin von Ceprano",
+     "name": "Gaja Napast"
+    },
+    {
+     "rolle": "Ein Gerichtsdiener",
+     "name": "Yevhen Petronelli"
+    },
+    {
+     "rolle": "Page",
+     "name": "Anna Bychkova"
+    }
+   ]
+  },
+  "cenerentola|2027-04-16": {
+   "zeit": "19:00",
+   "dirigent": "Christopher Schumann",
+   "regie": "Jan Philipp Gloger",
+   "besetzung": [
+    {
+     "rolle": "Dandini, sein Kammerdiener",
+     "name": "Daniel Gutmann"
+    },
+    {
+     "rolle": "Don Magnifico",
+     "name": "Taras Konoshchenko"
+    },
+    {
+     "rolle": "Tisbe",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Clorinda",
+     "name": "Caroline Ottocan"
+    },
+    {
+     "rolle": "Angelina (La Cenerentola)",
+     "name": "Corinna Scheurle"
+    },
+    {
+     "rolle": "Alidoro",
+     "name": "Wonyong Kang"
+    }
+   ]
+  },
+  "rigoletto|2027-04-18": {
+   "zeit": "15:30",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Rigoletto",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Nicolai Karnolsky"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Annika Henriot"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Qinchuan Lan"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Julius Steinbach"
+    },
+    {
+     "rolle": "Graf von Ceprano",
+     "name": "Hektor Palmer Nordfors"
+    },
+    {
+     "rolle": "Gräfin von Ceprano",
+     "name": "Gaja Napast"
+    },
+    {
+     "rolle": "Ein Gerichtsdiener",
+     "name": "Yevhen Petronelli"
+    },
+    {
+     "rolle": "Page",
+     "name": "Anna Bychkova"
+    }
+   ]
+  },
+  "entfuehrung|2027-04-25": {
+   "zeit": "18:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Karola Sophia Schmid"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "rigoletto|2027-04-27": {
+   "zeit": "19:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Rigoletto",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Chloë Morgan"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Nicolai Karnolsky"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Annika Henriot"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Qinchuan Lan"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Julius Steinbach"
+    },
+    {
+     "rolle": "Graf von Ceprano",
+     "name": "Hektor Palmer Nordfors"
+    },
+    {
+     "rolle": "Gräfin von Ceprano",
+     "name": "Gaja Napast"
+    },
+    {
+     "rolle": "Ein Gerichtsdiener",
+     "name": "Yevhen Petronelli"
+    },
+    {
+     "rolle": "Page",
+     "name": "Anna Bychkova"
+    }
+   ]
+  },
+  "entfuehrung|2027-04-29": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Karola Sophia Schmid"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "entfuehrung|2027-05-09": {
+   "zeit": "15:30",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Karola Sophia Schmid"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "entfuehrung|2027-05-11": {
+   "zeit": "19:00",
+   "regie": "David Bösch",
+   "besetzung": [
+    {
+     "rolle": "Konstanze",
+     "name": "Karola Sophia Schmid"
+    },
+    {
+     "rolle": "Blonde",
+     "name": "Andromahi Raptis"
+    },
+    {
+     "rolle": "Belmonte",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Osmin",
+     "name": "Taras Konoshchenko"
+    }
+   ]
+  },
+  "rigoletto|2027-05-12": {
+   "zeit": "19:00",
+   "dirigent": "Jan Croonenbroeck",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Rigoletto",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Chloë Morgan"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Nicolai Karnolsky"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Almerija Delic"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Annika Henriot"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Qinchuan Lan"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Julius Steinbach"
+    },
+    {
+     "rolle": "Graf von Ceprano",
+     "name": "Hektor Palmer Nordfors"
+    },
+    {
+     "rolle": "Gräfin von Ceprano",
+     "name": "Gaja Napast"
+    },
+    {
+     "rolle": "Ein Gerichtsdiener",
+     "name": "Yevhen Petronelli"
+    },
+    {
+     "rolle": "Page",
+     "name": "Anna Bychkova"
+    }
+   ]
+  },
+  "rigoletto|2027-05-15": {
+   "zeit": "19:00",
+   "dirigent": "Christopher Schumann",
+   "regie": "Vera Nemirova",
+   "besetzung": [
+    {
+     "rolle": "Rigoletto",
+     "name": "Sangmin Lee"
+    },
+    {
+     "rolle": "Herzog von Mantua",
+     "name": "Sergei Nikolaev"
+    },
+    {
+     "rolle": "Gilda",
+     "name": "Chloë Morgan"
+    },
+    {
+     "rolle": "Sparafucile",
+     "name": "Nicolai Karnolsky"
+    },
+    {
+     "rolle": "Maddalena",
+     "name": "Sara Šetar"
+    },
+    {
+     "rolle": "Giovanna",
+     "name": "Annika Henriot"
+    },
+    {
+     "rolle": "Graf von Monterone",
+     "name": "Qinchuan Lan"
+    },
+    {
+     "rolle": "Marullo",
+     "name": "Demian Matushevskyi"
+    },
+    {
+     "rolle": "Borsa",
+     "name": "Julius Steinbach"
+    },
+    {
+     "rolle": "Graf von Ceprano",
+     "name": "Hektor Palmer Nordfors"
+    },
+    {
+     "rolle": "Gräfin von Ceprano",
+     "name": "Gaja Napast"
+    },
+    {
+     "rolle": "Ein Gerichtsdiener",
+     "name": "Yevhen Petronelli"
+    },
+    {
+     "rolle": "Page",
+     "name": "Anna Bychkova"
     }
    ]
   }

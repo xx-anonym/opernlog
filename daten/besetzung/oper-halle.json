@@ -1,6 +1,6 @@
 {
  "haus": "oper-halle",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.buehnen-halle.de/de/program",
  "abende": {
   "carmen|2026-09-26": {
@@ -97,14 +97,6 @@
     {
      "rolle": "Monostatos",
      "name": "Robert Sellier"
-    },
-    {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
     },
     {
      "rolle": "Zweiter geharnischter Mann",
@@ -612,14 +604,6 @@
      "name": "Robert Sellier"
     },
     {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
-    },
-    {
      "rolle": "Zweiter geharnischter Mann",
      "name": "Till Voß"
     }
@@ -672,14 +656,6 @@
     {
      "rolle": "Monostatos",
      "name": "Robert Sellier"
-    },
-    {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
     },
     {
      "rolle": "Zweiter geharnischter Mann",
@@ -804,14 +780,6 @@
     {
      "rolle": "Monostatos",
      "name": "Robert Sellier"
-    },
-    {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
     },
     {
      "rolle": "Zweiter geharnischter Mann",
@@ -1068,7 +1036,7 @@
     },
     {
      "rolle": "Hexe",
-     "name": "Ralph Ertel"
+     "name": "Dan Karlström"
     }
    ]
   },
@@ -1294,6 +1262,10 @@
      "name": "Michael Zehe"
     },
     {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
+    },
+    {
      "rolle": "Joseph, Diener",
      "name": "Sebastian Byzdra"
     }
@@ -1331,6 +1303,10 @@
     {
      "rolle": "Doktor Grenvil",
      "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
     },
     {
      "rolle": "Joseph, Diener",
@@ -1392,14 +1368,6 @@
      "name": "Robert Sellier"
     },
     {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
-    },
-    {
      "rolle": "Zweiter geharnischter Mann",
      "name": "Till Voß"
     }
@@ -1437,6 +1405,10 @@
     {
      "rolle": "Doktor Grenvil",
      "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
     },
     {
      "rolle": "Joseph, Diener",
@@ -1568,6 +1540,10 @@
      "name": "Michael Zehe"
     },
     {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
+    },
+    {
      "rolle": "Joseph, Diener",
      "name": "Sebastian Byzdra"
     }
@@ -1625,14 +1601,6 @@
     {
      "rolle": "Monostatos",
      "name": "Robert Sellier"
-    },
-    {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
     },
     {
      "rolle": "Zweiter geharnischter Mann",
@@ -1703,6 +1671,10 @@
     {
      "rolle": "Doktor Grenvil",
      "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
     },
     {
      "rolle": "Joseph, Diener",
@@ -1830,6 +1802,10 @@
      "name": "Michael Zehe"
     },
     {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
+    },
+    {
      "rolle": "Joseph, Diener",
      "name": "Sebastian Byzdra"
     }
@@ -1898,6 +1874,10 @@
     {
      "rolle": "Doktor Grenvil",
      "name": "Michael Zehe"
+    },
+    {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
     },
     {
      "rolle": "Joseph, Diener",
@@ -2017,6 +1997,10 @@
      "name": "Michael Zehe"
     },
     {
+     "rolle": "Marchese d'Obigny",
+     "name": "Daniel Dropulja"
+    },
+    {
      "rolle": "Joseph, Diener",
      "name": "Sebastian Byzdra"
     }
@@ -2123,14 +2107,6 @@
      "name": "Robert Sellier"
     },
     {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
-    },
-    {
      "rolle": "Zweiter geharnischter Mann",
      "name": "Till Voß"
     }
@@ -2235,14 +2211,6 @@
     {
      "rolle": "Monostatos",
      "name": "Robert Sellier"
-    },
-    {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
     },
     {
      "rolle": "Zweiter geharnischter Mann",
@@ -2380,14 +2348,6 @@
     {
      "rolle": "Monostatos",
      "name": "Robert Sellier"
-    },
-    {
-     "rolle": "Erster Knabe",
-     "name": "Philine Götz"
-    },
-    {
-     "rolle": "Dritter Knabe",
-     "name": "Victoria Meißner"
     },
     {
      "rolle": "Zweiter geharnischter Mann",

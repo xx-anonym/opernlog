@@ -1,6 +1,6 @@
 {
  "haus": "deutsche-oper-am-rhein",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.operamrhein.de/spielplan/kalender/",
  "abende": {
   "la-boheme|2026-12-04": {
@@ -902,6 +902,10 @@
      "name": "Liana Aleksanyan"
     },
     {
+     "rolle": "Cavaradossi",
+     "name": "Irakli Kakhidze"
+    },
+    {
      "rolle": "Scarpia",
      "name": "Alexey Zelenkov"
     },
@@ -1291,6 +1295,10 @@
     {
      "rolle": "Tosca",
      "name": "Liana Aleksanyan"
+    },
+    {
+     "rolle": "Cavaradossi",
+     "name": "Irakli Kakhidze"
     },
     {
      "rolle": "Scarpia",

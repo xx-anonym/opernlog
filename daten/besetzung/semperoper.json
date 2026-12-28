@@ -1,6 +1,6 @@
 {
  "haus": "semperoper",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.semperoper.de/spielplan.html",
  "abende": {
   "carmen|2026-08-29": {
@@ -2740,7 +2740,7 @@
     },
     {
      "rolle": "Juliette",
-     "name": "Natasha Gesto"
+     "name": "Fernanda Allande"
     },
     {
      "rolle": "Lucienne",
@@ -2834,11 +2834,11 @@
    "besetzung": [
     {
      "rolle": "Mimì",
-     "name": "Amina Edris"
+     "name": "Valeria Sepe"
     },
     {
      "rolle": "Musetta",
-     "name": "Rosalia Cid"
+     "name": "Marina Monzó"
     },
     {
      "rolle": "Rodolfo",
@@ -2897,7 +2897,7 @@
     },
     {
      "rolle": "Graf Danilo Danilowitsch",
-     "name": "Johannes Martin Kränzle"
+     "name": "Christoph Pohl"
     },
     {
      "rolle": "Hanna Glawari",
@@ -2905,7 +2905,7 @@
     },
     {
      "rolle": "Camille de Rosillon",
-     "name": "Mario Lerchenberger"
+     "name": "Ioan Hotea"
     },
     {
      "rolle": "Vicomte Cascada",

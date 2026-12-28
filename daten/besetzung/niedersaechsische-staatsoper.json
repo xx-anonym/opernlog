@@ -1,6 +1,6 @@
 {
  "haus": "niedersaechsische-staatsoper",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://staatstheater-hannover.de/de_DE/spielplan/staatsoper",
  "abende": {
   "haensel-gretel|2026-12-04": {
@@ -1720,6 +1720,7 @@
   },
   "madama-butterfly|2027-06-18": {
    "zeit": "19:30",
+   "dirigent": "Francesco Angelico",
    "regie": "Manuel Schmitt",
    "besetzung": [
     {
