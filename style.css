@@ -10143,8 +10143,10 @@ html.willkommen-offen body {
     }
 
     /* Mit der Tastatur im Bild nimmt die Leiste nur Platz weg – auf Android
-       steht sie sonst direkt über den Tasten. */
-    body:has(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus, textarea:focus, select:focus) .tab-leiste {
+       steht sie sonst direkt über den Tasten. Nur Felder, die eine Tastatur
+       öffnen: Auswahlmenüs und Datum gehören nicht dazu, und weil sie nach
+       der Auswahl aktiv bleiben, bliebe die Leiste danach weg. */
+    body:has(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="date"]):focus, textarea:focus) .tab-leiste {
         display: none;
     }
 }
