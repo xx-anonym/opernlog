@@ -463,7 +463,33 @@ class App {
         return false;
     }
 
+    /**
+     * Gleich nach dem Anmelden – mit Code, Google oder Passkey, egal auf
+     * welcher Seite. Wer noch keinen Namen gewählt hat, tut das jetzt; sonst
+     * geht es mit weiter() dorthin, wo er hinwollte.
+     *
+     * Bis 30.12.2026 fragte nur der Start danach. Das reichte, solange Google
+     * zurück auf eine neu geladene App leitete. Googles eigener Knopf
+     * (src/googleKnopf.js, seit 20.11.) meldet ohne Neuladen an: die Frage
+     * kam erst beim nächsten Öffnen, und bis dahin sahen alle den Namen aus
+     * dem Google-Konto.
+     */
+    async nachAnmeldung(weiter) {
+        // refreshSession() hat Auth.js schon abgewartet, das Profil ist frisch.
+        const session = store.profilUnfertig ? await getSession() : null;
+        if (!session) return weiter();
+        this.showProfileSetup(session);
+        // Ohne Neuladen merkt ein Vorleseprogramm vom Wechsel sonst nichts.
+        // Nicht ins Namensfeld: das klappte am Handy gleich die Tastatur auf.
+        this.root.querySelector('h1')?.focus({ preventScroll: true });
+    }
+
     showProfileSetup(session) {
+        // Solange zeichnet route() nichts: "Zurück" oder ein Abgleich nach
+        // Googles Fenster liefe sonst in eine Seite, die niemand sieht.
+        this._einrichtung = true;
+        document.body.classList.remove('mit-landing');
+        window.scrollTo(0, 0);
         this.root.innerHTML = '';
         const setupPage = ProfileSetupPage(session, () => {
             // Profile setup complete — smooth transition to app
@@ -471,7 +497,10 @@ class App {
                 // Fade out the setup page
                 setupPage.classList.add('page--leaving');
                 setTimeout(() => {
-                    window.location.hash = '#/';
+                    this._einrichtung = false;
+                    // Weiter, wohin er wollte (Tagebuch, Einladung) – nur nicht
+                    // zurück zur Anmeldung.
+                    if (this.currentPath() === 'auth') history.replaceState(history.state, '', '#/');
                     this.buildLayout();
                     // Fade in the new layout
                     this.root.classList.add('app--entering');
@@ -499,6 +528,7 @@ class App {
      * wie ein Wechsel über location.hash auch.
      */
     nachAbmeldung() {
+        this._einrichtung = false;
         this.positionsLaufBeenden();
         verlaufStand.vergessen();
         this._aktuellerHash = null;
@@ -726,6 +756,8 @@ class App {
     }
 
     route(nachLaden = false) {
+        if (this._einrichtung) return;
+
         // Das Menü schließt beim Seitenwechsel – gleich zu Beginn, nicht erst,
         // wenn die Seite steht: sonst klappte ein Menü, das man öffnet,
         // während eine Seite noch lädt (SEITEN_MODULE), unter dem Finger zu.
@@ -850,9 +882,7 @@ class App {
                     return;
                 } else {
                     this.content.innerHTML = '';
-                    const authPage = AuthPage(() => {
-                        this.route();
-                    });
+                    const authPage = AuthPage(() => this.nachAnmeldung(() => this.route()));
                     this.content.appendChild(authPage);
                     return;
                 }
@@ -970,7 +1000,7 @@ class App {
                 page = SEITEN_GELADEN.SeasonReviewPage(param);
                 break;
             case 'auth':
-                page = AuthPage(() => {
+                page = AuthPage(() => this.nachAnmeldung(() => {
                     // refreshSession() was already awaited in Auth.js before onSuccess fires
                     // Only set hash – hashchange listener will trigger route() automatically
                     window.location.hash = '#/';
@@ -978,10 +1008,10 @@ class App {
                     if (!document.querySelector('.main-nav')) {
                         this.buildLayout();
                     }
-                });
+                }));
                 break;
             case 'invite':
-                page = SEITEN_GELADEN.InvitePage(param || null);
+                page = SEITEN_GELADEN.InvitePage(param || null, { nachAnmeldung: (weiter) => this.nachAnmeldung(weiter) });
                 break;
             default:
                 // Ein Weg, den es nicht gibt: sagen statt still die

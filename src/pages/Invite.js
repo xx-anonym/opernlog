@@ -10,13 +10,19 @@ import { escapeHTML, copyToClipboard} from '../utils.js';
 import { einladungMerken, einladungVergessen, endgueltigGescheitert, einladungsLink } from '../einladung.js';
 import { zurueckLink } from '../components/ZurueckLink.js';
 
-export function InvitePage(code) {
+/**
+ * @param {string|null} code
+ * @param {object} [o]
+ * @param {(weiter: () => void) => void} [o.nachAnmeldung]  fragt neue Konten
+ *   erst nach ihrem Namen (main.js); danach öffnet die Einladung sich neu
+ */
+export function InvitePage(code, { nachAnmeldung = (weiter) => weiter() } = {}) {
   const page = document.createElement('div');
   page.className = 'page invite-page fade-in';
 
   if (code) {
     // Accepting an invite – check auth first
-    initAcceptFlow(page, code);
+    initAcceptFlow(page, code, nachAnmeldung);
   } else {
     // Generating an invite
     renderGenerateInvite(page);
@@ -25,7 +31,7 @@ export function InvitePage(code) {
   return page;
 }
 
-async function initAcceptFlow(page, code) {
+async function initAcceptFlow(page, code, nachAnmeldung) {
   const session = await getSession();
 
   if (session) {
@@ -36,11 +42,11 @@ async function initAcceptFlow(page, code) {
     // Anmeldung woanders – Google, ein Neuladen, die App am iPhone –, nimmt
     // main.js die Einladung dort an (src/einladung.js).
     einladungMerken(code);
-    renderAuthThenAccept(page, code);
+    renderAuthThenAccept(page, code, nachAnmeldung);
   }
 }
 
-function renderAuthThenAccept(page, code) {
+function renderAuthThenAccept(page, code, nachAnmeldung) {
   // Show a header explaining the invite, then the full auth form below
   const header = document.createElement('div');
   header.className = 'invite-auth-header';
@@ -56,12 +62,12 @@ function renderAuthThenAccept(page, code) {
   page.appendChild(header);
 
   // Render the standard AuthPage with a callback that processes the invite
-  const authPage = AuthPage(async () => {
+  const authPage = AuthPage(() => nachAnmeldung(async () => {
     await store.refreshSession();
     // Clear and show invite processing
     page.innerHTML = '';
     renderAcceptInvite(page, code);
-  });
+  }));
 
   page.appendChild(authPage);
 }

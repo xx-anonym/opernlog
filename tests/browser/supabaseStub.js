@@ -13,6 +13,12 @@ const SESSION = { user: { id: UID, email: 'test@opernlog.test', user_metadata: {
 const PROFILE = { id: UID, username: 'Testnutzer', avatar_initials: 'TN', avatar_icon: window.__avatarIconVorgabe ?? null,
   bio: '', profile_complete: true, created_at: '2024-01-01T00:00:00Z' };
 
+// __profilUnfertigVorgabe per addInitScript: ein neues Google-Konto, das noch
+// keinen Namen gewählt hat (pages/ProfileSetup.js). __profilGespeichert: was
+// die Einrichtung geschrieben hat; danach gilt das Profil als fertig.
+window.__profilUnfertig = !!window.__profilUnfertigVorgabe;
+window.__profilGespeichert = null;
+
 window.__seen = window.__seenVorgabe || [];     // opera_id-Liste in der "Datenbank"
 // Listen (Wunschliste u. a.), die die App anlegt oder ändert. __listsVorgabe per
 // addInitScript: Listen, die beim Start schon da sind – auch fremde (user_id).
@@ -335,6 +341,10 @@ function builder(table) {
         window.__visits.push({ ...nutzlast });
         return Promise.resolve({ data: [nutzlast], error: null }).then(res, rej);
       }
+      if (table === 'profiles' && op === 'upsert' && nutzlast.profile_complete) {
+        window.__profilGespeichert = { ...nutzlast };
+        window.__profilUnfertig = false;
+      }
       let rows = [];
       if (table === 'profiles') {
         // Nach einer fremden Id gefragt? Dann ein Profil mit genau dieser Id –
@@ -344,7 +354,8 @@ function builder(table) {
           // __profilErstellt per addInitScript setzen: das eigene Profil wird
           // schon beim Start geladen. Für die Frage nach Mitteilungen, die
           // nur neue Konten bekommen.
-          : { ...PROFILE, created_at: window.__profilErstellt || PROFILE.created_at }];
+          : { ...PROFILE, created_at: window.__profilErstellt || PROFILE.created_at, ...window.__profilGespeichert,
+              ...(window.__profilUnfertig ? { username: 'Name Von Google', profile_complete: false } : {}) }];
       }
       // Fremde Markierungen per __seenFremd = { [id]: [...] }: sie sind
       // öffentlich, das Profil eines anderen liest sie mit.

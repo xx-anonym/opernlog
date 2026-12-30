@@ -131,7 +131,7 @@ test('ein falscher Code: deutscher Satz, das Feld bleibt, der zweite Versuch gel
         await p.type('#codeInput', '654321');
         await p.waitForFunction(() => /abgelaufen/.test(document.querySelector('#codeError').textContent));
         assert.equal(await p.textContent('#codeError'),
-            'Der Code stimmt nicht oder ist abgelaufen. Prüfe ihn noch einmal oder lass dir einen neuen schicken.');
+            'Der Code stimmt nicht oder ist abgelaufen. Nur der neueste gilt: Nimm den aus der letzten E-Mail oder lass dir einen neuen schicken.');
         assert.equal(await p.isDisabled('#codeSubmitBtn'), false, 'Knopf bleibt gesperrt');
         assert.equal(await p.evaluate(() => window.__erfolg), 0);
 
@@ -276,6 +276,7 @@ test('"Neuen Code senden" geht erst nach einer Minute – und schickt dann dense
     try {
         assert.equal(await p.isDisabled('#codeNeuBtn'), false);
         assert.equal((await p.textContent('#codeNeuBtn')).trim(), 'Neuen Code senden');
+        await p.fill('#codeInput', '1234');
         await p.click('#codeNeuBtn');
         await p.waitForFunction(() => window.__codeAngefordert.length === 1);
         const [auftrag] = await p.evaluate(() => window.__codeAngefordert);
@@ -286,6 +287,10 @@ test('"Neuen Code senden" geht erst nach einer Minute – und schickt dann dense
         await p.waitForFunction(() => document.querySelector('#codeNeuBtn').disabled);
         const seit = await p.evaluate(k => JSON.parse(localStorage.getItem(k)).seit, OFFEN);
         assert.ok(Date.now() - seit < 5000);
+        // Und es steht da, dass der Code aus der ersten Mail nicht mehr geht.
+        assert.equal((await p.textContent('#codeInfo')).trim(),
+            'Wir haben einen neuen Code an neu@opernlog.de geschickt. Der alte gilt nicht mehr.');
+        assert.equal(await p.inputValue('#codeInput'), '', 'der angefangene alte Code blieb stehen');
     } finally { await ctx.close(); }
 });
 

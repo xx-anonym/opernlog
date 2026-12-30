@@ -104,7 +104,7 @@ export function AuthPage(onSuccess) {
         </form>
 
         <form id="codeForm" class="auth-form" style="display:none">
-          <p class="auth-reset-info" id="codeInfo"></p>
+          <p class="auth-reset-info" id="codeInfo" role="status"></p>
           <div class="form-group">
             <label class="form-label" for="codeInput">Code aus der E-Mail</label>
             <input type="text" class="input auth-code" id="codeInput" inputmode="numeric" pattern="[0-9 ]*"
@@ -112,7 +112,7 @@ export function AuthPage(onSuccess) {
           </div>
           <!-- GMX und web.de sortieren die Code-Mail bisweilen als Spam ein (Test 5.12.2026). -->
           <p class="form-hint auth-code-hinweis" id="codeSpamHinweis">Nichts angekommen? Schau auch im Spam-Ordner nach.</p>
-          <div id="codeError" class="auth-error" style="display:none"></div>
+          <div id="codeError" class="auth-error" role="alert" style="display:none"></div>
           <button type="submit" class="btn btn--primary btn--lg btn--full" id="codeSubmitBtn">
             <span class="btn__text">Anmelden</span>
             <span class="btn__loading" style="display:none"><span class="spinner--sm"></span> Wird geprüft…</span>
@@ -273,6 +273,9 @@ export function AuthPage(onSuccess) {
       const stand = { ...offen, seit: Date.now() };
       codeOffenMerken(stand.email, { neu: stand.neu, jetzt: stand.seit });
       offen = stand;
+      page.querySelector('#codeInfo').innerHTML =
+        `Wir haben einen neuen Code an <strong>${escapeHTML(stand.email)}</strong> geschickt. Der alte gilt nicht mehr.`;
+      codeInput.value = '';
       neuSendenSperren(stand.seit);
     } catch (err) {
       zeigeCodeFehler(authFehlertext(err));
