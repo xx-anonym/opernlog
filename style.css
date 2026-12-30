@@ -4122,6 +4122,11 @@ select.input {
     max-width: 100%;
 }
 
+/* Bekommt den Fokus nur vom Programm (main.js, nachAnmeldung), nie über Tab. */
+.profile-setup-page h1:focus {
+    outline: none;
+}
+
 .profile-setup-container {
     animation: profileSetupFadeIn 0.6s ease-out;
 }

@@ -9,7 +9,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
-import { starteServer, ladePlaywright, starteBrowser, ersetzeSupabase } from './umgebung.js';
+import { starteServer, ladePlaywright, starteBrowser, ersetzeSupabase, vorhangAuf } from './umgebung.js';
 
 const pw = await ladePlaywright();
 const fehltPlaywright = pw ? false : 'Playwright ist nicht installiert';
@@ -91,5 +91,99 @@ test('auf dem iPhone-Home-Bildschirm bleibt der alte Knopf', { skip: fehltPlaywr
         await p.waitForTimeout(800);
         assert.equal(await p.isVisible('#googleSignInBtn'), true);
         assert.equal(await p.evaluate(() => window.__gis), undefined, 'Googles Skript wurde trotzdem benutzt');
+    } finally { await ctx.close(); }
+});
+
+// ── Neue Konten: erst der Name, dann die App ─────────────────────────────
+//
+// Der Knopf meldet ohne Neuladen an, und nach dem Namen fragte nur der Start.
+// Im Dezember 2026 trugen zwei neue Konten deshalb den Namen aus ihrem
+// Google-Konto, ohne je gefragt worden zu sein.
+
+/** Die ganze App, abgemeldet, mit Googles Knopf. */
+async function app(hash, { unfertig = true } = {}) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    const fehler = [];
+    p.on('pageerror', e => fehler.push(e.message));
+    await p.addInitScript(u => {
+        window.__ohneSitzungVorgabe = true;
+        window.__profilUnfertigVorgabe = u;
+        window.__einladerVorgabe = '22222222-2222-2222-2222-222222222222';
+        window.__fremderNameVorgabe = 'Jonas';
+        // Das Karussell gehört nicht hierher.
+        localStorage.setItem('opernlog:willkommenGesehen:11111111-1111-1111-1111-111111111111', '1');
+    }, unfertig);
+    await ersetzeSupabase(p, { google: true });
+    await p.goto(`${server.url}/index.html${hash}`);
+    await p.waitForFunction(() => !!window.supabase, null, { timeout: 15000 });
+    await vorhangAuf(p);
+    await p.click('#googleKnopf .gis-nachbau', { timeout: 15000 });
+    return { ctx, p, fehler };
+}
+
+async function nameWaehlen(p) {
+    await p.waitForSelector('.profile-setup-page', { timeout: 10000 });
+    await p.fill('#setupUsername', 'Opernfan42');
+    await p.click('#profileSetupForm button[type="submit"]');
+    await p.waitForSelector('.profile-setup-page', { state: 'detached', timeout: 10000 });
+    assert.equal(await p.evaluate(() => window.__profilGespeichert?.username), 'Opernfan42');
+}
+
+test('neu mit Google: erst den Namen wählen, dann die Startseite – Zurück überspringt das nicht', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await app('#/auth');
+    try {
+        await p.waitForSelector('.profile-setup-page', { timeout: 10000 });
+        assert.equal(await p.locator('.tab-leiste').count(), 0, 'die Leiste führt an der Frage vorbei');
+        assert.equal(await p.evaluate(() => document.activeElement?.tagName), 'H1', 'der neue Schritt hat den Fokus nicht');
+
+        // Ein Seitenwechsel im Hintergrund (Zurück) nimmt die Frage nicht weg.
+        await p.evaluate(() => { location.hash = '#/operas'; });
+        await p.waitForTimeout(300);
+        assert.equal(await p.isVisible('.profile-setup-page'), true);
+        await p.evaluate(() => { location.hash = '#/auth'; });
+
+        await nameWaehlen(p);
+        await p.waitForSelector('.tab-leiste');
+        assert.equal(await p.evaluate(() => location.hash), '#/');
+        assert.equal(await p.evaluate(async () => (await import('/src/store/store.js')).store.data.currentUser.name), 'Opernfan42');
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('neu mit Google auf einer geschützten Seite: nach dem Namen geht es dort weiter', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await app('#/diary');
+    try {
+        await nameWaehlen(p);
+        await p.waitForSelector('.tab-leiste__punkt--aktiv[data-page="diary"]');
+        assert.equal(await p.evaluate(() => location.hash), '#/diary');
+        assert.equal(await p.locator('.auth-page').count(), 0);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('neu mit Google über eine Einladung: erst der Name, dann wird sie angenommen', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await app('#/invite/AB3K9Z');
+    try {
+        await p.waitForSelector('.profile-setup-page', { timeout: 10000 });
+        // Auch nicht im Hintergrund, wenn jemand währenddessen "Zurück" tippt:
+        // auf jeder anderen Seite löst main.js die gemerkte Einladung ein.
+        await p.evaluate(() => { location.hash = '#/operas'; });
+        await p.waitForTimeout(600);
+        assert.deepEqual(await p.evaluate(() => window.__einladungAngenommen), [], 'angenommen, bevor der Name steht');
+        await p.evaluate(() => { location.hash = '#/invite/AB3K9Z'; });
+        await nameWaehlen(p);
+        await p.waitForSelector('.invite-success', { timeout: 15000 });
+        assert.deepEqual(await p.evaluate(() => window.__einladungAngenommen), ['AB3K9Z']);
+        assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+});
+
+test('wer schon einen Namen hat, wird nach Google nicht gefragt', { skip: fehltPlaywright, timeout: 60000 }, async () => {
+    const { ctx, p, fehler } = await app('#/auth', { unfertig: false });
+    try {
+        await p.waitForFunction(() => location.hash === '#/' && document.querySelector('.tab-leiste:not([hidden])'), null, { timeout: 10000 });
+        assert.equal(await p.locator('.profile-setup-page').count(), 0);
+        assert.deepEqual(fehler, []);
     } finally { await ctx.close(); }
 });

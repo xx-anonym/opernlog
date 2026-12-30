@@ -18,7 +18,7 @@ export function ProfileSetupPage(session, onComplete) {
     <div class="auth-container profile-setup-container">
         <div class="auth-header">
             <span class="auth-logo">${brandMarkSVG()}</span>
-            <h1>Willkommen bei OpernLog!</h1>
+            <h1 tabindex="-1">Willkommen bei OpernLog!</h1>
             <p class="auth-subtitle">Richte dein Profil ein, bevor es losgeht.</p>
         </div>
 

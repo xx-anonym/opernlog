@@ -274,6 +274,16 @@ class Store {
         }))];
     }
 
+    /**
+     * Fehlt dem Konto noch die Einrichtung (pages/ProfileSetup.js)? Bei Google
+     * übernimmt die Datenbank den Namen von dort, bis jemand selbst einen
+     * wählt. Ohne geladenes Profil false: ein Abruf, der scheiterte, darf
+     * niemanden durch eine Einrichtung schicken, die längst erledigt ist.
+     */
+    get profilUnfertig() {
+        return !!this._profile && this._profile.profile_complete !== true;
+    }
+
     async refreshSession() {
         if (!isSupabaseConfigured()) return;
         // Welche Teilbereiche sich nicht abgleichen ließen. Der Abgleich bricht

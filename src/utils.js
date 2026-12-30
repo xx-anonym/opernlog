@@ -609,7 +609,9 @@ export function authFehlertext(err) {
     // Der Einmalcode: falsch getippt, schon benutzt oder zu alt – Supabase
     // unterscheidet das nicht, damit sich Codes nicht erraten lassen.
     if (code === 'otp_expired' || /token has expired or is invalid/i.test(text)) {
-        return 'Der Code stimmt nicht oder ist abgelaufen. Prüfe ihn noch einmal oder lass dir einen neuen schicken.';
+        // Jede neue Mail macht die Codes davor ungültig. Ende Dezember 2026
+        // versuchte es jemand zehnmal, wohl mit dem Code vom Vormittag.
+        return 'Der Code stimmt nicht oder ist abgelaufen. Nur der neueste gilt: Nimm den aus der letzten E-Mail oder lass dir einen neuen schicken.';
     }
     // Anmelden mit einer Adresse, zu der es kein Konto gibt.
     if (ohneKonto(err)) {
