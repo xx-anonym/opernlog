@@ -1,6 +1,6 @@
 {
  "haus": "dnt-weimar",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.dnt-weimar.de/de/programm/",
  "abende": {
   "haensel-gretel|2026-12-03": {
@@ -482,6 +482,14 @@
     {
      "rolle": "Barbarina",
      "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Pia Jauernig"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Karine Minasyan"
     }
    ]
   },
@@ -533,6 +541,14 @@
     {
      "rolle": "Barbarina",
      "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Pia Jauernig"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Karine Minasyan"
     }
    ]
   },
@@ -584,6 +600,14 @@
     {
      "rolle": "Barbarina",
      "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Pia Jauernig"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Karine Minasyan"
     }
    ]
   },
@@ -686,6 +710,14 @@
     {
      "rolle": "Barbarina",
      "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Pia Jauernig"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Karine Minasyan"
     }
    ]
   },
@@ -737,6 +769,14 @@
     {
      "rolle": "Barbarina",
      "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Pia Jauernig"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Karine Minasyan"
     }
    ]
   },
@@ -1005,6 +1045,14 @@
     {
      "rolle": "Barbarina",
      "name": "Adèle Clermont"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Pia Jauernig"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Karine Minasyan"
     }
    ]
   },
@@ -1304,6 +1352,14 @@
     {
      "rolle": "Antonio",
      "name": "Andreas Koch"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Pia Jauernig"
+    },
+    {
+     "rolle": "Zwei Mädchen",
+     "name": "Karine Minasyan"
     }
    ]
   },

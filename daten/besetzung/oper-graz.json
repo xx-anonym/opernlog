@@ -1,6 +1,6 @@
 {
  "haus": "oper-graz",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://oper-graz.buehnen-graz.com/spielplan/",
  "abende": {
   "la-boheme|2026-11-28": {
@@ -215,16 +215,11 @@
   },
   "la-boheme|2026-12-20": {
    "zeit": "15:00",
-   "dirigent": "Vassilis Christopoulos",
    "regie": "Tobias Ribitzki",
    "besetzung": [
     {
      "rolle": "Mimì",
      "name": "Corina Koller"
-    },
-    {
-     "rolle": "Musetta",
-     "name": "Katharina Melnikova"
     },
     {
      "rolle": "Rodolfo",
@@ -253,14 +248,6 @@
     {
      "rolle": "Parpignol",
      "name": "Martin Fournier"
-    },
-    {
-     "rolle": "Zöllner",
-     "name": "Majkend Hasa"
-    },
-    {
-     "rolle": "Sergeant der Zollwache",
-     "name": "Gihwang Yoon"
     },
     {
      "rolle": "Straßenverkäufer",

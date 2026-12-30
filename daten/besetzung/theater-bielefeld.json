@@ -1,6 +1,6 @@
 {
  "haus": "theater-bielefeld",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://www.buo-bielefeld.de/theater/aktuelle-spielzeit/gesang",
  "abende": {
   "zauberflote|2026-10-10": {
@@ -692,10 +692,6 @@
      "name": "Tomas Kildišius"
     },
     {
-     "rolle": "Pamina und Papagena",
-     "name": "Victoria Leshkevich"
-    },
-    {
      "rolle": "Tamino",
      "name": "Andrei Skliarenko"
     },
@@ -741,10 +737,6 @@
     {
      "rolle": "Papageno",
      "name": "Tomas Kildišius"
-    },
-    {
-     "rolle": "Pamina und Papagena",
-     "name": "Mayan Goldenfeld"
     },
     {
      "rolle": "Tamino",

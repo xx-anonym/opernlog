@@ -1,6 +1,6 @@
 {
  "haus": "theater-bonn",
- "stand": "2026-12-21",
+ "stand": "2026-12-28",
  "quelle": "https://theater-bonn.de/de_DE/kalender?category=oper",
  "abende": {
   "fanciulla-del-west|2026-12-04": {
@@ -539,7 +539,7 @@
   "zauberflote|2027-01-03": {
    "zeit": "18:00",
    "dirigent": "André Kellinghaus",
-   "regie": "Julien Lubek, Cécile Roussat",
+   "regie": "Cécile Roussat, Julien Lubek",
    "besetzung": [
     {
      "rolle": "Sarastro",
@@ -782,7 +782,7 @@
   "zauberflote|2027-01-29": {
    "zeit": "19:30",
    "dirigent": "Avishay Shalom",
-   "regie": "Cécile Roussat, Julien Lubek",
+   "regie": "Julien Lubek, Cécile Roussat",
    "besetzung": [
     {
      "rolle": "Sarastro",
